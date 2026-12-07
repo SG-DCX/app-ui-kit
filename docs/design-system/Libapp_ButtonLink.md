@@ -1,0 +1,36 @@
+# Composant : Libapp_ButtonLink
+
+## Rôle & Contexte d'usage
+Lien d'action textuel inline ou autonome permettant de naviguer vers une vue secondaire ou d'afficher un complément d'information (ex. *"Voir la simulation en détail"*).
+
+## Anatomie
+1. **`Link Button` (INSTANCE) :** Conteneur horizontal de `24px` de hauteur minimale (conformité zone tactile RGAA).
+2. **`label` (TEXT) :** Texte souligné ou semi-gras en `Text/SemiBold 16px`.
+3. **`icon` (INSTANCE — optionnelle, `24px × 24px`) :** Flèche ou pictogramme positionné à gauche (`Left`) ou à droite (`Right`) avec un espacement de `8px`.
+
+## Propriétés & Variantes officielles
+* **`Status Icon` :**
+  * `Inactive` *(défaut)* : Texte seul (`80px × 24px` sur libellé standard).
+  * `Left` : Icône `24px × 24px` à gauche du texte (`112px × 24px`, gap `8px`).
+  * `Right` : Icône `24px × 24px` à droite du texte.
+* **`Theme` :**
+  * `Default` *(défaut)* : Texte et icône rouge marque (`--buttonlink-default-text` / `#E9041E`) ou noir selon contexte.
+  * `Dark` : Texte et icône blancs (`--buttonlink-dark-text` / `#FFFFFF`) sur fond sombre ou rouge marque.
+
+## Dimensions & Tokens appliqués
+* **Hauteur minimale :** `24px` (exigée par la règle RGAA de zone cliquable)
+* **Largeurs de référence :** `80px` (`Status Icon: Inactive`), `112px` (`Status Icon: Left` / `Right`)
+* **Espacement icône-texte :** `8px`
+* **Icône :** `24px × 24px`
+* **Typographie :** `Text/SemiBold 16px`
+* **Couleurs :**
+  * `Theme="Default"` : `var(--buttonlink-default-text)` (`#E9041E`)
+  * `Theme="Dark"` : `var(--buttonlink-dark-text)` (`#FFFFFF`)
+
+## Règles d'usage (À faire / À éviter)
+* **À faire :**
+  * Garantir une hauteur interactive de `24px` minimum même lorsque le lien est inséré dans un bloc de texte.
+  * Utiliser `Theme="Dark"` uniquement sur un fond sombre ou rouge (`--color-bg-brand-default`).
+* **À éviter :**
+  * Ne pas utiliser `Libapp_ButtonLink` pour valider un formulaire principal (utiliser `Libapp_Button` `Primary`).
+

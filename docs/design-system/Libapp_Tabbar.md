@@ -1,0 +1,46 @@
+# Composant : Libapp_Tabbar
+
+## Rôle & Contexte d'usage
+Barre de navigation principale ancrée en bas de l'écran (`bottom: 0`) permettant l'accès direct aux 5 rubriques racines de l'application mobile Société Générale (DS App).
+
+* **Écrans avec Tabbar :** Écrans principaux et parcours intégrés (`Accueil`, `Virements`, `Cartes`, `SoBot` ou `Contact`, `Menu` ou `Autres`), notamment la Home Page (`HP`), le détail de compte (`Compte bancaire`), les sous-menus (`Menu`, `Profil`) et les écrans du `Simulateur de financement`.
+* **Écrans sans Tabbar :** Parcours d'onboarding plein écran (`Ouverture de compte`) et vues pré-connexion ou modales (`Jauge` / `Informations légales`).
+* **Adaptation contextuelle :** Selon le périmètre fonctionnel (Espace Client courant vs Simulateur / Parcours prospect), les deux derniers items peuvent passer de `SoBot` / `Menu` à `Contact` / `Autres`.
+
+## Anatomie
+1. **Conteneur global (`Bar`)** : Bandeau horizontal pleine largeur (`390px`), fond blanc (`--tabbar-bg-default`), bordure supérieure fine (`--tabbar-border-top`) et ombre portée supérieure légère.
+2. **Item de navigation (`TabItem` × 5)** : Zone interactive répartie équitablement en 5 colonnes (`flex: 1`), composée :
+   * **Conteneur d'icône (`IconWrapper`)** : Zone centrée de `24x24px` pouvant accueillir un badge de notification en haut à droite.
+   * **Libellé (`Label`)** : Texte court sur une seule ligne (`10px`–`11px`), centré sous l'icône, sans troncature.
+3. **Zone de sécurité iOS (`HomeIndicator` / Safe Area)** : Espace inférieur réservé aux indicateurs système mobiles (`padding-bottom` géré par `env(safe-area-inset-bottom)` ou hauteur globale incluant la safe area).
+
+## Propriétés & Variantes officielles
+* **`variant` (Configuration des items) :**
+  * `authenticated` (défaut) : `Accueil`, `Virements`, `Cartes`, `SoBot`, `Menu`
+  * `simulator` : `Accueil`, `Virements`, `Cartes`, `Contact`, `Autres`
+* **`activeTab` (État sélectionné) :** Identifiant de l'onglet actif (`accueil` | `virements` | `cartes` | `sobot` | `menu` | `contact` | `autres`). Un seul onglet est actif à la fois.
+* **`badge` (Optionnel par item) :** Booléen (`dot`) ou compteur numérique affiché sur l'icône d'un onglet (ex. notification `SoBot` ou `Menu`).
+
+## Dimensions & Tokens appliqués
+* **Largeur :** `390px` (100% du viewport mobile).
+* **Hauteur :** `56px` (zone utile) + `28px` à `34px` de Safe Area iOS (`~84px` total `[À confirmer selon export Figma précis]`).
+* **Grille interne :** 5 colonnes égales (`grid-cols-5`), espacement vertical icône-libellé de `4px`.
+* **Taille d'icône :** `24px × 24px` (épaisseur de trait `1.5px` à `2px`, style outline/filled actif).
+* **Typographie du libellé :** `10px` / `12px` line-height, `font-weight: 500` (inactif) et `600` (actif) `[À confirmer]`.
+* **Couleurs :**
+  * Fond : `var(--tabbar-bg-default)` (`#FFFFFF`)
+  * Bordure haute : `var(--tabbar-border-top)` (`#F4F5F6`)
+  * État inactif : `var(--tabbar-item-icon-default)` & `var(--tabbar-item-text-default)` (`#747374`)
+  * État actif : `var(--tabbar-item-icon-active)` & `var(--tabbar-item-text-active)` (`#E9041E`)
+  * Pastille badge : `var(--tabbar-badge-bg)` (`#E9041E`) / `var(--tabbar-badge-text)` (`#FFFFFF`)
+
+## Règles d'usage (À faire / À éviter)
+* **À faire :**
+  * Toujours fixer le composant en bas du viewport (`position: fixed` ou `sticky` dans le shell mobile `390px`) et réserver un `padding-bottom` suffisant sur le conteneur défilant de la page pour éviter de masquer le dernier élément.
+  * Utiliser des libellés d'un seul mot court (`Accueil`, `Virements`, `Cartes`, `SoBot`, `Menu`).
+  * Appliquer la couleur rouge marque (`#E9041E`) simultanément sur l'icône et le texte de l'onglet actif.
+* **À éviter :**
+  * Ne jamais afficher plus ou moins de 5 onglets dans `Libapp_Tabbar`.
+  * Ne jamais afficher `Libapp_Tabbar` dans un tunnel d'acquisition bloquant (`Ouverture de compte`) ou par-dessus une modale plein écran.
+  * Ne pas tronquer les libellés avec des points de suspension (`...`).
+

@@ -1,0 +1,119 @@
+# DESIGN SYSTEM — SOCIÉTÉ GÉNÉRALE MOBILE (DS App)
+> **Instructions maîtres pour Lovable (React + TypeScript + Tailwind CSS + Design Tokens W3C DTCG)**
+> Ce document constitue la référence unique d'architecture mobile (`390px`), d'assemblage des écrans et d'utilisation des **30 composants officiels** de l'application mobile Société Générale (DS App).
+
+---
+
+## 1. Architecture Globale & Gabarit Mobile (`390px`)
+
+* **Viewport de référence :** `390px × 844px` (mobile iOS standard). Sur desktop, toujours centrer l'application dans un conteneur mobile de `max-w-[390px]` avec ombre portée externe.
+* **Fond de page global :** `var(--color-bg-default)` (`#F4F5F6`), sur lequel reposent les surfaces cartes `var(--color-bg-surface)` (`#FFFFFF`).
+* **Polices officielles :**
+  * **Titres & Montants (`--font-heading`) :** `'Montserrat', sans-serif` (Bold `700` / SemiBold `600`).
+  * **Corps de texte, libellés & légendes (`--font-body`) :** `'Source Sans Pro', sans-serif` (Regular `400` / SemiBold `600`).
+* **Règles strictes d'utilisation des Tokens :**
+  * **Ne jamais utiliser de valeurs hexadécimales en dur** dans les composants ou pages : utiliser exclusivement les variables CSS `var(--...)` définies dans `src/index.css` (`tokens.css`).
+  * **Accessibilité RGAA / WCAG :**
+    * Zone cliquable minimale de `24px × 24px` (notamment sur `Libapp_Button` `tertiary` et `Libapp_ButtonLink`).
+    * Le bouton `Libapp_Button` `tertiary` doit **toujours** comporter une icône.
+    * Focus clavier visible obligatoire (`focus-visible:ring-2`) sur tous les éléments interactifs.
+    * Les points de carrousel (`Libapp_Carousseldot`) doivent être de vrais `<button>` avec `aria-label` explicite et différenciation de taille/forme (pas uniquement de couleur).
+
+---
+
+## 2. Règles d'Assemblage des Écrans Types
+
+### A. Accueil Connecté (`HomePage` — `HP`)
+1. **En-tête (`Libapp_Header` `variant="home-tabs"`) :** Bandeau rouge marque (`#E9041E`) avec Status Bar iOS, actions rapides (`Contact`, `Notification`, `Logout`) et instance `Libapp_Tabs` (`Comptes`, `Emprunter`, `Epargner`, `Assurer`).
+2. **Carte principale chevauchante (*Overlap*) :** Première carte blanche (`--color-bg-surface`) chevauchant légèrement le bas du bandeau rouge, accompagnée de `Libapp_Carousseldot` si plusieurs comptes/cartes défilent.
+3. **Bannière avantages (`Libapp_ReviveHomeOffers`) :** Encart `"Les offres du moment / Découvrez vos avantages"` avec bouton `"J'en profite"`.
+4. **Sections de comptes (`Libapp_Title` `size="H2"` + liste groupée) :** Titres `"Mes comptes courants"`, `"Mon épargne"` suivis des tuiles de comptes et soldes.
+5. **Raccourcis rapides (`Libapp_Title` `size="H2"` + `Libapp_Quickaccess`) :** Rangée horizontale d'icônes circulaires (`RIB`, `Relevés`, `Budget`, `Bourse`, `WERO`).
+6. **Navigation inférieure fixe (`Libapp_Tabbar` `variant="authenticated"`) :** Ancrée en bas (`Accueil`, `Virements`, `Cartes`, `SoBot`, `Menu`). Réserver un `pb-[92px]` sur le conteneur défilant.
+
+### B. Détail d'un Compte (`Compte bancaire`)
+1. **En-tête blanc (`Libapp_Header` `variant="surface"`) :** Bouton retour `<`, titre `"Compte bancaire"`.
+2. **Onglets de solde (`Libapp_Tabs` `type="Détails de compte"` `color="black"`) :** Bascule entre `"Solde indicatif"` et `"Solde à venir"` avec soulignement rouge `#E9041E`.
+3. **Actions rapides (`Libapp_Quickaccess` `size={48}`) :** `RIB`, `Relevés`, `Budget`, `Prélèv.`.
+4. **Historique des opérations (`Libapp_Tile`) :**
+   * Opérations à venir / en cours : `type="CompteDetail Disabled"` (bordure pointillée).
+   * Opérations comptabilisées : `type="CompteDetail"` (fond blanc `#FFFFFF`, icône `32×32px`, libellé en `Montserrat Bold 14px`, montant à droite).
+5. **Navigation inférieure fixe (`Libapp_Tabbar`)**.
+
+### C. Parcours Multi-Étapes / Tunnels (`Simulateur de financement`, `Ouverture de compte`)
+1. **En-tête blanc (`Libapp_Header` `variant="surface"`) :** Titre du parcours (`Simulateur de financement` ou `Ouverture de compte`) et bouton fermeture `X` (ou retour `<`).
+2. **Barre de progression (`Libapp_ProgressStep`) :** `3`, `4` ou `5` segments de `8px` de hauteur + titre de l'étape courante (`"1 Projet"`, `"3 Profil"`, `"6 Charges"`).
+3. **Formulaire séquentiel :**
+   * Mention `* Champs obligatoires` en tête.
+   * Champs `Libapp_Input` (`Field`, `Inputs price`, `Quantity`), sélecteurs exclusifs (`Oui` / `Non`), cases à cocher `Libapp_Checkbox`, et encarts d'aide métier `Libapp_MessageInfo` (`status="info"`).
+4. **Pile d'actions en bas de page (centrée, `max-w-[240px]`) :**
+   * CTA principal : `Libapp_Button` `variant="primary"` `size="lg"` (`Continuer`, `Suivant`).
+   * Action secondaire : `Libapp_Button` `variant="secondary"` `size="md"` (`Retour`).
+   * Action d'abandon : `Libapp_Button` `variant="tertiary"` `size="xs"` avec icône (`Abandonner ma simulation`, `Terminer plus tard`).
+5. **Tabbar :** Présente (`variant="simulator"` : `Accueil`, `Virements`, `Cartes`, `Contact`, `Autres`) sur les simulateurs intégrés ; **absente** sur les tunnels d'onboarding bloquants (`Ouverture de compte`).
+
+### D. Gestion des Cartes (`Cartes`)
+1. **Visuel carte (`Libapp_CB Detail`) :** Carte bancaire (`286×176px`) + 2 boutons d'action côte à côte (`Changer ma carte`, `Ajouter une option`).
+2. **Plafonds (`Libapp_AmountTile`) :** Tuiles de plafond de paiement/retrait (`type="details"` ou `type="progress"` avec `Libapp_ProgressBar` intégrée) + bouton `"Augmenter"`.
+3. **Options carte (`Libapp_OptionCard`) :** Cartes pleine largeur (`390×112px`) indiquant le statut (`Non souscrit` + lien `"Découvrir"` rouge, ou `Actif` vert `#29873D` + chevron).
+
+### E. Pré-connexion (`Jauge`) & Overlays
+1. **Écran pré-connexion (`Jauge`) :** Bloc supérieur rouge marque avec logo SG régional, solde masqué/visible, jauge de seuil, bouton inversé `Libapp_Button` `variant="primary-alt"` (`"Accéder à mes comptes"`), liens `Libapp_ChevronButton` (`"Aides & urgences"`), tuile `Libapp_Tile` `type="SoBot"`, et ouverture des mentions légales dans un `LibApp_Drawer`.
+2. **Modales & Visites guidées :**
+   * `Libapp_Modal` : Fenêtre centrée (`max-w-[358px]`, rayon `16px`) pour confirmations et mises en avant de services (ex. `WERO`).
+   * `LibApp_Drawer` : Panneau coulissant depuis le bas (*Bottom Sheet*) pour listes d'options et informations légales.
+   * `Libapp_AppTour` & `Tooltips` : Parcours de découverte fonctionnelle (plein écran `#010035` à 60% ou bulle fléchée `265×180px` avec tag `"1/2"`).
+   * `Libapp_Toaster` : Notification flottante temporaire (`bottom-[92px]`, au-dessus de la `Libapp_Tabbar`).
+
+---
+
+## 3. Index Officiel des 30 Composants Documentés (`src/components/ui/`)
+
+| Catégorie | Nom du composant Figma | Fichier React (`src/components/ui/`) | Fiche Doc (`docs/design-system/`) | Rôle & Dimensions clés |
+| :--- | :--- | :--- | :--- | :--- |
+| **Navigation & Structure** | `Libapp_Header` | `LibappHeader.tsx` | `Libapp_Header.md` | En-tête mobile `390px` (variantes `home-tabs`, `search-actions`, `logout-only`, `overlap`, `surface`) |
+| **Navigation & Structure** | `Libapp_Tabbar` | `LibappTabbar.tsx` | `Libapp_Tabbar.md` | Barre de navigation basse 5 onglets (`390px × 56px` + Safe Area) |
+| **Navigation & Structure** | `Libapp_Tabs` | `LibappTabs.tsx` | `Libapp_Tabs.md` | Onglets horizontaux (`HomePage` 4 onglets `white`, `Détails de compte` 2 onglets `black`) |
+| **Navigation & Structure** | `Libapp_ProgressStep` | `LibappProgressStep.tsx` | `Libapp_ProgressStep.md` | Stepper multi-étapes (`3`, `4` ou `5` segments `8px` + titre étape, hauteur `72px`) |
+| **Navigation & Structure** | `Libapp_Title` | `LibappTitle.tsx` | `Libapp_Title.md` | Titre de section (`H1` `Montserrat Bold 20px`, `H2` `Montserrat Bold 16px` + `Dots`) |
+| **Actions & Boutons** | `Libapp_Button` | `LibappButton.tsx` | `Libapp_Button.md` | Bouton pilule `9999px` (`primary`, `primary-alt`, `secondary`, `tertiary` ; `240×48`, `240×40`, `120×34`, `Hug×24`) |
+| **Actions & Boutons** | `Libapp_ButtonIcon` | `LibappButtonIcon.tsx` | `Libapp_ButtonIcon.md` | Bouton rond icône seule (`32×32px`, `Primary`, `Secondary`, `Tertiary`) |
+| **Actions & Boutons** | `Libapp_ButtonLink` | `LibappButtonLink.tsx` | `Libapp_ButtonLink.md` | Lien d'action textuel (`min-h: 24px`, icône `Left`/`Right`/`Inactive`, thème `Default`/`Dark`) |
+| **Actions & Boutons** | `Libapp_ChevronButton` | `LibappChevronButton.tsx` | `Libapp_ChevronButton.md` | Bouton d'entrée de menu avec chevron droit `24×24px` |
+| **Actions & Boutons** | `Libapp_Quickaccess` | `LibappQuickaccess.tsx` | `Libapp_Quickaccess.md` | Raccourci circulaire (`58×88px` taille `56`, `58×78px` taille `48`) avec libellé court |
+| **Formulaires & Saisie** | `Libapp_Input` | `LibappInput.tsx` | `Libapp_Input.md` | Champ universel (`Field`, `Search`, `Quantity`, `Password`, `Inputs transfert`, `Inputs price`, `Inputs Action`) |
+| **Formulaires & Saisie** | `Libapp_Searchbar` | `LibappSearchbar.tsx` | `Libapp_Searchbar.md` | Barre de recherche pilule `9999px` avec bouton effacement `X` et loupe rouge `Libapp_ButtonIcon` |
+| **Formulaires & Saisie** | `Libapp_Checkbox` | `LibappCheckbox.tsx` | `Libapp_Checkbox.md` | Case à cocher `24×24px` avec libellé et gestion d'erreur |
+| **Formulaires & Saisie** | `Libapp_Secretcode` | `LibappSecretcode.tsx` | `Libapp_Secretcode.md` | Saisie code secret 6 pastilles (`358×32px`) avec bouton `Delete` |
+| **Cartes & Tuiles Métier** | `Libapp_Tile` | `LibappTile.tsx` | `Libapp_Tile.md` | Tuile de liste `358px` (`CompteDetail` `76px`, `CompteDetail Disabled`, `SoBot` `80px`, `Tile Avatar` `96px`) |
+| **Cartes & Tuiles Métier** | `Libapp_AmountTile` | `LibappAmountTile.tsx` | `Libapp_AmountTile.md` | Tuile plafond financier (`340px`) avec ventilation ou `Libapp_ProgressBar` et CTA `Augmenter` |
+| **Cartes & Tuiles Métier** | `Libapp_CB Detail` | `LibappCBDetail.tsx` | `LibappCBDetail.md` | Visuel carte bancaire (`286×176px`) + 2 actions (`Changer ma carte`, `Ajouter une option`) |
+| **Cartes & Tuiles Métier** | `Libapp_OptionCard` | `LibappOptionCard.tsx` | `Libapp_OptionCard.md` | Carte option carte pleine largeur (`390×112px`) avec visuel gauche et statut `Actif` / `Non souscrit` |
+| **Cartes & Tuiles Métier** | `Libapp_ReviveCategory` | `LibappReviveCategory.tsx` | `Libapp_ReviveCategory.md` | Carte univers lavande (`335×112px`, `#F1F1FA`) avec filigrane et bouton `Accéder` |
+| **Cartes & Tuiles Métier** | `Libapp_ReviveHome` | `LibappReviveHome.tsx` | `Libapp_ReviveHome.md` | Carte éditoriale HP (`304px`) avec visuel, `Tag`, descriptif 2 lignes et date |
+| **Cartes & Tuiles Métier** | `Libapp_ReviveHomeOffers` | `LibappReviveHomeOffers.tsx` | `Libapp_ReviveHomeOffers.md` | Bannière `"Les offres du moment"` (`350px`) avec CTA `"J'en profite"` ou chevron |
+| **Feedback & Progression** | `Libapp_ProgressBar` | `LibappProgressBar.tsx` | `Libapp_ProgressBar.md` | Barre de progression linéaire (`288×56px`) avec `%` en `Montserrat Bold 14px` et piste verte `#29873D` |
+| **Feedback & Progression** | `Libapp_Carousseldot` | `LibappCarousseldot.tsx` | `Libapp_Carousseldot.md` | Pagination interactive accessible (`212×33px`, boutons tactiles `32×32px`) |
+| **Feedback & Progression** | `Libapp_MessageInfo` | `LibappMessageInfo.tsx` | `Libapp_MessageInfo.md` | Encart d'information contextuelle (`info` `#E1F5FE`, `success`, `warning`, `danger`, `neutral`) |
+| **Feedback & Progression** | `Libapp_Toaster` | `LibappToaster.tsx` | `Libapp_Toaster.md` | Notification flottante temporaire (`358px`, `bottom: 92px`, bouton fermeture RGAA `24×24px`) |
+| **Feedback & Progression** | `Tag` (`WIP_Tag`) | `Tag.tsx` | `Tag.md` | Badge/étiquette compacte (`Filled` / `Stroke`, couleurs `Red`, `Grey`, `Default`, `Light`) |
+| **Modales & Onboarding** | `Libapp_Modal` | `LibappModal.tsx` | `Libapp_Modal.md` | Modale centrée (`max-w-[358px]`, rayon `16px`, overlay `rgba(0,0,0,0.4)`) |
+| **Modales & Onboarding** | `LibApp_Drawer` | `LibAppDrawer.tsx` | `LibApp_Drawer.md` | Panneau coulissant inférieur (*Bottom Sheet*, rayon supérieur `16px`, Safe Area iOS) |
+| **Modales & Onboarding** | `Libapp_AppTour` | `LibappAppTour.tsx` | `LibappAppTour.md` | Écran d'accueil tour guidé plein écran (`#010035` à 60%) avec carte centrée et 2 CTA |
+| **Modales & Onboarding** | `Tooltips` | `Tooltips.tsx` | `Tooltips.md` | Bulle d'aide fléchée (`265×180px`) avec `Tag` compteur (`1/2`), croix `24×24px` et bouton `Suivant` |
+
+---
+
+## 4. Check-list de Démarrage Rapide dans Lovable
+
+Lors de la création d'un nouveau prototype dans Lovable :
+1. Importer les polices Google Fonts **`Montserrat`** (weights `600`, `700`) et **`Source Sans Pro`** (weights `400`, `600`) dans `index.html`.
+2. Charger `tokens.css` dans `src/index.css` avant `@tailwind base; @tailwind components; @tailwind utilities;`.
+3. Encapsuler toute la vue dans un conteneur mobile centré :
+   ```tsx
+   <div className="min-h-screen bg-neutral-200 flex justify-center">
+     <div className="w-full max-w-[390px] min-h-screen bg-[var(--color-bg-default)] relative flex flex-col shadow-2xl overflow-x-hidden">
+       {/* Écran DS App */}
+     </div>
+   </div>
+   ```

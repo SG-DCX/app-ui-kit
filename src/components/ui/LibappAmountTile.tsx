@@ -1,0 +1,93 @@
+import React from 'react';
+import { LibappProgressBar } from './LibappProgressBar';
+import { LibappButton } from './LibappButton';
+
+export type AmountTileType = 'details' | 'progress';
+
+export interface LibappAmountTileProps {
+  type?: AmountTileType;
+  title: string;
+  amount: string;
+  subtitle: string;
+  detailsIntro?: string;
+  detailsList?: string[];
+  progressValue?: number;
+  progressLabel?: string;
+  actionLabel?: string;
+  onAction?: () => void;
+  className?: string;
+}
+
+export const LibappAmountTile: React.FC<LibappAmountTileProps> = ({
+  type = 'details',
+  title,
+  amount,
+  subtitle,
+  detailsIntro = 'Dont :',
+  detailsList = [],
+  progressValue = 50,
+  progressLabel = 'Utilisé',
+  actionLabel = 'Augmenter',
+  onAction,
+  className = '',
+}) => {
+  return (
+    <div
+      className={`w-full max-w-[340px] flex flex-col gap-3 pt-4 pb-4 border-b border-[var(--color-border-disabled)] ${className}`}
+    >
+      {/* Ligne 1 : Titre + Montant */}
+      <div className="flex items-baseline justify-between gap-2">
+        <h4
+          style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
+          className="text-[14px] font-semibold text-[var(--amounttile-title-text)] m-0"
+        >
+          {title}
+        </h4>
+        <span
+          style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
+          className="text-[14px] font-semibold text-[var(--amounttile-title-text)] whitespace-nowrap"
+        >
+          {amount}
+        </span>
+      </div>
+
+      {/* Périodicité */}
+      <p
+        style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
+        className="text-[14px] text-[var(--amounttile-subtitle-text)] m-0 -mt-2"
+      >
+        {subtitle}
+      </p>
+
+      {/* Zone centrale conditionnelle */}
+      {type === 'details' && detailsList.length > 0 && (
+        <div
+          style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
+          className="text-[14px] text-[var(--amounttile-detail-text)] flex flex-col gap-1"
+        >
+          <span>{detailsIntro}</span>
+          <ul className="m-0 pl-4 list-disc space-y-1">
+            {detailsList.map((item, idx) => (
+              <li key={idx}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {type === 'progress' && (
+        <div className="flex justify-center py-1">
+          <LibappProgressBar value={progressValue} label={progressLabel} />
+        </div>
+      )}
+
+      {/* Bouton d'action centré */}
+      {actionLabel && (
+        <div className="flex justify-center pt-1">
+          <LibappButton variant="secondary" size="sm" onClick={onAction}>
+            {actionLabel}
+          </LibappButton>
+        </div>
+      )}
+    </div>
+  );
+};

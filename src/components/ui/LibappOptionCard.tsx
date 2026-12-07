@@ -1,0 +1,93 @@
+import React from 'react';
+import { ChevronRight, Info, CreditCard } from 'lucide-react';
+
+export type OptionCardStatus = 'Non souscrit' | 'Actif';
+
+export interface LibappOptionCardProps {
+  title: string;
+  status: OptionCardStatus;
+  illustration?: React.ReactNode;
+  showInfo?: boolean;
+  onInfoClick?: () => void;
+  onAction?: () => void;
+  className?: string;
+}
+
+export const LibappOptionCard: React.FC<LibappOptionCardProps> = ({
+  title,
+  status,
+  illustration,
+  showInfo = false,
+  onInfoClick,
+  onAction,
+  className = '',
+}) => {
+  const isActive = status === 'Actif';
+
+  return (
+    <div
+      className={`w-full max-w-[390px] h-[112px] bg-[var(--color-bg-surface)] flex items-center overflow-hidden border-b border-[var(--color-border-disabled)] ${className}`}
+    >
+      {/* Image base (128px x 112px) */}
+      <div className="w-[128px] h-[112px] bg-[var(--color-bg-brand-light)] flex items-center justify-center shrink-0 text-[var(--color-icon-brand-default)]">
+        {illustration ?? <CreditCard className="w-10 h-10 stroke-[1.5]" />}
+      </div>
+
+      {/* Contenu */}
+      <div className="flex-1 min-w-0 px-3.5 py-3 flex flex-col justify-between h-full">
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <h4
+              style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
+              className="text-[14px] font-semibold text-[var(--color-text-primary)] m-0 truncate"
+            >
+              {title}
+            </h4>
+            {showInfo && (
+              <button
+                type="button"
+                onClick={onInfoClick}
+                aria-label={`Plus d'informations sur ${title}`}
+                className="p-0 bg-transparent border-0 text-[var(--color-icon-status-info)] cursor-pointer shrink-0"
+              >
+                <Info className="w-[16px] h-[16px]" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        <span
+          style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
+          className={`text-[14px] font-normal ${
+            isActive
+              ? 'text-[var(--color-text-status-success)] font-semibold'
+              : 'text-[var(--color-text-secondary)]'
+          }`}
+        >
+          {status}
+        </span>
+
+        <div className="flex justify-end">
+          {!isActive ? (
+            <button
+              type="button"
+              onClick={onAction}
+              className="min-h-[24px] p-0 bg-transparent border-0 text-[16px] font-semibold text-[var(--color-text-brand-default)] cursor-pointer hover:underline"
+            >
+              Découvrir
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={onAction}
+              aria-label={`Gérer ${title}`}
+              className="w-[24px] h-[24px] p-0 bg-transparent border-0 flex items-center justify-center text-[var(--color-icon-primary)] cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};

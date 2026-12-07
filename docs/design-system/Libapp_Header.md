@@ -1,0 +1,73 @@
+# Composant : Libapp_Header
+
+## Rôle & Contexte d'usage
+En-tête principal de l'application mobile Société Générale (DS App), placé tout en haut du viewport (`390px`) et intégrant nativement la barre de statut système (`iOS Status Bar - iPhone`).
+
+* **Variante Home Page (`home-tabs`) :** Utilisée sur l'écran d'accueil principal (`HP`) pour exposer les accès transverses (`Contact`, `Notification`, `Logout`) et la navigation par rubriques via l'instance imbriquée `Libapp_Tabs` (`Comptes`, `Emprunter`, `Epargner`, `Assurer`).
+* **Variante Sous-page Brand (`search-actions` / `logout-only`) :** Utilisée sur les pages internes à forte identité marque avec retour arrière (`Chevron`), titre centré et actions contextuelles à droite (`Search` + `Dots`, ou `Logout` seul).
+* **Variante Illustration chevauchante (`overlap`) :** Utilisée sur les fiches produit/service ou pages de détail mettant en avant un visuel encadré (`Illustration`, ex. logo partenaire/service) qui déborde à cheval sur le bord inférieur du header.
+* **Variante Standard / Tunnel (`surface` — issue des écrans types) :** Fond blanc (`--color-bg-surface`) utilisé dans les parcours multi-étapes (`Simulateur de financement`, `Ouverture de compte`) et écrans secondaires (`Compte bancaire`, `Profil`), souvent suivi d'un composant Stepper.
+
+## Anatomie
+Selon les 4 configurations officielles de la section *Anatomy* :
+
+1. **Configuration 1 — Header avec Illustration chevauchante (`overlap`) :**
+   * `iOS Status Bar - iPhone` (INSTANCE) : Heure (`09:41`), réseau, Wi-Fi, batterie en blanc.
+   * `Chevron` (INSTANCE) : Bouton retour `<` à gauche.
+   * `Titre page` (TEXT) : Titre centré en blanc (`Titre`).
+   * `Mask group 19` (ELLIPSE) & `Illustration` (INSTANCE) : Visuel circulaire/carré encadré de blanc (`--header-brand-overlap-bg`) centré sur la bordure inférieure et débordant vers le contenu.
+   * `Lottie` (INSTANCE) : Animation vectorielle associée à l'illustration.
+
+2. **Configuration 2 — Header de détail avec recherche & menu (`search-actions`) :**
+   * `iOS Status Bar - iPhone` (INSTANCE)
+   * `Chevron` (INSTANCE) : Bouton retour `<` à gauche.
+   * `Search` (INSTANCE) : Icône loupe à droite.
+   * `Dots` (INSTANCE) : Icône menu contextuel trois points verticaux à l'extrême droite.
+   * `Titre page` (TEXT) : Titre centré en blanc.
+
+3. **Configuration 3 — Header simple avec déconnexion (`logout-only`) :**
+   * `iOS Status Bar - iPhone` (INSTANCE)
+   * `Logout` (INSTANCE) : Icône de déconnexion en haut à droite.
+   * `Titre page` (TEXT) : Titre centré en blanc.
+
+4. **Configuration 4 — Header Home Page avec navigation (`home-tabs`) :**
+   * `iOS Status Bar - iPhone` (INSTANCE)
+   * `Contact` (INSTANCE) : Icône relation client/messagerie à droite.
+   * `Notification` (INSTANCE) : Icône cloche à droite.
+   * `Logout` (INSTANCE) : Icône déconnexion à l'extrême droite.
+   * `Libapp_Tabs` (INSTANCE) : Barre d'onglets horizontale ancrée en bas du header (`Comptes`, `Emprunter`, `Epargner`, `Assurer`) avec indicateur blanc sous l'onglet actif.
+
+## Propriétés & Variantes officielles
+* **`variant` :**
+  * `home-tabs` : Barre d'actions (`Contact`, `Notification`, `Logout`) + `Libapp_Tabs` intégré en bas.
+  * `search-actions` : Retour `Chevron` + `Titre page` + actions `Search` et `Dots`.
+  * `logout-only` : `Titre page` centré + action `Logout` à droite (sans chevron retour).
+  * `overlap` : Retour `Chevron` + `Titre page` + médaillon `Illustration` / `Lottie` centré à cheval sur le bord inférieur.
+  * `surface` *(extension écrans types)* : Fond blanc `--header-surface-bg` avec titre et icônes noirs.
+* **`title` (string) :** Libellé de la page (ex. `"Titre"`, `"Compte bancaire"`). Non affiché sur `home-tabs`.
+* **`tabs` & `activeTab` (pour `home-tabs`) :** Liste des onglets (`Comptes`, `Emprunter`, `Epargner`, `Assurer`) et onglet sélectionné.
+* **`illustration` (ReactNode, pour `overlap`) :** Contenu visuel / animation Lottie du badge chevauchant.
+
+## Dimensions & Tokens appliqués
+* **Largeur :** `390px` (pleine largeur viewport).
+* **Hauteur :**
+  * Variantes standard (`search-actions`, `logout-only`, `overlap`) : `~96px` à `104px` (incluant `44px` de Status Bar iOS + `52px`–`60px` de barre de navigation) `[À confirmer sur page Measurements]`.
+  * Variante `home-tabs` : `~136px` à `144px` (incluant la rangée `Libapp_Tabs` en bas) `[À confirmer]`.
+  * Médaillon `Illustration` (`overlap`) : `~56px × 56px` à `64px × 64px`, débordement inférieur de `50%` (`-28px` / `-32px`), fond `--header-brand-overlap-bg` (`#FFFFFF`), border-radius `8px` à `12px` `[À confirmer]`.
+* **Couleurs :**
+  * Fond Brand : `var(--header-brand-bg)` (`#E9041E`)
+  * Texte & Titres : `var(--header-brand-text-default)` (`#FFFFFF`)
+  * Icônes : `var(--header-brand-icon)` (`#FFFFFF`)
+  * Indicateur d'onglet actif : `var(--header-brand-tab-indicator)` (`#FFFFFF`)
+  * Fond médaillon : `var(--header-brand-overlap-bg)` (`#FFFFFF`)
+
+## Règles d'usage (À faire / À éviter)
+* **À faire :**
+  * Conserver systématiquement la zone supérieure dédiée à la `Status Bar` iOS (`09:41`, icônes blanches sur fond rouge).
+  * Limiter les actions à droite à **3 icônes maximum** (`Contact`, `Notification`, `Logout`) sur la variante `home-tabs`, et **2 icônes maximum** (`Search`, `Dots`) sur la variante `search-actions`.
+  * Prévoir une marge supérieure (`margin-top` ou `padding-top` d'environ `32px`–`36px`) sur le premier élément de la page lorsqu'on utilise la variante `overlap` afin que le médaillon ne masque pas de texte.
+* **À éviter :**
+  * Ne jamais combiner un `Chevron` retour avec la barre d'onglets `Libapp_Tabs` dans le même header.
+  * Ne pas dépasser 4 onglets visibles sans défilement dans `Libapp_Tabs`.
+  * Ne pas utiliser de texte de titre long qui entrerait en collision avec le `Chevron` à gauche ou les icônes `Search` / `Dots` à droite.
+

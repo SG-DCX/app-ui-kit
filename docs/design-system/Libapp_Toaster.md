@@ -1,0 +1,37 @@
+# Composant : Libapp_Toaster
+
+## Rôle & Contexte d'usage
+Notification temporaire flottante (*Toast / Snackbar*) affichée en superposition pour confirmer une action utilisateur (ex. *"Virement enregistré"*, *"IBAN copié"*) ou signaler un retour système non bloquant.
+
+* **Accessibilité (RGAA / WCAG — note issue du PDF) :** Le composant ne doit pas bloquer la lecture ni imposer un délai trop court sans possibilité de fermeture ou de persistance accessible (`role="status"` / `aria-live="polite"`), et respecter un contraste minimum de `4.5:1` sur le texte et `3:1` sur les icônes.
+
+## Anatomie
+*(Planche PDF `Libapp_Toaster` — détails complémentaires `[À confirmer]`)*
+1. **Conteneur flottant (`ToastContainer`) :** Bandeau arrondi (`8px`–`12px`), fond contrasté selon le statut (`success`, `info`, `warning`, `danger`, `neutral`), ombre portée élevée (`z-index: 60`).
+2. **Icône de statut (`StatusIcon`, `20px × 20px`) :** Pictogramme cohérent avec le niveau d'alerte.
+3. **Message (`Label`) :** Texte court sur 1 à 2 lignes (`Source Sans Pro Regular/SemiBold 14px`).
+4. **Bouton de fermeture (`CloseButton`, `24px × 24px` minimum RGAA) :** Icône `X` permettant de fermer manuellement la notification.
+
+## Propriétés & Variantes officielles
+* **`open` (boolean) :** Contrôle la visibilité du toaster.
+* **`status` :** `info` | `success` | `warning` | `danger` | `neutral`
+* **`message` (string) :** Texte de la notification.
+* **`duration` (number, défaut `5000` ms, `0` pour persistant) :** Délai d'auto-fermeture (désactivable pour conformité accessibilité).
+* **`onClose` (callback) :** Fermeture manuelle ou automatique.
+
+## Dimensions & Tokens appliqués
+* **Largeur :** `358px` (marges `16px` sur viewport `390px`) `[À confirmer]`
+* **Hauteur minimale :** `48px` `[À confirmer]`
+* **Couleurs :**
+  * `neutral` / `dark` : fond `var(--toaster-bg-default)` (`#15262D`), texte `var(--toaster-text-inverse)` (`#FFFFFF`)
+  * `success` : fond `var(--color-bg-status-success)` (`#29873D`), texte `#FFFFFF`
+  * `danger` : fond `var(--color-bg-status-danger)` (`#DC0117`), texte `#FFFFFF`
+  * `info` : fond `var(--color-bg-status-info)` (`#0072B9`), texte `#FFFFFF`
+
+## Règles d'usage (À faire / À éviter)
+* **À faire :**
+  * Toujours inclure un bouton de fermeture accessible (`aria-label="Fermer la notification"`, zone tactile `≥ 24px × 24px`).
+  * Utiliser `role="status"` (ou `role="alert"` pour `danger`) afin que la notification soit vocalisée par les lecteurs d'écran.
+* **À éviter :**
+  * Ne pas masquer la `Libapp_Tabbar` de manière permanente : positionner le toaster au-dessus de la barre de navigation (`bottom: 92px`) ou en haut sous le header.
+

@@ -1,0 +1,64 @@
+import React from 'react';
+import { Gift, ChevronRight } from 'lucide-react';
+import { LibappButton } from './LibappButton';
+
+export interface LibappReviveHomeOffersProps {
+  title?: string;
+  subtitle?: string;
+  variant?: 'with-button' | 'with-chevron';
+  ctaLabel?: string;
+  onAction?: () => void;
+  className?: string;
+}
+
+export const LibappReviveHomeOffers: React.FC<LibappReviveHomeOffersProps> = ({
+  title = 'Les offres du moment',
+  subtitle = 'Découvrez vos avantages',
+  variant = 'with-button',
+  ctaLabel = "J'en profite",
+  onAction,
+  className = '',
+}) => {
+  return (
+    <div
+      onClick={variant === 'with-chevron' ? onAction : undefined}
+      className={`w-full max-w-[350px] rounded-[12px] bg-[var(--reviveoffers-bg)] border border-[var(--reviveoffers-border)] p-3.5 shadow-sm flex items-center justify-between gap-3 ${
+        variant === 'with-chevron' ? 'cursor-pointer' : ''
+      } ${className}`}
+    >
+      <div className="flex items-center gap-3 min-w-0">
+        <div className="w-10 h-10 rounded-full bg-[var(--color-bg-brand-light)] flex items-center justify-center text-[var(--color-icon-brand-default)] shrink-0">
+          <Gift className="w-5 h-5" />
+        </div>
+
+        <div className="min-w-0">
+          <h3
+            style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
+            className="text-[14px] font-bold text-[var(--color-text-primary)] m-0 truncate"
+          >
+            {title}
+          </h3>
+          <p
+            style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
+            className="text-[14px] text-[var(--color-text-secondary)] m-0 truncate"
+          >
+            {subtitle}
+          </p>
+        </div>
+      </div>
+
+      {variant === 'with-button' ? (
+        <LibappButton
+          variant="primary"
+          size="xs"
+          onClick={onAction}
+          className="shrink-0 px-3"
+        >
+          {ctaLabel}
+        </LibappButton>
+      ) : (
+        <ChevronRight className="w-5 h-5 text-[var(--color-icon-secondary)] shrink-0" />
+      )}
+    </div>
+  );
+};

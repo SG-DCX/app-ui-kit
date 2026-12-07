@@ -1,0 +1,42 @@
+# Composant : Libapp_Tile
+
+## Rôle & Contexte d'usage
+Tuile de liste polyvalente de l'application mobile (`358px` de large), utilisée pour afficher :
+1. Une **opération bancaire** (`CompteDetail` / `Autres_depenses`) avec icône catégorie (`32px × 32px`), libellé, sous-texte/date et montant aligné à droite (`- 46,65 €`).
+2. Un **bénéficiaire ou contact** (`Tile Avatar`) avec avatar circulaire à initiales (`64px × 64px`, ex. `"AZ"`), titre, sous-titre et chevron droit (`16px × 16px`).
+3. Une **entrée d'assistance / SoBot** (`SoBot`) avec visuel carré (`48px × 48px`), titre (`"Besoin d'aide ?"`), sous-titre (`"Posez-moi une question"`) et chevron droit (`16px × 16px`).
+
+## Anatomie
+1. **Conteneur tuile (`TileContainer`, `358px` de large) :** Fond blanc (`#FFFFFF`), coins arrondis (`12px`), `padding: 16px`.
+2. **Slot gauche (`LeadingSlot`) :**
+   * `Operation_a_venir_intraday` / `Autres_depenses` : `32px × 32px`
+   * `Avatar` (pour `Type: Tile Avatar`) : `64px × 64px`
+   * `Visual tile` (pour `Type: SoBot`) : `48px × 48px`
+3. **Slot central (`TextStack`) :**
+   * `Title` / `Label` : `Heading/H3 14px` ou `Heading/H4 14px` (`Montserrat Bold/SemiBold 14px`).
+   * `Subtitle` / `N°*****` : `Caption/Regular 14px` (`Source Sans Pro Regular 14px`).
+4. **Slot droit (`TrailingSlot`) :**
+   * `Amount` (`Heading/H4 14px`) pour les opérations financières.
+   * `Chevron_right` (`16px × 16px`) pour les tuiles navigables (`Tile Avatar`, `SoBot`).
+
+## Propriétés & Variantes officielles
+* **`Type` :**
+  * `CompteDetail` / `CompteDetail Disabled` (`358px × 76px`) : Opération bancaire avec montant à droite (bordure pointillée / opacité réduite si opération à venir/disabled).
+  * `Tile Avatar` (`358px × 96px`) : Tuile contact/bénéficiaire avec avatar `64px × 64px` et chevron.
+  * `SoBot` (`358px × 80px`) : Tuile d'aide conversationnelle avec visuel `48px × 48px` et chevron.
+* **`title`, `subtitle` (string) :** Textes principaux et secondaires.
+* **`amount` (string, optionnel) :** Montant formaté (pour `CompteDetail`).
+* **`avatarInitials` (string, optionnel) :** Initiales affichées dans l'avatar circulaire (pour `Tile Avatar`).
+
+## Dimensions & Tokens appliqués
+* **Largeur :** `358px` (viewport `390px` avec marges latérales de `16px`)
+* **Hauteurs officielles :** `76px` (`CompteDetail`), `80px` (`SoBot`), `96px` (`Tile Avatar`)
+* **Padding interne :** `16px 16px 16px 16px`
+* **Tailles visuels :** `32px × 32px` (opération), `48px × 48px` (SoBot), `64px × 64px` (Avatar), `16px × 16px` (`Chevron_right`)
+
+## Règles d'usage (À faire / À éviter)
+* **À faire :**
+  * Utiliser `Type="CompteDetail Disabled"` (contour pointillé) pour distinguer visuellement les opérations à venir / en cours de traitement des opérations comptabilisées.
+* **À éviter :**
+  * Ne pas combiner un montant chiffré et un chevron sur la même ligne si cela réduit la lisibilité du libellé de l'opération.
+

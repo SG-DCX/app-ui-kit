@@ -1,0 +1,227 @@
+import React, { useState } from 'react';
+import { Search, Eye, EyeOff, Plus, Minus, Info } from 'lucide-react';
+
+export type InputStyle =
+  | 'Field'
+  | 'Search'
+  | 'Quantity'
+  | 'Password'
+  | 'Inputs transfert'
+  | 'Inputs price'
+  | 'Inputs Action';
+
+export type InputState =
+  | 'Default'
+  | 'Disabled'
+  | 'Filled'
+  | 'Focus'
+  | 'Hover'
+  | 'Error'
+  | 'Helper'
+  | 'ReadOnly'
+  | 'Valid'
+  | 'Textarea'
+  | 'Show';
+
+export interface LibappInputProps {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  inputStyle?: InputStyle;
+  state?: InputState;
+  currency?: string;
+  showCurrency?: boolean;
+  prefix?: string;
+  helperText?: string;
+  errorMessage?: string;
+  maxLength?: number;
+  onSearchAction?: () => void;
+  onInfoClick?: () => void;
+  className?: string;
+}
+
+export const LibappInput: React.FC<LibappInputProps> = ({
+  label,
+  value,
+  onChange,
+  placeholder = 'Placeholder',
+  inputStyle = 'Field',
+  state = 'Default',
+  currency = '€',
+  showCurrency = false,
+  prefix,
+  helperText,
+  errorMessage,
+  maxLength = 100,
+  onSearchAction,
+  onInfoClick,
+  className = '',
+}) => {
+  const [passwordVisible, setPasswordVisible] = useState(state === 'Show');
+  const isDisabled = state === 'Disabled';
+  const isReadOnly = state === 'ReadOnly';
+  const isError = state === 'Error';
+  const isTransfer = inputStyle === 'Inputs transfert';
+  const isPrice = inputStyle === 'Inputs price';
+  const isQuantity = inputStyle === 'Quantity';
+  const isPassword = inputStyle === 'Password';
+  const isSearch = inputStyle === 'Search' || inputStyle === 'Inputs Action';
+  const isTextarea = state === 'Textarea';
+
+  const handleStep = (delta: number) => {
+    if (isDisabled || isReadOnly) return;
+    const current = parseInt(value || '0', 10) || 0;
+    onChange(String(Math.max(0, current + delta)));
+  };
+
+  return (
+    <div className={`flex flex-col gap-2 w-full ${className}`}>
+      {/* Atoms/Label */}
+      <div className="flex items-center gap-1.5">
+        <label className="text-[16px] font-semibold text-[var(--color-text-primary)]">
+          {label}
+        </label>
+        {onInfoClick && (
+          <button
+            type="button"
+            onClick={onInfoClick}
+            aria-label={`Information sur ${label}`}
+            className="p-0 bg-transparent border-0 text-[var(--color-icon-status-info)] cursor-pointer flex items-center"
+          >
+            <Info className="w-5 h-5" />
+          </button>
+        )}
+      </div>
+
+      {/* Conteneur de saisie */}
+      <div
+        className={`flex items-center rounded-[8px] border px-3 transition-colors ${
+          isTextarea ? 'min-h-[96px] py-2.5 items-start' : isTransfer ? 'h-[60px]' : 'h-[48px]'
+        } ${
+          isDisabled
+            ? 'bg-[var(--color-bg-default)] border-[var(--color-border-disabled)]'
+            : 'bg-[var(--input-bg-default)]'
+        } ${
+          isError
+            ? 'border-[var(--input-border-error)] border-[1.5px]'
+            : 'border-[var(--input-border-default)] focus-within:border-[var(--color-border-brand-default)]'
+        }`}
+      >
+        {prefix && (
+          <span className="text-[16px] text-[var(--color-text-secondary)] mr-2 shrink-0">
+            {prefix}
+          </span>
+        )}
+
+        {isQuantity && (
+          <button
+            type="button"
+            onClick={() => handleStep(-1)}
+            disabled={isDisabled}
+            aria-label="Diminuer"
+            className="p-1 bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer mr-2"
+          >
+            <Minus className="w-5 h-5" />
+          </button>
+        )}
+
+        {isTextarea ? (
+          <textarea
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder={placeholder}
+            disabled={isDisabled}
+            readOnly={isReadOnly}
+            maxLength={maxLength}
+            className="w-full h-full bg-transparent border-0 resize-none text-[16px] font-semibold text-[var(--input-text-filled)] placeholder:text-[var(--input-text-placeholder)] focus:outline-none"
+          />
+        ) : (
+          <input
+            type={isPassword && !passwordVisible ? 'password' : 'text'}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder={placeholder}
+            disabled={isDisabled}
+            readOnly={isReadOnly}
+            aria-invalid={isError}
+            className={`flex-1 min-w-0 bg-transparent border-0 focus:outline-none ${
+              isTransfer
+                ? 'text-[32px] font-semibold'
+                : 'text-[16px] font-semibold'
+            } ${
+              isDisabled
+                ? 'text-[var(--input-text-disabled)]'
+                : 'text-[var(--input-text-filled)] placeholder:text-[var(--input-text-placeholder)]'
+            }`}
+          />
+        )}
+
+        {(showCurrency || isPrice || isTransfer || isQuantity) && (
+          <span
+            style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
+            className={`ml-2 shrink-0 text-[var(--color-text-tertiary)] ${
+              isTransfer ? 'text-[36px]' : isPrice ? 'text-[24px]' : 'text-[14px]'
+            }`}
+          >
+            {currency}
+          </span>
+        )}
+
+        {isQuantity && (
+          <button
+            type="button"
+            onClick={() => handleStep(1)}
+            disabled={isDisabled}
+            aria-label="Augmenter"
+            className="p-1 bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer ml-2"
+          >
+            <Plus className="w-5 h-5" />
+          </button>
+        )}
+
+        {isPassword && (
+          <button
+            type="button"
+            onClick={() => setPasswordVisible((v) => !v)}
+            aria-label={passwordVisible ? 'Masquer' : 'Afficher'}
+            className="p-1 bg-transparent border-0 text-[var(--color-icon-secondary)] cursor-pointer ml-2"
+          >
+            {passwordVisible ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+          </button>
+        )}
+
+        {isSearch && (
+          <button
+            type="button"
+            onClick={onSearchAction}
+            className="ml-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[var(--color-bg-brand-default)] text-[var(--color-text-inverse)] text-[14px] font-semibold border-0 cursor-pointer shrink-0"
+          >
+            <Search className="w-4 h-4" />
+            <span>Rechercher</span>
+          </button>
+        )}
+      </div>
+
+      {/* Pied de champ : Helper / Compteur / Popover error */}
+      {isTextarea && (
+        <div className="text-right text-[12px] text-[var(--color-text-secondary)]">
+          {value.length}/{maxLength}
+        </div>
+      )}
+
+      {helperText && !isError && (
+        <p className="text-[12px] text-[var(--color-text-secondary)] m-0">{helperText}</p>
+      )}
+
+      {isError && errorMessage && (
+        <div
+          role="alert"
+          className="p-2.5 rounded-[8px] bg-[#FDECEE] border border-[var(--input-border-error)] text-[13px] font-medium text-[var(--color-text-status-danger)]"
+        >
+          {errorMessage}
+        </div>
+      )}
+    </div>
+  );
+};

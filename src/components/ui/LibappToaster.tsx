@@ -1,0 +1,70 @@
+import React, { useEffect } from 'react';
+import { X, CheckCircle2, Info, AlertTriangle, AlertCircle } from 'lucide-react';
+
+export type ToasterStatus = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
+
+export interface LibappToasterProps {
+  open: boolean;
+  message: string;
+  status?: ToasterStatus;
+  duration?: number;
+  onClose: () => void;
+  className?: string;
+}
+
+export const LibappToaster: React.FC<LibappToasterProps> = ({
+  open,
+  message,
+  status = 'neutral',
+  duration = 5000,
+  onClose,
+  className = '',
+}) => {
+  useEffect(() => {
+    if (!open || duration <= 0) return;
+    const timer = setTimeout(onClose, duration);
+    return () => clearTimeout(timer);
+  }, [open, duration, onClose]);
+
+  if (!open) return null;
+
+  const statusConfig: Record<
+    ToasterStatus,
+    { bg: string; Icon: React.ComponentType<{ className?: string }> }
+  > = {
+    neutral: { bg: 'bg-[var(--toaster-bg-default)]', Icon: Info },
+    info: { bg: 'bg-[var(--color-bg-status-info)]', Icon: Info },
+    success: { bg: 'bg-[var(--color-bg-status-success)]', Icon: CheckCircle2 },
+    warning: { bg: 'bg-[var(--color-bg-status-warning)]', Icon: AlertTriangle },
+    danger: { bg: 'bg-[var(--color-bg-status-danger)]', Icon: AlertCircle },
+  };
+
+  const { bg, Icon } = statusConfig[status];
+
+  return (
+    <div
+      role={status === 'danger' ? 'alert' : 'status'}
+      aria-live={status === 'danger' ? 'assertive' : 'polite'}
+      className={`fixed bottom-[92px] left-1/2 -translate-x-1/2 z-50 w-full max-w-[358px] min-h-[48px] px-4 py-3 rounded-[10px] shadow-lg flex items-center justify-between gap-3 text-[var(--toaster-text-inverse)] ${bg} ${className}`}
+    >
+      <div className="flex items-center gap-2.5 min-w-0">
+        <Icon className="w-5 h-5 shrink-0" />
+        <span
+          style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
+          className="text-[14px] font-normal leading-snug"
+        >
+          {message}
+        </span>
+      </div>
+
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Fermer la notification"
+        className="w-[24px] h-[24px] p-0 bg-transparent border-0 flex items-center justify-center text-current cursor-pointer shrink-0 rounded hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+      >
+        <X className="w-4 h-4" strokeWidth={2.2} />
+      </button>
+    </div>
+  );
+};

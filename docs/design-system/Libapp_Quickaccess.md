@@ -1,0 +1,35 @@
+# Composant : Libapp_Quickaccess
+
+## Rôle & Contexte d'usage
+Bouton d'accès rapide circulaire surmontant un libellé court, affiché en rangée horizontale sur la Home Page (`Mes raccourcis` : `RIB`, `Relevés`, `Budget`, `Bourse`, `Carbo`, `Banxup` ; ou actions `WERO` : `Demander`, `QR code`, `Envoyer`) et sur l'écran `Compte bancaire`.
+
+## Anatomie
+1. **Pastille circulaire (`CircleButton`) :** Conteneur rond (`48px × 48px` ou `56px × 56px`) abritant l'icône (`QR_Code_Scan` / pictogramme métier).
+2. **`Title` (TEXT) :** Libellé centré sous le cercle (`Envoyer`, `RIB`, `Budget`), espacé de `8px`.
+
+## Propriétés & Variantes officielles
+* **`Style` :**
+  * `Secondary` : Fond blanc/surface avec ombre légère ou bordure fine, icône noire/rouge.
+  * `Tertiary` : Fond teinté clair (`--color-bg-brand-light` / `#F1F1FA`) ou blanc sur fond gris `#F4F5F6`.
+* **`Size` :**
+  * `56` : Cercle `56px`, dimensions globales `58px × 88px`, icône `32px × 32px`, texte `Text/SemiBold 16px`.
+  * `48` : Cercle `48px`, dimensions globales `58px × 78px`, icône `24px × 24px`, texte `Caption/Semibold 14px` (`Source Sans Pro SemiBold 14px`).
+
+## Dimensions & Tokens appliqués
+* **Largeur du composant :** `58px`
+* **Hauteur totale :** `88px` (`Size: 56`) ou `78px` (`Size: 48`)
+* **Espacement cercle-texte :** `8px`
+* **Icône :** `32px × 32px` (`Size: 56`) ou `24px × 24px` (`Size: 48`)
+* **Typographie :** `Text/SemiBold 16px` (`Size: 56`) / `Caption/Semibold 14px` (`Size: 48`)
+* **Couleurs :**
+  * Fond pastille : `var(--quickaccess-bg-default)` (`#FFFFFF` ou `#F1F1FA`)
+  * Icône : `var(--quickaccess-icon-default)` (`#000000` ou `#E9041E`)
+  * Texte : `var(--quickaccess-text-default)` (`#000000`)
+
+## Règles d'usage (À faire / À éviter)
+* **À faire :**
+  * Utiliser un libellé d'un seul mot court (`RIB`, `Relevés`, `Budget`, `Envoyer`) tenant sur `58px` de large.
+  * Aligner 3 à 4 `Libapp_Quickaccess` sur une même ligne.
+* **À éviter :**
+  * Ne jamais mettre de libellé sur deux lignes sous l'icône.
+

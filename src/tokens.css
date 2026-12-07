@@ -1,0 +1,358 @@
+/* ==========================================================================
+   SOCIÉTÉ GÉNÉRALE — DS APP (Design Tokens W3C DTCG Aligned)
+   Architecture 3 couches :
+   - Niveau 1 : Primitives (--primitive-*)
+   - Niveau 2 : Sémantiques (--color-*, --font-*, --typography-*, --shadow-*)
+   - Niveau 3 : Component Tokens (30 composants extraits, 100% aliasés)
+   ========================================================================== */
+
+:root {
+  /* === NIVEAU 1 : PRIMITIVES === */
+  /* Font Families */
+  --primitive-font-montserrat: 'Montserrat', sans-serif;
+  --primitive-font-source-sans: 'Source Sans Pro', sans-serif;
+
+  /* Colors */
+  --primitive-color-black-00: #000000;
+  --primitive-color-black-alpha-40: rgba(0, 0, 0, 0.4);
+  --primitive-color-white-00: #FFFFFF;
+  --primitive-color-white-alpha-60: rgba(255, 255, 255, 0.6);
+  --primitive-color-white-alpha-80: rgba(255, 255, 255, 0.8);
+
+  --primitive-color-grey-950: #333333;
+  --primitive-color-grey-900: #545454;
+  --primitive-color-grey-800: #747374;
+  --primitive-color-grey-400: #999999;
+  --primitive-color-grey-300: #E0E0E0;
+  --primitive-color-grey-200: #DCDCDC;
+  --primitive-color-grey-100: #F4F5F6;
+  --primitive-color-grey-50: #FBFBFB;
+
+  --primitive-color-red-900: #DC0117;
+  --primitive-color-red-800: #E9041E;
+  --primitive-color-red-200: #F8B4BC;
+  --primitive-color-red-50: #FDECEE;
+
+  --primitive-color-green-900: #2C3E45;
+  --primitive-color-green-700: #29873D;
+  --primitive-color-green-600: #63828B;
+  --primitive-color-green-100: #E6F4E9;
+
+  --primitive-color-blue-950: #010035;
+  --primitive-color-blue-950-alpha-60: rgba(1, 0, 53, 0.6);
+  --primitive-color-blue-900: #15262D;
+  --primitive-color-blue-700: #0072B9;
+  --primitive-color-blue-100: #E1F5FE;
+  --primitive-color-blue-50: #F1F1FA;
+
+  --primitive-color-orange-900: #D77C09;
+  --primitive-color-orange-800: #FFA749;
+  --primitive-color-orange-50: #FFF5E6;
+
+  --primitive-color-purple-900: #6829B3;
+  --primitive-color-purple-800: #9A3DAE;
+  --primitive-color-burgundy-900: #9F2D62;
+  --primitive-color-yellow-800: #FFF48D;
+
+  /* Dimensions & Radii */
+  --primitive-dimension-4: 4px;
+  --primitive-dimension-8: 8px;
+  --primitive-dimension-10: 10px;
+  --primitive-dimension-16: 16px;
+  --primitive-dimension-24: 24px;
+  --primitive-dimension-32: 32px;
+  --primitive-dimension-33: 33px;
+  --primitive-dimension-40: 40px;
+  --primitive-dimension-42: 42px;
+  --primitive-dimension-44: 44px;
+  --primitive-dimension-48: 48px;
+  --primitive-dimension-56: 56px;
+  --primitive-dimension-58: 58px;
+  --primitive-dimension-72: 72px;
+  --primitive-dimension-78: 78px;
+  --primitive-dimension-88: 88px;
+  --primitive-dimension-112: 112px;
+  --primitive-dimension-176: 176px;
+  --primitive-dimension-180: 180px;
+  --primitive-dimension-212: 212px;
+  --primitive-dimension-231: 231px;
+  --primitive-dimension-265: 265px;
+  --primitive-dimension-286: 286px;
+  --primitive-dimension-288: 288px;
+  --primitive-dimension-304: 304px;
+  --primitive-dimension-308: 308px;
+  --primitive-dimension-335: 335px;
+  --primitive-dimension-340: 340px;
+  --primitive-dimension-350: 350px;
+  --primitive-dimension-358: 358px;
+  --primitive-dimension-375: 375px;
+  --primitive-dimension-390: 390px;
+  --primitive-dimension-pill: 9999px;
+
+  /* === NIVEAU 2 : TOKENS SÉMANTIQUES === */
+  /* Typography */
+  --font-heading: var(--primitive-font-montserrat);
+  --font-body: var(--primitive-font-source-sans);
+
+  /* Shadows */
+  --shadow-tabbar: 0 -2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  /* Text */
+  --color-text-primary: var(--primitive-color-black-00);
+  --color-text-secondary: var(--primitive-color-grey-900);
+  --color-text-tertiary: var(--primitive-color-grey-800);
+  --color-text-disabled: var(--primitive-color-black-alpha-40);
+  --color-text-inverse: var(--primitive-color-white-00);
+  --color-text-brand-default: var(--primitive-color-red-800);
+  --color-text-status-danger: var(--primitive-color-red-900);
+  --color-text-status-info: var(--primitive-color-blue-700);
+  --color-text-status-neutral: var(--primitive-color-black-00);
+  --color-text-status-success: var(--primitive-color-green-700);
+  --color-text-status-warning: var(--primitive-color-orange-900);
+
+  /* Background */
+  --color-bg-default: var(--primitive-color-grey-100);
+  --color-bg-surface: var(--primitive-color-white-00);
+  --color-bg-brand-default: var(--primitive-color-red-800);
+  --color-bg-brand-light: var(--primitive-color-blue-50);
+  --color-bg-brand-disabled: var(--primitive-color-grey-800);
+  --color-bg-brand-inverse: var(--primitive-color-white-alpha-60);
+  --color-bg-status-danger: var(--primitive-color-red-900);
+  --color-bg-status-danger-light: var(--primitive-color-red-50);
+  --color-bg-status-warning: var(--primitive-color-orange-900);
+  --color-bg-status-warning-light: var(--primitive-color-orange-50);
+  --color-bg-status-info: var(--primitive-color-blue-700);
+  --color-bg-status-info-light: var(--primitive-color-blue-100);
+  --color-bg-status-neutral: var(--primitive-color-grey-50);
+  --color-bg-status-neutral-light: var(--primitive-color-white-00);
+  --color-bg-status-success: var(--primitive-color-green-700);
+  --color-bg-status-success-light: var(--primitive-color-green-100);
+
+  /* Border */
+  --color-border-primary: var(--primitive-color-black-00);
+  --color-border-secondary: var(--primitive-color-grey-900);
+  --color-border-tertiary: var(--primitive-color-black-alpha-40);
+  --color-border-disabled: var(--primitive-color-grey-100);
+  --color-border-inverse: var(--primitive-color-white-00);
+  --color-border-light: var(--primitive-color-blue-50);
+  --color-border-brand-default: var(--primitive-color-red-800);
+  --color-border-status-danger: var(--primitive-color-red-900);
+  --color-border-status-info: var(--primitive-color-blue-700);
+  --color-border-status-success: var(--primitive-color-green-700);
+  --color-border-status-warning: var(--primitive-color-orange-900);
+
+  /* Icon */
+  --color-icon-primary: var(--primitive-color-black-00);
+  --color-icon-secondary: var(--primitive-color-grey-900);
+  --color-icon-tertiary: var(--primitive-color-grey-800);
+  --color-icon-disabled: var(--primitive-color-black-alpha-40);
+  --color-icon-inverse: var(--primitive-color-white-00);
+  --color-icon-brand-default: var(--primitive-color-red-800);
+  --color-icon-status-danger: var(--primitive-color-red-900);
+  --color-icon-status-info: var(--primitive-color-blue-700);
+  --color-icon-status-neutral: var(--primitive-color-grey-900);
+  --color-icon-status-success: var(--primitive-color-green-700);
+  --color-icon-status-warning: var(--primitive-color-orange-900);
+
+  /* === NIVEAU 3 : COMPONENT TOKENS (100% ALIASÉS) === */
+  /* Libapp_Header */
+  --header-brand-bg: var(--color-bg-brand-default);
+  --header-brand-text-default: var(--color-text-inverse);
+  --header-brand-icon: var(--color-icon-inverse);
+  --header-brand-tab-indicator: var(--color-border-inverse);
+  --header-brand-overlap-bg: var(--color-bg-surface);
+  --header-surface-bg: var(--color-bg-surface);
+  --header-surface-text-default: var(--color-text-primary);
+  --header-surface-icon: var(--color-icon-primary);
+
+  /* Libapp_Tabbar */
+  --tabbar-bg-default: var(--color-bg-surface);
+  --tabbar-border-top: var(--color-border-disabled);
+  --tabbar-shadow: var(--shadow-tabbar);
+  --tabbar-item-icon-default: var(--color-icon-tertiary);
+  --tabbar-item-icon-active: var(--color-icon-brand-default);
+  --tabbar-item-text-default: var(--color-text-tertiary);
+  --tabbar-item-text-active: var(--color-text-brand-default);
+  --tabbar-badge-bg: var(--color-bg-brand-default);
+  --tabbar-badge-text: var(--color-text-inverse);
+
+  /* Libapp_Tabs */
+  --tabs-white-text-default: var(--color-text-inverse);
+  --tabs-white-indicator-active: var(--color-border-inverse);
+  --tabs-black-text-default: var(--color-text-primary);
+  --tabs-black-indicator-active: var(--color-border-brand-default);
+
+  /* Libapp_Button */
+  --button-radius: var(--primitive-dimension-pill);
+  --button-primary-bg-default: var(--color-bg-brand-default);
+  --button-primary-bg-disabled: var(--primitive-color-red-200);
+  --button-primary-text-default: var(--color-text-inverse);
+  --button-primary-alt-bg-default: var(--color-bg-surface);
+  --button-primary-alt-text-default: var(--color-text-brand-default);
+  --button-secondary-border-default: var(--color-border-primary);
+  --button-secondary-border-disabled: var(--color-border-tertiary);
+  --button-secondary-text-default: var(--color-text-primary);
+  --button-secondary-text-disabled: var(--color-text-disabled);
+  --button-tertiary-text-default: var(--color-text-brand-default);
+  --button-tertiary-text-disabled: var(--color-text-disabled);
+
+  /* Libapp_ButtonIcon */
+  --buttonicon-primary-bg: var(--color-bg-brand-default);
+  --buttonicon-primary-icon: var(--color-icon-inverse);
+  --buttonicon-secondary-bg: var(--color-bg-status-neutral);
+  --buttonicon-secondary-border: var(--color-border-secondary);
+  --buttonicon-secondary-icon: var(--color-icon-primary);
+  --buttonicon-tertiary-icon: var(--color-icon-secondary);
+  --buttonicon-bg-disabled: var(--color-bg-brand-disabled);
+
+  /* Libapp_ButtonLink */
+  --buttonlink-default-text: var(--color-text-brand-default);
+  --buttonlink-dark-text: var(--color-text-inverse);
+
+  /* Libapp_Checkbox */
+  --checkbox-bg-checked: var(--color-bg-brand-default);
+  --checkbox-border-default: var(--color-border-secondary);
+  --checkbox-border-error: var(--color-border-status-danger);
+  --checkbox-label-text: var(--color-text-secondary);
+  --checkbox-error-text: var(--color-text-status-danger);
+
+  /* Libapp_ChevronButton */
+  --chevronbutton-text-default: var(--color-text-secondary);
+  --chevronbutton-icon-default: var(--color-icon-secondary);
+
+  /* Libapp_Input */
+  --input-bg-default: var(--color-bg-status-neutral);
+  --input-border-default: var(--primitive-color-blue-950);
+  --input-border-error: var(--color-border-status-danger);
+  --input-text-filled: var(--color-text-secondary);
+  --input-text-placeholder: var(--primitive-color-grey-400);
+  --input-text-disabled: var(--primitive-color-grey-200);
+
+  /* Libapp_Searchbar */
+  --searchbar-bg-default: var(--color-bg-surface);
+  --searchbar-bg-disabled: var(--color-bg-default);
+  --searchbar-border-default: var(--color-border-secondary);
+  --searchbar-border-active: var(--color-border-primary);
+  --searchbar-border-error: var(--color-border-status-danger);
+  --searchbar-text-default: var(--color-text-primary);
+  --searchbar-text-placeholder: var(--color-text-tertiary);
+  --searchbar-caret-color: var(--color-border-brand-default);
+  --searchbar-action-bg-default: var(--color-bg-brand-default);
+  --searchbar-action-bg-disabled: var(--color-bg-brand-disabled);
+  --searchbar-action-icon: var(--color-icon-inverse);
+  --searchbar-clear-icon: var(--color-icon-secondary);
+  --searchbar-radius: var(--primitive-dimension-pill);
+
+  /* LibApp_Drawer */
+  --drawer-overlay-bg: var(--primitive-color-black-alpha-40);
+  --drawer-bg-default: var(--color-bg-surface);
+  --drawer-handle-bg: var(--color-border-tertiary);
+  --drawer-title-text: var(--color-text-primary);
+  --drawer-body-text: var(--color-text-secondary);
+  --drawer-close-icon: var(--color-icon-primary);
+  --drawer-divider-color: var(--color-border-disabled);
+  --drawer-radius-top: var(--primitive-dimension-16);
+
+  /* Libapp_Modal */
+  --modal-overlay-bg: var(--primitive-color-black-alpha-40);
+  --modal-bg-default: var(--color-bg-surface);
+  --modal-title-text: var(--color-text-primary);
+  --modal-body-text: var(--color-text-secondary);
+  --modal-close-icon: var(--color-icon-primary);
+  --modal-illustration-bg: var(--color-bg-brand-light);
+  --modal-radius: var(--primitive-dimension-16);
+
+  /* Libapp_Carousseldot */
+  --carouseldot-bg-active: var(--color-bg-brand-default);
+  --carouseldot-bg-inactive: var(--color-border-tertiary);
+  --carouseldot-border-inactive: var(--color-border-secondary);
+  --carouseldot-focus-ring: var(--color-border-brand-default);
+  --carouseldot-touch-size: var(--primitive-dimension-32);
+  --carouseldot-visual-size-default: var(--primitive-dimension-8);
+  --carouseldot-visual-size-active: var(--primitive-dimension-10);
+
+  /* Libapp_ProgressBar */
+  --progressbar-percentage-text: var(--color-text-primary);
+  --progressbar-label-text: var(--color-text-primary);
+  --progressbar-fill-bg: var(--color-bg-status-success);
+  --progressbar-track-bg: var(--primitive-color-grey-300);
+
+  /* Libapp_ProgressStep */
+  --progressstep-fill-active: var(--color-bg-brand-default);
+  --progressstep-track-default: var(--color-bg-brand-light);
+  --progressstep-title-text: var(--color-text-primary);
+
+  /* Libapp_Quickaccess */
+  --quickaccess-bg-default: var(--color-bg-surface);
+  --quickaccess-icon-default: var(--color-icon-primary);
+  --quickaccess-text-default: var(--color-text-primary);
+
+  /* Libapp_Secretcode */
+  --secretcode-dot-filled-bg: var(--primitive-color-black-00);
+  --secretcode-dot-filled-text: var(--color-text-inverse);
+  --secretcode-dot-empty-border: var(--color-border-primary);
+  --secretcode-delete-icon: var(--color-icon-primary);
+
+  /* Tag (WIP_Tag) */
+  --tag-red-bg: var(--color-bg-brand-default);
+  --tag-red-text: var(--color-text-inverse);
+  --tag-grey-bg: var(--color-bg-brand-disabled);
+  --tag-grey-text: var(--color-text-inverse);
+  --tag-default-bg: var(--color-bg-default);
+  --tag-default-text: var(--color-text-secondary);
+  --tag-light-bg: var(--color-bg-brand-inverse);
+  --tag-light-text: var(--color-text-primary);
+
+  /* Libapp_AmountTile */
+  --amounttile-title-text: var(--color-text-primary);
+  --amounttile-subtitle-text: var(--color-text-secondary);
+  --amounttile-detail-text: var(--primitive-color-grey-950);
+  --amounttile-divider-color: var(--color-border-disabled);
+
+  /* Libapp_AppTour */
+  --apptour-overlay-bg: var(--primitive-color-blue-950-alpha-60);
+  --apptour-card-bg: var(--color-bg-surface);
+  --apptour-title-text: var(--color-text-primary);
+  --apptour-body-text: var(--color-text-secondary);
+
+  /* Libapp_CB Detail */
+  --cbdetail-action-bg: var(--color-bg-surface);
+
+  /* Libapp_ReviveCategory */
+  --revivecategory-bg: var(--color-bg-brand-light);
+  --revivecategory-title-text: var(--color-text-primary);
+  --revivecategory-body-text: var(--color-text-secondary);
+
+  /* Libapp_ReviveHomeOffers */
+  --reviveoffers-bg: var(--color-bg-status-neutral-light);
+  --reviveoffers-border: var(--color-border-light);
+
+  /* Libapp_Title */
+  --title-text-default: var(--color-text-primary);
+
+  /* Libapp_MessageInfo */
+  --messageinfo-info-bg: var(--color-bg-status-info-light);
+  --messageinfo-info-icon: var(--color-icon-status-info);
+  --messageinfo-success-bg: var(--color-bg-status-success-light);
+  --messageinfo-success-icon: var(--color-icon-status-success);
+  --messageinfo-warning-bg: var(--color-bg-status-warning-light);
+  --messageinfo-warning-icon: var(--color-icon-status-warning);
+  --messageinfo-danger-bg: var(--color-bg-status-danger-light);
+  --messageinfo-danger-icon: var(--color-icon-status-danger);
+  --messageinfo-neutral-bg: var(--color-bg-status-neutral);
+  --messageinfo-neutral-icon: var(--color-icon-status-neutral);
+
+  /* Libapp_Toaster */
+  --toaster-bg-default: var(--primitive-color-blue-900);
+  --toaster-bg-success: var(--color-bg-status-success);
+  --toaster-bg-danger: var(--color-bg-status-danger);
+  --toaster-bg-info: var(--color-bg-status-info);
+  --toaster-bg-warning: var(--color-bg-status-warning);
+  --toaster-text-inverse: var(--color-text-inverse);
+
+  /* Tooltips */
+  --tooltip-bg-default: var(--color-bg-status-neutral);
+  --tooltip-title-text: var(--color-text-primary);
+  --tooltip-body-text: var(--color-text-secondary);
+}
