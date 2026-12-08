@@ -50,7 +50,7 @@ export const LibappTile: React.FC<LibappTileProps> = ({
       {/* Leading slot */}
       <div className="flex items-center gap-3 min-w-0">
         {isAvatar ? (
-          <div className="w-[64px] h-[64px] rounded-full bg-[var(--primitive-blue-900)] text-[var(--color-text-inverse)] flex items-center justify-center text-[20px] font-bold shrink-0">
+          <div className="w-[64px] h-[64px] rounded-full bg-[var(--primitive-color-blue-900)] text-[var(--color-text-inverse)] flex items-center justify-center text-[20px] font-bold shrink-0">
             {avatarInitials}
           </div>
         ) : isSoBot ? (

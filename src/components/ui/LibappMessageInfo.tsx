@@ -33,12 +33,12 @@ export const LibappMessageInfo: React.FC<LibappMessageInfoProps> = ({
       Icon: CheckCircle2,
     },
     warning: {
-      bg: 'bg-[#FFF5E6]',
+      bg: 'bg-[var(--color-bg-status-warning-light)]',
       iconColor: 'text-[var(--color-icon-status-warning)]',
       Icon: AlertTriangle,
     },
     danger: {
-      bg: 'bg-[#FDECEE]',
+      bg: 'bg-[var(--color-bg-status-danger-light)]',
       iconColor: 'text-[var(--color-icon-status-danger)]',
       Icon: AlertCircle,
     },

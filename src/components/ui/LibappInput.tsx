@@ -217,7 +217,7 @@ export const LibappInput: React.FC<LibappInputProps> = ({
       {isError && errorMessage && (
         <div
           role="alert"
-          className="p-2.5 rounded-[8px] bg-[#FDECEE] border border-[var(--input-border-error)] text-[13px] font-medium text-[var(--color-text-status-danger)]"
+          className="p-2.5 rounded-[8px] bg-[var(--color-bg-status-danger-light)] border border-[var(--input-border-error)] text-[13px] font-medium text-[var(--color-text-status-danger)]"
         >
           {errorMessage}
         </div>
