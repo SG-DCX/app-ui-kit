@@ -337,7 +337,7 @@
     },
     "background": {
       "default": {
-        "$value": "{primitive.color.grey.100}"
+        "$value": "{primitive.color.grey.50}"
       },
       "surface": {
         "$value": "{primitive.color.white.00}"
@@ -904,7 +904,7 @@
       },
       "bgDisabled": {
         "$type": "color",
-        "$value": "{color.background.default}"
+        "$value": "{primitive.color.grey.100}"
       },
       "borderDefault": {
         "$type": "color",
@@ -1180,7 +1180,7 @@
       },
       "defaultBg": {
         "$type": "color",
-        "$value": "{color.background.default}"
+        "$value": "{primitive.color.grey.100}"
       },
       "defaultText": {
         "$type": "color",
@@ -1490,7 +1490,7 @@
       },
       "bg": {
         "$type": "color",
-        "$value": "{color.bg.surface}"
+        "$value": "{color.background.surface}"
       },
       "borderColor": {
         "$type": "color",
@@ -1510,7 +1510,7 @@
       },
       "visualBg": {
         "$type": "color",
-        "$value": "{color.bg.default}"
+        "$value": "{color.background.default}"
       },
       "visualIcon": {
         "$type": "color",

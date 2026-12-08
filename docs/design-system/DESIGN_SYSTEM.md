@@ -7,7 +7,7 @@
 ## 1. Architecture Globale & Gabarit Mobile (`390px`)
 
 * **Viewport de référence :** `390px × 844px` (mobile iOS standard). Sur desktop, toujours centrer l'application dans un conteneur mobile de `max-w-[390px]` avec ombre portée externe.
-* **Fond de page global :** `var(--color-bg-default)` (`#F4F5F6`), sur lequel reposent les surfaces cartes `var(--color-bg-surface)` (`#FFFFFF`).
+* **Fond de page global :** `var(--color-bg-default)` (`#FBFBFB`), sur lequel reposent les surfaces cartes `var(--color-bg-surface)` (`#FFFFFF`).
 * **Polices officielles :**
   * **Titres & Montants (`--font-heading`) :** `'Montserrat', sans-serif` (Bold `700` / SemiBold `600`).
   * **Corps de texte, libellés & légendes (`--font-body`) :** `'Source Sans Pro', sans-serif` (Regular `400` / SemiBold `600`).

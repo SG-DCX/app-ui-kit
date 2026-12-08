@@ -112,7 +112,7 @@
   --color-text-status-warning: var(--primitive-color-orange-900);
 
   /* Background */
-  --color-bg-default: var(--primitive-color-grey-100);
+  --color-bg-default: var(--primitive-color-grey-50);
   --color-bg-surface: var(--primitive-color-white-00);
   --color-bg-brand-default: var(--primitive-color-red-800);
   --color-bg-brand-light: var(--primitive-color-blue-50);
@@ -231,7 +231,7 @@
 
   /* Libapp_Searchbar */
   --searchbar-bg-default: var(--color-bg-surface);
-  --searchbar-bg-disabled: var(--color-bg-default);
+  --searchbar-bg-disabled: var(--primitive-color-grey-100);
   --searchbar-border-default: var(--color-border-secondary);
   --searchbar-border-active: var(--color-border-primary);
   --searchbar-border-error: var(--color-border-status-danger);
@@ -299,7 +299,7 @@
   --tag-red-text: var(--color-text-inverse);
   --tag-grey-bg: var(--color-bg-brand-disabled);
   --tag-grey-text: var(--color-text-inverse);
-  --tag-default-bg: var(--color-bg-default);
+  --tag-default-bg: var(--primitive-color-grey-100);
   --tag-default-text: var(--color-text-secondary);
   --tag-light-bg: var(--color-bg-brand-inverse);
   --tag-light-text: var(--color-text-primary);
