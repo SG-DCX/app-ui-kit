@@ -11,7 +11,7 @@ import { LibappQuickaccess } from "@/components/ui/LibappQuickaccess";
 import { LibappTabbar, type TabId } from "@/components/ui/LibappTabbar";
 
 export const Route = createFileRoute("/maquettes/accueil")({
-  head: () => ({ meta: [{ title: "Maquette — Accueil Wero | App-UI-kit" }, { name: "description", content: "Accueil connecté avec accès rapides et Wero." }] }),
+  head: () => ({ meta: [{ title: "Maquette — Accueil Wero | App-UI-kit" }, { name: "description", content: "Accueil connecté avec accès rapides et Wero." }, { property: "og:title", content: "Maquette — Accueil Wero | App-UI-kit" }, { property: "og:description", content: "Accueil connecté avec cartes bancaires officielles, accès rapides et Wero." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 
@@ -27,7 +27,7 @@ function Page() {
         <div className="mt-6 px-4">
           <LibappWidget type="Compte" title="Mes comptes courants" onDotsClick={() => {}}
             account={{ label: "Nom du compte", number: "N° ****5643", amount: "xxx,xx €" }}
-            cards={[{ label: "CB XXXX", number: "N° ****9843", amount: "- xxx,xx €", tag: "Débit différé" }]} />
+            cards={[{ label: "CB Visa Premier", cardType: "Visa Premier", number: "N° ****9843", amount: "- xxx,xx €", tag: "Débit différé" }]} />
         </div>
         <div className="mt-6 px-4">
           <LibappWidget type="Epargne" title="Mon épargne" onDotsClick={() => {}} account={{ label: "Livret A", number: "N° ****6145", amount: "xxx,xx €" }} />

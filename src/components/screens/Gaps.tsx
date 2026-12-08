@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
+import * as SwitchPrimitives from "@radix-ui/react-switch";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { Tag } from "@/components/ui/Tag";
+import { detectSwitchPlatform, type SwitchPlatform } from './switch-platform';
 
 /** Encadre un élément construit hors kit, faute de composant LibApp correspondant. */
 export function Missing({ name, children }: { name: string; children: ReactNode }) {
@@ -48,16 +50,17 @@ export function Select({ label, options, value, onChange, placeholder }: { label
   );
 }
 
-export function Switch({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
+export function Switch({ label, checked, onChange, platform = 'auto', disabled = false }: { label: string; checked: boolean; onChange: (v: boolean) => void; platform?: SwitchPlatform | 'auto'; disabled?: boolean }) {
+  const id = useId();
+  const [detected, setDetected] = useState<SwitchPlatform>('ios');
+  useEffect(() => { setDetected(detectSwitchPlatform(navigator.userAgent)); }, []);
   return (
-    <Missing name="Toggle / Switch">
-      <label className="flex items-center justify-between gap-3 text-[14px]" style={txt}>
-        {label}
-        <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className="relative h-6 w-11 shrink-0 rounded-full focus-visible:ring-2" style={{ background: checked ? "var(--color-bg-brand-default)" : "var(--primitive-color-grey-300)" }}>
-          <span className="absolute top-0.5 h-5 w-5 rounded-full transition-all" style={{ left: checked ? 22 : 2, background: "var(--color-bg-surface)" }} />
-        </button>
-      </label>
-    </Missing>
+    <div className="flex items-center justify-between gap-3 text-[14px] text-[var(--color-text-primary)] font-[family-name:var(--font-body)]">
+      <label htmlFor={id} className="min-w-0">{label}</label>
+      <SwitchPrimitives.Root id={id} checked={checked} onCheckedChange={onChange} disabled={disabled} data-platform={platform === 'auto' ? detected : platform} className="system-switch">
+        <SwitchPrimitives.Thumb className="system-switch-thumb" />
+      </SwitchPrimitives.Root>
+    </div>
   );
 }
 

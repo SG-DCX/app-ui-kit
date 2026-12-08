@@ -348,6 +348,17 @@
   /* Libapp_CB Detail */
   --cbdetail-action-bg: var(--color-bg-surface);
 
+  /* Platform controls: OS reference colors, not SG action colors. */
+  --switch-ios-track-on: #34C759;
+  --switch-ios-track-off: #E9E9EB;
+  --switch-ios-thumb: var(--primitive-color-white-00);
+  --switch-android-track-on: #80CBC4;
+  --switch-android-track-off: #BDBDBD;
+  --switch-android-thumb-on: #009688;
+  --switch-android-thumb-off: #FAFAFA;
+  --switch-thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+  --switch-focus-ring: var(--color-border-status-info);
+
   /* Libapp_ReviveCategory */
   --revivecategory-bg: var(--color-bg-brand-light);
   --revivecategory-title-text: var(--color-text-primary);

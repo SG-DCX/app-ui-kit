@@ -1,5 +1,17 @@
 {
   "$schema": "https://tr.designtokens.org/format/",
+  "systemSwitch": {
+    "$description": "Références des contrôles système pour les maquettes web (iOS / Android Material 2), hors composants Libapp.",
+    "$type": "color",
+    "iosTrackOn": { "$value": "#34C759" },
+    "iosTrackOff": { "$value": "#E9E9EB" },
+    "iosThumb": { "$value": "{primitive.color.white.00}" },
+    "androidTrackOn": { "$value": "#80CBC4" },
+    "androidTrackOff": { "$value": "#BDBDBD" },
+    "androidThumbOn": { "$value": "#009688" },
+    "androidThumbOff": { "$value": "#FAFAFA" },
+    "focusRing": { "$value": "{color.border.status.info}" }
+  },
   "fontFamily": {
     "$type": "fontFamily",
     "heading": {

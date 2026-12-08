@@ -10,7 +10,7 @@ import { LibappTile } from "@/components/ui/LibappTile";
 import { LibappTabbar, type TabId } from "@/components/ui/LibappTabbar";
 
 export const Route = createFileRoute("/maquettes/compte")({
-  head: () => ({ meta: [{ title: "Maquette — Compte bancaire | App-UI-kit" }, { name: "description", content: "Détail d'un compte avec opérations." }] }),
+  head: () => ({ meta: [{ title: "Maquette — Compte bancaire | App-UI-kit" }, { name: "description", content: "Détail d'un compte avec opérations." }, { property: "og:title", content: "Maquette — Compte bancaire | App-UI-kit" }, { property: "og:description", content: "Détail du compte bancaire avec historique et pointage des opérations." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

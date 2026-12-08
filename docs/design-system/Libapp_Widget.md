@@ -22,7 +22,7 @@ Bloc de section de l'accueil : un titre `Libapp_Title` H2 (avec points `⋮` 16�
 | `Wero` | Paiement mobile | Tuile service (logo Wero 48×15, « Accéder au service », chevron), filet, actions `Libapp_ButtonIcon` : Demander, QR code Wero, Envoyer (primaire rouge) |
 
 ## Props
-`type`, `title`, `onDotsClick`, `account { label, number, amount?, onClick? }`, `cards[] { label, number, amount, tag?, visual? }`, `service { label, description?, visual?, onClick? }`, `cashback { logo?, amount, pending, ctaLabel?, onCta? }`, `actions[] { label, icon, primary?, onClick? }`, `className`.
+`type`, `title`, `onDotsClick`, `account { label, number, amount?, onClick? }`, `cards[] { label, number, amount, tag?, cardType?, visual? }`, `service { label, description?, visual?, onClick? }`, `cashback { logo?, amount, pending, ctaLabel?, onCta? }`, `actions[] { label, icon, primary?, onClick? }`, `className`. `cardType` sélectionne l'une des sept illustrations officielles : voir [Cartes.md](./Cartes.md). Sans type, Visa ; `visual` reste prioritaire si fourni.
 
 ## Mesures
 * Section : 358–390 px de large ; titre 24 px de haut ; ligne de tuile ~81 px ; visuel 49×49 ; chevron 16×16.
@@ -35,7 +35,7 @@ Bloc de section de l'accueil : un titre `Libapp_Title` H2 (avec points `⋮` 16�
 * Libellés d'actions et de boutons : SemiBold (jamais Bold).
 
 ## Tokens (`src/tokens.css`, `component.widget` dans `src/tokens.w3c.json`)
-`--widget-gap`, `--widget-padding` (16px), `--widget-radius` (12px), `--widget-bg` (blanc), `--widget-border`, `--widget-divider`, `--widget-label-text`, `--widget-number-text`, `--widget-amount-text`, `--widget-chevron`, `--widget-visual-bg`, `--widget-card-visual-from` / `-to` (visuel CB par défaut), `--widget-focus-ring`.
+`--widget-gap`, `--widget-padding` (16px), `--widget-radius` (12px), `--widget-bg` (blanc), `--widget-border`, `--widget-divider`, `--widget-label-text`, `--widget-number-text`, `--widget-amount-text`, `--widget-chevron`, `--widget-visual-bg`, `--widget-focus-ring`. Les anciens tokens `--widget-card-visual-from` / `-to` restent pour compatibilité, mais ne sont plus utilisés : les cartes sont des images officielles.
 
 ## Accessibilité
 `<section aria-label={title}>` ; lignes cliquables rendues en `<button>` avec focus visible ; visuels décoratifs `aria-hidden` ; chaque action Wero a un `aria-label`.
@@ -44,8 +44,8 @@ Bloc de section de l'accueil : un titre `Libapp_Title` H2 (avec points `⋮` 16�
 ```tsx
 <LibappWidget type="Compte" title="Mes comptes courants" onDotsClick={openMenu}
   account={{ label: "Nom du compte", number: "N° ****5643", amount: "xxx,xx €" }}
-  cards={[{ label: "CB XXXX", number: "N° ****9843", amount: "- xxx,xx €", tag: "Débit différé" }]} />
+  cards={[{ label: "CB Visa Premier", cardType: "Visa Premier", number: "N° ****9843", amount: "- xxx,xx €", tag: "Débit différé" }]} />
 ```
 
 ## Points non documentés dans la fiche (choix par défaut, à confirmer)
-Couleur du filet (gris clair), fond du visuel de service (#F1F1FA), visuel CB par défaut (dégradé jaune-orange) quand aucune image n'est fournie.
+Couleur du filet (gris clair), fond du visuel de service (#F1F1FA). Le visuel CB est désormais issu de `Cartes_1.pdf`, sans dégradé de remplacement.

@@ -12,19 +12,19 @@ Bloc visuel principal de l'écran `Cartes` affichant le visuel réaliste de la c
 
 ## Propriétés & Variantes officielles
 * **`Component` :** `Default`
-* **`cardNumberLast4` (string) :** 4 derniers chiffres de la carte (ex. `"6773"`).
+* **`lastFourDigits` (string) :** 4 derniers chiffres de la carte (ex. `"6773"`).
 * **`holderName` (string) :** Nom et prénom du porteur (ex. `"Dominique FAVRE"`).
-* **`network` (`VISA` | `Mastercard` | `CB`) :** Réseau de paiement affiché.
-* **`cardTier` (`Classic` | `Premier` | `Infinite` | `Black`) :** Habillage visuel de la carte.
+* **`cardType` (`CardType`) :** l'une des sept illustrations officielles de [Cartes.md](./Cartes.md), sans reconstitution. Le numéro masqué et le titulaire restent sous l’image, sans recouvrir les marques.
+* **`network` (`VISA` | `Mastercard`) :** compatibilité : sans `cardType`, sélectionne Visa ou Mastercard.
 * **`onChangeCard` & `onAddOption` :** Callbacks des deux boutons inférieurs.
 
 ## Dimensions & Tokens appliqués
-* **Dimensions globales (`Libapp_CB Detail`) :** `308px × 231px`
+* **Dimensions globales (`Libapp_CB Detail`) :** largeur `308px`, hauteur adaptative avec les informations sous l’illustration.
 * **Visuel carte (`CB_base`) :** `286px × 176px`
 * **Boutons inférieurs (`2× Buttons CB_base`) :** `143px × 39px` chacun, espacement `8px`, icônes `16px × 16px`
 * **Typographie :**
   * Numéro masqué & Titulaire : `Text/Regular 16px`
-  * Libellés boutons actions : `Caption/Regular 14px`
+  * Libellés boutons actions : SemiBold (600).
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**

@@ -155,3 +155,60 @@
     color: var(--color-foreground);
   }
 }
+
+/* System-style switches used by DCX mockups, not a new Libapp component. */
+.system-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 51px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.system-switch::before {
+  content: '';
+  position: absolute;
+  width: 51px;
+  height: 31px;
+  border-radius: 9999px;
+  background: var(--switch-ios-track-off);
+  transition: background 160ms;
+}
+.system-switch[data-state='checked']::before { background: var(--switch-ios-track-on); }
+.system-switch-thumb {
+  position: absolute;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 9999px;
+  background: var(--switch-ios-thumb);
+  box-shadow: var(--switch-thumb-shadow);
+  transition: transform 160ms, background 160ms;
+}
+.system-switch[data-state='checked'] .system-switch-thumb { transform: translateX(20px); }
+.system-switch[data-platform='android'] { width: 48px; }
+.system-switch[data-platform='android']::before {
+  width: 34px;
+  height: 14px;
+  background: var(--switch-android-track-off);
+}
+.system-switch[data-platform='android'][data-state='checked']::before { background: var(--switch-android-track-on); }
+.system-switch[data-platform='android'] .system-switch-thumb {
+  left: 5px;
+  width: 20px;
+  height: 20px;
+  background: var(--switch-android-thumb-off);
+}
+.system-switch[data-platform='android'][data-state='checked'] .system-switch-thumb {
+  transform: translateX(18px);
+  background: var(--switch-android-thumb-on);
+}
+.system-switch:focus-visible { outline: 2px solid var(--switch-focus-ring); outline-offset: 2px; border-radius: 8px; }
+.system-switch:disabled { cursor: not-allowed; opacity: 0.5; }
+@media (prefers-reduced-motion: reduce) {
+  .system-switch::before, .system-switch-thumb { transition: none; }
+}

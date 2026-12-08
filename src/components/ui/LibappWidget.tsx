@@ -4,13 +4,14 @@ import { LibappTitle } from './LibappTitle';
 import { LibappButton } from './LibappButton';
 import { LibappButtonIcon } from './LibappButtonIcon';
 import { Tag } from './Tag';
+import { getCardIllustration, type CardType } from '@/assets/cards/catalog';
 
 export type WidgetType =
   | 'Epargne' | 'Credit' | 'Compte' | 'Assurance' | 'Carbo' | 'Bourse' | 'Banxup'
   | 'Synoe' | 'Mandats' | 'Patrimoine' | 'Cashback' | 'Wero';
 
 export interface WidgetAccount { label: string; number: string; amount?: string; onClick?: () => void }
-export interface WidgetCard { label: string; number: string; amount: string; tag?: string; visual?: React.ReactNode }
+export interface WidgetCard { label: string; number: string; amount: string; tag?: string; cardType?: CardType; visual?: React.ReactNode }
 export interface WidgetService { label: string; description?: string; visual?: React.ReactNode; onClick?: () => void }
 export interface WidgetAction { label: string; icon: React.ReactNode; primary?: boolean; onClick?: () => void }
 
@@ -75,7 +76,7 @@ export const LibappWidget: React.FC<LibappWidgetProps> = ({
           <React.Fragment key={c.number}>
             <Divider />
             <Row cols="grid-cols-[auto_minmax(0,1fr)_auto]">
-              {c.visual ?? <span aria-hidden className="h-[26px] w-[40px] shrink-0 rounded-[4px] bg-linear-to-br from-[var(--widget-card-visual-from)] to-[var(--widget-card-visual-to)]" />}
+              {c.visual ?? <img src={getCardIllustration(c.cardType ?? 'Visa').url} alt={`Carte ${c.cardType ?? 'Visa'}`} width={40} height={26} className="h-[26px] w-[40px] shrink-0 rounded-[4px] object-contain" />}
               <span className="flex min-w-0 flex-col gap-0.5">
                 <Label>{c.label}</Label>
                 <span className="flex flex-wrap items-center gap-2"><Sub>{c.number}</Sub>{c.tag && <Tag label={c.tag} />}</span>
