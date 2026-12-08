@@ -284,7 +284,7 @@
   --progressstep-title-text: var(--color-text-primary);
 
   /* Libapp_Quickaccess */
-  --quickaccess-bg-default: var(--color-bg-surface);
+  --quickaccess-bg-default: var(--color-bg-brand-light);
   --quickaccess-icon-default: var(--color-icon-primary);
   --quickaccess-text-default: var(--color-text-primary);
 
