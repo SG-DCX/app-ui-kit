@@ -1411,3 +1411,12 @@ Selon la planche officielle *Anatomy* :
   * Toujours permettre de quitter le tour guidé via la croix `Cross` (`24px × 24px`) en haut à droite.
 * **À éviter :**
   * Ne pas afficher plusieurs tooltips simultanément sur le même écran.
+
+## Règles DCX en vigueur (mises à jour designers)
+
+* **Fond de page :** `#FBFBFB` (`--color-bg-default` → `--primitive-color-grey-50`), jamais le gris `#F4F5F6` des maquettes.
+* **Accueil :** cartes et notifications à `16px` sous le header, sans chevauchement.
+* **Bannières Revive (`Libapp_ReviveHomeOffers`) :** fond `#F1F1FA` (`--reviveoffers-bg`), sans filet ni ombre, pleine largeur sur l'accueil.
+* **Raccourcis de l'accueil :** `Libapp_Quickaccess` avec pastille sur fond `#F1F1FA` (`--quickaccess-bg-default`).
+* **Listes groupées (menu, services) :** `Libapp_GroupTile`, jamais des `Libapp_Tile` empilées.
+* **Comptes courants de l'accueil :** un widget par compte — ligne du compte (montant en vert `--color-text-status-success`) puis, dans la même carte et séparées par un filet, les cartes bancaires rattachées (visuel CB, numéro, `Tag` « Débit différé », montant). Ce widget n'existe pas encore dans le kit : il est construit dans `src/components/screens/Gaps.tsx` (`AccountWidget`) et marqué « Manquant ».

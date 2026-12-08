@@ -37,3 +37,5 @@ use the editor.
 - Home page: cards and notification tiles start 16px below the header, never overlapping it (see `docs/design-system/HomePage_Layout.md`). Why: DCX layout rule.
 - Screens rebuilt from DCX mockups live in `src/routes/maquettes/`; any element with no kit component goes through `src/components/screens/Gaps.tsx` and is wrapped in `<Missing name>` (dashed outline + "Manquant" tag). Why: make kit gaps visible to designers.
 - Grouped lists of navigable tiles (menu, services) use `LibappGroupTile` (doc `docs/design-system/Libapp_GroupTile.md`, tokens `--grouptile-*`), not stacked `LibappTile`. Why: official DCX Libapp_GroupTile added to the kit.
+- Current DCX visual rules (background #FBFBFB, Revive banners #F1F1FA no border, Quickaccess #F1F1FA, account widget with linked cards) are listed in the "Règles DCX en vigueur" section of `DESIGN_SYSTEM.md` and `LOVABLE_KNOWLEDGE.md`. Why: single place for designer updates.
+- Home current-account rows: account widget with its bank cards below in one card (`AccountWidget` in `Gaps.tsx` until the kit has a Libapp Widget). Why: DCX mockup.

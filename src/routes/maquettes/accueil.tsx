@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { FileText, FileStack, PieChart, TrendingUp, Leaf, Users, ArrowDown, QrCode, ArrowUp, ChevronRight } from "lucide-react";
 import { MobileFrame } from "@/components/screens/MobileFrame";
-import { Missing, Card } from "@/components/screens/Gaps";
+import { Missing, Card, AccountWidget } from "@/components/screens/Gaps";
 import { LibappHeader } from "@/components/ui/LibappHeader";
 import { LibappReviveHome } from "@/components/ui/LibappReviveHome";
 import { LibappReviveHomeOffers } from "@/components/ui/LibappReviveHomeOffers";
@@ -28,8 +28,9 @@ function Page() {
         <div className="mt-4"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" className="max-w-none! rounded-none!" /></div>
         <div className="mt-6 flex flex-col gap-2 px-4">
           <LibappTitle title="Mes comptes courants" size="H2" onDotsClick={() => {}} />
-          <LibappTile type="CompteDetail" title="Nom du compte" subtitle="N° ****5643" amount="xxx,xx €" />
-          <LibappTile type="CompteDetail" title="CB XXXX — Débit différé" subtitle="N° ****9843" amount="- xxx,xx €" />
+          <Missing name="Libapp Widget (compte + cartes)">
+            <AccountWidget title="Nom du compte" number="N° ****5643" amount="xxx,xx €" cards={[{ title: "CB XXXX", number: "N° ****9843", amount: "- xxx,xx €", tag: "Débit différé" }]} />
+          </Missing>
         </div>
         <div className="mt-6 flex flex-col gap-2 px-4">
           <LibappTitle title="Mon épargne" size="H2" onDotsClick={() => {}} />

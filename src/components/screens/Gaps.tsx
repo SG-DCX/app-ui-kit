@@ -87,3 +87,27 @@ export function Card({ children, className = "" }: { children: ReactNode; classN
   return <div className={`rounded-lg p-4 ${className}`} style={{ background: "var(--color-bg-surface)" }}>{children}</div>;
 }
 
+
+/** Widget de compte : ligne du compte + cartes rattachées en dessous, dans une même carte (hors kit). */
+export function AccountWidget({ title, number, amount, cards = [] }: { title: string; number: string; amount: string; cards?: { title: string; number: string; amount: string; tag?: string }[] }) {
+  const head = { fontFamily: "var(--font-heading, Montserrat, sans-serif)" };
+  return (
+    <div className="w-full overflow-hidden rounded-[12px] border shadow-sm" style={{ background: "var(--color-bg-surface)", borderColor: "var(--color-border-disabled)" }}>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-4">
+        <div className="min-w-0"><div className="truncate text-[14px] font-bold" style={{ ...head, ...txt }}>{title}</div><div className="text-[14px]" style={sub}>{number}</div></div>
+        <span className="text-[14px] font-bold whitespace-nowrap" style={{ ...head, color: "var(--color-text-status-success)" }}>{amount}</span>
+      </div>
+      {cards.map((c) => (
+        <Fragment key={c.number}>
+          <div className="h-px w-full" style={{ background: "var(--primitive-color-grey-300)" }} />
+          <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 p-4">
+            <span aria-hidden className="h-[26px] w-[40px] shrink-0 rounded-[4px]" style={{ background: "linear-gradient(135deg, var(--primitive-color-yellow-800), var(--primitive-color-orange-800))" }} />
+            <div className="min-w-0"><div className="truncate text-[14px] font-bold" style={{ ...head, ...txt }}>{c.title}</div>
+              <div className="flex flex-wrap items-center gap-2 text-[14px]" style={sub}>{c.number}{c.tag && <Tag label={c.tag} color="Default" />}</div></div>
+            <span className="text-[14px] font-bold whitespace-nowrap" style={{ ...head, ...txt }}>{c.amount}</span>
+          </div>
+        </Fragment>
+      ))}
+    </div>
+  );
+}
