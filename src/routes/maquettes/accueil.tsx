@@ -25,7 +25,7 @@ function Page() {
       <div className="flex-1 pb-[92px]">
         <LibappHeader variant="home-tabs" activeTab={tab} onTabChange={setTab} />
         <div className="mt-4 px-4"><LibappReviveHome title="Crédit : opération de 100 €" description="Compte Adrien" date="3 octobre 2025" showDate /></div>
-        <div className="mt-4 px-4"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" /></div>
+        <div className="mt-4"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" className="max-w-none! rounded-none! border-x-0!" /></div>
         <div className="mt-6 flex flex-col gap-2 px-4">
           <LibappTitle title="Mes comptes courants" size="H2" onDotsClick={() => {}} />
           <LibappTile type="CompteDetail" title="Nom du compte" subtitle="N° ****5643" amount="xxx,xx €" />

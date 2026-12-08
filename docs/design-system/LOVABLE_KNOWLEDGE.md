@@ -1,6 +1,6 @@
 # DESIGN SYSTEM — SOCIÉTÉ GÉNÉRALE MOBILE (DS App)
 > **Instructions maîtres pour Lovable (React + TypeScript + Tailwind CSS + Design Tokens W3C DTCG)**
-> Ce document constitue la référence unique d'architecture mobile (`390px`), d'assemblage des écrans et d'utilisation des **30 composants officiels** de l'application mobile Société Générale (DS App).
+> Ce document constitue la référence unique d'architecture mobile (`390px`), d'assemblage des écrans et d'utilisation des **31 composants officiels** de l'application mobile Société Générale (DS App).
 
 ---
 
@@ -67,7 +67,7 @@
 
 ---
 
-## 3. Index Officiel des 30 Composants Documentés (`src/components/ui/`)
+## 3. Index Officiel des 31 Composants Documentés (`src/components/ui/`)
 
 | Catégorie | Nom du composant Figma | Fichier React (`src/components/ui/`) | Fiche Doc (`docs/design-system/`) | Rôle & Dimensions clés |
 | :--- | :--- | :--- | :--- | :--- |
@@ -86,6 +86,7 @@
 | **Formulaires & Saisie** | `Libapp_Checkbox` | `LibappCheckbox.tsx` | `Libapp_Checkbox.md` | Case à cocher `24×24px` avec libellé et gestion d'erreur |
 | **Formulaires & Saisie** | `Libapp_Secretcode` | `LibappSecretcode.tsx` | `Libapp_Secretcode.md` | Saisie code secret 6 pastilles (`358×32px`) avec bouton `Delete` |
 | **Cartes & Tuiles Métier** | `Libapp_Tile` | `LibappTile.tsx` | `Libapp_Tile.md` | Tuile de liste `358px` (`CompteDetail` `76px`, `CompteDetail Disabled`, `SoBot` `80px`, `Tile Avatar` `96px`) |
+| **Cartes & Tuiles Métier** | `Libapp_GroupTile` | `LibappGroupTile.tsx` | `Libapp_GroupTile.md` | Carte `350px` regroupant 2 à 7 tuiles navigables (visuel `49px`, label H3, texte, chevron) séparées par un filet ; options `showVisual` / `showText`. **À utiliser pour toute liste de tuiles groupées (ex. Menu).** |
 | **Cartes & Tuiles Métier** | `Libapp_AmountTile` | `LibappAmountTile.tsx` | `Libapp_AmountTile.md` | Tuile plafond financier (`340px`) avec ventilation ou `Libapp_ProgressBar` et CTA `Augmenter` |
 | **Cartes & Tuiles Métier** | `Libapp_CB Detail` | `LibappCBDetail.tsx` | `LibappCBDetail.md` | Visuel carte bancaire (`286×176px`) + 2 actions (`Changer ma carte`, `Ajouter une option`) |
 | **Cartes & Tuiles Métier** | `Libapp_OptionCard` | `LibappOptionCard.tsx` | `Libapp_OptionCard.md` | Carte option carte pleine largeur (`390×112px`) avec visuel gauche et statut `Actif` / `Non souscrit` |

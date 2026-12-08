@@ -310,6 +310,20 @@
   --amounttile-detail-text: var(--primitive-color-grey-950);
   --amounttile-divider-color: var(--color-border-disabled);
 
+  /* Libapp_GroupTile */
+  --grouptile-width: 350px;
+  --grouptile-padding: 16px;
+  --grouptile-radius: 12px;
+  --grouptile-bg: var(--color-bg-surface);
+  --grouptile-border-color: var(--color-border-disabled);
+  --grouptile-divider-color: var(--primitive-color-grey-300);
+  --grouptile-title-text: var(--color-text-primary);
+  --grouptile-subtitle-text: var(--color-text-secondary);
+  --grouptile-visual-bg: var(--color-bg-default);
+  --grouptile-visual-icon: var(--color-icon-primary);
+  --grouptile-chevron-color: var(--color-icon-primary);
+  --grouptile-focus-ring: var(--color-border-status-info);
+
   /* Libapp_AppTour */
   --apptour-overlay-bg: var(--primitive-color-blue-950-alpha-60);
   --apptour-card-bg: var(--color-bg-surface);

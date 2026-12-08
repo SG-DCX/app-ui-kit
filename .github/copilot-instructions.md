@@ -11,6 +11,6 @@ Before any UI work, read in order:
 
 Hard rules:
 
-- Build screens only from the 30 components in `src/components/ui/Libapp*.tsx`, `LibAppDrawer.tsx`, `Tag.tsx`, `Tooltips.tsx`.
+- Build screens only from the 31 components in `src/components/ui/Libapp*.tsx`, `LibAppDrawer.tsx`, `Tag.tsx`, `Tooltips.tsx`.
 - Style only with CSS variables from `src/tokens.css` (W3C source: `src/tokens.w3c.json`). Never write a hex colour in a component or page.
 - Mobile frame: 390px wide, centered on desktop.

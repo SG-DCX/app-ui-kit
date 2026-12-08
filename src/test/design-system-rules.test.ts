@@ -23,8 +23,8 @@ const kitFiles = readdirSync(uiDir).filter(
 const tokensCss = read("src/tokens.css");
 
 describe("Composants du kit et tokens", () => {
-  it("contient les 30 composants officiels", () => {
-    expect(kitFiles).toHaveLength(30);
+  it("contient les 31 composants officiels", () => {
+    expect(kitFiles).toHaveLength(31);
   });
   it.each(kitFiles)("%s n'utilise aucune couleur hexadécimale en dur", (file) => {
     const hex = readFileSync(path.join(uiDir, file), "utf8").match(/#[0-9a-fA-F]{3,8}\b/g);

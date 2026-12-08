@@ -87,26 +87,3 @@ export function Card({ children, className = "" }: { children: ReactNode; classN
   return <div className={`rounded-lg p-4 ${className}`} style={{ background: "var(--color-bg-surface)" }}>{children}</div>;
 }
 
-/**
- * Stand-in de la « group tile » DCX : une seule carte blanche qui regroupe des
- * tuiles du kit (`LibappTile` en mode groupé), séparées par un filet.
- * classes à passer à chaque tuile : `GROUPED_TILE_CLASS`.
- */
-export function TileGroup({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const items = Children.toArray(children).filter(Boolean);
-  return (
-    <Missing name="Group tile (liste groupée de tuiles)">
-      <div className={`overflow-hidden rounded-[12px] border border-[var(--color-border-disabled)] bg-[var(--color-bg-surface)] ${className}`}>
-        {items.map((child, i) => (
-          <Fragment key={i}>
-            {i > 0 && <div className="h-px w-full shrink-0" style={{ background: "var(--primitive-color-grey-300)" }} />}
-            {child}
-          </Fragment>
-        ))}
-      </div>
-    </Missing>
-  );
-}
-
-/** Neutralise la chrome carte de `LibappTile` pour la mettre dans une `TileGroup`. */
-export const GROUPED_TILE_CLASS = "max-w-none! rounded-none! border-0! shadow-none! bg-transparent!";

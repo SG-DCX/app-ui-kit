@@ -1,0 +1,43 @@
+# Composant : Libapp_GroupTile
+
+## Rôle & Contexte d'usage
+Carte blanche unique (`350px` de large) qui regroupe **2 à 7 tuiles navigables** séparées par un filet : listes de menu (Documents, Connexion & Sécurité, Paramètres…), listes de comptes ou de services. À utiliser à la place de plusieurs `Libapp_Tile` empilées dès que les entrées forment un même groupe.
+
+## Anatomie
+1. **Visuel tile** (`49px × 49px`, placeholder/icône `32px × 32px`) — masquable.
+2. **Label** : `Heading/H3 14px` (Montserrat Bold).
+3. **N°****** / texte descriptif** : `Caption/Regular 14px` (Source Sans Pro) — masquable.
+4. **Chevron_right** (`16px × 16px`).
+5. **Divider** (`318px × 0px`, 1px) entre deux tuiles (n − 1 filets).
+
+## Propriétés & Variantes officielles (6 variantes)
+* **`Number Tile`** : `02` à `07` → `items` (tableau de 2 à 7 `{ title, subtitle?, visual?, onClick? }`, au-delà de 7 tronqué).
+* **`Show visuel`** : `true` / `false` → `showVisual` (défaut `true`).
+* **`Show text`** : `true` / `false` → `showText` (défaut `true`).
+
+## Mesures
+| Number Tile | Hauteur | Filets |
+|---|---|---|
+| 02 | 162px | 1 |
+| 03 | 243px | 2 |
+| 04 | 324px | 3 |
+| 05 | 405px | 4 |
+| 06 | 486px | 5 |
+| 07 | 567px | 6 |
+
+Padding conteneur `16px` sur les 4 côtés, rayon `12px`, chaque tuile ≈ `81px` (visuel 49px + 16px haut/bas).
+
+## Tokens (`src/tokens.css`, `component.groupTile` dans `tokens.w3c.json`)
+`--grouptile-width`, `--grouptile-padding`, `--grouptile-radius`, `--grouptile-bg`, `--grouptile-border-color`, `--grouptile-divider-color`, `--grouptile-title-text`, `--grouptile-subtitle-text`, `--grouptile-visual-bg`, `--grouptile-visual-icon`, `--grouptile-chevron-color`, `--grouptile-focus-ring`.
+
+## Accessibilité
+* Rendue en liste `<ul>/<li>` ; passer `aria-label` pour nommer le groupe.
+* Chaque tuile est un vrai `<button>` avec focus visible (`focus-visible:ring-2`), zone cliquable ≥ 24px.
+
+## Exemple
+```tsx
+<LibappGroupTile aria-label="Menu" items={[
+  { title: "Documents", subtitle: "RIB • Relevés • Documents à signer", visual: <FileText />, onClick },
+  { title: "Paramètres", subtitle: "Notifications • Jauge • Accueil", visual: <Settings /> },
+]} />
+```

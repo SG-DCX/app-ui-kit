@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { User, FileText, Shield, Settings, Euro, ChevronRight } from "lucide-react";
 import { MobileFrame } from "@/components/screens/MobileFrame";
-import { Missing, Card, TileGroup, GROUPED_TILE_CLASS } from "@/components/screens/Gaps";
+import { Missing, Card } from "@/components/screens/Gaps";
 import { LibappHeader } from "@/components/ui/LibappHeader";
-import { LibappTile } from "@/components/ui/LibappTile";
+import { LibappGroupTile } from "@/components/ui/LibappGroupTile";
 import { LibappChevronButton } from "@/components/ui/LibappChevronButton";
 import { LibappTabbar, type TabId } from "@/components/ui/LibappTabbar";
 
@@ -37,19 +37,10 @@ function Page() {
               <p className="mt-3 border-t pt-2 text-[12px]" style={{ ...s, borderColor: "var(--primitive-color-grey-300)" }}>Dernière connexion : <u>12/10/2026 à 16h56</u></p>
             </Card>
           </Missing>
-          <TileGroup>
-            {ITEMS.map(([Icon, title, sub]) => (
-              <LibappTile
-                key={title}
-                type="CompteDetail"
-                title={title}
-                subtitle={sub}
-                leadingIcon={<Icon size={18} />}
-                onClick={() => {}}
-                className={GROUPED_TILE_CLASS}
-              />
-            ))}
-          </TileGroup>
+          <LibappGroupTile
+            aria-label="Menu"
+            items={ITEMS.map(([Icon, title, sub]) => ({ title, subtitle: sub, visual: <Icon />, onClick: () => {} }))}
+          />
           <LibappChevronButton label="Informations légales" />
           <p className="text-center text-[12px]" style={s}>V.5.18.4 (51841742)</p>
         </div>
