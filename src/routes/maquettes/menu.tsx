@@ -2,8 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { User, FileText, Shield, Settings, Euro, ChevronRight } from "lucide-react";
 import { MobileFrame } from "@/components/screens/MobileFrame";
-import { Missing, Card } from "@/components/screens/Gaps";
+import { Missing, Card, TileGroup, GROUPED_TILE_CLASS } from "@/components/screens/Gaps";
 import { LibappHeader } from "@/components/ui/LibappHeader";
+import { LibappTile } from "@/components/ui/LibappTile";
 import { LibappChevronButton } from "@/components/ui/LibappChevronButton";
 import { LibappTabbar, type TabId } from "@/components/ui/LibappTabbar";
 
@@ -36,16 +37,19 @@ function Page() {
               <p className="mt-3 border-t pt-2 text-[12px]" style={{ ...s, borderColor: "var(--primitive-color-grey-300)" }}>Dernière connexion : <u>12/10/2026 à 16h56</u></p>
             </Card>
           </Missing>
-          <Missing name="Liste de menu (icône + titre + sous-titre)">
-            <Card className="flex flex-col gap-1 p-2">
-              {ITEMS.map(([Icon, title, sub]) => (
-                <button key={title} type="button" className="flex items-center gap-3 rounded p-2 text-left">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg border" style={{ borderColor: "var(--primitive-color-grey-300)" }}><Icon size={18} /></span>
-                  <span className="flex-1"><b className="text-[14px]" style={t}>{title}</b><br /><span className="text-[12px]" style={s}>{sub}</span></span><ChevronRight size={18} />
-                </button>
-              ))}
-            </Card>
-          </Missing>
+          <TileGroup>
+            {ITEMS.map(([Icon, title, sub]) => (
+              <LibappTile
+                key={title}
+                type="CompteDetail"
+                title={title}
+                subtitle={sub}
+                leadingIcon={<Icon size={18} />}
+                onClick={() => {}}
+                className={GROUPED_TILE_CLASS}
+              />
+            ))}
+          </TileGroup>
           <LibappChevronButton label="Informations légales" />
           <p className="text-center text-[12px]" style={s}>V.5.18.4 (51841742)</p>
         </div>
