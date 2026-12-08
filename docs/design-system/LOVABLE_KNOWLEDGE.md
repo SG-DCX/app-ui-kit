@@ -67,7 +67,7 @@
 
 ---
 
-## 3. Index Officiel des 31 Composants Documentés (`src/components/ui/`)
+## 3. Index Officiel des 32 Composants Documentés (`src/components/ui/`)
 
 | Catégorie | Nom du composant Figma | Fichier React (`src/components/ui/`) | Fiche Doc (`docs/design-system/`) | Rôle & Dimensions clés |
 | :--- | :--- | :--- | :--- | :--- |
@@ -1422,3 +1422,4 @@ Selon la planche officielle *Anatomy* :
 * **Listes groupées (menu, services) :** `Libapp_GroupTile`, jamais des `Libapp_Tile` empilées.
 * **Sections de l'accueil (comptes courants, épargne, crédit, services, cashback, paiement mobile) :** `Libapp_Widget` (fiche `Libapp_Widget.md`). Les comptes courants affichent la ligne du compte puis les cartes rattachées dans la même carte.
 * **Boutons et libellés d'action :** texte en SemiBold (600), jamais en Bold.
+* **Icônes :** utiliser les 70 pictogrammes officiels via `AppIcon` dès qu'un équivalent existe ; inventaire, tailles, accessibilité et exceptions dans `Icones_App.md`, galerie `/icones`.

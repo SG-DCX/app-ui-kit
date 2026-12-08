@@ -1,5 +1,9 @@
 import React from 'react';
-import { Info, CheckCircle2, AlertTriangle, AlertCircle } from 'lucide-react';
+import { AlertTriangle, AlertCircle } from 'lucide-react';
+import { AppIcon } from '@/components/icons/AppIcon';
+
+const Info = ({ className }: { className?: string }) => <AppIcon name="info" className={className} />;
+const CheckCircle2 = ({ className }: { className?: string }) => <AppIcon name="check-circle" className={className} />;
 
 export type MessageInfoStatus = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
 

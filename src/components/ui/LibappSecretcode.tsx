@@ -1,5 +1,5 @@
 import React from 'react';
-import { Delete } from 'lucide-react';
+import { AppIcon } from '@/components/icons/AppIcon';
 
 export interface LibappSecretcodeProps {
   length?: number;
@@ -51,7 +51,7 @@ export const LibappSecretcode: React.FC<LibappSecretcodeProps> = ({
           aria-label="Effacer le dernier chiffre"
           className="ml-[16px] flex items-center justify-center w-[32px] h-[32px] bg-transparent border-0 p-0 text-[var(--secretcode-delete-icon)] cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] rounded"
         >
-          <Delete className="w-6 h-6" strokeWidth={1.75} />
+          <AppIcon name="backspace" className="w-6 h-6" />
         </button>
       )}
     </div>

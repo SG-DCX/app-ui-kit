@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
-import { Search, X } from 'lucide-react';
+import { X } from 'lucide-react';
+import { AppIcon } from '@/components/icons/AppIcon';
 
 export type SearchbarState = 'default' | 'error' | 'disabled';
 export type SearchbarContext = 'standalone' | 'header';
@@ -107,10 +108,7 @@ export const LibappSearchbar: React.FC<LibappSearchbarProps> = ({
               : 'bg-[var(--searchbar-action-bg-default)] cursor-pointer hover:opacity-90'
           }`}
         >
-          <Search
-            className="w-4 h-4 text-[var(--searchbar-action-icon)]"
-            strokeWidth={2.2}
-          />
+          <AppIcon name="search" className="w-4 h-4 text-[var(--searchbar-action-icon)]" />
         </button>
       </form>
 

@@ -23,7 +23,7 @@ const kitFiles = readdirSync(uiDir).filter(
 const tokensCss = read("src/tokens.css");
 
 describe("Composants du kit et tokens", () => {
-  it("contient les 31 composants officiels", () => {
+  it("contient les 32 composants officiels", () => {
     expect(kitFiles).toHaveLength(32);
   });
   it.each(kitFiles)("%s n'utilise aucune couleur hexadécimale en dur", (file) => {
@@ -34,5 +34,41 @@ describe("Composants du kit et tokens", () => {
     const used = [...readFileSync(path.join(uiDir, file), "utf8").matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]);
     const missing = [...new Set(used)].filter((v) => !tokensCss.includes(`${v}:`));
     expect(missing).toEqual([]);
+  });
+});
+
+const iconDir = path.join(root, "src/components/icons/svg");
+const iconFiles = readdirSync(iconDir).filter((file) => file.endsWith(".svg")).sort();
+const mockupDir = path.join(root, "src/routes/maquettes");
+const mockupFiles = readdirSync(mockupDir).filter((file) => file.endsWith(".tsx")).sort();
+
+describe("Bibliothèque officielle d'icônes App", () => {
+  it("contient les 70 pictogrammes vectoriels de la planche fournie", () => {
+    expect(iconFiles).toHaveLength(70);
+    for (const file of iconFiles) {
+      expect(readFileSync(path.join(iconDir, file), "utf8")).toContain('viewBox="0 0 64 64"');
+    }
+  });
+
+  it("expose chaque SVG dans AppIcon", () => {
+    const component = read("src/components/icons/AppIcon.tsx");
+    for (const file of iconFiles) {
+      expect(component).toContain(`./svg/${file}?raw`);
+    }
+  });
+
+  it("n'utilise dans les maquettes que l'horloge Lucide documentée comme exception", () => {
+    const withLucide = mockupFiles.filter((file) => readFileSync(path.join(mockupDir, file), "utf8").includes("lucide-react"));
+    expect(withLucide).toEqual(["simulateur-charges.tsx"]);
+    expect(read("src/routes/maquettes/simulateur-charges.tsx")).toContain('import { Clock } from "lucide-react";');
+  });
+
+  it("ne référence aucun nom d'icône inconnu dans les maquettes", () => {
+    const available = new Set(iconFiles.map((file) => file.replace(/\.svg$/, "")));
+    for (const file of mockupFiles) {
+      const source = readFileSync(path.join(mockupDir, file), "utf8");
+      const used = [...source.matchAll(/<AppIcon name="([^"]+)"/g)].map((match) => match[1]);
+      expect(used.every((name) => name !== undefined && available.has(name))).toBe(true);
+    }
   });
 });

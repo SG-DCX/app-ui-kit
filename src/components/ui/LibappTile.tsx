@@ -1,5 +1,6 @@
 import React from 'react';
-import { ChevronRight, CreditCard, MessageCircleQuestion } from 'lucide-react';
+import { MessageCircleQuestion } from 'lucide-react';
+import { AppIcon } from '@/components/icons/AppIcon';
 
 export type TileType = 'CompteDetail' | 'CompteDetail Disabled' | 'Tile Avatar' | 'SoBot';
 
@@ -59,7 +60,7 @@ export const LibappTile: React.FC<LibappTileProps> = ({
           </div>
         ) : (
           <div className="w-[32px] h-[32px] rounded-full bg-[var(--color-bg-brand-light)] text-[var(--color-icon-primary)] flex items-center justify-center shrink-0">
-            {leadingIcon ?? <CreditCard className="w-4 h-4" />}
+            {leadingIcon ?? <AppIcon name="credit-card" className="w-4 h-4" />}
           </div>
         )}
 
@@ -91,7 +92,7 @@ export const LibappTile: React.FC<LibappTileProps> = ({
             {amount}
           </span>
         ) : (
-          <ChevronRight className="w-[16px] h-[16px] text-[var(--color-icon-secondary)]" />
+          <AppIcon name="chevron-down" className="w-[16px] h-[16px] -rotate-90 text-[var(--color-icon-secondary)]" />
         )}
       </div>
     </div>

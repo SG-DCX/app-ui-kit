@@ -1,15 +1,6 @@
 import React from 'react';
-import {
-  ChevronLeft,
-  Search,
-  MoreVertical,
-  LogOut,
-  Bell,
-  HeartHandshake,
-  Wifi,
-  Battery,
-  Signal,
-} from 'lucide-react';
+import { HeartHandshake, Wifi, Battery, Signal } from 'lucide-react';
+import { AppIcon } from '@/components/icons/AppIcon';
 
 export type HeaderVariant = 'home-tabs' | 'search-actions' | 'logout-only' | 'overlap';
 
@@ -80,7 +71,7 @@ export const LibappHeader: React.FC<LibappHeaderProps> = ({
               aria-label="Notifications"
               className="p-1.5 text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
             >
-              <Bell className="w-5 h-5" strokeWidth={1.75} />
+              <AppIcon name="bell" className="w-5 h-5" />
             </button>
             <button
               type="button"
@@ -88,7 +79,7 @@ export const LibappHeader: React.FC<LibappHeaderProps> = ({
               aria-label="Déconnexion"
               className="p-1.5 text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
             >
-              <LogOut className="w-5 h-5" strokeWidth={1.75} />
+              <AppIcon name="logout" className="w-5 h-5" />
             </button>
           </div>
 
@@ -127,7 +118,7 @@ export const LibappHeader: React.FC<LibappHeaderProps> = ({
                 aria-label="Retour"
                 className="p-1.5 text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
               >
-                <ChevronLeft className="w-6 h-6" strokeWidth={2} />
+                <AppIcon name="chevron-down" className="w-6 h-6 rotate-90" />
               </button>
             )}
           </div>
@@ -145,7 +136,7 @@ export const LibappHeader: React.FC<LibappHeaderProps> = ({
                   aria-label="Rechercher"
                   className="p-1.5 text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
                 >
-                  <Search className="w-5 h-5" strokeWidth={1.75} />
+                  <AppIcon name="search" className="w-5 h-5" />
                 </button>
                 <button
                   type="button"
@@ -153,7 +144,7 @@ export const LibappHeader: React.FC<LibappHeaderProps> = ({
                   aria-label="Plus d'options"
                   className="p-1.5 text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
                 >
-                  <MoreVertical className="w-5 h-5" strokeWidth={1.75} />
+                  <AppIcon name="more-vertical" className="w-5 h-5" />
                 </button>
               </>
             )}
@@ -165,7 +156,7 @@ export const LibappHeader: React.FC<LibappHeaderProps> = ({
                 aria-label="Déconnexion"
                 className="p-1.5 text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
               >
-                <LogOut className="w-5 h-5" strokeWidth={1.75} />
+                <AppIcon name="logout" className="w-5 h-5" />
               </button>
             )}
           </div>

@@ -1,13 +1,18 @@
 import React from 'react';
-import {
-  Home,
-  ArrowLeftRight,
-  CreditCard,
-  MessageSquare,
-  Menu as MenuIcon,
-  Phone,
-  MoreHorizontal,
-} from 'lucide-react';
+import { Menu as MenuIcon } from 'lucide-react';
+import { AppIcon, type AppIconName } from '@/components/icons/AppIcon';
+
+const appIcon = (name: AppIconName) => {
+  const Icon = ({ className }: { className?: string }) => <AppIcon name={name} className={className} />;
+  return Icon;
+};
+
+const Home = appIcon('home');
+const ArrowLeftRight = appIcon('arrows-left-right');
+const CreditCard = appIcon('credit-card');
+const MessageSquare = appIcon('chat');
+const Phone = appIcon('phone');
+const MoreHorizontal = appIcon('more-circle');
 
 export type TabbarVariant = 'authenticated' | 'simulator';
 
@@ -23,7 +28,7 @@ export type TabId =
 export interface TabItemConfig {
   id: TabId;
   label: string;
-  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+  icon: React.ComponentType<{ className?: string }>;
   badge?: number | boolean;
 }
 
@@ -81,7 +86,6 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
               >
                 <span className="relative flex items-center justify-center w-6 h-6">
                   <IconComponent
-                    strokeWidth={isActive ? 2.2 : 1.75}
                     className={`w-6 h-6 transition-colors ${
                       isActive
                         ? 'text-[var(--tabbar-item-icon-active)]'

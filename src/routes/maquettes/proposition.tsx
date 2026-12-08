@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { Calendar, Pencil, FileText } from "lucide-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 import { MobileFrame } from "@/components/screens/MobileFrame";
 import { Missing, Card, Row, Accordion } from "@/components/screens/Gaps";
 import { LibappHeader } from "@/components/ui/LibappHeader";
@@ -41,18 +41,18 @@ function Page() {
             <p className="text-center text-[13px]">Mensualité hors assurance</p>
             <p className="text-center text-[24px] font-bold" style={{ fontFamily: "var(--font-heading)" }}>2 300,00 €<span className="text-[12px]">/mois</span></p>
             <Row label="Taux débiteur fixe" value="3,45 %" bold /><Row label="Durée du crédit" value="25 ans" bold /><Row label="Montant à emprunter" value="451 500 €" bold />
-            <div className="mt-3 flex justify-center"><LibappButtonLink label="Voir la simulation en détail" statusIcon="Left" icon={<FileText size={16} />} /></div>
+            <div className="mt-3 flex justify-center"><LibappButtonLink label="Voir la simulation en détail" statusIcon="Left" icon={<AppIcon name="file" size={16} />} /></div>
           </Banner>
           <Card className="text-center">
             <LibappTitle title="Poursuivez votre projet" size="H2" />
             <p className="my-2 text-[13px]" style={s}>Votre Conseiller vous accompagne en agence ou par téléphone pour répondre à vos questions, ajuster votre projet, et initier une demande de financement.</p>
-            <LibappButton variant="primary" size="md" icon={<Calendar size={16} />}>Prendre rendez-vous</LibappButton>
+            <LibappButton variant="primary" size="md" icon={<AppIcon name="calendar" size={16} />}>Prendre rendez-vous</LibappButton>
           </Card>
           <Banner title="VOTRE PROJET IMMOBILIER">
             <Row label="Montant de l'acquisition" value="450 000 €" bold /><Row label="Coût des travaux" value="20 000 €" bold /><Row label="Apport réévalué" value="53 000 €" bold />
             <p className="mt-4 text-center font-bold">Testez différents scénarios</p>
             <p className="my-2 text-center text-[12px]" style={s}>Modifiez les valeurs ci-dessus pour tester différents scénarios et obtenir un nouveau résultat.</p>
-            <div className="flex justify-center"><LibappButton variant="secondary" size="md" icon={<Pencil size={16} />}>Ajuster mon projet</LibappButton></div>
+            <div className="flex justify-center"><LibappButton variant="secondary" size="md" icon={<AppIcon name="edit" size={16} />}>Ajuster mon projet</LibappButton></div>
           </Banner>
           <LibappTitle title="La simulation en détail" size="H2" />
           <Card><p className="text-[12px]" style={s}>Retrouvez les documents réglementaires relatifs à votre simulation dans votre Messagerie Sécurisée. Accédez à votre avis de faisabilité, un atout pour appuyer votre offre d'achat.</p><div className="mt-2"><LibappButtonLink label="Télécharger mon avis de faisabilité" /></div></Card>
@@ -71,7 +71,7 @@ function Page() {
             <LibappMessageInfo className="mt-3" status="info" message="Ce montant inclut l'ensemble des frais liés au financement sur toute la durée du prêt : intérêts, frais bancaires et assurance emprunteur." />
           </Accordion>
           <p className="text-[11px]" style={s}>*Le résultat affiché correspond à une simulation de financement réalisée à partir des informations connues à ce stade du parcours. Il ne constitue ni un accord de principe, ni une offre de crédit.</p>
-          <div className="flex justify-center pb-4"><LibappButton variant="primary" size="lg" icon={<Calendar size={16} />}>Prendre rendez-vous</LibappButton></div>
+          <div className="flex justify-center pb-4"><LibappButton variant="primary" size="lg" icon={<AppIcon name="calendar" size={16} />}>Prendre rendez-vous</LibappButton></div>
         </div>
       </div>
       <div className="fixed bottom-0 left-1/2 w-full max-w-[390px] -translate-x-1/2"><LibappTabbar variant="simulator" activeTab={nav} onTabChange={setNav} /></div>

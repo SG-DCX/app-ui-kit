@@ -1,5 +1,6 @@
 import React from 'react';
-import { Gift, ChevronRight } from 'lucide-react';
+import { Gift } from 'lucide-react';
+import { AppIcon } from '@/components/icons/AppIcon';
 import { LibappButton } from './LibappButton';
 
 export interface LibappReviveHomeOffersProps {
@@ -57,7 +58,7 @@ export const LibappReviveHomeOffers: React.FC<LibappReviveHomeOffersProps> = ({
           {ctaLabel}
         </LibappButton>
       ) : (
-        <ChevronRight className="w-5 h-5 text-[var(--color-icon-secondary)] shrink-0" />
+        <AppIcon name="chevron-down" className="w-5 h-5 -rotate-90 text-[var(--color-icon-secondary)] shrink-0" />
       )}
     </div>
   );

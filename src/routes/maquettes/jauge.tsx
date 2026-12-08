@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Eye, EyeOff, Info, Bell } from "lucide-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 import { MobileFrame } from "@/components/screens/MobileFrame";
 import { Missing } from "@/components/screens/Gaps";
 import { LibappButton } from "@/components/ui/LibappButton";
@@ -23,7 +23,7 @@ function Page() {
         <Missing name="Header pré-connexion (logo régional, fond blanc)">
           <div className="flex items-center justify-between px-4 py-3">
             <span className="font-bold" style={{ ...t, fontFamily: "var(--font-heading)" }}>SG <span className="text-[11px]" style={{ color: "var(--color-text-brand-default)" }}>AUVERGNE RHÔNE ALPES</span></span>
-            <span className="flex gap-3"><button aria-label="Mentions légales" onClick={() => setLegal(true)}><Info size={20} /></button><Bell size={20} aria-label="Notifications" /></span>
+            <span className="flex gap-3"><button aria-label="Mentions légales" onClick={() => setLegal(true)}><AppIcon name="info" size={20} /></button><AppIcon name="bell" size={20} aria-label="Notifications" /></span>
           </div>
         </Missing>
         <div className="mt-6 px-6">
@@ -31,7 +31,7 @@ function Page() {
             <div className="relative mx-auto flex h-[180px] w-[280px] flex-col items-center justify-end overflow-hidden">
               <div className="absolute top-0 h-[280px] w-[280px] rounded-full border-[14px]" style={{ borderColor: "var(--primitive-color-grey-300)", borderTopColor: "var(--color-bg-status-success)", borderLeftColor: "var(--color-bg-status-success)", transform: "rotate(-20deg)" }} />
               <p className="text-[22px] font-bold" style={{ ...t, fontFamily: "var(--font-heading)" }}>Bienvenue</p>
-              <p className="flex items-center gap-2 text-[24px] font-bold" style={t}>{show ? "1 245 €" : "**** €"}<button aria-label={show ? "Masquer le solde" : "Afficher le solde"} onClick={() => setShow(!show)}>{show ? <EyeOff size={18} /> : <Eye size={18} />}</button></p>
+              <p className="flex items-center gap-2 text-[24px] font-bold" style={t}>{show ? "1 245 €" : "**** €"}<button aria-label={show ? "Masquer le solde" : "Afficher le solde"} onClick={() => setShow(!show)}>{show ? <AppIcon name="eye-off" size={18} /> : <AppIcon name="eye" size={18} />}</button></p>
               <p className="pb-2 text-[12px]" style={{ color: "var(--color-text-secondary)" }}>Soit 56% du seuil max. configuré</p>
             </div>
           </Missing>

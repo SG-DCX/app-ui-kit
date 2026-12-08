@@ -40,3 +40,4 @@ use the editor.
 - Current DCX visual rules (background #FBFBFB, Revive banners #F1F1FA no border, Quickaccess #F1F1FA, LibappWidget, SemiBold buttons) are listed in the "Règles DCX en vigueur" section of `DESIGN_SYSTEM.md` and `LOVABLE_KNOWLEDGE.md`. Why: single place for designer updates.
 - Home sections (accounts, savings, credit, services, cashback, Wero) use `LibappWidget` (doc `docs/design-system/Libapp_Widget.md`, tokens `--widget-*`); current accounts show linked bank cards below in the same card. Why: official DCX Libapp_Widget.
 - Button and action labels are SemiBold (600), never Bold. Why: DCX typography rule.
+- Use the 70 official SVGs through `AppIcon` (`src/components/icons/AppIcon.tsx`, doc `docs/design-system/Icones_App.md`, gallery `/icones`) whenever an equivalent exists; monochrome icons inherit `currentColor`, and Carbo/Banxup keep their brand colors. Why: official DCX icon library supplied by designers.

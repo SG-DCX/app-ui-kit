@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronRight, Info, CreditCard } from 'lucide-react';
+import { AppIcon } from '@/components/icons/AppIcon';
 
 export type OptionCardStatus = 'Non souscrit' | 'Actif';
 
@@ -30,7 +30,7 @@ export const LibappOptionCard: React.FC<LibappOptionCardProps> = ({
     >
       {/* Image base (128px x 112px) */}
       <div className="w-[128px] h-[112px] bg-[var(--color-bg-brand-light)] flex items-center justify-center shrink-0 text-[var(--color-icon-brand-default)]">
-        {illustration ?? <CreditCard className="w-10 h-10 stroke-[1.5]" />}
+        {illustration ?? <AppIcon name="credit-card" className="w-10 h-10" />}
       </div>
 
       {/* Contenu */}
@@ -50,7 +50,7 @@ export const LibappOptionCard: React.FC<LibappOptionCardProps> = ({
                 aria-label={`Plus d'informations sur ${title}`}
                 className="p-0 bg-transparent border-0 text-[var(--color-icon-status-info)] cursor-pointer shrink-0"
               >
-                <Info className="w-[16px] h-[16px]" />
+                <AppIcon name="info" className="w-[16px] h-[16px]" />
               </button>
             )}
           </div>
@@ -83,7 +83,7 @@ export const LibappOptionCard: React.FC<LibappOptionCardProps> = ({
               aria-label={`Gérer ${title}`}
               className="w-[24px] h-[24px] p-0 bg-transparent border-0 flex items-center justify-center text-[var(--color-icon-primary)] cursor-pointer"
             >
-              <ChevronRight className="w-5 h-5" />
+              <AppIcon name="chevron-down" className="w-5 h-5 -rotate-90" />
             </button>
           )}
         </div>

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 import { Tag } from "@/components/ui/Tag";
 
 /** Encadre un élément construit hors kit, faute de composant LibApp correspondant. */
@@ -75,7 +75,7 @@ export function Accordion({ title, children }: { title: string; children: ReactN
     <Missing name="Accordéon">
       <div className="rounded-lg p-3" style={{ background: "var(--color-bg-surface)" }}>
         <button type="button" onClick={() => setOpen(!open)} className="flex w-full items-center justify-between text-[14px] font-semibold" style={txt} aria-expanded={open}>
-          {title}{open ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+          {title}<AppIcon name="chevron-down" size={18} className={open ? "rotate-180" : undefined} />
         </button>
         {open && <div className="mt-2">{children}</div>}
       </div>

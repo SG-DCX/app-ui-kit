@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { FileText, FileStack, PieChart, Receipt, Info } from "lucide-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 import { MobileFrame } from "@/components/screens/MobileFrame";
 import { Switch } from "@/components/screens/Gaps";
 import { LibappHeader } from "@/components/ui/LibappHeader";
@@ -27,13 +27,13 @@ function Page() {
         <LibappHeader variant="search-actions" title="Compte bancaire" onBack={() => navigate({ to: "/maquettes" })} />
         <div className="px-4 pt-2" style={{ background: "var(--color-bg-surface)" }}>
           <LibappTabs type="Détails de compte" color="black" tabs={[{ id: "indicatif", label: "Solde indicatif" }, { id: "avenir", label: "A venir" }]} activeTab={tab} onTabChange={setTab} />
-          <p className="mt-4 flex items-center justify-center gap-1 text-[28px] font-bold" style={{ color: "var(--color-text-status-success)", fontFamily: "var(--font-heading)" }}>578,76 € <Info size={14} /></p>
+          <p className="mt-4 flex items-center justify-center gap-1 text-[28px] font-bold" style={{ color: "var(--color-text-status-success)", fontFamily: "var(--font-heading)" }}>578,76 € <AppIcon name="info" size={14} /></p>
           <p className="text-center text-[12px]" style={s}>Autorisation de découvert : <u>500,00 €</u></p>
           <div className="mt-4 flex justify-between pb-4">
-            <LibappQuickaccess size={48} label="RIB" icon={<FileText />} />
-            <LibappQuickaccess size={48} label="Relevés" icon={<FileStack />} />
-            <LibappQuickaccess size={48} label="Budget" icon={<PieChart />} />
-            <LibappQuickaccess size={48} label="Prélèv." icon={<Receipt />} />
+            <LibappQuickaccess size={48} label="RIB" icon={<AppIcon name="file-rib" />} />
+            <LibappQuickaccess size={48} label="Relevés" icon={<AppIcon name="file-euro-text" />} />
+            <LibappQuickaccess size={48} label="Budget" icon={<AppIcon name="donut-chart" />} />
+            <LibappQuickaccess size={48} label="Prélèv." icon={<AppIcon name="payment-schedule" />} />
           </div>
         </div>
         <div className="flex flex-col gap-2 px-4 pt-4">

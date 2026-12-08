@@ -1,5 +1,5 @@
 import React from 'react';
-import { MoreVertical } from 'lucide-react';
+import { AppIcon } from '@/components/icons/AppIcon';
 
 export type TitleSize = 'H1' | 'H2';
 
@@ -47,7 +47,7 @@ export const LibappTitle: React.FC<LibappTitleProps> = ({
           aria-label={`Options pour ${title}`}
           className="w-[24px] h-[24px] p-0 bg-transparent border-0 flex items-center justify-center text-[var(--color-icon-primary)] cursor-pointer rounded hover:bg-[var(--color-bg-default)]"
         >
-          <MoreVertical className="w-[16px] h-[16px]" />
+          <AppIcon name="more-vertical" className="w-[16px] h-[16px]" />
         </button>
       )}
     </div>

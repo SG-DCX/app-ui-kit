@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronRight } from 'lucide-react';
+import { AppIcon } from '@/components/icons/AppIcon';
 
 export interface LibappChevronButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   label: string;
@@ -18,10 +18,7 @@ export const LibappChevronButton: React.FC<LibappChevronButtonProps> = ({
       {...props}
     >
       <span>{label}</span>
-      <ChevronRight
-        className="w-[24px] h-[24px] text-[var(--chevronbutton-icon-default)] shrink-0"
-        strokeWidth={2}
-      />
+      <AppIcon name="chevron-down" className="w-[24px] h-[24px] -rotate-90 text-[var(--chevronbutton-icon-default)] shrink-0" />
     </button>
   );
 };

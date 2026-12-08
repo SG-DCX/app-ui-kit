@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { FileText, FileStack, PieChart, TrendingUp, Leaf, Users, ArrowDown, QrCode, ArrowUp } from "lucide-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 import { MobileFrame } from "@/components/screens/MobileFrame";
 import { LibappHeader } from "@/components/ui/LibappHeader";
 import { LibappReviveHome } from "@/components/ui/LibappReviveHome";
@@ -35,18 +35,18 @@ function Page() {
         <div className="mt-6 px-4">
           <LibappTitle title="Mes raccourcis" size="H2" />
           <div className="mt-3 grid grid-cols-4 gap-y-4">
-            <LibappQuickaccess label="RIB" icon={<FileText />} />
-            <LibappQuickaccess label="Relevés" icon={<FileStack />} />
-            <LibappQuickaccess label="Budget" icon={<PieChart />} />
-            <LibappQuickaccess label="Bourse" icon={<TrendingUp />} />
-            <LibappQuickaccess label="Carbo" icon={<Leaf />} />
-            <LibappQuickaccess label="Banxup" icon={<Users />} />
+            <LibappQuickaccess label="RIB" icon={<AppIcon name="file-rib" />} />
+            <LibappQuickaccess label="Relevés" icon={<AppIcon name="file-euro-text" />} />
+            <LibappQuickaccess label="Budget" icon={<AppIcon name="donut-chart" />} />
+            <LibappQuickaccess label="Bourse" icon={<AppIcon name="coins-trend" />} />
+            <LibappQuickaccess label="Carbo" icon={<AppIcon name="carbo" size={32} />} />
+            <LibappQuickaccess label="Banxup" icon={<AppIcon name="banxup" size={34} />} />
           </div>
         </div>
         <div className="mt-6 px-4">
           <LibappWidget type="Wero" title="Paiement mobile" onDotsClick={() => {}}
             service={{ label: "Accéder au service", visual: <span className="rounded px-1 text-[11px] font-bold" style={{ background: "var(--primitive-color-yellow-800)" }}>wero</span>, onClick: () => {} }}
-            actions={[{ label: "Demander", icon: <ArrowDown /> }, { label: "QR code", icon: <QrCode /> }, { label: "Envoyer", icon: <ArrowUp />, primary: true }]} />
+            actions={[{ label: "Demander", icon: <AppIcon name="download" /> }, { label: "QR code", icon: <AppIcon name="qr-code" /> }, { label: "Envoyer", icon: <AppIcon name="send" />, primary: true }]} />
         </div>
       </div>
       <div className="fixed bottom-0 left-1/2 w-full max-w-[390px] -translate-x-1/2"><LibappTabbar variant="authenticated" activeTab={nav} onTabChange={setNav} /></div>

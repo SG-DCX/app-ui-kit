@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronRight } from 'lucide-react';
+import { AppIcon } from '@/components/icons/AppIcon';
 
 export interface LibappGroupTileItem {
   title: string;
@@ -51,7 +51,7 @@ export const LibappGroupTile: React.FC<LibappGroupTileProps> = ({
                 <span className="block font-[family-name:var(--font-body)] text-[14px] text-[var(--grouptile-subtitle-text)]">{item.subtitle}</span>
               )}
             </span>
-            <ChevronRight aria-hidden className="w-4 h-4 shrink-0 text-[var(--grouptile-chevron-color)]" />
+            <AppIcon name="chevron-down" aria-hidden className="w-4 h-4 -rotate-90 shrink-0 text-[var(--grouptile-chevron-color)]" />
           </button>
         </li>
       ))}

@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { Pencil, CheckCircle2 } from "lucide-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 import { MobileFrame } from "@/components/screens/MobileFrame";
 import { Missing, Switch, Card } from "@/components/screens/Gaps";
 import { LibappHeader } from "@/components/ui/LibappHeader";
@@ -20,7 +20,7 @@ function Recap({ title, rows }: { title: string; rows: [string, string][] }) {
   return (
     <Missing name="Bloc récapitulatif modifiable">
       <Card>
-        <div className="flex items-center justify-between"><LibappTitle title={title} size="H2" /><button aria-label={`Modifier ${title}`}><Pencil size={16} /></button></div>
+        <div className="flex items-center justify-between"><LibappTitle title={title} size="H2" /><button aria-label={`Modifier ${title}`}><AppIcon name="edit" size={16} /></button></div>
         {rows.map(([l, v]) => <p key={l} className="mt-3 text-[13px]"><span style={{ color: "var(--color-text-secondary)" }}>{l} : </span><b>{v}</b></p>)}
       </Card>
     </Missing>
@@ -55,7 +55,7 @@ function Page() {
           {step === 3 && (
             <Missing name="État de confirmation (succès)">
               <div className="flex flex-col items-center gap-2 py-8 text-center">
-                <CheckCircle2 size={48} style={{ color: "var(--color-icon-status-success)" }} />
+                <AppIcon name="check-circle" size={48} style={{ color: "var(--color-icon-status-success)" }} />
                 <p className="text-[18px] font-bold" style={{ fontFamily: "var(--font-heading)" }}>Bénéficiaire ajouté !</p>
                 <p className="text-[13px]">{nom}</p><p className="text-[12px]" style={{ color: "var(--color-text-secondary)" }}>FR76 1837 0000 0175 0002 9371 409</p>
               </div>

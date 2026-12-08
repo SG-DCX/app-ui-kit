@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronRight, ExternalLink } from 'lucide-react';
+import { AppIcon } from '@/components/icons/AppIcon';
 import { LibappTitle } from './LibappTitle';
 import { LibappButton } from './LibappButton';
 import { LibappButtonIcon } from './LibappButtonIcon';
@@ -66,7 +66,7 @@ export const LibappWidget: React.FC<LibappWidgetProps> = ({
           <Row onClick={account.onClick} cols="grid-cols-[minmax(0,1fr)_auto]">
             <span className="flex min-w-0 flex-col gap-0.5"><Label>{account.label}</Label><Sub>{account.number}</Sub></span>
             {type === 'Credit' || !account.amount
-              ? <ChevronRight aria-hidden className="h-4 w-4 text-[var(--widget-chevron)]" />
+              ? <AppIcon name="chevron-down" aria-hidden className="h-4 w-4 -rotate-90 text-[var(--widget-chevron)]" />
               : <Amount value={account.amount} />}
           </Row>
         )}
@@ -89,7 +89,7 @@ export const LibappWidget: React.FC<LibappWidgetProps> = ({
           <Row onClick={service.onClick} cols="grid-cols-[auto_minmax(0,1fr)_auto]">
             <span aria-hidden className="flex h-[49px] w-[49px] shrink-0 items-center justify-center rounded-[8px] bg-[var(--widget-visual-bg)] text-[var(--widget-label-text)]">{service.visual}</span>
             <span className="flex min-w-0 flex-col gap-0.5"><Label>{service.label}</Label>{service.description && <Sub>{service.description}</Sub>}</span>
-            <ChevronRight aria-hidden className="h-4 w-4 text-[var(--widget-chevron)]" />
+            <AppIcon name="chevron-down" aria-hidden className="h-4 w-4 -rotate-90 text-[var(--widget-chevron)]" />
           </Row>
         )}
 
@@ -114,7 +114,7 @@ export const LibappWidget: React.FC<LibappWidgetProps> = ({
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2"><Sub>Remboursements en attente</Sub><Sub>{cashback.pending}</Sub></div>
             <div className="flex justify-center">
               <LibappButton variant="primary" size="md" onClick={cashback.onCta}>
-                {cashback.ctaLabel ?? 'Encaisser ma cagnotte'} <ExternalLink aria-hidden className="h-4 w-4" />
+                {cashback.ctaLabel ?? 'Encaisser ma cagnotte'} <AppIcon name="external-link" aria-hidden className="h-4 w-4" />
               </LibappButton>
             </div>
           </div>

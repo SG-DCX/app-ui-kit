@@ -1,5 +1,5 @@
 import React from 'react';
-import { RefreshCw, Plus } from 'lucide-react';
+import { AppIcon } from '@/components/icons/AppIcon';
 
 export interface LibappCBDetailProps {
   lastFourDigits: string;
@@ -61,7 +61,7 @@ export const LibappCBDetail: React.FC<LibappCBDetailProps> = ({
           onClick={onChangeCard}
           className="w-[143px] h-[39px] px-2 rounded-[8px] bg-[var(--cbdetail-action-bg)] shadow-sm border border-[var(--color-border-disabled)] flex items-center justify-center gap-1.5 text-[13px] font-normal text-[var(--color-text-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
         >
-          <RefreshCw className="w-[16px] h-[16px] shrink-0" />
+          <AppIcon name="sync" className="w-[16px] h-[16px] shrink-0" />
           <span className="truncate">Changer ma carte</span>
         </button>
 
@@ -70,7 +70,7 @@ export const LibappCBDetail: React.FC<LibappCBDetailProps> = ({
           onClick={onAddOption}
           className="w-[143px] h-[39px] px-2 rounded-[8px] bg-[var(--cbdetail-action-bg)] shadow-sm border border-[var(--color-border-disabled)] flex items-center justify-center gap-1.5 text-[13px] font-normal text-[var(--color-text-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
         >
-          <Plus className="w-[16px] h-[16px] shrink-0" />
+          <AppIcon name="plus" className="w-[16px] h-[16px] shrink-0" />
           <span className="truncate">Ajouter une option</span>
         </button>
       </div>

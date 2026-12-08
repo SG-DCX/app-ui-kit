@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Search, Eye, EyeOff, Plus, Minus, Info } from 'lucide-react';
+import { Minus } from 'lucide-react';
+import { AppIcon } from '@/components/icons/AppIcon';
 
 export type InputStyle =
   | 'Field'
@@ -89,7 +90,7 @@ export const LibappInput: React.FC<LibappInputProps> = ({
             aria-label={`Information sur ${label}`}
             className="p-0 bg-transparent border-0 text-[var(--color-icon-status-info)] cursor-pointer flex items-center"
           >
-            <Info className="w-5 h-5" />
+            <AppIcon name="info" className="w-5 h-5" />
           </button>
         )}
       </div>
@@ -176,7 +177,7 @@ export const LibappInput: React.FC<LibappInputProps> = ({
             aria-label="Augmenter"
             className="p-1 bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer ml-2"
           >
-            <Plus className="w-5 h-5" />
+            <AppIcon name="plus" className="w-5 h-5" />
           </button>
         )}
 
@@ -187,7 +188,7 @@ export const LibappInput: React.FC<LibappInputProps> = ({
             aria-label={passwordVisible ? 'Masquer' : 'Afficher'}
             className="p-1 bg-transparent border-0 text-[var(--color-icon-secondary)] cursor-pointer ml-2"
           >
-            {passwordVisible ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+            {passwordVisible ? <AppIcon name="eye-off" className="w-5 h-5" /> : <AppIcon name="eye" className="w-5 h-5" />}
           </button>
         )}
 
@@ -197,7 +198,7 @@ export const LibappInput: React.FC<LibappInputProps> = ({
             onClick={onSearchAction}
             className="ml-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[var(--color-bg-brand-default)] text-[var(--color-text-inverse)] text-[14px] font-semibold border-0 cursor-pointer shrink-0"
           >
-            <Search className="w-4 h-4" />
+            <AppIcon name="search" className="w-4 h-4" />
             <span>Rechercher</span>
           </button>
         )}
