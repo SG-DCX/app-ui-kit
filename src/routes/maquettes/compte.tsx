@@ -1,0 +1,52 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { FileText, FileStack, PieChart, Receipt, Info } from "lucide-react";
+import { MobileFrame } from "@/components/screens/MobileFrame";
+import { Switch } from "@/components/screens/Gaps";
+import { LibappHeader } from "@/components/ui/LibappHeader";
+import { LibappTabs } from "@/components/ui/LibappTabs";
+import { LibappQuickaccess } from "@/components/ui/LibappQuickaccess";
+import { LibappTile } from "@/components/ui/LibappTile";
+import { LibappTabbar, type TabId } from "@/components/ui/LibappTabbar";
+
+export const Route = createFileRoute("/maquettes/compte")({
+  head: () => ({ meta: [{ title: "Maquette — Compte bancaire | App-UI-kit" }, { name: "description", content: "Détail d'un compte avec opérations." }] }),
+  component: Page,
+});
+
+function Page() {
+  const navigate = useNavigate();
+  const [tab, setTab] = useState("indicatif");
+  const [pointer, setPointer] = useState(false);
+  const [nav, setNav] = useState<TabId>("accueil");
+  const s = { color: "var(--color-text-secondary)" };
+  const ops: [string, string, string][] = [["Cotisation Annuelle", "Visa Premier x3845", "- 46,65 €"], ["0000001 Vir Instantané", "Emis Wero pour : Laurent Dubois", "- 13,00 €"]];
+  return (
+    <MobileFrame>
+      <div className="flex-1 pb-[92px]">
+        <LibappHeader variant="search-actions" title="Compte bancaire" onBack={() => navigate({ to: "/maquettes" })} />
+        <div className="px-4 pt-2" style={{ background: "var(--color-bg-surface)" }}>
+          <LibappTabs type="Détails de compte" color="black" tabs={[{ id: "indicatif", label: "Solde indicatif" }, { id: "avenir", label: "A venir" }]} activeTab={tab} onTabChange={setTab} />
+          <p className="mt-4 flex items-center justify-center gap-1 text-[28px] font-bold" style={{ color: "var(--color-text-status-success)", fontFamily: "var(--font-heading)" }}>578,76 € <Info size={14} /></p>
+          <p className="text-center text-[12px]" style={s}>Autorisation de découvert : <u>500,00 €</u></p>
+          <div className="mt-4 flex justify-between pb-4">
+            <LibappQuickaccess size={48} label="RIB" icon={<FileText />} />
+            <LibappQuickaccess size={48} label="Relevés" icon={<FileStack />} />
+            <LibappQuickaccess size={48} label="Budget" icon={<PieChart />} />
+            <LibappQuickaccess size={48} label="Prélèv." icon={<Receipt />} />
+          </div>
+        </div>
+        <div className="flex flex-col gap-2 px-4 pt-4">
+          <Switch label="Pointer mes opérations" checked={pointer} onChange={setPointer} />
+          <p className="mt-2 text-[14px] font-bold">Aujourd'hui</p>
+          {ops.map(([t, st, a]) => <LibappTile key={t} type="CompteDetail" title={t} subtitle={st} amount={a} />)}
+          <p className="mt-2 text-[14px] font-bold">06 février 2026</p>
+          <LibappTile type="CompteDetail" title="Cotisation Annuelle" subtitle="Visa Premier x3845" amount="- 46,65 €" />
+          <p className="mt-2 text-[14px] font-bold">07 février 2026</p>
+          <LibappTile type="CompteDetail" title="Cotisation Annuelle" subtitle="Visa Premier x3845" amount="- 46,65 €" />
+        </div>
+      </div>
+      <div className="fixed bottom-0 left-1/2 w-full max-w-[390px] -translate-x-1/2"><LibappTabbar variant="authenticated" activeTab={nav} onTabChange={setNav} /></div>
+    </MobileFrame>
+  );
+}

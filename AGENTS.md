@@ -35,3 +35,4 @@ use the editor.
 - Style only with CSS variables from `src/tokens.css` (imported in `src/styles.css`; W3C source `src/tokens.w3c.json`); no hard-coded hex. Why: token-driven theming.
 - Mobile frame: 390px wide, centered on desktop. Why: DS reference viewport.
 - Home page: cards and notification tiles start 16px below the header, never overlapping it (see `docs/design-system/HomePage_Layout.md`). Why: DCX layout rule.
+- Screens rebuilt from DCX mockups live in `src/routes/maquettes/`; any element with no kit component goes through `src/components/screens/Gaps.tsx` and is wrapped in `<Missing name>` (dashed outline + "Manquant" tag). Why: make kit gaps visible to designers.
