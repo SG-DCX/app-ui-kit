@@ -24,7 +24,7 @@ function Accueil() {
     <MobileFrame>
       <div className="flex-1 pb-[92px]">
         <LibappHeader variant="home-tabs" tabs={["Comptes", "Emprunter", "Epargner", "Assurer"]} activeTab={tab} onTabChange={setTab} />
-        <div className="-mt-4 px-4">
+        <div className="mt-4 px-4">
           <div className="rounded-2xl p-4 shadow-md" style={{ background: "var(--color-bg-surface)" }}>
             <LibappTile type="CompteDetail" title="Compte courant" subtitle="N° •••• 4521" amount="2 458,32 €" onClick={() => navigate({ to: "/exemples/compte" })} />
           </div>

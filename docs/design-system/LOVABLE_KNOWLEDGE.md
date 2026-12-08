@@ -25,7 +25,7 @@
 
 ### A. Accueil Connecté (`HomePage` — `HP`)
 1. **En-tête (`Libapp_Header` `variant="home-tabs"`) :** Bandeau rouge marque (`#E9041E`) avec Status Bar iOS, actions rapides (`Contact`, `Notification`, `Logout`) et instance `Libapp_Tabs` (`Comptes`, `Emprunter`, `Epargner`, `Assurer`).
-2. **Carte principale chevauchante (*Overlap*) :** Première carte blanche (`--color-bg-surface`) chevauchant légèrement le bas du bandeau rouge, accompagnée de `Libapp_Carousseldot` si plusieurs comptes/cartes défilent.
+2. **Carte principale (sans chevauchement) :** Première carte blanche (`--color-bg-surface`) placée à `16px` sous le bas du header (aucune superposition, cf. `HomePage_Layout.md`), accompagnée de `Libapp_Carousseldot` si plusieurs comptes/cartes défilent.
 3. **Bannière avantages (`Libapp_ReviveHomeOffers`) :** Encart `"Les offres du moment / Découvrez vos avantages"` avec bouton `"J'en profite"`.
 4. **Sections de comptes (`Libapp_Title` `size="H2"` + liste groupée) :** Titres `"Mes comptes courants"`, `"Mon épargne"` suivis des tuiles de comptes et soldes.
 5. **Raccourcis rapides (`Libapp_Title` `size="H2"` + `Libapp_Quickaccess`) :** Rangée horizontale d'icônes circulaires (`RIB`, `Relevés`, `Budget`, `Bourse`, `WERO`).

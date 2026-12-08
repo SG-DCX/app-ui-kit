@@ -34,3 +34,4 @@ use the editor.
 - Build screens only from the 30 components in `src/components/ui/Libapp*.tsx`, `LibAppDrawer.tsx`, `Tag.tsx`, `Tooltips.tsx`. Why: official DS components.
 - Style only with CSS variables from `src/tokens.css` (imported in `src/styles.css`; W3C source `src/tokens.w3c.json`); no hard-coded hex. Why: token-driven theming.
 - Mobile frame: 390px wide, centered on desktop. Why: DS reference viewport.
+- Home page: cards and notification tiles start 16px below the header, never overlapping it (see `docs/design-system/HomePage_Layout.md`). Why: DCX layout rule.

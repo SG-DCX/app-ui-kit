@@ -4,14 +4,15 @@
 
 Sur la Home Page (`HP`), utiliser `Libapp_Header` avec `variant="home-tabs"`. Les tuiles de notification et les autres éléments de contenu doivent commencer **après la hauteur complète du header**, qui comprend la barre de statut iOS, les actions et `Libapp_Tabs`.
 
+- **Espacement obligatoire : la première carte (et toute tuile de notification) commence à `16px` sous le bas du header** (`mt-4`). Aucune superposition avec le bandeau rouge.
 - Garder le header et les tuiles dans le flux normal de la page ; ne pas positionner les tuiles en `absolute` ou `fixed` par rapport au viewport.
 - Ne pas appliquer de marge supérieure négative aux tuiles et ne pas les faire remonter dans le header.
 - Laisser le layout réserver l’espace occupé par le header. Se baser sur sa hauteur réellement rendue, plutôt que sur une hauteur fixe qui pourrait devenir incorrecte si le header ou ses onglets changent.
 - L’élévation (`z-index`) ne remplace pas l’espacement : elle ne doit pas servir à masquer un chevauchement de contenu.
 
-## Exception : carte principale chevauchante
+## Pas d'exception
 
-La carte principale de la Home Page peut chevaucher légèrement **le bord inférieur** du bandeau, comme indiqué dans la composition de l’Accueil Connecté. Cette exception est réservée à cette carte et ne s’applique pas aux tuiles de notification ni aux autres sections de contenu. Prévoir l’espace nécessaire après la carte chevauchante avant d’afficher les tuiles suivantes.
+Aucune carte, y compris la carte principale du compte, ne chevauche le header : toutes commencent à `16px` sous son bord inférieur.
 
 ## Vérification
 
