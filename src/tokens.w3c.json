@@ -1524,6 +1524,60 @@
         "$type": "color",
         "$value": "{color.border.status.info}"
       }
+    },
+    "widget": {
+      "gap": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "padding": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "radius": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "bg": {
+        "$value": "{color.background.surface}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": "{color.border.disabled}",
+        "$type": "color"
+      },
+      "divider": {
+        "$value": "{primitive.color.grey.300}",
+        "$type": "color"
+      },
+      "labelText": {
+        "$value": "{color.text.primary}",
+        "$type": "color"
+      },
+      "numberText": {
+        "$value": "{color.text.primary}",
+        "$type": "color"
+      },
+      "amountText": {
+        "$value": "{color.text.status.success}",
+        "$type": "color"
+      },
+      "chevron": {
+        "$value": "{color.icon.primary}",
+        "$type": "color"
+      },
+      "visualBg": {
+        "$value": "{color.background.brand.light}",
+        "$type": "color"
+      },
+      "cardVisualFrom": {
+        "$value": "{primitive.color.yellow.800}",
+        "$type": "color"
+      },
+      "cardVisualTo": {
+        "$value": "{primitive.color.orange.800}",
+        "$type": "color"
+      }
     }
   }
 }

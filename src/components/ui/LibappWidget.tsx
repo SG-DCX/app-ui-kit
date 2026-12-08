@@ -1,0 +1,127 @@
+import React from 'react';
+import { ChevronRight, ExternalLink } from 'lucide-react';
+import { LibappTitle } from './LibappTitle';
+import { LibappButton } from './LibappButton';
+import { LibappButtonIcon } from './LibappButtonIcon';
+import { Tag } from './Tag';
+
+export type WidgetType =
+  | 'Epargne' | 'Credit' | 'Compte' | 'Assurance' | 'Carbo' | 'Bourse' | 'Banxup'
+  | 'Synoe' | 'Mandats' | 'Patrimoine' | 'Cashback' | 'Wero';
+
+export interface WidgetAccount { label: string; number: string; amount?: string; onClick?: () => void }
+export interface WidgetCard { label: string; number: string; amount: string; tag?: string; visual?: React.ReactNode }
+export interface WidgetService { label: string; description?: string; visual?: React.ReactNode; onClick?: () => void }
+export interface WidgetAction { label: string; icon: React.ReactNode; primary?: boolean; onClick?: () => void }
+
+export interface LibappWidgetProps {
+  type: WidgetType;
+  /** Titre de section (Libapp_Title H2 avec points). */
+  title: string;
+  onDotsClick?: () => void;
+  /** Epargne, Credit, Compte : ligne du compte ou du crédit. */
+  account?: WidgetAccount;
+  /** Compte : cartes bancaires rattachées, affichées sous le compte. */
+  cards?: WidgetCard[];
+  /** Assurance, Carbo, Bourse, Banxup, Synoe, Mandats, Patrimoine, Wero : tuile service. */
+  service?: WidgetService;
+  /** Cashback : logo, cagnotte, remboursements en attente et bouton. */
+  cashback?: { logo?: React.ReactNode; amount: string; pending: string; ctaLabel?: string; onCta?: () => void };
+  /** Wero : actions sous la tuile service (Demander, QR code, Envoyer). */
+  actions?: WidgetAction[];
+  className?: string;
+}
+
+const head: React.CSSProperties = { fontFamily: 'var(--font-heading)' };
+const body: React.CSSProperties = { fontFamily: 'var(--font-body)' };
+
+const Divider = () => <div aria-hidden className="h-px w-full bg-[var(--widget-divider)]" />;
+
+const Label = ({ children }: { children: React.ReactNode }) => (
+  <span style={head} className="truncate text-[14px] font-bold text-[var(--widget-label-text)]">{children}</span>
+);
+const Sub = ({ children }: { children: React.ReactNode }) => (
+  <span style={body} className="text-[14px] text-[var(--widget-number-text)]">{children}</span>
+);
+const Amount = ({ value, positive = true }: { value: string; positive?: boolean }) => (
+  <span style={head} className={`shrink-0 whitespace-nowrap text-[16px] font-semibold ${positive ? 'text-[var(--widget-amount-text)]' : 'text-[var(--widget-label-text)]'}`}>{value}</span>
+);
+
+const Row = ({ onClick, children, cols }: { onClick?: (() => void) | undefined; children: React.ReactNode; cols: string }) => {
+  const cls = `grid ${cols} w-full items-center gap-3 p-[var(--widget-padding)] text-left`;
+  return onClick ? (
+    <button type="button" onClick={onClick} className={`${cls} cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--widget-focus-ring)]`}>{children}</button>
+  ) : <div className={cls}>{children}</div>;
+};
+
+export const LibappWidget: React.FC<LibappWidgetProps> = ({
+  type, title, onDotsClick, account, cards = [], service, cashback, actions = [], className = '',
+}) => {
+  const isAccount = type === 'Epargne' || type === 'Compte' || type === 'Credit';
+  return (
+    <section aria-label={title} className={`flex w-full flex-col gap-[var(--widget-gap)] ${className}`}>
+      <LibappTitle title={title} size="H2" {...(onDotsClick ? { onDotsClick } : {})} />
+      <div className="w-full overflow-hidden rounded-[var(--widget-radius)] border border-[var(--widget-border)] bg-[var(--widget-bg)] shadow-sm">
+        {isAccount && account && (
+          <Row onClick={account.onClick} cols="grid-cols-[minmax(0,1fr)_auto]">
+            <span className="flex min-w-0 flex-col gap-0.5"><Label>{account.label}</Label><Sub>{account.number}</Sub></span>
+            {type === 'Credit' || !account.amount
+              ? <ChevronRight aria-hidden className="h-4 w-4 text-[var(--widget-chevron)]" />
+              : <Amount value={account.amount} />}
+          </Row>
+        )}
+
+        {type === 'Compte' && cards.map((c) => (
+          <React.Fragment key={c.number}>
+            <Divider />
+            <Row cols="grid-cols-[auto_minmax(0,1fr)_auto]">
+              {c.visual ?? <span aria-hidden className="h-[26px] w-[40px] shrink-0 rounded-[4px] bg-linear-to-br from-[var(--widget-card-visual-from)] to-[var(--widget-card-visual-to)]" />}
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <Label>{c.label}</Label>
+                <span className="flex flex-wrap items-center gap-2"><Sub>{c.number}</Sub>{c.tag && <Tag label={c.tag} />}</span>
+              </span>
+              <Amount value={c.amount} positive={false} />
+            </Row>
+          </React.Fragment>
+        ))}
+
+        {service && (
+          <Row onClick={service.onClick} cols="grid-cols-[auto_minmax(0,1fr)_auto]">
+            <span aria-hidden className="flex h-[49px] w-[49px] shrink-0 items-center justify-center rounded-[8px] bg-[var(--widget-visual-bg)] text-[var(--widget-label-text)]">{service.visual}</span>
+            <span className="flex min-w-0 flex-col gap-0.5"><Label>{service.label}</Label>{service.description && <Sub>{service.description}</Sub>}</span>
+            <ChevronRight aria-hidden className="h-4 w-4 text-[var(--widget-chevron)]" />
+          </Row>
+        )}
+
+        {type === 'Wero' && actions.length > 0 && (
+          <>
+            <Divider />
+            <div className="flex justify-around p-[var(--widget-padding)]">
+              {actions.map((a) => (
+                <div key={a.label} className="flex flex-col items-center gap-1">
+                  <LibappButtonIcon icon={a.icon} variantStyle={a.primary ? 'Primary' : 'Secondary'} aria-label={a.label} onClick={a.onClick} />
+                  <span style={body} className="text-[14px] font-semibold text-[var(--widget-label-text)]">{a.label}</span>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {type === 'Cashback' && cashback && (
+          <div className="flex flex-col gap-3 p-[var(--widget-padding)]">
+            {cashback.logo}
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2"><Label>Cagnotte</Label><Amount value={cashback.amount} /></div>
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2"><Sub>Remboursements en attente</Sub><Sub>{cashback.pending}</Sub></div>
+            <div className="flex justify-center">
+              <LibappButton variant="primary" size="md" onClick={cashback.onCta}>
+                {cashback.ctaLabel ?? 'Encaisser ma cagnotte'} <ExternalLink aria-hidden className="h-4 w-4" />
+              </LibappButton>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};
+
+export default LibappWidget;

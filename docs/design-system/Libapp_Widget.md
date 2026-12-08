@@ -1,0 +1,51 @@
+# Composant : Libapp_Widget
+
+Fichier : `src/components/ui/LibappWidget.tsx` — source DCX : fiche Figma `Libapp_Widget` (18 variantes).
+
+## Rôle
+Bloc de section de l'accueil : un titre `Libapp_Title` H2 (avec points `⋮` 16×16) suivi d'une carte blanche qui regroupe le contenu d'un univers (compte, épargne, crédit, service, cashback, paiement mobile). À utiliser pour chaque section de la Home au lieu d'un titre + `Libapp_Tile` posés séparément.
+
+## Propriété `type` (variantes)
+| `type` | Titre de section (exemple) | Contenu de la carte |
+| --- | --- | --- |
+| `Epargne` | Mon épargne | Ligne compte : libellé, N° masqué, montant vert |
+| `Compte` | Mes comptes courants | Ligne compte + cartes bancaires rattachées en dessous (visuel CB, N°, `Tag` « Débit différé », montant), séparées par un filet |
+| `Credit` | Crédit | Ligne crédit : libellé, N°, chevron |
+| `Assurance` | Assurance | Tuile service : visuel 49×49, « Nos solutions », « Pour vous protéger au quotidien », chevron |
+| `Carbo` | Ecologie | « Mon empreinte Carbone » / « Connaître sa consommation » |
+| `Bourse` | Bourse | « Mes investissements » / « Suivez leur évolution en temps réel » |
+| `Banxup` | Compte enfant | « Banxup, la carte des ados » / « Pilotée par les parents » |
+| `Synoe` | Gestion conseil | « Synoé » / « Conseil en arbitrage » |
+| `Mandats` | Gestion déléguée | « Nos mandats » / « Expertise et accompagnement » |
+| `Patrimoine` | Patrimoine | « Mon patrimoine » / « Tableau de bord financier et patrimonial » |
+| `Cashback` | Cashback | Logo, « Cagnotte » + montant vert, « Remboursements en attente » + montant, bouton primaire « Encaisser ma cagnotte » |
+| `Wero` | Paiement mobile | Tuile service (logo Wero 48×15, « Accéder au service », chevron), filet, actions `Libapp_ButtonIcon` : Demander, QR code Wero, Envoyer (primaire rouge) |
+
+## Props
+`type`, `title`, `onDotsClick`, `account { label, number, amount?, onClick? }`, `cards[] { label, number, amount, tag?, visual? }`, `service { label, description?, visual?, onClick? }`, `cashback { logo?, amount, pending, ctaLabel?, onCta? }`, `actions[] { label, icon, primary?, onClick? }`, `className`.
+
+## Mesures
+* Section : 358–390 px de large ; titre 24 px de haut ; ligne de tuile ~81 px ; visuel 49×49 ; chevron 16×16.
+* Hauteurs de référence : Épargne 108 px, Paiement mobile (sans actions) 113 px, Crédit 113–170 px, Compte avec carte 261 px.
+
+## Typographie
+* Libellé : Montserrat Bold 14 px, `--widget-label-text` (#000000).
+* Montant : Montserrat SemiBold 16 px, `--widget-amount-text` (#29873D, `Color/text/status/success`). Montants débiteurs des cartes en noir.
+* N° / description : Source Sans Pro Regular 14 px, `--widget-number-text`.
+* Libellés d'actions et de boutons : SemiBold (jamais Bold).
+
+## Tokens (`src/tokens.css`, `component.widget` dans `src/tokens.w3c.json`)
+`--widget-gap`, `--widget-padding` (16px), `--widget-radius` (12px), `--widget-bg` (blanc), `--widget-border`, `--widget-divider`, `--widget-label-text`, `--widget-number-text`, `--widget-amount-text`, `--widget-chevron`, `--widget-visual-bg`, `--widget-card-visual-from` / `-to` (visuel CB par défaut), `--widget-focus-ring`.
+
+## Accessibilité
+`<section aria-label={title}>` ; lignes cliquables rendues en `<button>` avec focus visible ; visuels décoratifs `aria-hidden` ; chaque action Wero a un `aria-label`.
+
+## Exemple
+```tsx
+<LibappWidget type="Compte" title="Mes comptes courants" onDotsClick={openMenu}
+  account={{ label: "Nom du compte", number: "N° ****5643", amount: "xxx,xx €" }}
+  cards={[{ label: "CB XXXX", number: "N° ****9843", amount: "- xxx,xx €", tag: "Débit différé" }]} />
+```
+
+## Points non documentés dans la fiche (choix par défaut, à confirmer)
+Couleur du filet (gris clair), fond du visuel de service (#F1F1FA), visuel CB par défaut (dégradé jaune-orange) quand aucune image n'est fournie.

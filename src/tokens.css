@@ -10,7 +10,7 @@
   /* === NIVEAU 1 : PRIMITIVES === */
   /* Font Families */
   --primitive-font-montserrat: 'Montserrat', sans-serif;
-  --primitive-font-source-sans: 'Source Sans Pro', sans-serif;
+  --primitive-font-source-sans: 'Source Sans Pro', 'Source Sans 3', sans-serif;
 
   /* Colors */
   --primitive-color-black-00: #000000;
@@ -323,6 +323,21 @@
   --grouptile-visual-icon: var(--color-icon-primary);
   --grouptile-chevron-color: var(--color-icon-primary);
   --grouptile-focus-ring: var(--color-border-status-info);
+  /* Libapp_Widget */
+  --widget-gap: 12px;
+  --widget-padding: 16px;
+  --widget-radius: 12px;
+  --widget-bg: var(--color-bg-surface);
+  --widget-border: var(--color-border-disabled);
+  --widget-divider: var(--primitive-color-grey-300);
+  --widget-label-text: var(--color-text-primary);
+  --widget-number-text: var(--color-text-primary);
+  --widget-amount-text: var(--color-text-status-success);
+  --widget-chevron: var(--color-icon-primary);
+  --widget-visual-bg: var(--color-bg-brand-light);
+  --widget-card-visual-from: var(--primitive-color-yellow-800);
+  --widget-card-visual-to: var(--primitive-color-orange-800);
+  --widget-focus-ring: var(--color-border-brand-default);
 
   /* Libapp_AppTour */
   --apptour-overlay-bg: var(--primitive-color-blue-950-alpha-60);

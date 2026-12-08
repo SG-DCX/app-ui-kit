@@ -46,3 +46,6 @@ Bouton d'action principal de l'application mobile Société Générale (DS App) 
   * Ne jamais afficher un bouton `Tertiary` sous forme de texte seul sans icône.
   * Ne pas juxtaposer deux boutons `Primary` rouges côte à côte.
 
+
+## Règle DCX
+* Le texte des boutons est en **SemiBold (600)**, jamais en Bold. La police Source Sans (`--font-body`) doit être chargée avec la graisse 600 ; le token inclut `Source Sans 3` comme repli pour que le semi-bold réel s affiche.
