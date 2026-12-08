@@ -339,8 +339,8 @@
   --revivecategory-body-text: var(--color-text-secondary);
 
   /* Libapp_ReviveHomeOffers */
-  --reviveoffers-bg: var(--color-bg-status-neutral-light);
-  --reviveoffers-border: var(--color-border-light);
+  --reviveoffers-bg: var(--color-bg-brand-light);
+  --reviveoffers-border: transparent;
 
   /* Libapp_Title */
   --title-text-default: var(--color-text-primary);

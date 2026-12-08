@@ -1338,11 +1338,11 @@
     "reviveHomeOffers": {
       "bg": {
         "$type": "color",
-        "$value": "{color.background.status.neutral-light}"
+        "$value": "{color.background.brand.light}"
       },
       "border": {
         "$type": "color",
-        "$value": "{color.border.light}"
+        "$value": "transparent"
       },
       "width": {
         "$type": "dimension",

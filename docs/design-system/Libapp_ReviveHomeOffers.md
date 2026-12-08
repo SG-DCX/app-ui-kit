@@ -4,7 +4,7 @@
 Bannière promotionnelle compacte affichée sur la Home Page (`HP` — section *"Les offres du moment : Découvrez vos avantages"*), associant une icône cadeau (`Cadeau`), un titre, un sous-titre et un bouton d'action `"J'en profite"` ou un chevron de navigation.
 
 ## Anatomie
-1. **Conteneur carte (`OfferBanner`, `350px` de large) :** Fond blanc `--reviveoffers-bg` (`#FFFFFF` / `Color/background/status/neutral/light`), bordure claire `--reviveoffers-border` (`#F1F1FA` / `Color/border/base/light`), coins arrondis (`12px`).
+1. **Conteneur carte (`OfferBanner`, `350px` de large) :** Fond `--reviveoffers-bg` (`#F1F1FA` / `Color/background/brand/light`), **sans filet ni ombre**, coins arrondis (`12px`).
 2. **`Cadeau` / `Libapp_Icon` (INSTANCE) :** Pictogramme cadeau à gauche.
 3. **Bloc texte :**
    * **`Title` (TEXT) :** `"Les offres du moment"`, `Heading/H3` (`Montserrat Bold 14px`), `#000000`.
@@ -19,8 +19,8 @@ Bannière promotionnelle compacte affichée sur la Home Page (`HP` — section *
 ## Dimensions & Tokens appliqués
 * **Largeur de référence :** `350px` (avec marges latérales `20px` sur viewport `390px`)
 * **Couleurs :**
-  * Fond : `var(--reviveoffers-bg)` (`#FFFFFF`)
-  * Bordure : `var(--reviveoffers-border)` (`#F1F1FA`)
+  * Fond : `var(--reviveoffers-bg)` (`#F1F1FA`)
+  * Bordure : aucune (`--reviveoffers-border: transparent`)
   * Titre : `#000000` (`Montserrat Bold 14px`)
   * Sous-titre : `#545454` (`Source Sans Pro Regular 14px`)
 
