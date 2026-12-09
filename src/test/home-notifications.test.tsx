@@ -13,6 +13,13 @@ describe("Notifications ReviveHome de l'accueil", () => {
     expect(screen.getAllByRole("button", { name: /Afficher la notification/ })).toHaveLength(3);
   });
 
+  it("affiche une image dans chaque notification", () => {
+    render(<HomeNotifications />);
+
+    expect(screen.getAllByRole("img")).toHaveLength(3);
+    expect(screen.getByRole("img", { name: "Maquette de maison et clés, illustrant un crédit immobilier" })).toHaveAttribute("src", expect.stringContaining("/__l5e/assets-v1/"));
+  });
+
   it("ferme uniquement la notification choisie", () => {
     render(<HomeNotifications />);
 
