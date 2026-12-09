@@ -9,6 +9,7 @@ export interface LibAppDrawerProps {
   showCloseButton?: boolean;
   children: React.ReactNode;
   className?: string;
+  collapsedContent?: React.ReactNode;
 }
 
 export const LibAppDrawer: React.FC<LibAppDrawerProps> = ({
@@ -19,6 +20,7 @@ export const LibAppDrawer: React.FC<LibAppDrawerProps> = ({
   showCloseButton = true,
   children,
   className = '',
+  collapsedContent,
 }) => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -28,7 +30,11 @@ export const LibAppDrawer: React.FC<LibAppDrawerProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open) return collapsedContent ? (
+    <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[390px] -translate-x-1/2 rounded-t-[var(--drawer-radius-top)] bg-[var(--drawer-bg-default)] shadow-[var(--shadow-elevated)] pb-[calc(24px+env(safe-area-inset-bottom,12px))]">
+      {collapsedContent}
+    </div>
+  ) : null;
 
   return (
     <div

@@ -31,7 +31,8 @@ use the editor.
 
 ## Design system (SG DS App / LibApp)
 - Master instructions: `docs/design-system/LOVABLE_KNOWLEDGE.md` (read before any UI work); overview in `docs/design-system/DESIGN_SYSTEM.md`; per-component docs in `docs/design-system/*.md`. Why: kit imported from SG-DCX/socgen-libapp.
-- Build screens only from the 32 components in `src/components/ui/Libapp*.tsx`, `LibAppDrawer.tsx`, `Tag.tsx`, `Tooltips.tsx`. Why: official DS components.
+- Build screens only from the 33 components in `src/components/ui/Libapp*.tsx`, `LibAppDrawer.tsx`, `Tag.tsx`, `Tooltips.tsx`. Why: official DS components plus the requested reusable gauge.
+- Use `LibappGauge` for threshold arcs and `LibAppDrawer.collapsedContent` for persistent bottom previews. Why: share rounded gauge geometry and bottom-sheet placement instead of recreating them in screens.
 - Style only with CSS variables from `src/tokens.css` (imported in `src/styles.css`; W3C source `src/tokens.w3c.json`); no hard-coded hex. Why: token-driven theming.
 - Mobile frame: 390px wide, centered on desktop. Why: DS reference viewport.
 - Home page: cards and notification tiles start 16px below the header, never overlapping it (see `docs/design-system/HomePage_Layout.md`). Why: DCX layout rule.

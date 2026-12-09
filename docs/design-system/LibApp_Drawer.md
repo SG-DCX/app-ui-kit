@@ -20,6 +20,7 @@ Panneau modale coulissant depuis le bas de l'écran (*Bottom Sheet*), superposé
 ## Propriétés & Variantes officielles
 *(Planche Figma complète à confirmer — déduit des usages de l'application)*
 * **`open` (boolean) :** Contrôle l'affichage du drawer.
+* **`collapsedContent` (ReactNode, optionnel) :** aperçu fixe en bas lorsque le panneau est fermé ; la jauge utilise ce volet replié pour « Posez-moi une question ». Le contenu fournit l'action d'ouverture. Sans cette propriété, le panneau fermé reste invisible.
 * **`title` (string, optionnel) :** Titre affiché dans l'en-tête du panneau (ex. `"Informations légales"`).
 * **`showHandle` (boolean, défaut `true`) :** Affiche ou masque la poignée supérieure de glissement.
 * **`showCloseButton` (boolean, défaut `true`) :** Affiche le bouton `X` en haut à droite.

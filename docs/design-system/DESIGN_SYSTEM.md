@@ -1,6 +1,6 @@
 # DESIGN SYSTEM — SOCIÉTÉ GÉNÉRALE MOBILE (DS App)
 > **Instructions maîtres pour Lovable (React + TypeScript + Tailwind CSS + Design Tokens W3C DTCG)**
-> Ce document constitue la référence unique d'architecture mobile (`390px`), d'assemblage des écrans et d'utilisation des **32 composants officiels** de l'application mobile Société Générale (DS App).
+> Ce document constitue la référence unique d'architecture mobile (`390px`), d'assemblage des écrans et d'utilisation des **33 composants du kit** de l'application mobile Société Générale (DS App).
 
 ---
 
@@ -67,7 +67,7 @@
 
 ---
 
-## 3. Index Officiel des 32 Composants Documentés (`src/components/ui/`)
+## 3. Index Officiel des 33 Composants Documentés (`src/components/ui/`)
 
 | Catégorie | Nom du composant Figma | Fichier React (`src/components/ui/`) | Fiche Doc (`docs/design-system/`) | Rôle & Dimensions clés |
 | :--- | :--- | :--- | :--- | :--- |
@@ -94,6 +94,7 @@
 | **Cartes & Tuiles Métier** | `Libapp_ReviveCategory` | `LibappReviveCategory.tsx` | `Libapp_ReviveCategory.md` | Carte univers lavande (`335×112px`, `#F1F1FA`) avec filigrane et bouton `Accéder` |
 | **Cartes & Tuiles Métier** | `Libapp_ReviveHome` | `LibappReviveHome.tsx` | `Libapp_ReviveHome.md` | Carte éditoriale HP (`304px`) avec visuel, `Tag`, descriptif 2 lignes et date |
 | **Cartes & Tuiles Métier** | `Libapp_ReviveHomeOffers` | `LibappReviveHomeOffers.tsx` | `Libapp_ReviveHomeOffers.md` | Bannière `"Les offres du moment"` (`350px`) avec CTA `"J'en profite"` ou chevron |
+| **Feedback & Progression** | `Libapp_Gauge` | `LibappGauge.tsx` | `Libapp_Gauge.md` | Jauge de seuil en arc à extrémités arrondies pour la pré-connexion |
 | **Feedback & Progression** | `Libapp_ProgressBar` | `LibappProgressBar.tsx` | `Libapp_ProgressBar.md` | Barre de progression linéaire (`288×56px`) avec `%` en `Montserrat Bold 14px` et piste verte `#29873D` |
 | **Feedback & Progression** | `Libapp_Carousseldot` | `LibappCarousseldot.tsx` | `Libapp_Carousseldot.md` | Pagination interactive accessible (`212×33px`, boutons tactiles `32×32px`) |
 | **Feedback & Progression** | `Libapp_MessageInfo` | `LibappMessageInfo.tsx` | `Libapp_MessageInfo.md` | Encart d'information contextuelle (`info` `#E1F5FE`, `success`, `warning`, `danger`, `neutral`) |

@@ -22,3 +22,8 @@
 - [x] Intégrer les nouvelles icônes de tabbar : filaires par défaut, pleines à la sélection, et documenter leur usage.
 - [x] Vérifier les états de la tabbar et enregistrer les changements dans Git.
 - [x] Ouvrir « Posez-moi une question » dans un drawer bas sur la page concernée et vérifier ouverture/fermeture.
+
+# Page de jauge
+- [x] Créer une jauge réutilisable avec extrémités arrondies et l'intégrer au kit.
+- [x] Remplacer la tuile flottante par le volet bas replié de la maquette et aligner le panneau légal.
+- [x] Vérifier sur mobile et desktop, exécuter les tests du kit et enregistrer dans Git.
