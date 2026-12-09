@@ -25,8 +25,8 @@ type HomeNotification = {
 
 const initialNotifications: HomeNotification[] = [
   { id: "credit", title: "Crédit : opération de 100 €", description: "Compte Adrien", date: "3 octobre 2025" },
-  { id: "virement", title: "Virement reçu", description: "Vous avez reçu 250,00 € de Camille Martin.", date: "2 octobre 2025" },
-  { id: "carte", title: "Nouvelle carte disponible", description: "Votre carte Visa Premier est prête à être activée.", date: "1 octobre 2025" },
+  { id: "virement", title: "Virement reçu", description: "Compte Adrien", date: "2 octobre 2025" },
+  { id: "carte", title: "Nouvelle carte disponible", description: "Carte Visa Premier", date: "1 octobre 2025" },
 ];
 
 export function HomeNotifications() {

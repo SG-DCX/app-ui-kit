@@ -8,7 +8,7 @@ Carte éditoriale, de relance contextuelle ou de notification affichée sur la H
 2. **`Descriptif` (TEXT) :** Titre de la carte en `Heading/H3` (`Montserrat Bold 14px`), `#000000`.
 3. **`Texte` (TEXT) :** Sous-titre sur 2 lignes max, `Caption/Regular` (`Source Sans Pro Regular 14px`), `#545454`.
 4. **`Date` (TEXT — conditionnel via `Show Date`) :** Mention temporelle en `Caption/Regular 14px`, `#747374` (`Color/text/tertiary`).
-5. **Fermeture (`Libapp_ButtonIcon` — conditionnel) :** Bouton croix en haut à droite de la carte lorsqu'un callback `onDismiss` est fourni ; son nom accessible précise la notification à fermer.
+5. **Fermeture (`Libapp_ButtonIcon` — conditionnel) :** Bouton croix dans sa propre bande en haut de la carte (variante compacte) lorsqu'un callback `onDismiss` est fourni ; son nom accessible précise la notification à fermer.
 
 ## Propriétés & Variantes officielles
 * **`Show Date` (boolean, défaut `true`) :** Affiche ou masque la date en pied de carte.
@@ -21,7 +21,10 @@ Carte éditoriale, de relance contextuelle ou de notification affichée sur la H
 
 ## Dimensions & Tokens appliqués
 * **Largeur de référence :** `304px` minimum, extensible à toute la largeur utile du carrousel sur la HP
-* **Variante compacte sans image :** hauteur minimale `156px`, pictogramme `32px` à gauche, date alignée à droite en pied de carte
+* **Variante compacte sans image (notification) :** trois bandes empilées, hauteur adaptée au contenu (pas de hauteur minimale) :
+  1. bande de fermeture : la croix seule, alignée à droite, sur toute la largeur ;
+  2. bande de contenu : pictogramme `32px` centré verticalement à gauche, puis libellé secondaire (`description`, ex. « Compte xxx ») et titre en gras limité à 2 lignes ;
+  3. bande de date : date alignée à droite.
 * **Visuel latéral (variante éditoriale uniquement) :** `88px` de large, hauteur minimale de la carte `164px`, rognage `object-cover`
 * **Typographie :**
   * Titre : `Heading/H3` — `Montserrat Bold 14px`, `#000000`
@@ -30,7 +33,7 @@ Carte éditoriale, de relance contextuelle ou de notification affichée sur la H
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**
-  * Limiter le texte descriptif à 2 lignes (`line-clamp-2`) pour maintenir une hauteur homogène entre les cartes d'un carrousel.
+  * Limiter le titre à 2 lignes maximum (`line-clamp-2`) pour maintenir une hauteur homogène entre les cartes d'un carrousel.
   * Pour les notifications de l'accueil, utiliser la variante compacte sans image, un défilement horizontal avec `scroll-snap`, synchroniser `Libapp_Carousseldot` et permettre la fermeture de chaque tuile.
   * Retirer la pagination lorsqu'il ne reste qu'une notification et retirer tout le carrousel lorsqu'il ne reste aucune notification.
 * **À éviter :**
