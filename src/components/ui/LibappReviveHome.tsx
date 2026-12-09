@@ -76,7 +76,7 @@ export const LibappReviveHome: React.FC<LibappReviveHomeProps> = ({
     return (
       <article
         onClick={onClick}
-        className={`relative w-[304px] min-h-[164px] rounded-[12px] bg-[var(--color-bg-surface)] shadow-sm overflow-hidden flex flex-row ${onClick ? 'cursor-pointer' : ''} ${className}`}
+        className={`relative w-[304px] min-h-[164px] rounded-[12px] bg-[var(--color-bg-surface)] shadow-[var(--shadow-elevated)] overflow-hidden flex flex-row ${onClick ? 'cursor-pointer' : ''} ${className}`}
       >
         <div className="w-[88px] shrink-0 overflow-hidden rounded-r-[40px] bg-[var(--color-bg-brand-light)]">{visual}</div>
         <div className="flex min-w-0 flex-1 flex-col gap-2 p-3.5">
@@ -91,7 +91,7 @@ export const LibappReviveHome: React.FC<LibappReviveHomeProps> = ({
   return (
     <article
       onClick={onClick}
-      className={`w-[304px] rounded-[12px] bg-[var(--color-bg-surface)] shadow-sm overflow-hidden flex flex-col px-3.5 pb-3 ${dismiss ? 'pt-1' : 'pt-3'} ${onClick ? 'cursor-pointer' : ''} ${className}`}
+      className={`w-[304px] rounded-[12px] bg-[var(--color-bg-surface)] shadow-[var(--shadow-elevated)] overflow-hidden flex flex-col px-3.5 pb-3 ${dismiss ? 'pt-1' : 'pt-3'} ${onClick ? 'cursor-pointer' : ''} ${className}`}
     >
       {dismiss && <div className="flex justify-end -mr-2">{dismiss}</div>}
       <div className="flex items-center gap-3">

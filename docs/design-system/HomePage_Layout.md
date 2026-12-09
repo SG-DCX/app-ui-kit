@@ -15,7 +15,7 @@ Sur la Home Page (`HP`), utiliser `Libapp_Header` avec `variant="home-tabs"`. Le
 Les notifications situées en haut de l'accueil sont des `Libapp_ReviveHome`, pas des tuiles de compte ni des `Libapp_ReviveHomeOffers`.
 
 - Chaque notification utilise la variante compacte sans image de `Libapp_ReviveHome`, avec son contenu textuel et son pictogramme, conformément à la fiche du composant.
-- Plusieurs notifications sont présentées dans un même carrousel horizontal avec `scroll-snap` : chaque tuile occupe toute la largeur utile et peut être atteinte par balayage (*swipe*).
+- Plusieurs notifications sont présentées dans un même carrousel horizontal avec `scroll-snap` : chaque tuile mesure `300px` de large, ce qui laisse apparaître un extrait de la suivante, et peut être atteinte par balayage (*swipe*).
 - Synchroniser la position affichée avec `Libapp_Carousseldot` ; chaque point permet aussi d'afficher directement une notification.
 - Chaque notification possède son bouton de fermeture avec un nom accessible explicite. Fermer une tuile la retire du carrousel sans supprimer les autres.
 - Lorsque toutes les notifications sont fermées, retirer le carrousel et sa pagination ; le contenu suivant remonte alors à `16px` sous le header.

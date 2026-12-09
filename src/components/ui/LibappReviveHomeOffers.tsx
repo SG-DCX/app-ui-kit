@@ -23,7 +23,7 @@ export const LibappReviveHomeOffers: React.FC<LibappReviveHomeOffersProps> = ({
   return (
     <div
       onClick={variant === 'with-chevron' ? onAction : undefined}
-      className={`w-full max-w-[350px] rounded-[12px] bg-[var(--reviveoffers-bg)] p-3.5 flex items-center justify-between gap-3 ${
+      className={`w-full max-w-[350px] rounded-[12px] bg-[var(--reviveoffers-bg)] p-3.5 flex items-center justify-between gap-3 shadow-[var(--shadow-elevated)] ${
         variant === 'with-chevron' ? 'cursor-pointer' : ''
       } ${className}`}
     >

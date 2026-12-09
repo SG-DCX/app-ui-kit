@@ -580,6 +580,15 @@
         "blur": "8px",
         "spread": "0px"
       }
+    },
+    "elevated": {
+      "$value": {
+        "color": "rgba(0, 0, 0, 0.12)",
+        "offsetX": "0px",
+        "offsetY": "2px",
+        "blur": "4px",
+        "spread": "0px"
+      }
     }
   },
   "component": {

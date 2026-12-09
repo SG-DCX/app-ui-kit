@@ -20,7 +20,8 @@ Carte éditoriale, de relance contextuelle ou de notification affichée sur la H
 * **`dismissLabel` (string, défaut `"Fermer la notification"`) :** Nom accessible du bouton de fermeture ; inclure le titre lorsque plusieurs cartes sont présentes.
 
 ## Dimensions & Tokens appliqués
-* **Largeur de référence :** `304px` minimum, extensible à toute la largeur utile du carrousel sur la HP
+* **Ombre :** `--shadow-elevated` (DCX `Elevated/Default`, `0 2px 4px rgba(0,0,0,0.12)`), comme toutes les tuiles et bannières Revive
+* **Largeur de référence :** `300px` pour les notifications de la HP, afin de laisser apparaître un extrait de la tuile suivante ; `304px` minimum ailleurs, extensible à toute la largeur utile du carrousel
 * **Variante compacte sans image (notification) :** trois bandes empilées, hauteur adaptée au contenu (pas de hauteur minimale) :
   1. bande de fermeture : la croix seule, alignée à droite, sur toute la largeur ;
   2. bande de contenu : pictogramme `32px` centré verticalement à gauche, puis libellé secondaire (`description`, ex. « Compte xxx ») et titre en gras limité à 2 lignes ;

@@ -23,6 +23,10 @@ type HomeNotification = {
   date: string;
 };
 
+const NOTIFICATION_SLIDE_WIDTH = 300;
+const NOTIFICATION_SLIDE_GAP = 12;
+const NOTIFICATION_STEP = NOTIFICATION_SLIDE_WIDTH + NOTIFICATION_SLIDE_GAP;
+
 const initialNotifications: HomeNotification[] = [
   { id: "credit", title: "Crédit : opération de 100 €", description: "Compte Adrien", date: "3 octobre 2025" },
   { id: "virement", title: "Virement reçu", description: "Compte Adrien", date: "2 octobre 2025" },
@@ -37,7 +41,7 @@ export function HomeNotifications() {
   const scrollToNotification = (index: number) => {
     setActiveIndex(index);
     const carousel = carouselRef.current;
-    carousel?.scrollTo({ left: index * carousel.clientWidth, behavior: "smooth" });
+    carousel?.scrollTo({ left: index * NOTIFICATION_STEP, behavior: "smooth" });
   };
 
   const dismissNotification = (id: string) => {
@@ -57,10 +61,10 @@ export function HomeNotifications() {
         ref={carouselRef}
         tabIndex={0}
         className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-[12px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--carouseldot-focus-ring)]"
+        style={{ gap: NOTIFICATION_SLIDE_GAP }}
         onScroll={(event) => {
-          const { clientWidth, scrollLeft } = event.currentTarget;
-          if (!clientWidth) return;
-          const nextIndex = Math.max(0, Math.min(Math.round(scrollLeft / clientWidth), notifications.length - 1));
+          const { scrollLeft } = event.currentTarget;
+          const nextIndex = Math.max(0, Math.min(Math.round(scrollLeft / NOTIFICATION_STEP), notifications.length - 1));
           setActiveIndex((current) => current === nextIndex ? current : nextIndex);
         }}
         onKeyDown={(event) => {
@@ -76,7 +80,8 @@ export function HomeNotifications() {
             role="group"
             aria-roledescription="notification"
             aria-label={`${index + 1} sur ${notifications.length}`}
-            className="w-full shrink-0 snap-center"
+            className="shrink-0 snap-start"
+            style={{ width: NOTIFICATION_SLIDE_WIDTH }}
           >
             <LibappReviveHome
               title={notification.title}

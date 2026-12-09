@@ -124,8 +124,9 @@ Lors de la création d'un nouveau prototype dans Lovable :
 
 * **Fond de page :** `#FBFBFB` (`--color-bg-default` → `--primitive-color-grey-50`), jamais le gris `#F4F5F6` des maquettes.
 * **Accueil :** cartes et notifications à `16px` sous le header, sans chevauchement.
-* **Notifications de l'accueil :** carrousel horizontal de `Libapp_ReviveHome` compactes sans image, avec balayage, `Libapp_Carousseldot` synchronisé et fermeture individuelle ; retrait du carrousel lorsque toutes sont fermées.
-* **Bannières Revive (`Libapp_ReviveHomeOffers`) :** fond `#F1F1FA` (`--reviveoffers-bg`), sans filet ni ombre, pleine largeur sur l'accueil.
+* **Notifications de l'accueil :** carrousel horizontal de `Libapp_ReviveHome` compactes sans image, tuiles de `300px` de large laissant voir la suivante, avec balayage, `Libapp_Carousseldot` synchronisé et fermeture individuelle ; retrait du carrousel lorsque toutes sont fermées.
+* **Bannières Revive (`Libapp_ReviveHomeOffers`) :** fond `#F1F1FA` (`--reviveoffers-bg`), sans filet, pleine largeur sur l'accueil.
+* **Ombre des tuiles et bannières :** toutes les tuiles, cartes et bannières Revive portent l'ombre DCX `Elevated/Default` (`--shadow-elevated` = `0 2px 4px rgba(0,0,0,0.12)`).
 * **Raccourcis de l'accueil :** `Libapp_Quickaccess` avec pastille sur fond `#F1F1FA` (`--quickaccess-bg-default`).
 * **Listes groupées (menu, services) :** `Libapp_GroupTile`, jamais des `Libapp_Tile` empilées.
 * **Sections de l'accueil (comptes courants, épargne, crédit, services, cashback, paiement mobile) :** `Libapp_Widget` (fiche `Libapp_Widget.md`). Les comptes courants affichent la ligne du compte puis les cartes rattachées dans la même carte.

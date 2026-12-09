@@ -45,7 +45,7 @@ export const LibappTile: React.FC<LibappTileProps> = ({
       className={`w-full max-w-[358px] ${heightClass} p-[16px] rounded-[12px] flex items-center justify-between gap-3 transition-colors ${
         isDisabled
           ? 'bg-transparent border border-dashed border-[var(--color-border-tertiary)] opacity-75'
-          : 'bg-[var(--color-bg-surface)] shadow-sm border border-[var(--color-border-disabled)]'
+          : 'bg-[var(--color-bg-surface)] shadow-[var(--shadow-elevated)] border border-[var(--color-border-disabled)]'
       } ${onClick ? 'cursor-pointer hover:bg-[var(--color-bg-status-neutral)]' : ''} ${className}`}
     >
       {/* Leading slot */}

@@ -62,7 +62,7 @@ export const LibappWidget: React.FC<LibappWidgetProps> = ({
   return (
     <section aria-label={title} className={`flex w-full flex-col gap-[var(--widget-gap)] ${className}`}>
       <LibappTitle title={title} size="H2" {...(onDotsClick ? { onDotsClick } : {})} />
-      <div className="w-full overflow-hidden rounded-[var(--widget-radius)] border border-[var(--widget-border)] bg-[var(--widget-bg)] shadow-sm">
+      <div className="w-full overflow-hidden rounded-[var(--widget-radius)] border border-[var(--widget-border)] bg-[var(--widget-bg)] shadow-[var(--shadow-elevated)]">
         {isAccount && account && (
           <Row onClick={account.onClick} cols="grid-cols-[minmax(0,1fr)_auto]">
             <span className="flex min-w-0 flex-col gap-0.5"><Label>{account.label}</Label><Sub>{account.number}</Sub></span>

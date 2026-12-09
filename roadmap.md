@@ -11,3 +11,8 @@
 # Anciennes pages d’exemples
 - [x] Supprimer les trois routes `/exemples/*` et leurs liens sur la page d’accueil.
 - [x] Vérifier qu’aucun lien ou import ne pointe encore vers ces pages.
+
+# Largeur et ombre des tuiles ReviveHome
+- [x] Notifications de `300px` de large pour laisser apparaître la tuile suivante.
+- [x] Ombre DCX `Elevated/Default` ajoutée aux tokens CSS et W3C, appliquée aux tuiles, cartes et bannières Revive.
+- [x] Vérifier l’affichage à l’écran et enregistrer les changements dans Git.

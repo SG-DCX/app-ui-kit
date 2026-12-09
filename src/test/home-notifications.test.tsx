@@ -13,6 +13,16 @@ describe("Notifications ReviveHome de l'accueil", () => {
     expect(screen.getAllByRole("button", { name: /Afficher la notification/ })).toHaveLength(3);
   });
 
+  it("mesure 300px de large pour laisser apparaître la tuile suivante", () => {
+    render(<HomeNotifications />);
+
+    const slides = screen.getAllByRole("group", { name: /sur 3/ });
+    expect(slides).toHaveLength(3);
+    for (const slide of slides) {
+      expect(slide).toHaveStyle({ width: "300px" });
+    }
+  });
+
   it("n'affiche aucune image dans les notifications", () => {
     render(<HomeNotifications />);
 
