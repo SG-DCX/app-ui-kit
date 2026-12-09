@@ -11,9 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as IconesRouteImport } from './routes/icones'
-import { Route as ExemplesAccueilRouteImport } from './routes/exemples/accueil'
-import { Route as ExemplesCompteRouteImport } from './routes/exemples/compte'
-import { Route as ExemplesParcoursRouteImport } from './routes/exemples/parcours'
 import { Route as MaquettesIndexRouteImport } from './routes/maquettes/index'
 import { Route as MaquettesAccueilRouteImport } from './routes/maquettes/accueil'
 import { Route as MaquettesBeneficiaireRouteImport } from './routes/maquettes/beneficiaire'
@@ -32,21 +29,6 @@ const IndexRoute = IndexRouteImport.update({
 const IconesRoute = IconesRouteImport.update({
   id: '/icones',
   path: '/icones',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExemplesAccueilRoute = ExemplesAccueilRouteImport.update({
-  id: '/exemples/accueil',
-  path: '/exemples/accueil',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExemplesCompteRoute = ExemplesCompteRouteImport.update({
-  id: '/exemples/compte',
-  path: '/exemples/compte',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExemplesParcoursRoute = ExemplesParcoursRouteImport.update({
-  id: '/exemples/parcours',
-  path: '/exemples/parcours',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MaquettesIndexRoute = MaquettesIndexRouteImport.update({
@@ -100,9 +82,6 @@ const MaquettesSimulateurProjetRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/icones': typeof IconesRoute
-  '/exemples/accueil': typeof ExemplesAccueilRoute
-  '/exemples/compte': typeof ExemplesCompteRoute
-  '/exemples/parcours': typeof ExemplesParcoursRoute
   '/maquettes/accueil': typeof MaquettesAccueilRoute
   '/maquettes/beneficiaire': typeof MaquettesBeneficiaireRoute
   '/maquettes/compte': typeof MaquettesCompteRoute
@@ -116,9 +95,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/icones': typeof IconesRoute
-  '/exemples/accueil': typeof ExemplesAccueilRoute
-  '/exemples/compte': typeof ExemplesCompteRoute
-  '/exemples/parcours': typeof ExemplesParcoursRoute
   '/maquettes/accueil': typeof MaquettesAccueilRoute
   '/maquettes/beneficiaire': typeof MaquettesBeneficiaireRoute
   '/maquettes/compte': typeof MaquettesCompteRoute
@@ -133,9 +109,6 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/icones': typeof IconesRoute
-  '/exemples/accueil': typeof ExemplesAccueilRoute
-  '/exemples/compte': typeof ExemplesCompteRoute
-  '/exemples/parcours': typeof ExemplesParcoursRoute
   '/maquettes/accueil': typeof MaquettesAccueilRoute
   '/maquettes/beneficiaire': typeof MaquettesBeneficiaireRoute
   '/maquettes/compte': typeof MaquettesCompteRoute
@@ -151,9 +124,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/icones'
-    | '/exemples/accueil'
-    | '/exemples/compte'
-    | '/exemples/parcours'
     | '/maquettes/accueil'
     | '/maquettes/beneficiaire'
     | '/maquettes/compte'
@@ -167,9 +137,6 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/icones'
-    | '/exemples/accueil'
-    | '/exemples/compte'
-    | '/exemples/parcours'
     | '/maquettes/accueil'
     | '/maquettes/beneficiaire'
     | '/maquettes/compte'
@@ -183,9 +150,6 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/icones'
-    | '/exemples/accueil'
-    | '/exemples/compte'
-    | '/exemples/parcours'
     | '/maquettes/accueil'
     | '/maquettes/beneficiaire'
     | '/maquettes/compte'
@@ -200,9 +164,6 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   IconesRoute: typeof IconesRoute
-  ExemplesAccueilRoute: typeof ExemplesAccueilRoute
-  ExemplesCompteRoute: typeof ExemplesCompteRoute
-  ExemplesParcoursRoute: typeof ExemplesParcoursRoute
   MaquettesAccueilRoute: typeof MaquettesAccueilRoute
   MaquettesBeneficiaireRoute: typeof MaquettesBeneficiaireRoute
   MaquettesCompteRoute: typeof MaquettesCompteRoute
@@ -228,27 +189,6 @@ declare module '@tanstack/react-router' {
       path: '/icones'
       fullPath: '/icones'
       preLoaderRoute: typeof IconesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/exemples/accueil': {
-      id: '/exemples/accueil'
-      path: '/exemples/accueil'
-      fullPath: '/exemples/accueil'
-      preLoaderRoute: typeof ExemplesAccueilRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/exemples/compte': {
-      id: '/exemples/compte'
-      path: '/exemples/compte'
-      fullPath: '/exemples/compte'
-      preLoaderRoute: typeof ExemplesCompteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/exemples/parcours': {
-      id: '/exemples/parcours'
-      path: '/exemples/parcours'
-      fullPath: '/exemples/parcours'
-      preLoaderRoute: typeof ExemplesParcoursRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/maquettes/': {
@@ -320,9 +260,6 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   IconesRoute: IconesRoute,
-  ExemplesAccueilRoute: ExemplesAccueilRoute,
-  ExemplesCompteRoute: ExemplesCompteRoute,
-  ExemplesParcoursRoute: ExemplesParcoursRoute,
   MaquettesAccueilRoute: MaquettesAccueilRoute,
   MaquettesBeneficiaireRoute: MaquettesBeneficiaireRoute,
   MaquettesCompteRoute: MaquettesCompteRoute,

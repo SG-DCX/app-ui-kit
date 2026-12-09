@@ -2,9 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { MobileFrame } from "@/components/screens/MobileFrame";
-import creditNotificationImage from "@/assets/notifications/credit-notification.jpg.asset.json";
-import transferNotificationImage from "@/assets/notifications/transfer-notification.jpg.asset.json";
-import cardNotificationImage from "@/assets/notifications/card-notification.jpg.asset.json";
 import { LibappCarousseldot } from "@/components/ui/LibappCarousseldot";
 import { LibappHeader } from "@/components/ui/LibappHeader";
 import { LibappReviveHome } from "@/components/ui/LibappReviveHome";
@@ -24,14 +21,12 @@ type HomeNotification = {
   title: string;
   description: string;
   date: string;
-  image: string;
-  imageAlt: string;
 };
 
 const initialNotifications: HomeNotification[] = [
-  { id: "credit", title: "Crédit : opération de 100 €", description: "Compte Adrien", date: "3 octobre 2025", image: creditNotificationImage.url, imageAlt: "Maquette de maison et clés, illustrant un crédit immobilier" },
-  { id: "virement", title: "Virement reçu", description: "Vous avez reçu 250,00 € de Camille Martin.", date: "2 octobre 2025", image: transferNotificationImage.url, imageAlt: "Paiement mobile illustrant un virement reçu" },
-  { id: "carte", title: "Nouvelle carte disponible", description: "Votre carte Visa Premier est prête à être activée.", date: "1 octobre 2025", image: cardNotificationImage.url, imageAlt: "Paiement par carte illustrant l’activation d’une nouvelle carte" },
+  { id: "credit", title: "Crédit : opération de 100 €", description: "Compte Adrien", date: "3 octobre 2025" },
+  { id: "virement", title: "Virement reçu", description: "Vous avez reçu 250,00 € de Camille Martin.", date: "2 octobre 2025" },
+  { id: "carte", title: "Nouvelle carte disponible", description: "Votre carte Visa Premier est prête à être activée.", date: "1 octobre 2025" },
 ];
 
 export function HomeNotifications() {
@@ -87,7 +82,6 @@ export function HomeNotifications() {
               title={notification.title}
               description={notification.description}
               date={notification.date}
-              visual={<img src={notification.image} alt={notification.imageAlt} className="h-full w-full object-cover" />}
               onDismiss={() => dismissNotification(notification.id)}
               dismissLabel={`Fermer la notification : ${notification.title}`}
               className="h-full! w-full!"

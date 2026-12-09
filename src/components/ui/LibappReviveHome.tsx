@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, X } from 'lucide-react';
+import { Scan, X } from 'lucide-react';
 import { LibappButtonIcon } from './LibappButtonIcon';
 import { Tag } from './Tag';
 
@@ -32,7 +32,7 @@ export const LibappReviveHome: React.FC<LibappReviveHomeProps> = ({
     <article
       onClick={onClick}
       className={`relative w-[304px] rounded-[12px] bg-[var(--color-bg-surface)] shadow-sm border border-[var(--color-border-disabled)] overflow-hidden flex ${
-        visual ? 'min-h-[164px] flex-row' : 'flex-col'
+        visual ? 'min-h-[164px] flex-row' : 'min-h-[156px] flex-row items-start gap-3 p-3.5'
       } ${onClick ? 'cursor-pointer' : ''} ${className}`}
     >
       {visual ? (
@@ -40,18 +40,14 @@ export const LibappReviveHome: React.FC<LibappReviveHomeProps> = ({
           {visual}
         </div>
       ) : (
-        <div className="relative h-[96px] bg-[var(--color-bg-brand-light)] flex items-center justify-center p-3">
-          {tagLabel && (
-            <div className="absolute top-2.5 left-2.5">
-              <Tag label={tagLabel} type="Filled" color="Red" />
-            </div>
-          )}
-          <Sparkles className="w-8 h-8 text-[var(--color-icon-brand-default)]" />
+        <div className="relative mt-1 flex h-8 w-8 shrink-0 items-center justify-center text-[var(--color-text-primary)]" aria-hidden="true">
+          <Scan className="h-8 w-8" strokeWidth={1.5} />
+          <span className="absolute h-2 w-2 bg-[var(--color-bg-brand-default)]" />
         </div>
       )}
 
-      <div className="p-3.5 flex min-w-0 flex-1 flex-col gap-1.5">
-        {visual && tagLabel && (
+      <div className={`flex min-w-0 flex-1 flex-col gap-1.5 ${visual ? 'p-3.5' : ''}`}>
+        {tagLabel && (
           <div className="mb-1">
             <Tag label={tagLabel} type="Filled" color="Red" />
           </div>
@@ -73,7 +69,7 @@ export const LibappReviveHome: React.FC<LibappReviveHomeProps> = ({
         {showDate && date && (
           <span
             style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-            className={`text-[12px] text-[var(--color-text-tertiary)] ${visual ? 'mt-auto pt-2 text-right' : 'pt-1'}`}
+            className="mt-auto pt-2 text-right text-[12px] text-[var(--color-text-tertiary)]"
           >
             {date}
           </span>
