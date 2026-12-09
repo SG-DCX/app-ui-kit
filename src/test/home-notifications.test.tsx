@@ -1,0 +1,35 @@
+import { afterEach, describe, expect, it } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { HomeNotifications } from "@/routes/maquettes/accueil";
+
+afterEach(cleanup);
+
+describe("Notifications ReviveHome de l'accueil", () => {
+  it("présente plusieurs tuiles dans un carrousel paginé", () => {
+    render(<HomeNotifications />);
+
+    expect(screen.getByRole("region", { name: "Notifications" })).toBeInTheDocument();
+    expect(screen.getAllByRole("group", { name: /sur 3/ })).toHaveLength(3);
+    expect(screen.getAllByRole("button", { name: /Afficher la notification/ })).toHaveLength(3);
+  });
+
+  it("ferme uniquement la notification choisie", () => {
+    render(<HomeNotifications />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Fermer la notification : Crédit : opération de 100 €" }));
+
+    expect(screen.queryByRole("heading", { name: "Crédit : opération de 100 €" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Virement reçu" })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /Afficher la notification/ })).toHaveLength(2);
+  });
+
+  it("retire le carrousel lorsque toutes les notifications sont fermées", () => {
+    render(<HomeNotifications />);
+
+    for (const title of ["Crédit : opération de 100 €", "Virement reçu", "Nouvelle carte disponible"]) {
+      fireEvent.click(screen.getByRole("button", { name: `Fermer la notification : ${title}` }));
+    }
+
+    expect(screen.queryByRole("region", { name: "Notifications" })).not.toBeInTheDocument();
+  });
+});

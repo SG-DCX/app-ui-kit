@@ -25,7 +25,7 @@
 
 ### A. Accueil Connecté (`HomePage` — `HP`)
 1. **En-tête (`Libapp_Header` `variant="home-tabs"`) :** Bandeau rouge marque (`#E9041E`) avec Status Bar iOS, actions rapides (`Contact`, `Notification`, `Logout`) et instance `Libapp_Tabs` (`Comptes`, `Emprunter`, `Epargner`, `Assurer`).
-2. **Carte principale (sans chevauchement) :** Première carte blanche (`--color-bg-surface`) placée à `16px` sous le bas du header (aucune superposition, cf. `HomePage_Layout.md`), accompagnée de `Libapp_Carousseldot` si plusieurs comptes/cartes défilent.
+2. **Notifications (sans chevauchement) :** Carrousel de cartes `Libapp_ReviveHome` placé à `16px` sous le bas du header (aucune superposition, cf. `HomePage_Layout.md`). Les tuiles se balayent horizontalement, sont synchronisées avec `Libapp_Carousseldot` et se ferment individuellement.
 3. **Bannière avantages (`Libapp_ReviveHomeOffers`) :** Encart `"Les offres du moment / Découvrez vos avantages"` avec bouton `"J'en profite"`.
 4. **Sections de comptes (`Libapp_Widget`) :** Titres `"Mes comptes courants"`, `"Mon épargne"` suivis des tuiles de comptes et soldes.
 5. **Raccourcis rapides (`Libapp_Title` `size="H2"` + `Libapp_Quickaccess`) :** Rangée horizontale d'icônes circulaires (`RIB`, `Relevés`, `Budget`, `Bourse`, `WERO`).
@@ -1417,6 +1417,7 @@ Selon la planche officielle *Anatomy* :
 
 * **Fond de page :** `#FBFBFB` (`--color-bg-default` → `--primitive-color-grey-50`), jamais le gris `#F4F5F6` des maquettes.
 * **Accueil :** cartes et notifications à `16px` sous le header, sans chevauchement.
+* **Notifications de l'accueil :** carrousel horizontal de `Libapp_ReviveHome` avec balayage, `Libapp_Carousseldot` synchronisé et fermeture individuelle ; retrait du carrousel lorsque toutes sont fermées.
 * **Bannières Revive (`Libapp_ReviveHomeOffers`) :** fond `#F1F1FA` (`--reviveoffers-bg`), sans filet ni ombre, pleine largeur sur l'accueil.
 * **Raccourcis de l'accueil :** `Libapp_Quickaccess` avec pastille sur fond `#F1F1FA` (`--quickaccess-bg-default`).
 * **Listes groupées (menu, services) :** `Libapp_GroupTile`, jamais des `Libapp_Tile` empilées.

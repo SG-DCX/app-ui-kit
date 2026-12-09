@@ -1,5 +1,6 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, X } from 'lucide-react';
+import { LibappButtonIcon } from './LibappButtonIcon';
 import { Tag } from './Tag';
 
 export interface LibappReviveHomeProps {
@@ -10,6 +11,8 @@ export interface LibappReviveHomeProps {
   tagLabel?: string;
   visual?: React.ReactNode;
   onClick?: () => void;
+  onDismiss?: () => void;
+  dismissLabel?: string;
   className?: string;
 }
 
@@ -21,6 +24,8 @@ export const LibappReviveHome: React.FC<LibappReviveHomeProps> = ({
   tagLabel,
   visual,
   onClick,
+  onDismiss,
+  dismissLabel = 'Fermer la notification',
   className = '',
 }) => {
   return (
@@ -38,6 +43,18 @@ export const LibappReviveHome: React.FC<LibappReviveHomeProps> = ({
           </div>
         )}
         {visual ?? <Sparkles className="w-8 h-8 text-[var(--color-icon-brand-default)]" />}
+        {onDismiss && (
+          <LibappButtonIcon
+            variantStyle="Tertiary"
+            icon={<X className="h-4 w-4" strokeWidth={2} />}
+            aria-label={dismissLabel}
+            onClick={(event) => {
+              event.stopPropagation();
+              onDismiss();
+            }}
+            className="absolute top-2 right-2 bg-[var(--color-bg-surface)]"
+          />
+        )}
       </div>
 
       {/* Corps */}

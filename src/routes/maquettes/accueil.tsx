@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { AppIcon } from "@/components/icons/AppIcon";
+import { useRef, useState } from "react";
+import { AppIcon, type AppIconName } from "@/components/icons/AppIcon";
 import { MobileFrame } from "@/components/screens/MobileFrame";
+import { LibappCarousseldot } from "@/components/ui/LibappCarousseldot";
 import { LibappHeader } from "@/components/ui/LibappHeader";
 import { LibappReviveHome } from "@/components/ui/LibappReviveHome";
 import { LibappReviveHomeOffers } from "@/components/ui/LibappReviveHomeOffers";
@@ -11,9 +12,97 @@ import { LibappQuickaccess } from "@/components/ui/LibappQuickaccess";
 import { LibappTabbar, type TabId } from "@/components/ui/LibappTabbar";
 
 export const Route = createFileRoute("/maquettes/accueil")({
-  head: () => ({ meta: [{ title: "Maquette — Accueil Wero | App-UI-kit" }, { name: "description", content: "Accueil connecté avec accès rapides et Wero." }, { property: "og:title", content: "Maquette — Accueil Wero | App-UI-kit" }, { property: "og:description", content: "Accueil connecté avec cartes bancaires officielles, accès rapides et Wero." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "Maquette — Accueil Wero | App-UI-kit" }, { name: "description", content: "Accueil connecté avec notifications, accès rapides et Wero." }, { property: "og:title", content: "Maquette — Accueil Wero | App-UI-kit" }, { property: "og:description", content: "Accueil connecté avec carrousel de notifications, cartes bancaires officielles, accès rapides et Wero." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
+
+type HomeNotification = {
+  id: string;
+  title: string;
+  description: string;
+  date: string;
+  icon: AppIconName;
+};
+
+const initialNotifications: HomeNotification[] = [
+  { id: "credit", title: "Crédit : opération de 100 €", description: "Compte Adrien", date: "3 octobre 2025", icon: "euro-circle" },
+  { id: "virement", title: "Virement reçu", description: "Vous avez reçu 250,00 € de Camille Martin.", date: "2 octobre 2025", icon: "download" },
+  { id: "carte", title: "Nouvelle carte disponible", description: "Votre carte Visa Premier est prête à être activée.", date: "1 octobre 2025", icon: "credit-card" },
+];
+
+export function HomeNotifications() {
+  const [notifications, setNotifications] = useState(initialNotifications);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const carouselRef = useRef<HTMLDivElement>(null);
+
+  const scrollToNotification = (index: number) => {
+    setActiveIndex(index);
+    const carousel = carouselRef.current;
+    carousel?.scrollTo({ left: index * carousel.clientWidth, behavior: "smooth" });
+  };
+
+  const dismissNotification = (id: string) => {
+    const removedIndex = notifications.findIndex((notification) => notification.id === id);
+    const remaining = notifications.filter((notification) => notification.id !== id);
+    const adjustedIndex = activeIndex - (removedIndex < activeIndex ? 1 : 0);
+    setNotifications(remaining);
+    setActiveIndex(Math.max(0, Math.min(adjustedIndex, remaining.length - 1)));
+  };
+
+  if (notifications.length === 0) return null;
+
+  return (
+    <section className="mt-4 px-4" aria-label="Notifications" aria-roledescription="carrousel">
+      <p className="sr-only" aria-live="polite">{notifications.length} notifications affichées</p>
+      <div
+        ref={carouselRef}
+        tabIndex={0}
+        className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-[12px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--carouseldot-focus-ring)]"
+        onScroll={(event) => {
+          const { clientWidth, scrollLeft } = event.currentTarget;
+          if (!clientWidth) return;
+          const nextIndex = Math.max(0, Math.min(Math.round(scrollLeft / clientWidth), notifications.length - 1));
+          setActiveIndex((current) => current === nextIndex ? current : nextIndex);
+        }}
+        onKeyDown={(event) => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          const direction = event.key === "ArrowRight" ? 1 : -1;
+          scrollToNotification(Math.max(0, Math.min(activeIndex + direction, notifications.length - 1)));
+        }}
+      >
+        {notifications.map((notification, index) => (
+          <div
+            key={notification.id}
+            role="group"
+            aria-roledescription="notification"
+            aria-label={`${index + 1} sur ${notifications.length}`}
+            className="w-full shrink-0 snap-center"
+          >
+            <LibappReviveHome
+              title={notification.title}
+              description={notification.description}
+              date={notification.date}
+              visual={<AppIcon name={notification.icon} size={32} className="text-[var(--color-icon-brand-default)]" />}
+              onDismiss={() => dismissNotification(notification.id)}
+              dismissLabel={`Fermer la notification : ${notification.title}`}
+              className="h-full! w-full!"
+            />
+          </div>
+        ))}
+      </div>
+      <div className="mt-1 flex justify-center">
+        <LibappCarousseldot
+          totalItems={notifications.length}
+          activeIndex={activeIndex}
+          onSelect={scrollToNotification}
+          ariaLabel="Pagination des notifications"
+          getDotAriaLabel={(index, total) => `Afficher la notification ${index + 1} sur ${total}`}
+        />
+      </div>
+    </section>
+  );
+}
 
 function Page() {
   const [tab, setTab] = useState("Comptes");
@@ -22,7 +111,7 @@ function Page() {
     <MobileFrame>
       <div className="flex-1 pb-[92px]">
         <LibappHeader variant="home-tabs" activeTab={tab} onTabChange={setTab} />
-        <div className="mt-4 px-4"><LibappReviveHome title="Crédit : opération de 100 €" description="Compte Adrien" date="3 octobre 2025" showDate /></div>
+        <HomeNotifications />
         <div className="mt-4"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" className="max-w-none! rounded-none!" /></div>
         <div className="mt-6 px-4">
           <LibappWidget type="Compte" title="Mes comptes courants" onDotsClick={() => {}}

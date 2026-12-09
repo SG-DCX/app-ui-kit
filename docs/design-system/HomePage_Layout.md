@@ -10,6 +10,15 @@ Sur la Home Page (`HP`), utiliser `Libapp_Header` avec `variant="home-tabs"`. Le
 - Laisser le layout réserver l’espace occupé par le header. Se baser sur sa hauteur réellement rendue, plutôt que sur une hauteur fixe qui pourrait devenir incorrecte si le header ou ses onglets changent.
 - L’élévation (`z-index`) ne remplace pas l’espacement : elle ne doit pas servir à masquer un chevauchement de contenu.
 
+## Carrousel de notifications
+
+Les notifications situées en haut de l'accueil sont des `Libapp_ReviveHome`, pas des tuiles de compte ni des `Libapp_ReviveHomeOffers`.
+
+- Plusieurs notifications sont présentées dans un même carrousel horizontal avec `scroll-snap` : chaque tuile occupe toute la largeur utile et peut être atteinte par balayage (*swipe*).
+- Synchroniser la position affichée avec `Libapp_Carousseldot` ; chaque point permet aussi d'afficher directement une notification.
+- Chaque notification possède son bouton de fermeture avec un nom accessible explicite. Fermer une tuile la retire du carrousel sans supprimer les autres.
+- Lorsque toutes les notifications sont fermées, retirer le carrousel et sa pagination ; le contenu suivant remonte alors à `16px` sous le header.
+
 ## Pas d'exception
 
 Aucune carte, y compris la carte principale du compte, ne chevauche le header : toutes commencent à `16px` sous son bord inférieur.
