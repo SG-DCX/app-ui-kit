@@ -50,7 +50,7 @@ export const LibAppDrawer: React.FC<LibAppDrawerProps> = ({
       />
 
       <div
-        className={`relative z-10 w-full max-w-[390px] max-h-[85vh] flex flex-col bg-[var(--drawer-bg-default)] rounded-t-[16px] shadow-xl pt-3 pb-[calc(20px+env(safe-area-inset-bottom,12px))] px-4 ${className}`}
+        className={`relative z-10 w-full max-w-[390px] max-h-[85vh] flex flex-col bg-[var(--drawer-bg-default)] rounded-t-[16px] shadow-[var(--shadow-elevated)] pt-3 pb-[calc(20px+env(safe-area-inset-bottom,12px))] px-4 ${className}`}
       >
         {showHandle && (
           <div className="flex justify-center pb-3">
