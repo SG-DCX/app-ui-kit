@@ -4,6 +4,7 @@
 Panneau modale coulissant depuis le bas de l'écran (*Bottom Sheet*), superposé à l'écran actif avec un voile d'assombrissement (`--drawer-overlay-bg`).
 
 * **Écrans types identifiés :** Utilisé pour afficher des menus contextuels secondaires, des sélecteurs d'options (ex. note DPE dans le *Simulateur de financement*), des aides contextuelles (`i`) ou la modale `Informations légales` (`Mentions légales`, `Cookies`, `Déclaration d'accessibilité`) accessible depuis l'écran pré-connexion `Jauge`.
+* **Accueil avant connexion :** la tuile « Posez-moi une question » ouvre ce panneau bas, distinct des informations légales ; le contenu actuel est une maquette d'assistance, sans service conversationnel connecté.
 * **Comportement :** Bloque l'interaction avec l'arrière-plan tant qu'il est ouvert. Se ferme via le bouton `X` en haut à droite, par glissement vers le bas (*swipe down*) ou par clic sur le voile sombre.
 
 ## Anatomie

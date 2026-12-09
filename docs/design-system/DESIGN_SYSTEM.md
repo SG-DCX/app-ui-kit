@@ -29,7 +29,7 @@
 3. **Bannière avantages (`Libapp_ReviveHomeOffers`) :** Encart `"Les offres du moment / Découvrez vos avantages"` avec bouton `"J'en profite"`.
 4. **Sections de comptes (`Libapp_Widget`) :** Titres `"Mes comptes courants"`, `"Mon épargne"` suivis des tuiles de comptes et soldes.
 5. **Raccourcis rapides (`Libapp_Title` `size="H2"` + `Libapp_Quickaccess`) :** Rangée horizontale d'icônes circulaires (`RIB`, `Relevés`, `Budget`, `Bourse`, `WERO`).
-6. **Navigation inférieure fixe (`Libapp_Tabbar` `variant="authenticated"`) :** Ancrée en bas (`Accueil`, `Virements`, `Cartes`, `SoBot`, `Menu`). Réserver un `pb-[92px]` sur le conteneur défilant.
+6. **Navigation inférieure fixe (`Libapp_Tabbar` `variant="authenticated"`) :** Ancrée en bas (`Accueil`, `Virements`, `Cartes`, `SG IA`, `Menu`). Icônes officielles `NewTabBar-SGIA.pdf` filaires par défaut, pleines noir/rouge à la sélection via `TabbarIcon` (voir `Libapp_Tabbar.md`). Réserver un `pb-[92px]` sur le conteneur défilant.
 
 ### B. Détail d'un Compte (`Compte bancaire`)
 1. **En-tête blanc (`Libapp_Header` `variant="surface"`) :** Bouton retour `<`, titre `"Compte bancaire"`.

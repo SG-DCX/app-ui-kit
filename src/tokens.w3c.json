@@ -650,7 +650,7 @@
       "item": {
         "iconDefault": {
           "$type": "color",
-          "$value": "{color.icon.tertiary}"
+          "$value": "{color.icon.secondary}"
         },
         "iconActive": {
           "$type": "color",
@@ -658,11 +658,11 @@
         },
         "textDefault": {
           "$type": "color",
-          "$value": "{color.text.tertiary}"
+          "$value": "{color.text.secondary}"
         },
         "textActive": {
           "$type": "color",
-          "$value": "{color.text.brand.default}"
+          "$value": "{color.text.primary}"
         }
       },
       "badge": {

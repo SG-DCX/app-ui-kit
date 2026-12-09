@@ -36,6 +36,7 @@ Carte éditoriale, de relance contextuelle ou de notification affichée sur la H
 * **À faire :**
   * Limiter le titre à 2 lignes maximum (`line-clamp-2`) pour maintenir une hauteur homogène entre les cartes d'un carrousel.
   * Pour les notifications de l'accueil, utiliser la variante compacte sans image, un défilement horizontal avec `scroll-snap`, synchroniser `Libapp_Carousseldot` et permettre la fermeture de chaque tuile.
+  * Ne jamais couper l'ombre : réserver un espace autour des tuiles à l'intérieur de la zone défilante (16px horizontalement, 8px verticalement), compensé par des marges externes négatives pour conserver l'alignement et la distance de 16px sous le header. Ne pas arrondir la zone de défilement elle-même.
   * Retirer la pagination lorsqu'il ne reste qu'une notification et retirer tout le carrousel lorsqu'il ne reste aucune notification.
 * **À éviter :**
   * Ne pas surcharger le visuel avec plus d'un `Libapp_Tag`.

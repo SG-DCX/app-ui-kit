@@ -120,4 +120,16 @@ import { AppIcon } from "@/components/icons/AppIcon";
 
 ## Écarts assumés dans les maquettes actuelles
 
-La planche ne fournit pas tous les pictogrammes nécessaires. Les composants conservent donc provisoirement les icônes suivantes : horloge « Terminer plus tard », cadeau des offres, contact « HeartHandshake », menu hamburger, croix de fermeture, alertes, coche simple, moins, étincelles, bouclier coché, aide SoBot, image et signaux de la barre d’état iOS. Elles ne doivent pas être remplacées par une icône officielle au sens différent.
+## Icônes de tabbar — NewTabBar-SGIA.pdf
+
+La planche complémentaire fournit dix tracés vectoriels, conservés dans `src/components/icons/tabbar/` et exposés par `TabbarIcon` : `home`, `transfers`, `cards`, `sg-ia`, `menu`, chacun en `outline` et `filled`. Ces icônes sont spécifiques à la navigation basse ; les 70 pictogrammes généraux de `AppIcon` restent inchangés.
+
+```tsx
+<TabbarIcon name="home" selected={activeTab === 'accueil'} />
+```
+
+Les tracés filaires héritent de `currentColor`. Les variantes sélectionnées utilisent les tokens noir, rouge marque et blanc du kit. L’icône Menu sélectionnée conserve les trois traits noir / rouge / noir de la planche. Voir [Libapp_Tabbar.md](./Libapp_Tabbar.md).
+
+### Autres exceptions
+
+La planche ne fournit pas tous les pictogrammes nécessaires. Les composants conservent donc provisoirement les icônes suivantes : horloge « Terminer plus tard », cadeau des offres, contact « HeartHandshake », croix de fermeture, alertes, coche simple, moins, étincelles hors tabbar, bouclier coché, aide SoBot hors tabbar, image et signaux de la barre d’état iOS. Elles ne doivent pas être remplacées par une icône officielle au sens différent.

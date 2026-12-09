@@ -3,7 +3,7 @@
 ## Rôle & Contexte d'usage
 Barre de navigation principale ancrée en bas de l'écran (`bottom: 0`) permettant l'accès direct aux 5 rubriques racines de l'application mobile Société Générale (DS App).
 
-* **Écrans avec Tabbar :** Écrans principaux et parcours intégrés (`Accueil`, `Virements`, `Cartes`, `SoBot` ou `Contact`, `Menu` ou `Autres`), notamment la Home Page (`HP`), le détail de compte (`Compte bancaire`), les sous-menus (`Menu`, `Profil`) et les écrans du `Simulateur de financement`.
+* **Écrans avec Tabbar :** Écrans principaux et parcours intégrés (`Accueil`, `Virements`, `Cartes`, `SG IA` ou `Contact`, `Menu` ou `Autres`), notamment la Home Page (`HP`), le détail de compte (`Compte bancaire`), les sous-menus (`Menu`, `Profil`) et les écrans du `Simulateur de financement`.
 * **Écrans sans Tabbar :** Parcours d'onboarding plein écran (`Ouverture de compte`) et vues pré-connexion ou modales (`Jauge` / `Informations légales`).
 * **Adaptation contextuelle :** Selon le périmètre fonctionnel (Espace Client courant vs Simulateur / Parcours prospect), les deux derniers items peuvent passer de `SoBot` / `Menu` à `Contact` / `Autres`.
 
@@ -16,7 +16,7 @@ Barre de navigation principale ancrée en bas de l'écran (`bottom: 0`) permetta
 
 ## Propriétés & Variantes officielles
 * **`variant` (Configuration des items) :**
-  * `authenticated` (défaut) : `Accueil`, `Virements`, `Cartes`, `SoBot`, `Menu`
+  * `authenticated` (défaut) : `Accueil`, `Virements`, `Cartes`, `SG IA`, `Menu` (identifiant `sobot` conservé pour la compatibilité des écrans)
   * `simulator` : `Accueil`, `Virements`, `Cartes`, `Contact`, `Autres`
 * **`activeTab` (État sélectionné) :** Identifiant de l'onglet actif (`accueil` | `virements` | `cartes` | `sobot` | `menu` | `contact` | `autres`). Un seul onglet est actif à la fois.
 * **`badge` (Optionnel par item) :** Booléen (`dot`) ou compteur numérique affiché sur l'icône d'un onglet (ex. notification `SoBot` ou `Menu`).
@@ -25,20 +25,21 @@ Barre de navigation principale ancrée en bas de l'écran (`bottom: 0`) permetta
 * **Largeur :** `390px` (100% du viewport mobile).
 * **Hauteur :** `56px` (zone utile) + `28px` à `34px` de Safe Area iOS (`~84px` total `[À confirmer selon export Figma précis]`).
 * **Grille interne :** 5 colonnes égales (`grid-cols-5`), espacement vertical icône-libellé de `4px`.
-* **Taille d'icône :** `24px × 24px` (épaisseur de trait `1.5px` à `2px`, style outline/filled actif).
+* **Taille d'icône :** `24px × 24px`, tracés officiels de `NewTabBar-SGIA.pdf` via `TabbarIcon`, `viewBox="0 0 32 32"`. Filaires par défaut, pleines en noir avec accent rouge à la sélection. Menu sélectionné : trois traits noir / rouge / noir, conformément au document.
 * **Typographie du libellé :** `10px` / `12px` line-height, `font-weight: 500` (inactif) et `600` (actif) `[À confirmer]`.
 * **Couleurs :**
   * Fond : `var(--tabbar-bg-default)` (`#FFFFFF`)
   * Bordure haute : `var(--tabbar-border-top)` (`#F4F5F6`)
-  * État inactif : `var(--tabbar-item-icon-default)` & `var(--tabbar-item-text-default)` (`#747374`)
-  * État actif : `var(--tabbar-item-icon-active)` & `var(--tabbar-item-text-active)` (`#E9041E`)
+  * État inactif : `var(--tabbar-item-icon-default)` & `var(--tabbar-item-text-default)` (gris secondaire)
+  * État actif : corps de l'icône `--color-icon-primary`, accent `--tabbar-item-icon-active`, détails inversés `--color-icon-inverse` ; libellé `--tabbar-item-text-active` (noir, SemiBold).
   * Pastille badge : `var(--tabbar-badge-bg)` (`#E9041E`) / `var(--tabbar-badge-text)` (`#FFFFFF`)
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**
   * Toujours fixer le composant en bas du viewport (`position: fixed` ou `sticky` dans le shell mobile `390px`) et réserver un `padding-bottom` suffisant sur le conteneur défilant de la page pour éviter de masquer le dernier élément.
-  * Utiliser des libellés d'un seul mot court (`Accueil`, `Virements`, `Cartes`, `SoBot`, `Menu`).
-  * Appliquer la couleur rouge marque (`#E9041E`) simultanément sur l'icône et le texte de l'onglet actif.
+  * Utiliser les libellés de la planche (`Accueil`, `Virements`, `Cartes`, `SG IA`, `Menu`).
+  * Basculer vers le tracé plein officiel lorsque l'onglet est sélectionné ; ne pas remplir artificiellement le tracé filaire ni recolorer toute l'icône en rouge.
+  * Les icônes Contact et Autres du simulateur restent celles de la bibliothèque App : la nouvelle planche ne fournit pas ces deux variantes.
 * **À éviter :**
   * Ne jamais afficher plus ou moins de 5 onglets dans `Libapp_Tabbar`.
   * Ne jamais afficher `Libapp_Tabbar` dans un tunnel d'acquisition bloquant (`Ouverture de compte`) ou par-dessus une modale plein écran.

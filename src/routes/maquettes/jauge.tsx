@@ -9,13 +9,14 @@ import { LibappTile } from "@/components/ui/LibappTile";
 import { LibAppDrawer } from "@/components/ui/LibAppDrawer";
 
 export const Route = createFileRoute("/maquettes/jauge")({
-  head: () => ({ meta: [{ title: "Maquette — Jauge | App-UI-kit" }, { name: "description", content: "Écran pré-connexion avec jauge." }] }),
+  head: () => ({ meta: [{ title: "Maquette — Jauge | App-UI-kit" }, { name: "description", content: "Écran pré-connexion avec jauge et panneau de questions." }, { property: "og:title", content: "Maquette — Jauge | App-UI-kit" }, { property: "og:description", content: "Accueil avant connexion avec jauge et assistance dans un panneau bas." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 
 function Page() {
   const [show, setShow] = useState(false);
   const [legal, setLegal] = useState(false);
+  const [questions, setQuestions] = useState(false);
   const t = { color: "var(--color-text-primary)" };
   return (
     <MobileFrame>
@@ -40,9 +41,12 @@ function Page() {
           <LibappButton variant="primary" size="lg">Accéder à mes comptes</LibappButton>
           <LibappButtonLink label="Aides & urgences" />
         </div>
-        <div className="mt-auto p-4"><LibappTile type="SoBot" title="Posez-moi une question" subtitle="Je veux une attestation d'assurance" /></div>
+        <div className="mt-auto p-4"><LibappTile type="SoBot" title="Posez-moi une question" subtitle="Je veux une attestation d'assurance" onClick={() => setQuestions(true)} /></div>
       </div>
       <LibAppDrawer open={legal} onClose={() => setLegal(false)} title="Informations légales"><p className="text-[14px]">Mentions légales (contenu d'exemple).</p></LibAppDrawer>
+      <LibAppDrawer open={questions} onClose={() => setQuestions(false)} title="Posez-moi une question">
+        <p className="m-0 py-4 text-[14px]">Je veux une attestation d'assurance</p>
+      </LibAppDrawer>
     </MobileFrame>
   );
 }

@@ -16,3 +16,9 @@
 - [x] Notifications de `300px` de large pour laisser apparaître la tuile suivante.
 - [x] Ombre DCX `Elevated/Default` ajoutée aux tokens CSS et W3C, appliquée aux tuiles, cartes et bannières Revive.
 - [x] Vérifier l’affichage à l’écran et enregistrer les changements dans Git.
+
+# Corrections visuelles DCX
+- [x] Réserver l’espace nécessaire pour ne pas couper l’ombre des notifications.
+- [x] Intégrer les nouvelles icônes de tabbar : filaires par défaut, pleines à la sélection, et documenter leur usage.
+- [x] Vérifier les états de la tabbar et enregistrer les changements dans Git.
+- [x] Ouvrir « Posez-moi une question » dans un drawer bas sur la page concernée et vérifier ouverture/fermeture.

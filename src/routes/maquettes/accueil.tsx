@@ -60,7 +60,7 @@ export function HomeNotifications() {
       <div
         ref={carouselRef}
         tabIndex={0}
-        className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-[12px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--carouseldot-focus-ring)]"
+        className="-mx-4 -my-2 flex snap-x snap-mandatory overflow-x-auto scroll-smooth scroll-px-4 px-4 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--carouseldot-focus-ring)]"
         style={{ gap: NOTIFICATION_SLIDE_GAP }}
         onScroll={(event) => {
           const { scrollLeft } = event.currentTarget;
