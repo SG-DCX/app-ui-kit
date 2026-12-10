@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import maquette from "@/assets/notice/maquette-accueil-kit.png.asset.json";
 
 export const Route = createFileRoute("/notice")({
   head: () => ({ meta: [{ title: "Notice d’usage | App-UI-kit" }, { name: "description", content: "Notice d’usage du kit LibApp pour les product designers." }] }),
@@ -21,10 +20,6 @@ function Notice() {
             <li>Les règles DCX, les règles mobiles et d’accessibilité RAAM 1.1, documentées pour les assistants IA.</li>
             <li>Des maquettes DCX recréées avec le kit, où les manques sont signalés « Manquant ».</li>
           </ul>
-          <figure className="m-0 flex flex-col gap-2">
-            <img src={maquette.url} alt="Maquette de l’accueil de l’app recréée avec le kit : en-tête, notifications, offres, comptes avec carte, épargne et barre de navigation" width={390} height={844} loading="lazy" className="h-auto w-full rounded-xl" style={{ boxShadow: "var(--shadow-elevated)" }} />
-            <figcaption className="text-sm" style={{ color: "var(--color-text-secondary)" }}>L’accueil de l’app entièrement assemblé avec les composants du kit.</figcaption>
-          </figure>
           <h3 className="m-0 text-base font-semibold">Demander une évolution</h3>
           <p className="m-0">Ne modifiez pas ce kit directement : écrivez à Melissa Goube pour toute demande d’évolution (nouveau composant, variante, token ou règle).</p>
           <h3 className="m-0 text-base font-semibold">Démarrer un projet</h3>
