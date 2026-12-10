@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ComposantsRouteImport } from './routes/composants'
 import { Route as IconesRouteImport } from './routes/icones'
+import { Route as NoticeRouteImport } from './routes/notice'
 import { Route as MaquettesIndexRouteImport } from './routes/maquettes/index'
 import { Route as MaquettesAccueilRouteImport } from './routes/maquettes/accueil'
 import { Route as MaquettesBeneficiaireRouteImport } from './routes/maquettes/beneficiaire'
@@ -35,6 +36,11 @@ const ComposantsRoute = ComposantsRouteImport.update({
 const IconesRoute = IconesRouteImport.update({
   id: '/icones',
   path: '/icones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoticeRoute = NoticeRouteImport.update({
+  id: '/notice',
+  path: '/notice',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MaquettesIndexRoute = MaquettesIndexRouteImport.update({
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/composants': typeof ComposantsRoute
   '/icones': typeof IconesRoute
+  '/notice': typeof NoticeRoute
   '/maquettes/accueil': typeof MaquettesAccueilRoute
   '/maquettes/beneficiaire': typeof MaquettesBeneficiaireRoute
   '/maquettes/compte': typeof MaquettesCompteRoute
@@ -103,6 +110,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/composants': typeof ComposantsRoute
   '/icones': typeof IconesRoute
+  '/notice': typeof NoticeRoute
   '/maquettes/accueil': typeof MaquettesAccueilRoute
   '/maquettes/beneficiaire': typeof MaquettesBeneficiaireRoute
   '/maquettes/compte': typeof MaquettesCompteRoute
@@ -118,6 +126,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/composants': typeof ComposantsRoute
   '/icones': typeof IconesRoute
+  '/notice': typeof NoticeRoute
   '/maquettes/accueil': typeof MaquettesAccueilRoute
   '/maquettes/beneficiaire': typeof MaquettesBeneficiaireRoute
   '/maquettes/compte': typeof MaquettesCompteRoute
@@ -134,6 +143,7 @@ export interface FileRouteTypes {
     | '/'
     | '/composants'
     | '/icones'
+    | '/notice'
     | '/maquettes/accueil'
     | '/maquettes/beneficiaire'
     | '/maquettes/compte'
@@ -148,6 +158,7 @@ export interface FileRouteTypes {
     | '/'
     | '/composants'
     | '/icones'
+    | '/notice'
     | '/maquettes/accueil'
     | '/maquettes/beneficiaire'
     | '/maquettes/compte'
@@ -162,6 +173,7 @@ export interface FileRouteTypes {
     | '/'
     | '/composants'
     | '/icones'
+    | '/notice'
     | '/maquettes/accueil'
     | '/maquettes/beneficiaire'
     | '/maquettes/compte'
@@ -177,6 +189,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ComposantsRoute: typeof ComposantsRoute
   IconesRoute: typeof IconesRoute
+  NoticeRoute: typeof NoticeRoute
   MaquettesAccueilRoute: typeof MaquettesAccueilRoute
   MaquettesBeneficiaireRoute: typeof MaquettesBeneficiaireRoute
   MaquettesCompteRoute: typeof MaquettesCompteRoute
@@ -209,6 +222,13 @@ declare module '@tanstack/react-router' {
       path: '/icones'
       fullPath: '/icones'
       preLoaderRoute: typeof IconesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notice': {
+      id: '/notice'
+      path: '/notice'
+      fullPath: '/notice'
+      preLoaderRoute: typeof NoticeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/maquettes/': {
@@ -281,6 +301,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ComposantsRoute: ComposantsRoute,
   IconesRoute: IconesRoute,
+  NoticeRoute: NoticeRoute,
   MaquettesAccueilRoute: MaquettesAccueilRoute,
   MaquettesBeneficiaireRoute: MaquettesBeneficiaireRoute,
   MaquettesCompteRoute: MaquettesCompteRoute,
