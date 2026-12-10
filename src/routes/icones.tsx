@@ -23,6 +23,7 @@ function IconesPage() {
   return (
     <MobileFrame>
       <main className="flex-1 p-4">
+        <Link to="/" className="mb-3 block text-sm font-semibold" style={{ color: "var(--color-text-secondary)" }}>← Accueil du kit</Link>
         <LibappTitle title="Icônes App" size="H1" />
         <p className="mt-2 text-[14px]" style={{ color: "var(--color-text-secondary)", fontFamily: "var(--font-body)" }}>
           {names.length} pictogrammes vectoriels extraits de la planche officielle. Le nom affiché est celui de la propriété <code>name</code>.

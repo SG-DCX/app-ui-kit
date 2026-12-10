@@ -22,6 +22,7 @@ function Maquettes() {
   return (
     <MobileFrame>
       <div className="p-4">
+        <Link to="/" className="mb-3 block text-sm font-semibold" style={{ color: "var(--color-text-secondary)" }}>← Accueil du kit</Link>
         <LibappTitle title="Maquettes recréées" size="H1" />
         <p className="mt-2 text-[14px]" style={{ color: "var(--color-text-secondary)" }}>Les zones en pointillés orange portent l'étiquette « Manquant » : aucun composant du kit ne correspond.</p>
         <nav className="mt-4 flex flex-col gap-2">
