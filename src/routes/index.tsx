@@ -21,6 +21,7 @@ function Index() {
         <h2 className="mt-8 mb-3 text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>Ressources du kit</h2>
         <nav className="flex flex-col gap-2">
           <Link to="/maquettes" className="rounded-xl p-4 font-semibold" style={{ background: "var(--color-bg-surface)" }}>Maquettes DCX recréées (8 écrans)</Link>
+          <Link to="/audit-raam" className="rounded-xl p-4 font-semibold" style={{ background: "var(--color-bg-surface)" }}>Audit RAAM 1.1 d’un composant (IA)</Link>
           <Link to="/icones" className="rounded-xl p-4 font-semibold" style={{ background: "var(--color-bg-surface)" }}>Bibliothèque d’icônes App (70 pictogrammes)</Link>
         </nav>
       </main>

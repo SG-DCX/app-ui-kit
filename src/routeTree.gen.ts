@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuditRaamRouteImport } from './routes/audit-raam'
 import { Route as IconesRouteImport } from './routes/icones'
+import { Route as ApiAuditRaamRouteImport } from './routes/api/audit-raam'
 import { Route as MaquettesIndexRouteImport } from './routes/maquettes/index'
 import { Route as MaquettesAccueilRouteImport } from './routes/maquettes/accueil'
 import { Route as MaquettesBeneficiaireRouteImport } from './routes/maquettes/beneficiaire'
@@ -26,9 +28,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuditRaamRoute = AuditRaamRouteImport.update({
+  id: '/audit-raam',
+  path: '/audit-raam',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IconesRoute = IconesRouteImport.update({
   id: '/icones',
   path: '/icones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuditRaamRoute = ApiAuditRaamRouteImport.update({
+  id: '/api/audit-raam',
+  path: '/api/audit-raam',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MaquettesIndexRoute = MaquettesIndexRouteImport.update({
@@ -81,7 +93,9 @@ const MaquettesSimulateurProjetRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/audit-raam': typeof AuditRaamRoute
   '/icones': typeof IconesRoute
+  '/api/audit-raam': typeof ApiAuditRaamRoute
   '/maquettes/accueil': typeof MaquettesAccueilRoute
   '/maquettes/beneficiaire': typeof MaquettesBeneficiaireRoute
   '/maquettes/compte': typeof MaquettesCompteRoute
@@ -94,7 +108,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/audit-raam': typeof AuditRaamRoute
   '/icones': typeof IconesRoute
+  '/api/audit-raam': typeof ApiAuditRaamRoute
   '/maquettes/accueil': typeof MaquettesAccueilRoute
   '/maquettes/beneficiaire': typeof MaquettesBeneficiaireRoute
   '/maquettes/compte': typeof MaquettesCompteRoute
@@ -108,7 +124,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/audit-raam': typeof AuditRaamRoute
   '/icones': typeof IconesRoute
+  '/api/audit-raam': typeof ApiAuditRaamRoute
   '/maquettes/accueil': typeof MaquettesAccueilRoute
   '/maquettes/beneficiaire': typeof MaquettesBeneficiaireRoute
   '/maquettes/compte': typeof MaquettesCompteRoute
@@ -123,7 +141,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/audit-raam'
     | '/icones'
+    | '/api/audit-raam'
     | '/maquettes/accueil'
     | '/maquettes/beneficiaire'
     | '/maquettes/compte'
@@ -136,7 +156,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/audit-raam'
     | '/icones'
+    | '/api/audit-raam'
     | '/maquettes/accueil'
     | '/maquettes/beneficiaire'
     | '/maquettes/compte'
@@ -149,7 +171,9 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/audit-raam'
     | '/icones'
+    | '/api/audit-raam'
     | '/maquettes/accueil'
     | '/maquettes/beneficiaire'
     | '/maquettes/compte'
@@ -163,7 +187,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuditRaamRoute: typeof AuditRaamRoute
   IconesRoute: typeof IconesRoute
+  ApiAuditRaamRoute: typeof ApiAuditRaamRoute
   MaquettesAccueilRoute: typeof MaquettesAccueilRoute
   MaquettesBeneficiaireRoute: typeof MaquettesBeneficiaireRoute
   MaquettesCompteRoute: typeof MaquettesCompteRoute
@@ -184,11 +210,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/audit-raam': {
+      id: '/audit-raam'
+      path: '/audit-raam'
+      fullPath: '/audit-raam'
+      preLoaderRoute: typeof AuditRaamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/icones': {
       id: '/icones'
       path: '/icones'
       fullPath: '/icones'
       preLoaderRoute: typeof IconesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/audit-raam': {
+      id: '/api/audit-raam'
+      path: '/api/audit-raam'
+      fullPath: '/api/audit-raam'
+      preLoaderRoute: typeof ApiAuditRaamRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/maquettes/': {
@@ -259,7 +299,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuditRaamRoute: AuditRaamRoute,
   IconesRoute: IconesRoute,
+  ApiAuditRaamRoute: ApiAuditRaamRoute,
   MaquettesAccueilRoute: MaquettesAccueilRoute,
   MaquettesBeneficiaireRoute: MaquettesBeneficiaireRoute,
   MaquettesCompteRoute: MaquettesCompteRoute,
