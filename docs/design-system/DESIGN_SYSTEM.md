@@ -135,3 +135,41 @@ Lors de la création d'un nouveau prototype dans Lovable :
 * **Icônes :** utiliser les 70 pictogrammes officiels via `AppIcon` dès qu'un équivalent existe ; inventaire, tailles, accessibilité et exceptions dans `Icones_App.md`, galerie `/icones`.
 * **Illustrations de cartes :** utiliser l’image officielle correspondant à `cardType` dans le widget et le détail, jamais un dégradé de remplacement ; sept modèles et correspondances dans [Cartes.md](./Cartes.md).
 * **Toggle / Switch :** contrôle système iOS ou Android, exception au kit Libapp ; adaptation web et usage natif documentés dans [Controles_Systeme.md](./Controles_Systeme.md).
+
+## Règles générales app mobile & accessibilité RAAM 1.1
+
+> Complète les sections précédentes sans les répéter. Cible : iOS en priorité, 390 px.
+
+### Grille et contenu
+* Grille de **4 colonnes**, marges latérales de **16 px**, aucun défilement horizontal de page.
+* Pas de H1/H2/H3 web : styles de texte natifs (titre d'écran, titre de section, corps, légende), titres plus petits qu'en web, corps ≥ 16 px. Les titres restent annoncés comme titres au lecteur d'écran (`role="heading"`).
+* Information claire et concise : l'utilisateur est dans son espace connecté.
+
+### Couleurs et icônes
+* Une seule couleur d'accent, réservée aux éléments interactifs et à l'action principale.
+* Icônes toujours filaires (`AppIcon`) ; seule exception, l'onglet actif de la TabBar en version pleine.
+
+### Boutons
+* **Jamais d'état `disabled`** : le bouton reste actif ; au clic invalide, afficher l'erreur (texte + icône sous chaque champ concerné, focus et défilement vers le premier champ en erreur, toaster d'erreur si aucun champ précis n'est en cause).
+* Placé en bas d'écran (zone du pouce), pleine largeur si possible.
+* Jamais deux boutons côte à côte (empilement vertical, action principale en premier), sauf barre d'action sticky.
+* Libellé concis qui dit ce que l'on obtient (« Valider le virement »), jamais « OK » seul.
+
+### Clavier et champs
+* Dès qu'un champ est actif, le bouton de validation reste **obligatoirement visible juste au-dessus du clavier** (barre fixe calée sur `window.visualViewport` et `env(safe-area-inset-bottom)`).
+* Contour des champs : contraste ≥ **3:1** ; libellé visible (pas uniquement un placeholder).
+
+### Toaster
+* Arrive par le bas, au-dessus de la TabBar ou de la barre d'action ; plusieurs statuts avec icône ; `role="status"` (ou `role="alert"` pour une erreur).
+
+### Accessibilité — RAAM 1.1 (référentiel mobile, aligné EN 301 549 / WCAG)
+* **Couleurs (thème 3)** : contraste texte ≥ 4,5:1 (3:1 texte large) ; composants, icônes et contours ≥ 3:1 ; l'information n'est jamais donnée par la couleur seule.
+* **Images (thème 1)** : images porteuses de sens avec alternative ; images décoratives masquées (`alt=""`, `aria-hidden`).
+* **Composants (thème 5)** : chaque élément interactif a un nom accessible (`aria-label` sur les boutons-icônes), un rôle et un état restitués (sélectionné, ouvert, coché).
+* **Cibles tactiles** : 24 × 24 px minimum (rappel du kit), 44 × 44 px recommandés pour les actions principales, espacement suffisant entre cibles.
+* **Formulaires (thème 9)** : libellé visible associé au champ ; erreurs en texte reliées au champ (`aria-invalid`, `aria-describedby`) ; format attendu indiqué.
+* **Navigation et lecture (thèmes 10-11)** : ordre de lecture et de focus logique, focus visible, retour en haut à gauche, pas de piège au focus dans les drawers et modales.
+* **Présentation (thème 8)** : la mise en page tient avec le texte agrandi (Dynamic Type / police système) et en orientation portrait comme paysage, sans perte d'information.
+* **Messages de statut** : toasters et mises à jour dynamiques annoncés au lecteur d'écran (VoiceOver / TalkBack) sans déplacer le focus.
+* **Gestes** : toute action par balayage (carrousel, fermeture) a une alternative par simple appui (pastilles, bouton fermer).
+* **Temps** : pas de contenu qui avance automatiquement sans moyen de le mettre en pause.

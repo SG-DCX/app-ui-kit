@@ -11,8 +11,10 @@ Before any UI work, read these files in order:
 
 Hard rules:
 
-- Build screens only from the 32 components in `src/components/ui/Libapp*.tsx`, `LibAppDrawer.tsx`, `Tag.tsx`, `Tooltips.tsx`.
+- Build screens only from the 33 components in `src/components/ui/Libapp*.tsx`, `LibAppDrawer.tsx`, `Tag.tsx`, `Tooltips.tsx`.
 - Style only with CSS variables from `src/tokens.css` (W3C source: `src/tokens.w3c.json`). Never write a hex colour in a component or page.
 - Mobile frame: 390px wide, centered on desktop.
 
 - Current DCX visual rules (background, Revive banners, Quickaccess, GroupTile, LibappWidget, SemiBold button labels): see "Règles DCX en vigueur" in `docs/design-system/DESIGN_SYSTEM.md`.
+
+- No disabled buttons, validation button above the keyboard, 4-column grid with 16px margins, RAAM 1.1 accessibility: see "Règles générales app mobile & accessibilité RAAM 1.1" in `docs/design-system/DESIGN_SYSTEM.md`.

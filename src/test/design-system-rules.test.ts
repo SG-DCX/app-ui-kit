@@ -85,3 +85,10 @@ describe("Bibliothèque officielle d'icônes App", () => {
     }
   });
 });
+
+describe("Guidelines générales et RAAM 1.1", () => {
+  it.each(["docs/design-system/DESIGN_SYSTEM.md", "docs/design-system/LOVABLE_KNOWLEDGE.md", "AGENTS.md", "CLAUDE.md", ".cursorrules", ".github/copilot-instructions.md"])(
+    "%s référence les règles RAAM 1.1",
+    (file) => expect(read(file)).toContain("RAAM 1.1"),
+  );
+});
