@@ -33,3 +33,6 @@ Bouton circulaire compact contenant uniquement une icône (`32px × 32px`), util
 * **À éviter :**
   * Ne pas insérer de texte à l'intérieur de `Libapp_ButtonIcon`.
 
+
+## Accessibilité RAAM 1.1
+- `aria-label` obligatoire ; la prop `disabled` est ignorée (jamais de bouton désactivé).

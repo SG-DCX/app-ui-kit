@@ -13,10 +13,12 @@ export const LibappButtonIcon: React.FC<LibappButtonIconProps> = ({
   icon,
   variantStyle = 'Primary',
   showFocus = false,
-  disabled = false,
+  disabled: _disabled,
   className = '',
   ...props
 }) => {
+  // RAAM / DCX : jamais de bouton désactivé, la prop `disabled` est ignorée.
+  const disabled = false;
   const styleClasses = (() => {
     if (disabled) {
       return 'bg-[var(--buttonicon-bg-disabled)] text-[var(--buttonicon-primary-icon)] border-0 cursor-not-allowed';
@@ -34,7 +36,6 @@ export const LibappButtonIcon: React.FC<LibappButtonIconProps> = ({
   return (
     <button
       type="button"
-      disabled={disabled}
       className={`inline-flex items-center justify-center w-[32px] h-[32px] p-[8px] rounded-[9999px] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] focus-visible:ring-offset-2 ${
         showFocus ? 'ring-2 ring-[var(--color-border-brand-default)] ring-offset-2' : ''
       } ${styleClasses} ${className}`}

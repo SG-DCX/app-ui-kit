@@ -16,11 +16,13 @@ export const LibappButton: React.FC<LibappButtonProps> = ({
   size = 'lg',
   icon,
   iconPosition = 'left',
-  disabled = false,
+  disabled: _disabled,
   children,
   className = '',
   ...props
 }) => {
+  // RAAM / DCX : jamais de bouton désactivé, la prop `disabled` est ignorée.
+  const disabled = false;
   const sizeClasses: Record<ButtonSize, string> = {
     lg: 'w-full max-w-[240px] h-[48px] px-5 text-[16px]',
     md: 'w-full max-w-[240px] h-[40px] px-4 text-[16px]',
@@ -46,7 +48,6 @@ export const LibappButton: React.FC<LibappButtonProps> = ({
   return (
     <button
       type="button"
-      disabled={disabled}
       className={`inline-flex items-center justify-center gap-2 rounded-[9999px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] focus-visible:ring-offset-2 ${sizeClasses[size]} ${variantClasses[variant]} ${className}`}
       {...props}
     >

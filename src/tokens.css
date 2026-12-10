@@ -228,7 +228,7 @@
   --input-border-default: var(--primitive-color-blue-950);
   --input-border-error: var(--color-border-status-danger);
   --input-text-filled: var(--color-text-secondary);
-  --input-text-placeholder: var(--primitive-color-grey-400);
+  --input-text-placeholder: var(--primitive-color-grey-800); /* RAAM 3.2 : 4,7:1 sur blanc */
   --input-text-disabled: var(--primitive-color-grey-200);
 
   /* Libapp_Searchbar */

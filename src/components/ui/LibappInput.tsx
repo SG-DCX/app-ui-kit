@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { Minus } from 'lucide-react';
 import { AppIcon } from '@/components/icons/AppIcon';
 
@@ -59,6 +59,8 @@ export const LibappInput: React.FC<LibappInputProps> = ({
   onInfoClick,
   className = '',
 }) => {
+  const fieldId = useId();
+  const describedBy = [helperText && state !== 'Error' ? `${fieldId}-help` : '', state === 'Error' && errorMessage ? `${fieldId}-error` : ''].filter(Boolean).join(' ') || undefined;
   const [passwordVisible, setPasswordVisible] = useState(state === 'Show');
   const isDisabled = state === 'Disabled';
   const isReadOnly = state === 'ReadOnly';
@@ -80,7 +82,7 @@ export const LibappInput: React.FC<LibappInputProps> = ({
     <div className={`flex flex-col gap-2 w-full ${className}`}>
       {/* Atoms/Label */}
       <div className="flex items-center gap-1.5">
-        <label className="text-[16px] font-semibold text-[var(--color-text-primary)]">
+        <label htmlFor={fieldId} className="text-[16px] font-semibold text-[var(--color-text-primary)]">
           {label}
         </label>
         {onInfoClick && (
@@ -129,6 +131,9 @@ export const LibappInput: React.FC<LibappInputProps> = ({
 
         {isTextarea ? (
           <textarea
+            id={fieldId}
+            aria-describedby={describedBy}
+            aria-invalid={isError}
             value={value}
             onChange={(e) => onChange(e.target.value)}
             placeholder={placeholder}
@@ -139,6 +144,8 @@ export const LibappInput: React.FC<LibappInputProps> = ({
           />
         ) : (
           <input
+            id={fieldId}
+            aria-describedby={describedBy}
             type={isPassword && !passwordVisible ? 'password' : 'text'}
             value={value}
             onChange={(e) => onChange(e.target.value)}
@@ -212,13 +219,14 @@ export const LibappInput: React.FC<LibappInputProps> = ({
       )}
 
       {helperText && !isError && (
-        <p className="text-[12px] text-[var(--color-text-secondary)] m-0">{helperText}</p>
+        <p id={`${fieldId}-help`} className="text-[14px] text-[var(--color-text-secondary)] m-0">{helperText}</p>
       )}
 
       {isError && errorMessage && (
         <div
+          id={`${fieldId}-error`}
           role="alert"
-          className="p-2.5 rounded-[8px] bg-[var(--color-bg-status-danger-light)] border border-[var(--input-border-error)] text-[13px] font-medium text-[var(--color-text-status-danger)]"
+          className="p-2.5 rounded-[8px] bg-[var(--color-bg-status-danger-light)] border border-[var(--input-border-error)] text-[14px] font-medium text-[var(--color-text-status-danger)]"
         >
           {errorMessage}
         </div>

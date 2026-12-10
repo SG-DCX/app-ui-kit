@@ -40,3 +40,7 @@ Champ de saisie universel de l'application Société Générale (DS App — `50 
 * **À éviter :**
   * Ne jamais remplacer le label supérieur par un simple placeholder.
 
+
+## Accessibilité RAAM 1.1
+- Le libellé est relié au champ (`htmlFor`/`id`) ; l'aide et l'erreur sont annoncées via `aria-describedby`, l'erreur via `role="alert"`.
+- Texte d'exemple `--input-text-placeholder` = grey-800 (#747374, 4,7:1 sur blanc) ; aide et erreur en 14 px minimum.

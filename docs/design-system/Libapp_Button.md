@@ -49,3 +49,6 @@ Bouton d'action principal de l'application mobile Société Générale (DS App) 
 
 ## Règle DCX
 * Le texte des boutons est en **SemiBold (600)**, jamais en Bold. La police Source Sans (`--font-body`) doit être chargée avec la graisse 600 ; le token inclut `Source Sans 3` comme repli pour que le semi-bold réel s affiche.
+
+## Accessibilité RAAM 1.1
+- Jamais de bouton désactivé : la prop `disabled` est ignorée, le bouton reste actif et l'écran explique l'erreur après l'appui.
