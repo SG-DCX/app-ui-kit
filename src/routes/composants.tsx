@@ -239,8 +239,8 @@ function ComposantsPage() {
         <Section name="Tabs">
           <Case label="Noir, 2 rubriques (trait rouge)" fullWidth><LibappTabs color="black" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Opérations" }, { id: "budget", label: "À venir" }]} /></Case>
           <Case label="Noir, 4 rubriques" fullWidth><LibappTabs color="black" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Comptes" }, { id: "budget", label: "Emprunter" }, { id: "e", label: "Épargner" }, { id: "a", label: "Assurer" }]} /></Case>
-          <Case label="Blanc, 2 rubriques (trait blanc)" dark fullWidth><LibappTabs color="white" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Opérations" }, { id: "budget", label: "À venir" }]} /></Case>
-          <Case label="Blanc, 4 rubriques" dark fullWidth><LibappTabs color="white" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Comptes" }, { id: "budget", label: "Emprunter" }, { id: "e", label: "Épargner" }, { id: "a", label: "Assurer" }]} /></Case>
+          <Case label="Blanc, 2 rubriques (trait blanc)" dark fullWidth><div className="pt-4 pb-12"><LibappTabs color="white" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Opérations" }, { id: "budget", label: "À venir" }]} /></div></Case>
+          <Case label="Blanc, 4 rubriques" dark fullWidth><div className="pt-4 pb-12"><LibappTabs color="white" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Comptes" }, { id: "budget", label: "Emprunter" }, { id: "e", label: "Épargner" }, { id: "a", label: "Assurer" }]} /></div></Case>
         </Section>
 
         <Section name="Tabbar">

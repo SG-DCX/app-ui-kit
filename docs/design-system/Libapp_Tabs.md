@@ -18,6 +18,8 @@ Onglets horizontaux pour basculer entre 2 à 4 rubriques d'un même écran (ex. 
 <LibappTabs color="black" tabs={[{ id: "op", label: "Opérations" }, { id: "av", label: "À venir" }]} activeTab={tab} onTabChange={setTab} />
 ```
 
+* Le composant n'a pas de fond : il se pose sur le fond de l'écran (blanc, rouge ou autre), qui continue au-dessus et en dessous sans être coupé au niveau des onglets.
+
 ## À éviter
 * Placer le composant dans un conteneur qui ajoute déjà une marge latérale (les 16 px sont intégrés).
 * `color="white"` sur un fond clair.
