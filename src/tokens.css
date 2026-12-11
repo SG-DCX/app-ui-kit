@@ -180,7 +180,6 @@
   --tabbar-item-text-default: var(--color-text-secondary);
   --tabbar-item-text-active: var(--color-text-primary);
   --tabbar-badge-bg: var(--color-bg-brand-default);
-  --tabbar-badge-text: var(--color-text-inverse);
 
   /* Libapp_Tabs */
   --tabs-white-text-default: var(--color-text-inverse);

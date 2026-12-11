@@ -246,7 +246,7 @@ function ComposantsPage() {
           {tabIds.map((t) => (
             <Case key={t} label={`Onglet ${t} sélectionné`}><LibappTabbar activeTab={t} onTabChange={noop} className="!static" /></Case>
           ))}
-          <Case label="Avec pastille"><LibappTabbar activeTab="accueil" onTabChange={noop} badges={{ menu: 3 }} className="!static" /></Case>
+          <Case label="Avec pastille"><LibappTabbar activeTab="accueil" onTabChange={noop} badges={{ menu: true }} className="!static" /></Case>
         </Section>
 
         <Section name="Header">

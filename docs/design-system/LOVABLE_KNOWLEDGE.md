@@ -1135,7 +1135,7 @@ Barre de navigation principale ancrée en bas de l'écran (`bottom: 0`) permetta
   * Bordure haute : `var(--tabbar-border-top)` (`#F4F5F6`)
   * État inactif : `var(--tabbar-item-icon-default)` & `var(--tabbar-item-text-default)` (`#747374`)
   * État actif : `var(--tabbar-item-icon-active)` & `var(--tabbar-item-text-active)` (`#E9041E`)
-  * Pastille badge : `var(--tabbar-badge-bg)` (`#E9041E`) / `var(--tabbar-badge-text)` (`#FFFFFF`)
+  * Pastille badge : `var(--tabbar-badge-bg)` (`#E9041E`) (point simple, jamais de chiffre)
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**

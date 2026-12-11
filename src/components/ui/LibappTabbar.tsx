@@ -26,14 +26,15 @@ export interface TabItemConfig {
   label: string;
   icon?: React.ComponentType<{ className?: string }>;
   tabbarIcon?: TabbarIconName;
-  badge?: number | boolean;
+  /** Pastille simple (point rouge), jamais de chiffre. */
+  badge?: boolean;
 }
 
 export interface LibappTabbarProps {
   variant?: TabbarVariant;
   activeTab: TabId;
   onTabChange: (tabId: TabId) => void;
-  badges?: Partial<Record<TabId, number | boolean>>;
+  badges?: Partial<Record<TabId, boolean>>;
   className?: string;
 }
 
@@ -84,16 +85,8 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
               >
                 <span className="relative flex items-center justify-center w-6 h-6">
                   {tab.tabbarIcon ? <TabbarIcon name={tab.tabbarIcon} selected={isActive} className={iconClassName} /> : IconComponent ? <IconComponent className={iconClassName} /> : null}
-                  {badge !== undefined && badge !== false && (
-                    <span
-                      className={`absolute -top-1 -right-1.5 flex items-center justify-center rounded-full bg-[var(--tabbar-badge-bg)] text-[var(--tabbar-badge-text)] font-bold ${
-                        typeof badge === 'number'
-                          ? 'min-w-[16px] h-4 px-1 text-[10px] leading-none'
-                          : 'w-2 h-2'
-                      }`}
-                    >
-                      {typeof badge === 'number' ? (badge > 99 ? '99+' : badge) : null}
-                    </span>
+                  {badge && (
+                    <span data-badge="dot" className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[var(--tabbar-badge-bg)]" />
                   )}
                 </span>
 

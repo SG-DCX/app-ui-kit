@@ -19,7 +19,7 @@ Barre de navigation principale ancrée en bas de l'écran (`bottom: 0`) permetta
   * `authenticated` (défaut) : `Accueil`, `Virements`, `Cartes`, `SG IA`, `Menu` (identifiant `sobot` conservé pour la compatibilité des écrans)
   * `simulator` : `Accueil`, `Virements`, `Cartes`, `Contact`, `Autres`
 * **`activeTab` (État sélectionné) :** Identifiant de l'onglet actif (`accueil` | `virements` | `cartes` | `sobot` | `menu` | `contact` | `autres`). Un seul onglet est actif à la fois.
-* **`badge` (Optionnel par item) :** Booléen (`dot`) ou compteur numérique affiché sur l'icône d'un onglet (ex. notification `SoBot` ou `Menu`).
+* **`badge` (Optionnel par item) :** Booléen : simple pastille rouge (point), jamais de chiffre, affichée sur l'icône d'un onglet (ex. notification `SoBot` ou `Menu`).
 
 ## Dimensions & Tokens appliqués
 * **Largeur :** `390px` (100% du viewport mobile).
@@ -32,7 +32,7 @@ Barre de navigation principale ancrée en bas de l'écran (`bottom: 0`) permetta
   * Bordure haute : `var(--tabbar-border-top)` (`#F4F5F6`)
   * État inactif : `var(--tabbar-item-icon-default)` & `var(--tabbar-item-text-default)` (gris secondaire)
   * État actif : corps de l'icône `--color-icon-primary`, accent `--tabbar-item-icon-active`, détails inversés `--color-icon-inverse` ; libellé `--tabbar-item-text-active` (noir, SemiBold).
-  * Pastille badge : `var(--tabbar-badge-bg)` (`#E9041E`) / `var(--tabbar-badge-text)` (`#FFFFFF`)
+  * Pastille badge : `var(--tabbar-badge-bg)` (`#E9041E`)
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**
