@@ -804,6 +804,11 @@
           "$type": "dimension",
           "$value": "{primitive.dimension.42}"
         }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$description": "Espace entre deux rubriques",
+        "$value": "16px"
       }
     },
     "button": {

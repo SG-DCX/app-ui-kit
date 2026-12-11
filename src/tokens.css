@@ -185,6 +185,7 @@
   --tabbar-conversation-badge-dot: 3px;
 
   /* Libapp_Tabs */
+  --tabs-gap: 16px;
   --tabs-white-text-default: var(--color-text-inverse);
   --tabs-white-indicator-active: var(--color-border-inverse);
   --tabs-black-text-default: var(--color-text-primary);

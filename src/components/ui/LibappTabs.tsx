@@ -28,7 +28,7 @@ export const LibappTabs = React.forwardRef<HTMLDivElement, LibappTabsProps>(
       <div
         ref={ref}
         role="tablist"
-        className={`flex h-[42px] w-full items-stretch px-4 ${className}`}
+        className={`flex h-[42px] w-full items-stretch gap-[var(--tabs-gap)] px-4 ${className}`}
         {...rest}
       >
         {tabs.slice(0, 4).map((tab) => {

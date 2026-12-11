@@ -10,6 +10,7 @@ Onglets horizontaux pour basculer entre 2 à 4 rubriques d'un même écran (ex. 
 ## Comportement
 * Pleine largeur de l'écran mobile, marge de **16 px** à gauche et à droite.
 * L'espace se partage automatiquement à parts égales entre les rubriques : le trait actif a la largeur de sa rubrique (long à 2 rubriques, plus court à 4).
+* Un espace de **16 px** (`--tabs-gap`) sépare toujours deux rubriques, pour que le trait actif ne touche jamais la rubrique voisine.
 * **4 rubriques maximum.**
 * Libellé actif SemiBold 16 px, inactifs Regular 16 px ; hauteur 42 px ; trait 2,5 px.
 
