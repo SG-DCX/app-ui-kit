@@ -751,6 +751,21 @@
       "height": {
         "$type": "dimension",
         "$value": "{primitive.dimension.56}"
+      },
+      "conversationBadgeWidth": {
+        "$type": "dimension",
+        "$description": "Bulle conversation en cours SG IA",
+        "$value": "22px"
+      },
+      "conversationBadgeHeight": {
+        "$type": "dimension",
+        "$description": "Bulle conversation en cours SG IA",
+        "$value": "14px"
+      },
+      "conversationBadgeDot": {
+        "$type": "dimension",
+        "$description": "Bulle conversation en cours SG IA",
+        "$value": "3px"
       }
     },
     "tabs": {

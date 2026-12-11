@@ -35,6 +35,8 @@ export interface LibappTabbarProps {
   activeTab: TabId;
   onTabChange: (tabId: TabId) => void;
   badges?: Partial<Record<TabId, boolean>>;
+  /** Conversation SG IA refermée mais toujours ouverte : bulle « ••• » sur l'onglet SG IA. */
+  assistantConversation?: boolean;
   className?: string;
 }
 
@@ -59,6 +61,7 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
   activeTab,
   onTabChange,
   badges = {},
+  assistantConversation = false,
   className = '',
 }) => {
   const tabs = variant === 'simulator' ? SIMULATOR_TABS : AUTHENTICATED_TABS;
@@ -72,6 +75,7 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           const badge = badges[tab.id];
+          const conversation = assistantConversation && tab.id === 'sobot';
           const IconComponent = tab.icon;
           const iconClassName = `w-6 h-6 transition-colors ${isActive ? 'text-[var(--tabbar-item-icon-active)]' : 'text-[var(--tabbar-item-icon-default)]'}`;
 
@@ -85,7 +89,18 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
               >
                 <span className="relative flex items-center justify-center w-6 h-6">
                   {tab.tabbarIcon ? <TabbarIcon name={tab.tabbarIcon} selected={isActive} className={iconClassName} /> : IconComponent ? <IconComponent className={iconClassName} /> : null}
-                  {badge && (
+                  {conversation && (
+                    <span
+                      data-badge="conversation"
+                      aria-hidden="true"
+                      className="absolute -top-1.5 left-[14px] flex h-[var(--tabbar-conversation-badge-height)] w-[var(--tabbar-conversation-badge-width)] items-center justify-center gap-[2px] rounded-full bg-[var(--tabbar-badge-bg)]"
+                    >
+                      {[0, 1, 2].map((i) => (
+                        <span key={i} className="h-[var(--tabbar-conversation-badge-dot)] w-[var(--tabbar-conversation-badge-dot)] rounded-full bg-[var(--color-text-inverse)]" />
+                      ))}
+                    </span>
+                  )}
+                  {badge && !conversation && (
                     <span data-badge="dot" className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[var(--tabbar-badge-bg)]" />
                   )}
                 </span>
@@ -98,6 +113,7 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
                   }`}
                 >
                   {tab.label}
+                  {conversation && <span className="sr-only">, conversation en cours</span>}
                 </span>
               </button>
             </li>

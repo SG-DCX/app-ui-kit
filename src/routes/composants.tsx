@@ -248,6 +248,7 @@ function ComposantsPage() {
             <Case key={t} label={`Onglet ${t} sélectionné`}><LibappTabbar activeTab={t} onTabChange={noop} className="!static" /></Case>
           ))}
           <Case label="Avec pastille"><LibappTabbar activeTab="accueil" onTabChange={noop} badges={{ menu: true }} className="!static" /></Case>
+          <Case label="SG IA, conversation en cours"><LibappTabbar activeTab="accueil" onTabChange={noop} assistantConversation className="!static" /></Case>
         </Section>
 
         <Section name="Header">
