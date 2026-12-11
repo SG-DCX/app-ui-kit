@@ -25,8 +25,9 @@ function Page() {
     <MobileFrame>
       <div className="flex-1 pb-[92px]">
         <LibappHeader variant="search-actions" title="Compte bancaire" onBack={() => navigate({ to: "/maquettes" })} />
-        <div className="px-4 pt-2" style={{ background: "var(--color-bg-surface)" }}>
-          <LibappTabs type="Détails de compte" color="black" tabs={[{ id: "indicatif", label: "Solde indicatif" }, { id: "avenir", label: "A venir" }]} activeTab={tab} onTabChange={setTab} />
+        <div className="pt-2" style={{ background: "var(--color-bg-surface)" }}>
+          <LibappTabs color="black" tabs={[{ id: "indicatif", label: "Solde indicatif" }, { id: "avenir", label: "A venir" }]} activeTab={tab} onTabChange={setTab} />
+          <div className="px-4">
           <p className="mt-4 flex items-center justify-center gap-1 text-[28px] font-bold" style={{ color: "var(--color-text-status-success)", fontFamily: "var(--font-heading)" }}>578,76 € <AppIcon name="info" size={16} /></p>
           <p className="text-center text-[12px]" style={s}>Autorisation de découvert : <u>500,00 €</u></p>
           <div className="mt-4 flex justify-between pb-4">
@@ -34,6 +35,7 @@ function Page() {
             <LibappQuickaccess size={48} label="Relevés" icon={<AppIcon name="file-euro-text" />} />
             <LibappQuickaccess size={48} label="Budget" icon={<AppIcon name="donut-chart" />} />
             <LibappQuickaccess size={48} label="Prélèv." icon={<AppIcon name="payment-schedule" />} />
+          </div>
           </div>
         </div>
         <div className="flex flex-col gap-2 px-4 pt-4">
