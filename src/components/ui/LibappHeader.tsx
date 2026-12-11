@@ -1,6 +1,7 @@
 import React from 'react';
-import { HeartHandshake, Wifi, Battery, Signal } from 'lucide-react';
+import { Wifi, Battery, Signal } from 'lucide-react';
 import { AppIcon } from '@/components/icons/AppIcon';
+import { LibappTabs } from './LibappTabs';
 import preconnectionHeader from '@/assets/logos/header-preconnection.svg';
 
 export type HeaderVariant = 'home-tabs' | 'search-actions' | 'logout-only' | 'overlap' | 'preconnection';
@@ -22,7 +23,7 @@ export interface LibappHeaderProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 const StatusBarIOS: React.FC = () => (
-  <div className="flex items-center justify-between px-5 pt-2.5 pb-1 text-[12px] font-semibold text-[var(--header-brand-text-default)] select-none">
+  <div className="flex items-center justify-between px-4 pt-2.5 pb-1 text-[12px] font-semibold text-[var(--header-brand-text-default)] select-none">
     <span>09:41</span>
     <div className="flex items-center gap-1.5">
       <Signal className="w-3.5 h-3.5" />
@@ -79,69 +80,55 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
 
       {variant === 'home-tabs' && (
         <div className="flex flex-col">
-          <div className="flex items-center justify-end gap-3 px-4 h-11">
+          <div className="flex items-center justify-end gap-1 px-[6px] h-11">
             <button
               type="button"
               onClick={onContact}
               aria-label="Contact"
-              className="p-1.5 text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
+              className="flex h-11 w-11 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
             >
-              <HeartHandshake className="w-5 h-5" strokeWidth={1.75} />
+              <AppIcon name="phone-mail" size={24} />
             </button>
             <button
               type="button"
               onClick={onNotifications}
               aria-label="Notifications"
-              className="p-1.5 text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
+              className="flex h-11 w-11 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
             >
-              <AppIcon name="bell" className="w-5 h-5" />
+              <AppIcon name="bell" size={24} />
             </button>
             <button
               type="button"
               onClick={onLogout}
               aria-label="Déconnexion"
-              className="p-1.5 text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
+              className="flex h-11 w-11 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
             >
-              <AppIcon name="logout" className="w-5 h-5" />
+              <AppIcon name="logout" size={24} />
             </button>
           </div>
 
-          <nav aria-label="Rubriques" className="grid grid-cols-4 px-2 pt-1">
-            {tabs.map((tab) => {
-              const isActive = tab === activeTab;
-              return (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => onTabChange?.(tab)}
-                  className={`relative pb-2.5 text-[13px] text-center bg-transparent border-0 cursor-pointer transition-opacity ${
-                    isActive
-                      ? 'font-bold text-[var(--header-brand-text-default)] opacity-100'
-                      : 'font-medium text-[var(--header-brand-text-default)] opacity-85'
-                  }`}
-                >
-                  {tab}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-3 right-3 h-[3px] bg-[var(--header-brand-tab-indicator)] rounded-full" />
-                  )}
-                </button>
-              );
-            })}
-          </nav>
+          <LibappTabs
+            color="white"
+            aria-label="Rubriques"
+            className="mb-4"
+            tabs={tabs.map((t) => ({ id: t, label: t }))}
+            activeTab={activeTab}
+            onTabChange={(id) => onTabChange?.(id)}
+          />
         </div>
       )}
 
       {variant !== 'home-tabs' && (
-        <div className="relative flex items-center justify-between px-3 h-12">
-          <div className="w-16 flex items-center justify-start">
+        <div className="relative flex items-center justify-between px-[6px] h-12">
+          <div className="w-[88px] flex items-center justify-start">
             {variant !== 'logout-only' && (
               <button
                 type="button"
                 onClick={onBack}
                 aria-label="Retour"
-                className="p-1.5 text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
+                className="flex h-11 w-11 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
               >
-                <AppIcon name="chevron-down" className="w-6 h-6 rotate-90" />
+                <AppIcon name="chevron-down" size={24} className="rotate-90" />
               </button>
             )}
           </div>
@@ -150,24 +137,24 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
             {title}
           </h1>
 
-          <div className="w-16 flex items-center justify-end gap-1">
+          <div className="w-[88px] flex items-center justify-end gap-1">
             {variant === 'search-actions' && (
               <>
                 <button
                   type="button"
                   onClick={onSearch}
                   aria-label="Rechercher"
-                  className="p-1.5 text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
+                  className="flex h-11 w-11 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
                 >
-                  <AppIcon name="search" className="w-5 h-5" />
+                  <AppIcon name="search" size={24} />
                 </button>
                 <button
                   type="button"
                   onClick={onMore}
                   aria-label="Plus d'options"
-                  className="p-1.5 text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
+                  className="flex h-11 w-11 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
                 >
-                  <AppIcon name="more-vertical" className="w-5 h-5" />
+                  <AppIcon name="more-vertical" size={24} />
                 </button>
               </>
             )}
@@ -177,9 +164,9 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
                 type="button"
                 onClick={onLogout}
                 aria-label="Déconnexion"
-                className="p-1.5 text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
+                className="flex h-11 w-11 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
               >
-                <AppIcon name="logout" className="w-5 h-5" />
+                <AppIcon name="logout" size={24} />
               </button>
             )}
           </div>

@@ -77,3 +77,9 @@ Selon les 4 configurations officielles de la section *Anatomy* :
   * Ne pas dépasser 4 onglets visibles sans défilement dans `Libapp_Tabs`.
   * Ne pas utiliser de texte de titre long qui entrerait en collision avec le `Chevron` à gauche ou les icônes `Search` / `Dots` à droite.
 
+
+
+## Mise en page (variante `home-tabs`)
+* Pictogrammes d'action en 24 px dans des zones tactiles de 44 px : contact (`phone-mail`, téléphone + enveloppe), notifications, déconnexion.
+* Marges de 16 px à gauche et à droite sur toutes les variantes (bord du pictogramme ou du texte).
+* Rubriques : composant `LibappTabs` en `color="white"`, 16 px sous le trait.

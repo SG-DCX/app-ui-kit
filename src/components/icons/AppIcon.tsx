@@ -68,6 +68,7 @@ export const appIconNames = [
   "payment-schedule",
   "phone",
   "phone-export",
+  "phone-mail",
   "piggy-bank",
   "piggy-bank-coin",
   "plus",

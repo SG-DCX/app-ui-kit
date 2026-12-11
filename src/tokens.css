@@ -180,9 +180,8 @@
   --tabbar-item-text-default: var(--color-text-secondary);
   --tabbar-item-text-active: var(--color-text-primary);
   --tabbar-badge-bg: var(--color-bg-brand-default);
-  --tabbar-conversation-badge-width: 22px;
-  --tabbar-conversation-badge-height: 14px;
-  --tabbar-conversation-badge-dot: 3px;
+  --tabbar-conversation-badge-width: 19px;
+  --tabbar-conversation-badge-height: 13px;
 
   /* Libapp_Tabs */
   --tabs-gap: 16px;

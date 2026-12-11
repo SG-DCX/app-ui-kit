@@ -90,15 +90,17 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
                 <span className="relative flex items-center justify-center w-6 h-6">
                   {tab.tabbarIcon ? <TabbarIcon name={tab.tabbarIcon} selected={isActive} className={iconClassName} /> : IconComponent ? <IconComponent className={iconClassName} /> : null}
                   {conversation && (
-                    <span
+                    <svg
                       data-badge="conversation"
                       aria-hidden="true"
-                      className="absolute -top-1.5 left-[14px] flex h-[var(--tabbar-conversation-badge-height)] w-[var(--tabbar-conversation-badge-width)] items-center justify-center gap-[2px] rounded-full bg-[var(--tabbar-badge-bg)]"
+                      viewBox="0 0 19 13"
+                      className="absolute -top-1.5 left-[14px] h-[var(--tabbar-conversation-badge-height)] w-[var(--tabbar-conversation-badge-width)]"
                     >
-                      {[0, 1, 2].map((i) => (
-                        <span key={i} className="h-[var(--tabbar-conversation-badge-dot)] w-[var(--tabbar-conversation-badge-dot)] rounded-full bg-[var(--color-text-inverse)]" />
-                      ))}
-                    </span>
+                      <path d="M0 6.08C0 2.72211 2.72211 0 6.08 0H12.4449C16.0652 0 19 2.93481 19 6.55508C19 10.1145 16.1145 13 12.5551 13H0.6281C0.28121 13 0 12.7188 0 12.3719V6.08Z" fill="var(--tabbar-badge-bg)" />
+                      <circle cx="5.5" cy="6.5" r="1.5" fill="var(--color-text-inverse)" />
+                      <circle cx="9.5" cy="6.5" r="1.5" fill="var(--color-text-inverse)" />
+                      <circle cx="13.5" cy="6.5" r="1.5" fill="var(--color-text-inverse)" />
+                    </svg>
                   )}
                   {badge && !conversation && (
                     <span data-badge="dot" className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[var(--tabbar-badge-bg)]" />

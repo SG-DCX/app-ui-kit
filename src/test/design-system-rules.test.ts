@@ -70,8 +70,8 @@ const mockupDir = path.join(root, "src/routes/maquettes");
 const mockupFiles = readdirSync(mockupDir).filter((file) => file.endsWith(".tsx")).sort();
 
 describe("Bibliothèque officielle d'icônes App", () => {
-  it("contient les 70 pictogrammes vectoriels de la planche fournie", () => {
-    expect(iconFiles).toHaveLength(70);
+  it("contient les 71 pictogrammes vectoriels (planche + téléphone-enveloppe)", () => {
+    expect(iconFiles).toHaveLength(71);
     for (const file of iconFiles) {
       expect(readFileSync(path.join(iconDir, file), "utf8")).toContain('viewBox="0 0 64 64"');
     }

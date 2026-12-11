@@ -755,17 +755,12 @@
       "conversationBadgeWidth": {
         "$type": "dimension",
         "$description": "Bulle conversation en cours SG IA",
-        "$value": "22px"
+        "$value": "19px"
       },
       "conversationBadgeHeight": {
         "$type": "dimension",
         "$description": "Bulle conversation en cours SG IA",
-        "$value": "14px"
-      },
-      "conversationBadgeDot": {
-        "$type": "dimension",
-        "$description": "Bulle conversation en cours SG IA",
-        "$value": "3px"
+        "$value": "13px"
       }
     },
     "tabs": {
