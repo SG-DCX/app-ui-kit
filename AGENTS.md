@@ -31,7 +31,7 @@ use the editor.
 
 ## Design system (SG DS App / LibApp)
 - Master instructions: `docs/design-system/LOVABLE_KNOWLEDGE.md` (read before any UI work); overview in `docs/design-system/DESIGN_SYSTEM.md`; per-component docs in `docs/design-system/*.md`. Why: kit imported from SG-DCX/socgen-libapp.
-- Build screens only from the 33 components in `src/components/ui/Libapp*.tsx`, `LibAppDrawer.tsx`, `Tag.tsx`, `Tooltips.tsx`. Why: official DS components plus the requested reusable gauge.
+- Build screens only from the 32 components in `src/components/ui/Libapp*.tsx`, `LibAppDrawer.tsx`, `Tag.tsx`, `Tooltips.tsx`. Why: official DS components plus the requested reusable gauge.
 - Use `LibappGauge` for threshold arcs and `LibAppDrawer.collapsedContent` for persistent bottom previews. Why: share rounded gauge geometry and bottom-sheet placement instead of recreating them in screens.
 - Style only with CSS variables from `src/tokens.css` (imported in `src/styles.css`; W3C source `src/tokens.w3c.json`); no hard-coded hex. Why: token-driven theming.
 - Mobile frame: 390px wide, centered on desktop. Why: DS reference viewport.
@@ -53,3 +53,9 @@ use the editor.
 - Use the named `LibappButton.width` modes (`standard`, `fill`, `hug`) independently of size; keep button labels truncated on one line and icons non-shrinking. Why: one shared layout API prevents mobile overflow and preserves full accessible labels.
 
 - Keep `LibappReviveHomeOffers` edge-to-edge with no corner radius or maximum card width, placing it outside padded screen content. Why: the component must be a banner in every usage, not a card fixed by page overrides.
+
+- Use `LibappButtonLink` for all text links, including a right-side chevron via `statusIcon="Right"` and `AppIcon`; never reintroduce ChevronButton. Why: the official ButtonLink covers this variation with an always-underlined label and neutral default text token.
+
+- Stretch the integrated Search and Inputs Action button across the full input interior height and flush to its right edge, retaining visible focus. Why: the action belongs to the field rather than floating inside it.
+
+- Use the shared `libapp-field-error` theme style and `--field-error-*` tokens for every field error: borderless bubble with a pointer, independent of the input border. Why: all input styles, search and checkbox errors must follow the same accessible visual pattern.

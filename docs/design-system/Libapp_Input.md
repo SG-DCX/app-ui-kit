@@ -44,3 +44,9 @@ Champ de saisie universel de l'application Société Générale (DS App — `50 
 ## Accessibilité RAAM 1.1
 - Le libellé est relié au champ (`htmlFor`/`id`) ; l'aide et l'erreur sont annoncées via `aria-describedby`, l'erreur via `role="alert"`.
 - Texte d'exemple `--input-text-placeholder` = grey-800 (#747374, 4,7:1 sur blanc) ; aide et erreur en 14 px minimum.
+
+## Bouton d’action intégré
+Pour Search et Inputs Action, le bouton Rechercher occupe toute la hauteur intérieure du champ et atteint le bord droit, sans espace supérieur ni à droite. Le champ conserve sa marge intérieure à gauche, les arrondis extérieurs et un focus visible sur le bouton.
+
+## Bulle d’erreur
+Le message d’erreur est présenté sous le champ dans une bulle rose clair sans contour ni ombre, avec une pointe dirigée vers le champ. Les tokens communs `--field-error-*` pilotent le fond, le texte, les espacements et la pointe. Le contour rouge du champ reste visible. Le message conserve `role="alert"` et est relié au champ par `aria-describedby`.

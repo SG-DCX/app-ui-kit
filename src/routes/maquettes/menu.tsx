@@ -5,11 +5,11 @@ import { MobileFrame } from "@/components/screens/MobileFrame";
 import { Missing, Card } from "@/components/screens/Gaps";
 import { LibappHeader } from "@/components/ui/LibappHeader";
 import { LibappGroupTile } from "@/components/ui/LibappGroupTile";
-import { LibappChevronButton } from "@/components/ui/LibappChevronButton";
+import { LibappButtonLink } from "@/components/ui/LibappButtonLink";
 import { LibappTabbar, type TabId } from "@/components/ui/LibappTabbar";
 
 export const Route = createFileRoute("/maquettes/menu")({
-  head: () => ({ meta: [{ title: "Maquette — Menu | App-UI-kit" }, { name: "description", content: "Menu du client." }] }),
+  head: () => ({ meta: [{ title: "Maquette — Menu | App-UI-kit" }, { name: "description", content: "Menu du client." }, { property: "og:title", content: "Maquette — Menu | App-UI-kit" }, { property: "og:description", content: "Menu du client avec liens et tuiles LibApp." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 
@@ -41,7 +41,7 @@ function Page() {
             aria-label="Menu"
             items={ITEMS.map(([icon, title, sub]) => ({ title, subtitle: sub, visual: <AppIcon name={icon} />, onClick: () => {} }))}
           />
-          <LibappChevronButton label="Informations légales" />
+          <LibappButtonLink statusIcon="Right" icon={<AppIcon name="chevron-down" className="-rotate-90" />} label="Informations légales" />
           <p className="text-center text-[12px]" style={s}>V.5.18.4 (51841742)</p>
         </div>
       </div>

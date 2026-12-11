@@ -53,3 +53,6 @@ Selon les 4 structures officielles de la section *Anatomy* :
   * Ne pas utiliser de coins carrés ou faiblement arrondis : le composant est strictement en forme de pilule (`9999px`).
   * Ne pas masquer le bouton loupe pendant la saisie (il reste à droite du bouton `X`).
 
+
+## Bulle d’erreur
+Le message d’erreur est présenté sous le champ dans une bulle rose clair sans contour ni ombre, avec une pointe dirigée vers le champ. Les tokens communs `--field-error-*` pilotent le fond, le texte, les espacements et la pointe. Le contour rouge du champ reste visible. Le message conserve `role="alert"` et est relié au champ par `aria-describedby`.

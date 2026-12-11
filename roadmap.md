@@ -38,3 +38,15 @@
 - [x] Retirer les arrondis et la largeur maximale du composant ; supprimer les corrections spécifiques de l’accueil.
 - [x] Aligner le catalogue et les guides sur la bannière de bord à bord.
 - [x] Vérifier les deux variantes et l’accueil à l’écran, puis enregistrer dans Git.
+
+
+# ButtonLink officiel
+- [x] Corriger le soulignement et la couleur à partir de la planche PDF.
+- [x] Remplacer ChevronButton par ButtonLink avec chevron droit, supprimer les fichiers et tokens redondants, actualiser le nombre de composants et les guides.
+- [x] Vérifier le catalogue et les pages Menu/Jauge, exécuter les tests et enregistrer dans Git.
+
+# Bouton intégré au champ
+- [x] Étendre le bouton Rechercher sur toute la hauteur du champ, sans espace supérieur ni à droite, documenter et vérifier les variantes Search et Inputs Action.
+
+# Bulles d’erreur des champs
+- [x] Uniformiser les erreurs sans contour avec une pointe vers le champ (saisie, recherche et cases à cocher), documenter et vérifier le catalogue.

@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useId } from 'react';
 import { X } from 'lucide-react';
 import { AppIcon } from '@/components/icons/AppIcon';
 
@@ -32,6 +32,8 @@ export const LibappSearchbar: React.FC<LibappSearchbarProps> = ({
   context = 'standalone',
   className = '',
 }) => {
+  const fieldId = useId();
+  const errorId = `${fieldId}-error`;
   const inputRef = useRef<HTMLInputElement>(null);
   const isDisabled = state === 'disabled';
   const isError = state === 'error';
@@ -59,7 +61,7 @@ export const LibappSearchbar: React.FC<LibappSearchbarProps> = ({
   return (
     <div className={`flex flex-col gap-1.5 w-full ${className}`}>
       {context === 'standalone' && label && (
-        <label className="text-[14px] font-semibold text-[var(--color-text-primary)]">
+        <label htmlFor={fieldId} className="text-[14px] font-semibold text-[var(--color-text-primary)]">
           {label}
           {required && (
             <span className="text-[var(--color-text-brand-default)] ml-0.5">*</span>
@@ -77,6 +79,8 @@ export const LibappSearchbar: React.FC<LibappSearchbarProps> = ({
       >
         <input
           ref={inputRef}
+          id={fieldId}
+          aria-describedby={isError && errorMessage ? errorId : undefined}
           type="search"
           value={value}
           disabled={isDisabled}
@@ -114,8 +118,9 @@ export const LibappSearchbar: React.FC<LibappSearchbarProps> = ({
 
       {isError && errorMessage && (
         <p
+          id={errorId}
           role="alert"
-          className="text-[12px] font-medium text-[var(--color-text-status-danger)] m-0 pl-3"
+          className="libapp-field-error"
         >
           {errorMessage}
         </p>

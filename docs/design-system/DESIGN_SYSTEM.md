@@ -1,6 +1,6 @@
 # DESIGN SYSTEM — SOCIÉTÉ GÉNÉRALE MOBILE (DS App)
 > **Instructions maîtres pour Lovable (React + TypeScript + Tailwind CSS + Design Tokens W3C DTCG)**
-> Ce document constitue la référence unique d'architecture mobile (`390px`), d'assemblage des écrans et d'utilisation des **33 composants du kit** de l'application mobile Société Générale (DS App).
+> Ce document constitue la référence unique d'architecture mobile (`390px`), d'assemblage des écrans et d'utilisation des **32 composants du kit** de l'application mobile Société Générale (DS App).
 
 ---
 
@@ -58,7 +58,7 @@
 3. **Options carte (`Libapp_OptionCard`) :** Cartes pleine largeur (`390×112px`) indiquant le statut (`Non souscrit` + lien `"Découvrir"` rouge, ou `Actif` vert `#29873D` + chevron).
 
 ### E. Pré-connexion (`Jauge`) & Overlays
-1. **Écran pré-connexion (`Jauge`) :** Bloc supérieur rouge marque avec logo SG régional, solde masqué/visible, jauge de seuil, bouton inversé `Libapp_Button` `variant="primary-alt"` (`"Accéder à mes comptes"`), liens `Libapp_ChevronButton` (`"Aides & urgences"`), tuile `Libapp_Tile` `type="SoBot"`, et ouverture des mentions légales dans un `LibApp_Drawer`.
+1. **Écran pré-connexion (`Jauge`) :** Bloc supérieur rouge marque avec logo SG régional, solde masqué/visible, jauge de seuil, bouton inversé `Libapp_Button` `variant="primary-alt"` (`"Accéder à mes comptes"`), liens `Libapp_ButtonLink` avec chevron à droite (`"Aides & urgences"`), tuile `Libapp_Tile` `type="SoBot"`, et ouverture des mentions légales dans un `LibApp_Drawer`.
 2. **Modales & Visites guidées :**
    * `Libapp_Modal` : Fenêtre centrée (`max-w-[358px]`, rayon `16px`) pour confirmations et mises en avant de services (ex. `WERO`).
    * `LibApp_Drawer` : Panneau coulissant depuis le bas (*Bottom Sheet*) pour listes d'options et informations légales.
@@ -67,7 +67,7 @@
 
 ---
 
-## 3. Index Officiel des 33 Composants Documentés (`src/components/ui/`)
+## 3. Index Officiel des 32 Composants Documentés (`src/components/ui/`)
 
 | Catégorie | Nom du composant Figma | Fichier React (`src/components/ui/`) | Fiche Doc (`docs/design-system/`) | Rôle & Dimensions clés |
 | :--- | :--- | :--- | :--- | :--- |
@@ -79,7 +79,6 @@
 | **Actions & Boutons** | `Libapp_Button` | `LibappButton.tsx` | `Libapp_Button.md` | Bouton pilule `9999px` (`primary`, `primary-alt`, `secondary`, `tertiary` ; `240×48`, `240×40`, `120×34`, `Hug×24`) |
 | **Actions & Boutons** | `Libapp_ButtonIcon` | `LibappButtonIcon.tsx` | `Libapp_ButtonIcon.md` | Bouton rond icône seule (`32×32px`, `Primary`, `Secondary`, `Tertiary`) |
 | **Actions & Boutons** | `Libapp_ButtonLink` | `LibappButtonLink.tsx` | `Libapp_ButtonLink.md` | Lien d'action textuel (`min-h: 24px`, icône `Left`/`Right`/`Inactive`, thème `Default`/`Dark`) |
-| **Actions & Boutons** | `Libapp_ChevronButton` | `LibappChevronButton.tsx` | `Libapp_ChevronButton.md` | Bouton d'entrée de menu avec chevron droit `24×24px` |
 | **Actions & Boutons** | `Libapp_Quickaccess` | `LibappQuickaccess.tsx` | `Libapp_Quickaccess.md` | Raccourci circulaire (`58×88px` taille `56`, `58×78px` taille `48`) avec libellé court |
 | **Formulaires & Saisie** | `Libapp_Input` | `LibappInput.tsx` | `Libapp_Input.md` | Champ universel (`Field`, `Search`, `Quantity`, `Password`, `Inputs transfert`, `Inputs price`, `Inputs Action`) |
 | **Formulaires & Saisie** | `Libapp_Searchbar` | `LibappSearchbar.tsx` | `Libapp_Searchbar.md` | Barre de recherche pilule `9999px` avec bouton effacement `X` et loupe rouge `Libapp_ButtonIcon` |

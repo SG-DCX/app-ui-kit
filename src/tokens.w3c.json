@@ -829,7 +829,7 @@
     "buttonLink": {
       "defaultText": {
         "$type": "color",
-        "$value": "{color.text.brand.default}"
+        "$value": "{color.text.secondary}"
       },
       "darkText": {
         "$type": "color",
@@ -874,18 +874,38 @@
         "$value": "{color.text.status.danger}"
       }
     },
-    "chevronButton": {
-      "textDefault": {
+    "fieldError": {
+      "bg": {
         "$type": "color",
-        "$value": "{color.text.secondary}"
+        "$value": "{color.background.status.danger-light}"
       },
-      "iconDefault": {
+      "text": {
         "$type": "color",
-        "$value": "{color.icon.secondary}"
+        "$value": "{color.text.status.danger}"
       },
-      "iconSize": {
+      "radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.24}"
+        "$value": "{primitive.dimension.4}"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}"
+      },
+      "fontSize": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.14}"
+      },
+      "tipWidth": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}"
+      },
+      "tipHeight": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.8}"
+      },
+      "tipOffset": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.32}"
       }
     },
     "input": {

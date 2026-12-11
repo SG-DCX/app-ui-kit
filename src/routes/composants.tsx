@@ -11,7 +11,6 @@ import { LibappButtonLink } from "@/components/ui/LibappButtonLink";
 import { LibappCBDetail } from "@/components/ui/LibappCBDetail";
 import { LibappCarousseldot } from "@/components/ui/LibappCarousseldot";
 import { LibappCheckbox } from "@/components/ui/LibappCheckbox";
-import { LibappChevronButton } from "@/components/ui/LibappChevronButton";
 import { LibappGauge } from "@/components/ui/LibappGauge";
 import { LibappGroupTile } from "@/components/ui/LibappGroupTile";
 import { LibappHeader, type HeaderVariant } from "@/components/ui/LibappHeader";
@@ -55,7 +54,7 @@ export const Route = createFileRoute("/composants")({
 const noop = () => {};
 
 const SECTIONS = [
-  "Button", "ButtonIcon", "ButtonLink", "ChevronButton", "Input", "Searchbar", "Checkbox", "Interrupteur système",
+  "Button", "ButtonIcon", "ButtonLink", "Input", "Searchbar", "Checkbox", "Interrupteur système",
   "Secretcode", "Tabs", "Tabbar", "Header", "Title", "Tile", "GroupTile", "Widget", "CBDetail", "AmountTile",
   "OptionCard", "Quickaccess", "ReviveHome", "ReviveHomeOffers", "ReviveCategory", "Carousseldot", "Gauge",
   "ProgressBar", "ProgressStep", "MessageInfo", "Tag", "Tooltips", "Toaster", "Modal", "AppTour", "Drawer",
@@ -172,6 +171,8 @@ function ComposantsPage() {
 
         <Section name="ButtonLink">
           <Case label="Libellé long tronqué"><LibappButtonLink label="Consulter tous les détails de la simulation de financement" statusIcon="Right" icon={icon} /></Case>
+          <Case label="Chevron à droite (remplace ChevronButton)"><LibappButtonLink label="Informations légales" statusIcon="Right" icon={<AppIcon name="chevron-down" className="-rotate-90" />} /></Case>
+          <Case label="Chevron à droite — libellé tronqué"><LibappButtonLink label="Consulter les informations légales et les conditions du service" statusIcon="Right" icon={<AppIcon name="chevron-down" className="-rotate-90" />} /></Case>
           {(["Default", "Dark"] as const).map((t) => (
             <Case key={t} label={`Thème ${t}`} dark={t === "Dark"}>
               <div className="flex flex-col items-start gap-2">
@@ -183,15 +184,15 @@ function ComposantsPage() {
           ))}
         </Section>
 
-        <Section name="ChevronButton">
-          <Case label="Défaut"><LibappChevronButton label="Mentions légales" /></Case>
-          <Case label="Libellé long tronqué"><LibappChevronButton label="Consulter les informations légales et les conditions du service" /></Case>
-        </Section>
-
         <Section name="Input">
           {inputs.map((i) => (
             <Case key={i.label} label={i.label}>
               <LibappInput label="Libellé" value={i.value} onChange={noop} placeholder="Texte d'exemple" inputStyle={i.style} state={i.state} {...i.extra} />
+            </Case>
+          ))}
+          {(["Search", "Quantity", "Password", "Inputs transfert", "Inputs price", "Inputs Action"] as const).map((style) => (
+            <Case key={`error-${style}`} label={`${style} / bulle d’erreur`}>
+              <LibappInput label="Libellé" value="" onChange={noop} inputStyle={style} state="Error" errorMessage="Merci de vérifier votre saisie" />
             </Case>
           ))}
         </Section>

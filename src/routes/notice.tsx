@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/notice")({
-  head: () => ({ meta: [{ title: "Notice d’usage | App-UI-kit" }, { name: "description", content: "Notice d’usage du kit LibApp pour les product designers." }] }),
+  head: () => ({ meta: [{ title: "Notice d’usage | App-UI-kit" }, { name: "description", content: "Notice d’usage du kit LibApp pour les product designers." }, { property: "og:title", content: "Notice d’usage | App-UI-kit" }, { property: "og:description", content: "Kit LibApp Société Générale : composants et règles d’usage." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Notice,
 });
 
@@ -14,7 +14,7 @@ function Notice() {
         <section aria-label="Notice" className="flex flex-col gap-3 rounded-xl p-4" style={{ background: "var(--color-bg-surface)", fontFamily: "var(--font-body)" }}>
                     <h3 className="m-0 text-base font-semibold">Ce que contient le kit</h3>
           <ul className="m-0 flex list-disc flex-col gap-1 pl-5">
-            <li>Les 33 composants LibApp de l’app mobile, avec leurs variantes et états.</li>
+            <li>Les 32 composants LibApp de l’app mobile, avec leurs variantes et états.</li>
             <li>Les tokens de couleurs, typographies, rayons et ombres.</li>
             <li>Les 70 icônes officielles, les icônes de la barre de navigation et les illustrations de cartes.</li>
             <li>Les règles DCX, les règles mobiles et d’accessibilité RAAM 1.1, documentées pour les assistants IA.</li>

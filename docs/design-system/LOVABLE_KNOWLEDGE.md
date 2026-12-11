@@ -1,6 +1,6 @@
 # DESIGN SYSTEM — SOCIÉTÉ GÉNÉRALE MOBILE (DS App)
 > **Instructions maîtres pour Lovable (React + TypeScript + Tailwind CSS + Design Tokens W3C DTCG)**
-> Ce document constitue la référence unique d'architecture mobile (`390px`), d'assemblage des écrans et d'utilisation des **33 composants du kit** de l'application mobile Société Générale (DS App).
+> Ce document constitue la référence unique d'architecture mobile (`390px`), d'assemblage des écrans et d'utilisation des **32 composants du kit** de l'application mobile Société Générale (DS App).
 
 ---
 
@@ -58,7 +58,7 @@
 3. **Options carte (`Libapp_OptionCard`) :** Cartes pleine largeur (`390×112px`) indiquant le statut (`Non souscrit` + lien `"Découvrir"` rouge, ou `Actif` vert `#29873D` + chevron).
 
 ### E. Pré-connexion (`Jauge`) & Overlays
-1. **Écran pré-connexion (`Jauge`) :** Bloc supérieur rouge marque avec logo SG régional, solde masqué/visible, jauge de seuil, bouton inversé `Libapp_Button` `variant="primary-alt"` (`"Accéder à mes comptes"`), liens `Libapp_ChevronButton` (`"Aides & urgences"`), tuile `Libapp_Tile` `type="SoBot"`, et ouverture des mentions légales dans un `LibApp_Drawer`.
+1. **Écran pré-connexion (`Jauge`) :** Bloc supérieur rouge marque avec logo SG régional, solde masqué/visible, jauge de seuil, bouton inversé `Libapp_Button` `variant="primary-alt"` (`"Accéder à mes comptes"`), liens `Libapp_ButtonLink` avec chevron à droite (`"Aides & urgences"`), tuile `Libapp_Tile` `type="SoBot"`, et ouverture des mentions légales dans un `LibApp_Drawer`.
 2. **Modales & Visites guidées :**
    * `Libapp_Modal` : Fenêtre centrée (`max-w-[358px]`, rayon `16px`) pour confirmations et mises en avant de services (ex. `WERO`).
    * `LibApp_Drawer` : Panneau coulissant depuis le bas (*Bottom Sheet*) pour listes d'options et informations légales.
@@ -67,7 +67,7 @@
 
 ---
 
-## 3. Index Officiel des 33 Composants Documentés (`src/components/ui/`)
+## 3. Index Officiel des 32 Composants Documentés (`src/components/ui/`)
 
 | Catégorie | Nom du composant Figma | Fichier React (`src/components/ui/`) | Fiche Doc (`docs/design-system/`) | Rôle & Dimensions clés |
 | :--- | :--- | :--- | :--- | :--- |
@@ -79,7 +79,6 @@
 | **Actions & Boutons** | `Libapp_Button` | `LibappButton.tsx` | `Libapp_Button.md` | Bouton pilule `9999px` (`primary`, `primary-alt`, `secondary`, `tertiary` ; `240×48`, `240×40`, `120×34`, `Hug×24`) |
 | **Actions & Boutons** | `Libapp_ButtonIcon` | `LibappButtonIcon.tsx` | `Libapp_ButtonIcon.md` | Bouton rond icône seule (`32×32px`, `Primary`, `Secondary`, `Tertiary`) |
 | **Actions & Boutons** | `Libapp_ButtonLink` | `LibappButtonLink.tsx` | `Libapp_ButtonLink.md` | Lien d'action textuel (`min-h: 24px`, icône `Left`/`Right`/`Inactive`, thème `Default`/`Dark`) |
-| **Actions & Boutons** | `Libapp_ChevronButton` | `LibappChevronButton.tsx` | `Libapp_ChevronButton.md` | Bouton d'entrée de menu avec chevron droit `24×24px` |
 | **Actions & Boutons** | `Libapp_Quickaccess` | `LibappQuickaccess.tsx` | `Libapp_Quickaccess.md` | Raccourci circulaire (`58×88px` taille `56`, `58×78px` taille `48`) avec libellé court |
 | **Formulaires & Saisie** | `Libapp_Input` | `LibappInput.tsx` | `Libapp_Input.md` | Champ universel (`Field`, `Search`, `Quantity`, `Password`, `Inputs transfert`, `Inputs price`, `Inputs Action`) |
 | **Formulaires & Saisie** | `Libapp_Searchbar` | `LibappSearchbar.tsx` | `Libapp_Searchbar.md` | Barre de recherche pilule `9999px` avec bouton effacement `X` et loupe rouge `Libapp_ButtonIcon` |
@@ -358,7 +357,7 @@ Lien d'action textuel inline ou autonome permettant de naviguer vers une vue sec
 
 ## Anatomie
 1. **`Link Button` (INSTANCE) :** Conteneur horizontal de `24px` de hauteur minimale (conformité zone tactile RGAA).
-2. **`label` (TEXT) :** Texte souligné ou semi-gras en `Text/SemiBold 16px`.
+2. **`label` (TEXT) :** Texte toujours souligné et SemiBold en `Text/SemiBold 16px`.
 3. **`icon` (INSTANCE — optionnelle, `24px × 24px`) :** Flèche ou pictogramme positionné à gauche (`Left`) ou à droite (`Right`) avec un espacement de `8px`.
 
 ## Propriétés & Variantes officielles
@@ -367,7 +366,7 @@ Lien d'action textuel inline ou autonome permettant de naviguer vers une vue sec
   * `Left` : Icône `24px × 24px` à gauche du texte (`112px × 24px`, gap `8px`).
   * `Right` : Icône `24px × 24px` à droite du texte.
 * **`Theme` :**
-  * `Default` *(défaut)* : Texte et icône rouge marque (`--buttonlink-default-text` / `#E9041E`) ou noir selon contexte.
+  * `Default` *(défaut)* : Texte et icône gris secondaire (`--buttonlink-default-text` / `--color-text-secondary`), conformément à la planche fournie.
   * `Dark` : Texte et icône blancs (`--buttonlink-dark-text` / `#FFFFFF`) sur fond sombre ou rouge marque.
 
 ## Dimensions & Tokens appliqués
@@ -377,7 +376,7 @@ Lien d'action textuel inline ou autonome permettant de naviguer vers une vue sec
 * **Icône :** `24px × 24px`
 * **Typographie :** `Text/SemiBold 16px`
 * **Couleurs :**
-  * `Theme="Default"` : `var(--buttonlink-default-text)` (`#E9041E`)
+  * `Theme="Default"` : `var(--buttonlink-default-text)` (`--color-text-secondary`)
   * `Theme="Dark"` : `var(--buttonlink-dark-text)` (`#FFFFFF`)
 
 ## Règles d'usage (À faire / À éviter)
@@ -386,6 +385,23 @@ Lien d'action textuel inline ou autonome permettant de naviguer vers une vue sec
   * Utiliser `Theme="Dark"` uniquement sur un fond sombre ou rouge (`--color-bg-brand-default`).
 * **À éviter :**
   * Ne pas utiliser `Libapp_ButtonLink` pour valider un formulaire principal (utiliser `Libapp_Button` `Primary`).
+
+
+## Débordement du libellé
+Texte et icône restent sur une seule ligne, dans la largeur du parent. Le texte trop long est tronqué avec des points de suspension ; l'icône ne rétrécit pas et le lecteur d'écran conserve le libellé complet.
+
+## Variante avec chevron à droite
+ChevronButton n’est pas un composant du kit officiel. Utiliser le même ButtonLink, avec `statusIcon="Right"` et le chevron officiel à la place de l’icône droite. Le texte reste souligné, SemiBold, avec la même couleur que le chevron.
+
+```tsx
+<LibappButtonLink
+  label="Informations légales"
+  statusIcon="Right"
+  icon={<AppIcon name="chevron-down" className="-rotate-90" />}
+/>
+```
+
+La planche `Libapp_ButtonLink.pdf` montre trois présentations : texte seul, icône gauche, icône droite. Le soulignement est permanent, pas réservé au survol.
 
 
 ---
@@ -513,38 +529,6 @@ Case à cocher permettant à l'utilisateur de sélectionner une ou plusieurs opt
 
 ---
 
-# Composant : Libapp_ChevronButton
-
-## Rôle & Contexte d'usage
-Bouton d'action de liste ou de navigation contextuelle associant un libellé en gras à un chevron directionnel (`Picto F/24/fleche_vide`), utilisé sur les écrans d'accueil pré-connexion (`Aides & urgences` sur l'écran `Jauge`) et les entrées de menus.
-
-## Anatomie
-1. **Conteneur interactif (`ChevronButtonContainer`) :** Zone cliquable horizontale (`min-height: 24px` à `40px`).
-2. **`Label` (TEXT) :** Texte en `Text/SemiBold` (`Source Sans Pro SemiBold 16px`), couleur `--chevronbutton-text-default` (`#545454`).
-3. **`Picto F/24/fleche_vide` (INSTANCE, `24px × 24px`) :** Chevron orienté à droite (ou bas selon `Type`), couleur `--chevronbutton-icon-default` (`#545454`).
-
-## Propriétés & Variantes officielles
-* **`type` :** Orientation / déclinaison d'affichage (`right` / `down` / `surface` `[À confirmer]`).
-* **`label` (string) :** Libellé de l'action (ex. `"Aides & Urgences"`).
-* **`disabled` (boolean) :** État désactivé.
-
-## Dimensions & Tokens appliqués
-* **Taille de l'icône `Picto F/24/fleche_vide` :** `24px × 24px`
-* **Espacement texte-chevron :** `8px`
-* **Typographie :** `Text/SemiBold` — `Source Sans Pro SemiBold 16px`
-* **Couleurs :**
-  * Texte : `var(--chevronbutton-text-default)` (`#545454`)
-  * Icône chevron : `var(--chevronbutton-icon-default)` (`#545454`)
-
-## Règles d'usage (À faire / À éviter)
-* **À faire :**
-  * Utiliser `Libapp_ChevronButton` pour ouvrir un panneau secondaire (`LibApp_Drawer`), une page d'aide ou déplier une section.
-* **À éviter :**
-  * Ne pas le confondre avec un lien textuel simple sans chevron (`Libapp_ButtonLink`).
-
-
----
-
 # Composant : Libapp_Header
 
 ## Rôle & Contexte d'usage
@@ -663,6 +647,11 @@ Champ de saisie universel de l'application Société Générale (DS App — `50 
 * **À éviter :**
   * Ne jamais remplacer le label supérieur par un simple placeholder.
 
+
+---
+
+## Bouton d’action intégré
+Pour Search et Inputs Action, le bouton Rechercher occupe toute la hauteur intérieure du champ et atteint le bord droit, sans espace supérieur ni à droite. Le focus du bouton reste visible.
 
 ---
 
@@ -1467,3 +1456,6 @@ Selon la planche officielle *Anatomy* :
 * **Messages de statut** : toasters et mises à jour dynamiques annoncés au lecteur d'écran (VoiceOver / TalkBack) sans déplacer le focus.
 * **Gestes** : toute action par balayage (carrousel, fermeture) a une alternative par simple appui (pastilles, bouton fermer).
 * **Temps** : pas de contenu qui avance automatiquement sans moyen de le mettre en pause.
+
+## Messages d’erreur des champs
+Tous les champs de saisie (tous les styles de Libapp_Input), Libapp_Searchbar et Libapp_Checkbox utilisent une bulle rose clair sans contour ni ombre, avec une pointe vers le champ. Utiliser le style partagé `libapp-field-error` et les tokens `--field-error-*`. Le contour rouge du champ est conservé ; les messages restent annoncés et associés au champ.

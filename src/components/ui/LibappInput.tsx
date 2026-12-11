@@ -99,7 +99,7 @@ export const LibappInput: React.FC<LibappInputProps> = ({
 
       {/* Conteneur de saisie */}
       <div
-        className={`flex items-center rounded-[8px] border px-3 transition-colors ${
+        className={`flex items-center rounded-[8px] border transition-colors ${isSearch ? "pl-3 pr-0" : "px-3"} ${
           isTextarea ? 'min-h-[96px] py-2.5 items-start' : isTransfer ? 'h-[60px]' : 'h-[48px]'
         } ${
           isDisabled
@@ -203,7 +203,7 @@ export const LibappInput: React.FC<LibappInputProps> = ({
           <button
             type="button"
             onClick={onSearchAction}
-            className="ml-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[var(--color-bg-brand-default)] text-[var(--color-text-inverse)] text-[14px] font-semibold border-0 cursor-pointer shrink-0"
+            className="ml-2 inline-flex self-stretch items-center justify-center gap-1.5 px-3 py-0 rounded-r-[inherit] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--color-text-inverse)] bg-[var(--color-bg-brand-default)] text-[var(--color-text-inverse)] text-[14px] font-semibold border-0 cursor-pointer shrink-0"
           >
             <AppIcon name="search" className="w-4 h-4" />
             <span>Rechercher</span>
@@ -226,7 +226,7 @@ export const LibappInput: React.FC<LibappInputProps> = ({
         <div
           id={`${fieldId}-error`}
           role="alert"
-          className="p-2.5 rounded-[8px] bg-[var(--color-bg-status-danger-light)] border border-[var(--input-border-error)] text-[14px] font-medium text-[var(--color-text-status-danger)]"
+          className="libapp-field-error"
         >
           {errorMessage}
         </div>

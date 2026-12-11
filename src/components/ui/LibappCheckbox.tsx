@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { Check } from 'lucide-react';
 
 export interface LibappCheckboxProps {
@@ -20,18 +20,22 @@ export const LibappCheckbox: React.FC<LibappCheckboxProps> = ({
   errorMessage,
   className = '',
 }) => {
+  const generatedId = useId();
+  const fieldId = id ?? generatedId;
+  const errorId = `${fieldId}-error`;
   const isError = Boolean(errorMessage);
 
   return (
     <div className={`flex flex-col gap-1.5 ${className}`}>
       <label
-        htmlFor={id}
+        htmlFor={fieldId}
         className={`inline-flex items-start gap-3 select-none ${
           disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'
         }`}
       >
         <input
-          id={id}
+          id={fieldId}
+          aria-describedby={isError ? errorId : undefined}
           type="checkbox"
           checked={checked}
           disabled={disabled}
@@ -66,8 +70,9 @@ export const LibappCheckbox: React.FC<LibappCheckboxProps> = ({
 
       {isError && (
         <p
+          id={errorId}
           role="alert"
-          className="text-[13px] text-[var(--checkbox-error-text)] m-0 pl-9"
+          className="libapp-field-error"
         >
           {errorMessage}
         </p>

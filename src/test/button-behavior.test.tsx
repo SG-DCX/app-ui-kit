@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 import { LibappButton } from "@/components/ui/LibappButton";
 import { LibappButtonLink } from "@/components/ui/LibappButtonLink";
-import { LibappChevronButton } from "@/components/ui/LibappChevronButton";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 const label = "Confirmer le virement vers le compte de mon bénéficiaire";
 
@@ -13,7 +13,7 @@ describe("boutons à libellé tronqué", () => {
     expect(screen.getByRole("button", { name: label })).toHaveAccessibleName(label);
   });
   it("conserve le libellé complet des liens et chevrons", () => {
-    render(<><LibappButtonLink label={label} /><LibappChevronButton label={label} /></>);
+    render(<><LibappButtonLink label={label} /><LibappButtonLink label={label} statusIcon="Right" icon={<AppIcon name="chevron-down" className="-rotate-90" />} /></>);
     expect(screen.getAllByRole("button", { name: label })).toHaveLength(2);
   });
   it("transmet la référence pour permettre la gestion du focus", () => {
