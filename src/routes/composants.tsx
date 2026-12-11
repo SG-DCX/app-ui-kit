@@ -106,7 +106,6 @@ function ComposantsPage() {
     { style: "Field", state: "ReadOnly", value: "FR76 3000 3000", label: "Champ / lecture seule" },
     { style: "Field", state: "Textarea", value: "", label: "Zone de texte" },
     { style: "Password", state: "Filled", value: "secret12", label: "Mot de passe" },
-    { style: "Search", state: "Default", value: "", label: "Recherche" },
     { style: "Quantity", state: "Default", value: "2", label: "Quantité" },
     { style: "Inputs price", state: "Default", value: "150", label: "Montant", extra: { currency: "€", showCurrency: true } },
     { style: "Inputs transfert", state: "Default", value: "250", label: "Montant de virement", extra: { currency: "€", showCurrency: true } },
