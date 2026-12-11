@@ -331,7 +331,7 @@ function ComposantsPage() {
             <Case key={t} label={t}><LibappWidget type={t} title={t} service={{ label: t, description: "Description du service", visual: <AppIcon name="shield" />, onClick: noop }} /></Case>
           ))}
           <Case label="Cashback"><LibappWidget type="Cashback" title="Cashback" cashback={{ amount: "12,40 €", pending: "3,10 € en attente", ctaLabel: "Mes offres", onCta: noop }} /></Case>
-          <Case label="Wero"><LibappWidget type="Wero" title="Wero" service={{ label: "Wero", description: "Paiement entre amis" }} actions={[{ label: "Demander", icon: <AppIcon name="hand-money-bag" /> }, { label: "QR code", icon: <AppIcon name="qr-code" /> }, { label: "Envoyer", icon: <AppIcon name="send" />, primary: true }]} /></Case>
+          <Case label="Wero"><LibappWidget type="Wero" title="Wero" service={{ label: "Wero", description: "Paiement entre amis" }} actions={[{ label: "Demander", icon: <AppIcon name="hand-money-bag" size={16} /> }, { label: "QR code", icon: <AppIcon name="qr-code" size={16} /> }, { label: "Envoyer", icon: <AppIcon name="send" size={16} />, primary: true }]} /></Case>
         </Section>
 
         <Section name="CBDetail">

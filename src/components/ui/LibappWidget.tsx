@@ -97,12 +97,15 @@ export const LibappWidget: React.FC<LibappWidgetProps> = ({
         {type === 'Wero' && actions.length > 0 && (
           <>
             <Divider />
-            <div className="flex justify-around p-[var(--widget-padding)]">
+            <div className="flex items-center justify-around p-[var(--widget-padding)]">
               {actions.map((a) => (
-                <div key={a.label} className="flex flex-col items-center gap-1">
-                  <LibappButtonIcon icon={a.icon} variantStyle={a.primary ? 'Primary' : 'Secondary'} aria-label={a.label} onClick={a.onClick} />
-                  <span style={body} className="text-[14px] font-semibold text-[var(--widget-label-text)]">{a.label}</span>
-                </div>
+                <LibappButtonIcon
+                  key={a.label}
+                  icon={a.icon}
+                  variantStyle={a.primary ? 'Primary' : 'Secondary'}
+                  aria-label={a.label}
+                  onClick={a.onClick}
+                />
               ))}
             </div>
           </>
