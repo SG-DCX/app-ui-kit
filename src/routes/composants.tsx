@@ -1,7 +1,6 @@
-import { useState, type ReactNode } from "react";
+import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AppIcon } from "@/components/icons/AppIcon";
-import { MobileFrame } from "@/components/screens/MobileFrame";
 import { Switch } from "@/components/screens/Gaps";
 import { LibappAmountTile } from "@/components/ui/LibappAmountTile";
 import { LibappAppTour } from "@/components/ui/LibappAppTour";
@@ -54,29 +53,62 @@ export const Route = createFileRoute("/composants")({
 
 const noop = () => {};
 
-const SECTIONS = [
-  "Button", "ButtonIcon", "ButtonLink", "Input", "Searchbar", "Checkbox", "Interrupteur système",
-  "Secretcode", "Tabs", "Tabbar", "Header", "Title", "Tile", "GroupTile", "Widget", "CBDetail", "AmountTile",
-  "OptionCard", "Quickaccess", "ReviveHome", "ReviveHomeOffers", "ReviveCategory", "Carousseldot", "Gauge",
-  "ProgressBar", "ProgressStep", "MessageInfo", "Tag", "Tooltips", "Toaster", "Modal", "AppTour", "Drawer",
+const GROUPS = [
+  { name: "Actions", items: ["Button", "ButtonIcon", "ButtonLink"] },
+  { name: "Saisie", items: ["Input", "Searchbar", "Checkbox", "Interrupteur système", "Secretcode"] },
+  { name: "Navigation", items: ["Header", "Tabs", "Tabbar", "Carousseldot", "ProgressStep", "ProgressBar"] },
+  { name: "Contenus", items: ["Title", "Tile", "GroupTile", "Widget", "CBDetail", "AmountTile", "OptionCard", "Quickaccess", "Gauge"] },
+  { name: "Revive", items: ["ReviveHome", "ReviveHomeOffers", "ReviveCategory"] },
+  { name: "Retours et superpositions", items: ["MessageInfo", "Tag", "Tooltips", "Toaster", "Modal", "AppTour", "Drawer"] },
 ] as const;
+type SectionName = (typeof GROUPS)[number]["items"][number];
+
+/** Sections dont la largeur suit l'écran : comparées en 320 / 390 / 430 px. */
+const RESPONSIVE: SectionName[] = ["Header", "Tabs", "Tabbar", "Tile", "GroupTile", "Widget", "ReviveHomeOffers", "MessageInfo", "Input", "Searchbar"];
+const WIDTHS = [320, 390, 430] as const;
+type ViewMode = "320" | "390" | "430" | "compare";
+
+const ViewCtx = createContext<ViewMode>("390");
+const SectionCtx = createContext(false);
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
-function Section({ name, children }: { name: (typeof SECTIONS)[number]; children: ReactNode }) {
+function Section({ name, children }: { name: SectionName; children: ReactNode }) {
+  const responsive = RESPONSIVE.includes(name);
   return (
-    <section id={slug(name)} className="flex scroll-mt-4 flex-col gap-3 border-t border-[var(--color-border-tertiary)] pt-6">
-      <h2 className="m-0 text-[20px] font-bold text-[var(--color-text-primary)]">{name}</h2>
-      <div className="flex flex-col gap-4">{children}</div>
-    </section>
+    <SectionCtx.Provider value={responsive}>
+      <section id={slug(name)} className="flex scroll-mt-6 flex-col gap-4 border-t border-[var(--color-border-tertiary)] pt-8">
+        <div className="flex items-baseline gap-3">
+          <h2 className="m-0 text-[24px] font-bold text-[var(--color-text-primary)]">{name}</h2>
+          {responsive && <span className="text-[13px] text-[var(--color-text-secondary)]">largeur adaptée à l'écran</span>}
+        </div>
+        <div className="flex flex-wrap items-start gap-x-8 gap-y-6">{children}</div>
+      </section>
+    </SectionCtx.Provider>
   );
 }
 
+/** Planche à l'échelle 1:1 : 390 px par défaut, sans marge ajoutée sauf les 16 px d'écran pour les composants non pleine largeur. */
 function Case({ label, children, dark = false, fullWidth = false }: { label: string; children: ReactNode; dark?: boolean; fullWidth?: boolean }) {
+  const mode = useContext(ViewCtx);
+  const responsive = useContext(SectionCtx);
+  const widths: number[] = mode === "compare" ? (responsive ? [...WIDTHS] : [390]) : [Number(mode)];
   return (
-    <div className="flex flex-col gap-2">
-      <span className="text-[14px] font-semibold text-[var(--color-text-secondary)]">{label}</span>
-      <div className={`relative ${fullWidth ? "-mx-4" : "rounded-[8px] p-3"} ${dark ? "bg-[var(--color-bg-brand-default)]" : "bg-[var(--color-bg-surface)]"}`}>{children}</div>
+    <div className="flex flex-wrap items-start gap-4">
+      {widths.map((w) => (
+        <figure key={w} className="m-0 flex shrink-0 flex-col gap-2" style={{ width: w }}>
+          <figcaption className="text-[13px] text-[var(--color-text-secondary)]">
+            <span className="font-semibold text-[var(--color-text-primary)]">{label}</span> — {w} px
+          </figcaption>
+          <div
+            data-artboard={w}
+            className={`relative rounded-[4px] shadow-[var(--shadow-elevated)] ${fullWidth ? "" : "px-4 py-4"} ${dark ? "bg-[var(--color-bg-brand-default)]" : "bg-[var(--color-bg-surface)]"}`}
+            style={{ width: w }}
+          >
+            {children}
+          </div>
+        </figure>
+      ))}
     </div>
   );
 }
@@ -94,6 +126,8 @@ function ComposantsPage() {
   const [modal, setModal] = useState(false);
   const [tour, setTour] = useState(false);
   const [toast, setToast] = useState<ToasterStatus | null>(null);
+  const [view, setView] = useState<ViewMode>("390");
+  const [query, setQuery] = useState("");
 
   const sizes: ButtonSize[] = ["lg", "sm"];
   const tones: ButtonTone[] = ["default", "inverse"];
@@ -124,27 +158,34 @@ function ComposantsPage() {
   const searchStates: SearchbarState[] = ["default", "error"];
   const icon = <AppIcon name="send" size={24} />;
 
+  const filtered = useMemo(() => GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => i.toLowerCase().includes(query.trim().toLowerCase())) })).filter((g) => g.items.length > 0), [query]);
+
   return (
-    <MobileFrame>
-      <div className="flex flex-col gap-6 px-4 py-6 pb-[200px]">
-        <Link to="/" className="text-[14px] font-semibold text-[var(--color-text-secondary)]">← Accueil du kit</Link>
-        <LibappTitle title="Catalogue des composants" size="H1" />
-        <p className="m-0 text-[16px] text-[var(--color-text-secondary)]">Chaque composant du kit avec ses variantes et ses états. Le focus se vérifie au clavier (touche Tab).</p>
-        <nav aria-label="Sommaire" className="flex flex-wrap gap-2">
-          {SECTIONS.map((s) => (
-            <a key={s} href={`#${slug(s)}`} className="rounded-full bg-[var(--color-bg-brand-light)] px-3 py-1 text-[14px] font-semibold text-[var(--color-text-primary)]">{s}</a>
+    <ViewCtx.Provider value={view}>
+    <div className="min-h-screen bg-[var(--color-bg-default)] lg:grid lg:grid-cols-[260px_1fr]">
+      <aside className="border-r border-[var(--color-border-tertiary)] bg-[var(--color-bg-surface)] p-4 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
+        <Link to="/" className="mb-4 block text-[14px] font-semibold text-[var(--color-text-secondary)]">← Accueil du kit</Link>
+        <LibappSearchbar label="Rechercher un composant" value={query} onChange={setQuery} placeholder="Button, Header…" />
+        <nav aria-label="Composants" className="mt-4 flex flex-col gap-4">
+          {filtered.map((g) => (
+            <div key={g.name} className="flex flex-col gap-1">
+              <span className="text-[12px] font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">{g.name}</span>
+              {g.items.map((i) => <a key={i} href={`#${slug(i)}`} className="rounded-[4px] px-2 py-1 text-[15px] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-brand-light)]">{i}</a>)}
+            </div>
           ))}
+          {filtered.length === 0 && <span className="text-[14px] text-[var(--color-text-secondary)]">Aucun composant</span>}
         </nav>
+      </aside>
+      <main className="flex min-w-0 flex-col gap-6 px-6 py-8 pb-[200px] lg:px-10">
+        <LibappTitle title="Catalogue des composants" size="H1" />
+        <p className="m-0 max-w-[720px] text-[16px] text-[var(--color-text-secondary)]">Chaque composant est posé à l'échelle réelle sur une planche de la largeur d'un écran mobile (390 px de référence). Changez la largeur pour voir le rendu sur un petit (320 px) ou un grand téléphone (430 px), ou comparez les trois.</p>
+        <div className="sticky top-0 z-10 -mx-6 bg-[var(--color-bg-default)] px-6 py-2 lg:-mx-10 lg:px-10">
+          <div className="w-[390px] max-w-full">
+            <LibappTabs color="black" activeTab={view} onTabChange={(v) => setView(v as ViewMode)} tabs={[{ id: "320", label: "320 px" }, { id: "390", label: "390 px" }, { id: "430", label: "430 px" }, { id: "compare", label: "Comparer" }]} />
+          </div>
+        </div>
 
         <Section name="Button">
-          {(["primary", "secondary"] as const).map((v) => (
-            <Case key={`${v}-max`} label={`${v} — libellé à la longueur maximum (22 / 10 caractères)`}>
-              <div className="flex flex-col items-start gap-2">
-                <LibappButton variant={v}>Accéder à mes comptes</LibappButton>
-                <LibappButton variant={v} size="sm">Encaisser</LibappButton>
-              </div>
-            </Case>
-          ))}
           {(["primary", "secondary"] as const).flatMap((v) => tones.map((t) => (
             <Case key={`${v}-${t}`} label={`${v} — ${t === "default" ? (v === "primary" ? "rouge" : "gris foncé") : "blanc"} — 248×48 / 120×36`}>
               <div className={`flex flex-col items-start gap-2 rounded-lg p-3 ${t === "inverse" ? "bg-[var(--color-bg-brand-default)]" : ""}`}>
@@ -245,15 +286,15 @@ function ComposantsPage() {
 
         <Section name="Tabbar">
           {tabIds.map((t) => (
-            <Case key={t} label={`Onglet ${t} sélectionné`}><LibappTabbar activeTab={t} onTabChange={noop} className="!static" /></Case>
+            <Case key={t} label={`Onglet ${t} sélectionné`} fullWidth><LibappTabbar activeTab={t} onTabChange={noop} className="!static" /></Case>
           ))}
-          <Case label="Avec pastille"><LibappTabbar activeTab="accueil" onTabChange={noop} badges={{ menu: true }} className="!static" /></Case>
-          <Case label="SG IA, conversation en cours"><LibappTabbar activeTab="accueil" onTabChange={noop} assistantConversation className="!static" /></Case>
+          <Case label="Avec pastille" fullWidth><LibappTabbar activeTab="accueil" onTabChange={noop} badges={{ menu: true }} className="!static" /></Case>
+          <Case label="SG IA, conversation en cours" fullWidth><LibappTabbar activeTab="accueil" onTabChange={noop} assistantConversation className="!static" /></Case>
         </Section>
 
         <Section name="Header">
           {headers.map((h) => (
-            <Case key={h} label={h === "preconnection" ? "Pré-connexion — Jauge" : h}>
+            <Case key={h} label={h === "preconnection" ? "Pré-connexion — Jauge" : h} fullWidth>
               <LibappHeader variant={h} title="Mes comptes" tabs={["Comptes", "Budget"]} activeTab="Comptes" onTabChange={noop} onBack={noop} onSearch={noop} onMore={noop} onContact={noop} onNotifications={noop} onLogout={noop} className="!static" />
             </Case>
           ))}
@@ -387,7 +428,8 @@ function ComposantsPage() {
         <Section name="Drawer">
           <Case label="Ouvrir"><OpenButton label="Ouvrir le panneau bas" onClick={() => setDrawer(true)} /></Case>
         </Section>
-      </div>
+      </main>
+    </div>
 
       <LibappToaster open={toast !== null} message={`Message ${toast ?? ""}`} status={toast ?? "neutral"} onClose={() => setToast(null)} />
       <LibappModal open={modal} onClose={() => setModal(false)} title="Titre de la fenêtre" description="Description de la fenêtre." primaryAction={{ label: "Valider", onClick: () => setModal(false) }} secondaryAction={{ label: "Annuler", onClick: () => setModal(false) }} />
@@ -395,6 +437,6 @@ function ComposantsPage() {
       <LibAppDrawer open={drawer} onClose={() => setDrawer(false)} title="Panneau bas" showHandle showCloseButton>
         <p className="m-0 text-[16px]">Contenu du panneau.</p>
       </LibAppDrawer>
-    </MobileFrame>
+    </ViewCtx.Provider>
   );
 }
