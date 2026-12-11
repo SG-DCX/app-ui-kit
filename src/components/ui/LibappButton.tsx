@@ -2,9 +2,9 @@ import React from 'react';
 
 /** Trois types DCX : primaire (plein), secondaire (contour), tertiaire (texte + pictogramme). */
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary';
-/** Deux tailles : lg = 48 px de haut, 240 px max ; sm = 36 px de haut, 120 px. */
+/** Deux tailles : lg = 48 px de haut, 248 px max ; sm = 36 px de haut, 120 px. */
 export type ButtonSize = 'lg' | 'sm';
-export type ButtonWidth = 'standard' | 'fill' | 'hug';
+export type ButtonWidth = 'standard' | 'hug';
 /** default = rouge (primaire, tertiaire) ou gris foncé (secondaire) ; inverse = blanc, sur fond sombre. */
 export type ButtonTone = 'default' | 'inverse';
 
@@ -66,8 +66,7 @@ export const LibappButton = React.forwardRef<HTMLButtonElement, LibappButtonProp
   const isTertiary = variant === 'tertiary';
   const widthClasses: Record<ButtonWidth, string> = {
     standard: isTertiary ? 'w-fit max-w-full' : size === 'lg' ? 'w-full max-w-[var(--button-lg-max-width)]' : 'w-[var(--button-sm-width)] max-w-full',
-    fill: 'w-full max-w-full',
-    hug: 'w-fit max-w-full',
+    hug: isTertiary ? 'w-fit max-w-full' : 'w-fit max-w-[min(100%,var(--button-lg-max-width))]',
   };
   const sizing = isTertiary ? 'min-h-[24px] px-0 text-[16px]' : sizeClasses[size];
 
@@ -82,7 +81,7 @@ export const LibappButton = React.forwardRef<HTMLButtonElement, LibappButtonProp
       {...props}
     >
       {icon && iconPosition === 'left' && <span aria-hidden="true" className="shrink-0 flex flex-nowrap items-center">{icon}</span>}
-      <span className="min-w-0 truncate">{children}</span>
+      <span>{children}</span>
       {icon && iconPosition === 'right' && <span aria-hidden="true" className="shrink-0 flex flex-nowrap items-center">{icon}</span>}
     </button>
   );

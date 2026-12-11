@@ -37,9 +37,9 @@ function Page() {
           <RadioGroup label="Le co-emprunteur a-t-il un crédit ou leasing en cours, y compris chez SG ? *" options={["Oui", "Non"]} value={v["cred"] ?? ""} onChange={set("cred")} />
           <LibappMessageInfo status="info" message="Indiquez les crédits du co-emprunteur, à l'exclusion des crédits contractés avec l'emprunteur." />
         </div>
-        <div className="mx-auto mt-8 flex max-w-[240px] flex-col items-center gap-3">
-          <LibappButton variant="primary" size="lg" width="fill" onClick={() => navigate({ to: "/maquettes/proposition" })}>Continuer</LibappButton>
-          <LibappButton variant="secondary" size="lg" width="fill" onClick={() => navigate({ to: "/maquettes/simulateur-projet" })}>Retour</LibappButton>
+        <div className="mx-auto mt-8 flex max-w-[248px] flex-col items-center gap-3">
+          <LibappButton variant="primary" size="lg" onClick={() => navigate({ to: "/maquettes/proposition" })}>Continuer</LibappButton>
+          <LibappButton variant="secondary" size="lg" onClick={() => navigate({ to: "/maquettes/simulateur-projet" })}>Retour</LibappButton>
           <LibappButton variant="tertiary" icon={<Clock size={16} />}>Terminer plus tard</LibappButton>
         </div>
       </div>

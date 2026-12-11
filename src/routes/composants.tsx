@@ -138,17 +138,17 @@ function ComposantsPage() {
 
         <Section name="Button">
           {(["primary", "secondary"] as const).map((v) => (
-            <Case key={`${v}-width`} label={`${v} — Fill / Hug / texte tronqué`}>
+            <Case key={`${v}-width`} label={`${v} — Standard / Hug`}>
               <div data-button-width={v} className="flex min-w-0 flex-col items-start gap-2">
-                <LibappButton variant={v} width="fill">Valider le virement</LibappButton>
+                <LibappButton variant={v} width="hug">Valider le virement</LibappButton>
                 <LibappButton variant={v} width="hug">Continuer</LibappButton>
-                <LibappButton variant={v} width="fill" icon={icon}>Confirmer le virement vers le compte de mon bénéficiaire</LibappButton>
+                <LibappButton variant={v} width="hug" icon={icon}>Confirmer</LibappButton>
                 <LibappButton variant={v} width="hug" icon={icon} iconPosition="right">Consulter tous les détails du virement vers mon bénéficiaire</LibappButton>
               </div>
             </Case>
           ))}
           {(["primary", "secondary"] as const).flatMap((v) => tones.map((t) => (
-            <Case key={`${v}-${t}`} label={`${v} — ${t === "default" ? (v === "primary" ? "rouge" : "gris foncé") : "blanc"} — 240×48 / 120×36`}>
+            <Case key={`${v}-${t}`} label={`${v} — ${t === "default" ? (v === "primary" ? "rouge" : "gris foncé") : "blanc"} — 248×48 / 120×36`}>
               <div className={`flex flex-col items-start gap-2 rounded-lg p-3 ${t === "inverse" ? "bg-[var(--color-bg-brand-default)]" : ""}`}>
                 {sizes.map((s) => <LibappButton key={s} variant={v} tone={t} size={s}>{s === "lg" ? "Continuer" : "Valider"}</LibappButton>)}
                 <LibappButton variant={v} tone={t} icon={icon}>Icône à gauche</LibappButton>
@@ -177,9 +177,9 @@ function ComposantsPage() {
         </Section>
 
         <Section name="ButtonLink">
-          <Case label="Libellé long tronqué"><LibappButtonLink label="Consulter tous les détails de la simulation de financement" statusIcon="Right" icon={icon} /></Case>
+          <Case label="Libellé court"><LibappButtonLink label="Voir le détail" statusIcon="Right" icon={icon} /></Case>
           <Case label="Chevron à droite (remplace ChevronButton)"><LibappButtonLink label="Informations légales" statusIcon="Right" icon={<AppIcon name="chevron-down" className="-rotate-90" />} /></Case>
-          <Case label="Chevron à droite — libellé tronqué"><LibappButtonLink label="Consulter les informations légales et les conditions du service" statusIcon="Right" icon={<AppIcon name="chevron-down" className="-rotate-90" />} /></Case>
+          <Case label="Chevron à droite"><LibappButtonLink label="Informations légales" statusIcon="Right" icon={<AppIcon name="chevron-down" className="-rotate-90" />} /></Case>
           {(["Default", "Dark"] as const).map((t) => (
             <Case key={t} label={`Thème ${t}`} dark={t === "Dark"}>
               <div className="flex flex-col items-start gap-2">

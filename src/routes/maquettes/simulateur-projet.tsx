@@ -41,9 +41,9 @@ function Page() {
           <Select label="Diagnostic de Performance Énergétique (DPE) *" placeholder="Choisissez une note DPE" value={v["dpe"] ?? ""} onChange={set("dpe")} options={["A", "B", "C", "D", "E", "F", "G"]} />
           <RadioGroup label="Localisation du bien *" options={["France", "Autre pays"]} value={v["loc"] ?? ""} onChange={set("loc")} />
         </div>
-        <div className="mx-auto mt-8 flex max-w-[240px] flex-col items-center gap-3">
-          <LibappButton variant="primary" size="lg" width="fill" onClick={() => navigate({ to: "/maquettes/simulateur-charges" })}>Continuer</LibappButton>
-          <LibappButton variant="secondary" size="lg" width="fill">Retour</LibappButton>
+        <div className="mx-auto mt-8 flex max-w-[248px] flex-col items-center gap-3">
+          <LibappButton variant="primary" size="lg" onClick={() => navigate({ to: "/maquettes/simulateur-charges" })}>Continuer</LibappButton>
+          <LibappButton variant="secondary" size="lg">Retour</LibappButton>
           <LibappButton variant="tertiary" icon={<AppIcon name="logout" size={16} />}>Abandonner ma simulation</LibappButton>
         </div>
       </div>

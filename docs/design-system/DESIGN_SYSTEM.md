@@ -46,7 +46,7 @@
 3. **Formulaire séquentiel :**
    * Mention `* Champs obligatoires` en tête.
    * Champs `Libapp_Input` (`Field`, `Inputs price`, `Quantity`), sélecteurs exclusifs (`Oui` / `Non`), cases à cocher `Libapp_Checkbox`, et encarts d'aide métier `Libapp_MessageInfo` (`status="info"`).
-4. **Pile d'actions en bas de page (empilée ; largeur `fill` ou `hug` selon le contexte) :**
+4. **Pile d'actions en bas de page (empilée ; largeur `standard` ou `hug`, jamais pleine largeur) :**
    * CTA principal : `Libapp_Button` `variant="primary"` `size="lg"` (`Continuer`, `Suivant`).
    * Action secondaire : `Libapp_Button` `variant="secondary"` `size="md"` (`Retour`).
    * Action d'abandon : `Libapp_Button` `variant="tertiary"` `size="xs"` avec icône (`Abandonner ma simulation`, `Terminer plus tard`).
@@ -152,8 +152,8 @@ Lors de la création d'un nouveau prototype dans Lovable :
 
 ### Boutons
 * **Jamais d'état `disabled`** : le bouton reste actif ; au clic invalide, afficher l'erreur (texte + icône sous chaque champ concerné, focus et défilement vers le premier champ en erreur, toaster d'erreur si aucun champ précis n'est en cause).
-* Placé en bas d'écran (zone du pouce) : `primary` et `secondary` peuvent être en **fill** (toute la largeur disponible, en respectant les marges) ou en **hug** (largeur du contenu, limitée au parent).
-* Texte et icône restent sur **une seule ligne** : libellé trop long tronqué avec « … », icône non réduite et jamais renvoyée à la ligne ; libellé complet conservé pour le lecteur d'écran.
+* Placé en bas d'écran (zone du pouce) : `primary` et `secondary` en largeur **standard** (248 × 48 max ou 120 × 36) ou **hug** ; jamais pleine largeur.
+* Texte et icône restent sur **une seule ligne**, sans jamais être tronqués (pas de « … ») : le libellé doit être court et tenir dans la largeur maximum du bouton.
 * Jamais deux boutons côte à côte (empilement vertical, action principale en premier), sauf barre d'action sticky.
 * Libellé concis qui dit ce que l'on obtient (« Valider le virement »), jamais « OK » seul.
 

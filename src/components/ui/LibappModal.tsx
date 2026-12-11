@@ -103,7 +103,7 @@ export const LibappModal: React.FC<LibappModalProps> = ({
               <button
                 type="button"
                 onClick={primaryAction.onClick}
-                className="w-full max-w-[240px] h-[48px] rounded-[9999px] bg-[var(--button-primary-bg-default)] text-[var(--button-primary-text-default)] text-[15px] font-semibold border-0 cursor-pointer transition-opacity hover:opacity-90"
+                className="w-full max-w-[var(--button-lg-max-width)] h-[48px] rounded-[9999px] bg-[var(--button-primary-bg-default)] text-[var(--button-primary-text-default)] text-[15px] font-semibold border-0 cursor-pointer transition-opacity hover:opacity-90"
               >
                 {primaryAction.label}
               </button>
@@ -113,7 +113,7 @@ export const LibappModal: React.FC<LibappModalProps> = ({
               <button
                 type="button"
                 onClick={secondaryAction.onClick}
-                className="w-full max-w-[240px] h-[40px] rounded-[9999px] bg-transparent border border-[var(--button-secondary-border-default)] text-[var(--button-secondary-text-default)] text-[14px] font-semibold cursor-pointer transition-colors hover:bg-[var(--color-bg-default)]"
+                className="w-full max-w-[var(--button-lg-max-width)] h-[40px] rounded-[9999px] bg-transparent border border-[var(--button-secondary-border-default)] text-[var(--button-secondary-text-default)] text-[14px] font-semibold cursor-pointer transition-colors hover:bg-[var(--color-bg-default)]"
               >
                 {secondaryAction.label}
               </button>

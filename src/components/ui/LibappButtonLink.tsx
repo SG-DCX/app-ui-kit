@@ -36,7 +36,7 @@ export const LibappButtonLink = React.forwardRef<HTMLButtonElement, LibappButton
           {icon}
         </span>
       )}
-      <span className="min-w-0 truncate underline">{label}</span>
+      <span className="underline">{label}</span>
       {statusIcon === 'Right' && icon && (
         <span aria-hidden="true" className="w-[24px] h-[24px] flex items-center justify-center shrink-0">
           {icon}

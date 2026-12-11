@@ -853,7 +853,7 @@
         },
         "maxWidth": {
           "$type": "dimension",
-          "$value": "240px"
+          "$value": "248px"
         }
       },
       "sm": {
