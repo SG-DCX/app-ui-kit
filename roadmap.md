@@ -32,3 +32,9 @@
 - [x] Ajouter les largeurs fill et hug, empêcher le retour à la ligne et tronquer les libellés.
 - [x] Documenter les règles et ajouter les cas au catalogue visuel.
 - [x] Vérifier les largeurs et la troncature sur mobile et desktop, exécuter les tests et enregistrer dans Git.
+
+
+# Bannières ReviveHomeOffers
+- [x] Retirer les arrondis et la largeur maximale du composant ; supprimer les corrections spécifiques de l’accueil.
+- [x] Aligner le catalogue et les guides sur la bannière de bord à bord.
+- [x] Vérifier les deux variantes et l’accueil à l’écran, puis enregistrer dans Git.

@@ -115,7 +115,7 @@ function Page() {
       <div className="flex-1 pb-[92px]">
         <LibappHeader variant="home-tabs" activeTab={tab} onTabChange={setTab} />
         <HomeNotifications />
-        <div className="mt-4"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" className="max-w-none! rounded-none!" /></div>
+        <div className="mt-4"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" /></div>
         <div className="mt-6 px-4">
           <LibappWidget type="Compte" title="Mes comptes courants" onDotsClick={() => {}}
             account={{ label: "Nom du compte", number: "N° ****5643", amount: "xxx,xx €" }}

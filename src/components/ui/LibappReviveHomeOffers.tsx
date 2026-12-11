@@ -3,7 +3,7 @@ import { Gift } from 'lucide-react';
 import { AppIcon } from '@/components/icons/AppIcon';
 import { LibappButton } from './LibappButton';
 
-export interface LibappReviveHomeOffersProps {
+export interface LibappReviveHomeOffersProps extends React.HTMLAttributes<HTMLDivElement> {
   title?: string;
   subtitle?: string;
   variant?: 'with-button' | 'with-chevron';
@@ -12,18 +12,21 @@ export interface LibappReviveHomeOffersProps {
   className?: string;
 }
 
-export const LibappReviveHomeOffers: React.FC<LibappReviveHomeOffersProps> = ({
+export const LibappReviveHomeOffers = React.forwardRef<HTMLDivElement, LibappReviveHomeOffersProps>(({
   title = 'Les offres du moment',
   subtitle = 'Découvrez vos avantages',
   variant = 'with-button',
   ctaLabel = "J'en profite",
   onAction,
   className = '',
-}) => {
+  ...props
+}, ref) => {
   return (
     <div
+      ref={ref}
+      {...props}
       onClick={variant === 'with-chevron' ? onAction : undefined}
-      className={`w-full max-w-[350px] rounded-[12px] bg-[var(--reviveoffers-bg)] p-3.5 flex items-center justify-between gap-3 shadow-[var(--shadow-elevated)] ${
+      className={`w-full bg-[var(--reviveoffers-bg)] p-3.5 flex items-center justify-between gap-3 shadow-[var(--shadow-elevated)] ${
         variant === 'with-chevron' ? 'cursor-pointer' : ''
       } ${className}`}
     >
@@ -62,4 +65,5 @@ export const LibappReviveHomeOffers: React.FC<LibappReviveHomeOffersProps> = ({
       )}
     </div>
   );
-};
+});
+LibappReviveHomeOffers.displayName = 'LibappReviveHomeOffers';

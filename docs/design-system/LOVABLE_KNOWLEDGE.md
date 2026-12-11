@@ -93,7 +93,7 @@
 | **Cartes & Tuiles Métier** | `Libapp_OptionCard` | `LibappOptionCard.tsx` | `Libapp_OptionCard.md` | Carte option carte pleine largeur (`390×112px`) avec visuel gauche et statut `Actif` / `Non souscrit` |
 | **Cartes & Tuiles Métier** | `Libapp_ReviveCategory` | `LibappReviveCategory.tsx` | `Libapp_ReviveCategory.md` | Carte univers lavande (`335×112px`, `#F1F1FA`) avec filigrane et bouton `Accéder` |
 | **Cartes & Tuiles Métier** | `Libapp_ReviveHome` | `LibappReviveHome.tsx` | `Libapp_ReviveHome.md` | Carte éditoriale HP (`304px`) avec visuel, `Tag`, descriptif 2 lignes et date |
-| **Cartes & Tuiles Métier** | `Libapp_ReviveHomeOffers` | `LibappReviveHomeOffers.tsx` | `Libapp_ReviveHomeOffers.md` | Bannière `"Les offres du moment"` (`350px`) avec CTA `"J'en profite"` ou chevron |
+| **Cartes & Tuiles Métier** | `Libapp_ReviveHomeOffers` | `LibappReviveHomeOffers.tsx` | `Libapp_ReviveHomeOffers.md` | Bannière `"Les offres du moment"` (pleine largeur, sans arrondis) avec CTA `"J'en profite"` ou chevron |
 | **Feedback & Progression** | `Libapp_Gauge` | `LibappGauge.tsx` | `Libapp_Gauge.md` | Jauge de seuil en arc à extrémités arrondies pour la pré-connexion |
 | **Feedback & Progression** | `Libapp_ProgressBar` | `LibappProgressBar.tsx` | `Libapp_ProgressBar.md` | Barre de progression linéaire (`288×56px`) avec `%` en `Montserrat Bold 14px` et piste verte `#29873D` |
 | **Feedback & Progression** | `Libapp_Carousseldot` | `LibappCarousseldot.tsx` | `Libapp_Carousseldot.md` | Pagination interactive accessible (`212×33px`, boutons tactiles `32×32px`) |
@@ -990,7 +990,7 @@ Carte éditoriale ou de relance contextuelle affichée sur la Home Page (`HP`) a
 Bannière promotionnelle compacte affichée sur la Home Page (`HP` — section *"Les offres du moment : Découvrez vos avantages"*), associant une icône cadeau (`Cadeau`), un titre, un sous-titre et un bouton d'action `"J'en profite"` ou un chevron de navigation.
 
 ## Anatomie
-1. **Conteneur carte (`OfferBanner`, `350px` de large) :** Fond `--reviveoffers-bg` (`#F1F1FA` / `Color/background/brand/light`), **sans filet**, avec l'ombre `--shadow-elevated`, coins arrondis (`12px`).
+1. **Conteneur bannière (`OfferBanner`, pleine largeur) :** Fond `--reviveoffers-bg` (`#F1F1FA` / `Color/background/brand/light`), **sans filet**, avec l'ombre `--shadow-elevated`, sans coins arrondis.
 2. **`Cadeau` / `Libapp_Icon` (INSTANCE) :** Pictogramme cadeau à gauche.
 3. **Bloc texte :**
    * **`Title` (TEXT) :** `"Les offres du moment"`, `Heading/H3` (`Montserrat Bold 14px`), `#000000`.
@@ -1003,7 +1003,7 @@ Bannière promotionnelle compacte affichée sur la Home Page (`HP` — section *
 * **`ctaLabel` (string, défaut `"J'en profite"`) :** Libellé du bouton.
 
 ## Dimensions & Tokens appliqués
-* **Largeur de référence :** `350px` (avec marges latérales `20px` sur viewport `390px`)
+* **Largeur de référence :** `390px` sur le viewport de référence, 100 % du parent sans marge extérieure ni largeur maximale.
 * **Couleurs :**
   * Fond : `var(--reviveoffers-bg)` (`#F1F1FA`)
   * Bordure : aucune (`--reviveoffers-border: transparent`)
@@ -1419,7 +1419,7 @@ Selon la planche officielle *Anatomy* :
 * **Fond de page :** `#FBFBFB` (`--color-bg-default` → `--primitive-color-grey-50`), jamais le gris `#F4F5F6` des maquettes.
 * **Accueil :** cartes et notifications à `16px` sous le header, sans chevauchement.
 * **Notifications de l'accueil :** carrousel horizontal de `Libapp_ReviveHome` compactes sans image, tuiles de `300px` de large laissant voir la suivante, avec balayage, `Libapp_Carousseldot` synchronisé et fermeture individuelle ; retrait du carrousel lorsque toutes sont fermées.
-* **Bannières Revive (`Libapp_ReviveHomeOffers`) :** fond `#F1F1FA` (`--reviveoffers-bg`), sans filet, pleine largeur sur l'accueil.
+* **Bannières Revive (`Libapp_ReviveHomeOffers`) :** fond `#F1F1FA` (`--reviveoffers-bg`), sans filet ni coins arrondis, de bord à bord sur l'accueil.
 * **Ombre des tuiles et bannières :** toutes les tuiles, cartes et bannières Revive portent l'ombre DCX `Elevated/Default` (`--shadow-elevated` = `0 2px 4px rgba(0,0,0,0.12)`).
 * **Raccourcis de l'accueil :** `Libapp_Quickaccess` avec pastille sur fond `#F1F1FA` (`--quickaccess-bg-default`).
 * **Listes groupées (menu, services) :** `Libapp_GroupTile`, jamais des `Libapp_Tile` empilées.

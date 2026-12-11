@@ -51,3 +51,5 @@ use the editor.
 - The visual catalogue `/composants` (`src/routes/composants.tsx`) shows every kit component with all its variants and states; add any new component or variant there. Why: designers check visual conformity in one place.
 
 - Use the named `LibappButton.width` modes (`standard`, `fill`, `hug`) independently of size; keep button labels truncated on one line and icons non-shrinking. Why: one shared layout API prevents mobile overflow and preserves full accessible labels.
+
+- Keep `LibappReviveHomeOffers` edge-to-edge with no corner radius or maximum card width, placing it outside padded screen content. Why: the component must be a banner in every usage, not a card fixed by page overrides.

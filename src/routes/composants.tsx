@@ -72,11 +72,11 @@ function Section({ name, children }: { name: (typeof SECTIONS)[number]; children
   );
 }
 
-function Case({ label, children, dark = false }: { label: string; children: ReactNode; dark?: boolean }) {
+function Case({ label, children, dark = false, fullWidth = false }: { label: string; children: ReactNode; dark?: boolean; fullWidth?: boolean }) {
   return (
     <div className="flex flex-col gap-2">
       <span className="text-[14px] font-semibold text-[var(--color-text-secondary)]">{label}</span>
-      <div className={`relative rounded-[8px] p-3 ${dark ? "bg-[var(--color-bg-brand-default)]" : "bg-[var(--color-bg-surface)]"}`}>{children}</div>
+      <div className={`relative ${fullWidth ? "-mx-4" : "rounded-[8px] p-3"} ${dark ? "bg-[var(--color-bg-brand-default)]" : "bg-[var(--color-bg-surface)]"}`}>{children}</div>
     </div>
   );
 }
@@ -308,8 +308,8 @@ function ComposantsPage() {
         </Section>
 
         <Section name="ReviveHomeOffers">
-          <Case label="with-button"><LibappReviveHomeOffers variant="with-button" title="Ouvrez un Livret A" subtitle="Épargnez dès 10 €" ctaLabel="Découvrir" onAction={noop} /></Case>
-          <Case label="with-chevron"><LibappReviveHomeOffers variant="with-chevron" title="Ouvrez un Livret A" subtitle="Épargnez dès 10 €" onAction={noop} /></Case>
+          <Case label="with-button — bannière de bord à bord" fullWidth><LibappReviveHomeOffers variant="with-button" title="Ouvrez un Livret A" subtitle="Épargnez dès 10 €" ctaLabel="Découvrir" onAction={noop} /></Case>
+          <Case label="with-chevron — bannière de bord à bord" fullWidth><LibappReviveHomeOffers variant="with-chevron" title="Ouvrez un Livret A" subtitle="Épargnez dès 10 €" onAction={noop} /></Case>
         </Section>
 
         <Section name="ReviveCategory">

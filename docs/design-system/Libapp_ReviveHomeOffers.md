@@ -4,7 +4,7 @@
 Bannière promotionnelle compacte affichée sur la Home Page (`HP` — section *"Les offres du moment : Découvrez vos avantages"*), associant une icône cadeau (`Cadeau`), un titre, un sous-titre et un bouton d'action `"J'en profite"` ou un chevron de navigation.
 
 ## Anatomie
-1. **Conteneur carte (`OfferBanner`, `350px` de large) :** Fond `--reviveoffers-bg` (`#F1F1FA` / `Color/background/brand/light`), **sans filet**, avec l'ombre `--shadow-elevated`, coins arrondis (`12px`).
+1. **Conteneur bannière (`OfferBanner`, pleine largeur) :** Fond `--reviveoffers-bg` (`#F1F1FA` / `Color/background/brand/light`), **sans filet et sans coins arrondis**, avec l'ombre `--shadow-elevated`. Va de bord à bord de l'écran mobile, sans largeur maximale de carte.
 2. **`Cadeau` / `Libapp_Icon` (INSTANCE) :** Pictogramme cadeau à gauche.
 3. **Bloc texte :**
    * **`Title` (TEXT) :** `"Les offres du moment"`, `Heading/H3` (`Montserrat Bold 14px`), `#000000`.
@@ -17,7 +17,7 @@ Bannière promotionnelle compacte affichée sur la Home Page (`HP` — section *
 * **`ctaLabel` (string, défaut `"J'en profite"`) :** Libellé du bouton.
 
 ## Dimensions & Tokens appliqués
-* **Largeur de référence :** `350px` (avec marges latérales `20px` sur viewport `390px`)
+* **Largeur de référence :** `390px` sur le viewport mobile de référence ; fluide à 100 % de son parent, sans marge extérieure ni largeur maximale.
 * **Couleurs :**
   * Fond : `var(--reviveoffers-bg)` (`#F1F1FA`)
   * Bordure : aucune (`--reviveoffers-border: transparent`)
@@ -27,6 +27,8 @@ Bannière promotionnelle compacte affichée sur la Home Page (`HP` — section *
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**
   * Placer `Libapp_ReviveHomeOffers` entre le carrousel des comptes et la liste des comptes courants sur la Home Page.
+  * Placer la bannière en dehors des conteneurs à marges latérales : son fond doit atteindre les deux bords de l'écran. La forme sans arrondis est native au composant, pour les deux variantes.
 * **À éviter :**
   * Ne pas empiler plusieurs bannières promotionnelles consécutives sur le même écran.
+  * Ne pas la transformer en carte arrondie ou la limiter à 350px.
 
