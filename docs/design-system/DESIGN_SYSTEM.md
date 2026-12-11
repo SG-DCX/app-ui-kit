@@ -76,7 +76,7 @@
 | **Navigation & Structure** | `Libapp_Tabs` | `LibappTabs.tsx` | `Libapp_Tabs.md` | Onglets horizontaux (`HomePage` 4 onglets `white`, `Détails de compte` 2 onglets `black`) |
 | **Navigation & Structure** | `Libapp_ProgressStep` | `LibappProgressStep.tsx` | `Libapp_ProgressStep.md` | Stepper multi-étapes (`3`, `4` ou `5` segments `8px` + titre étape, hauteur `72px`) |
 | **Navigation & Structure** | `Libapp_Title` | `LibappTitle.tsx` | `Libapp_Title.md` | Titre de section (`H1` `Montserrat Bold 20px`, `H2` `Montserrat Bold 16px` + `Dots`) |
-| **Actions & Boutons** | `Libapp_Button` | `LibappButton.tsx` | `Libapp_Button.md` | Bouton pilule `9999px` (`primary`, `primary-alt`, `secondary`, `tertiary` ; `240×48`, `240×40`, `120×34`, `Hug×24`) |
+| **Actions & Boutons** | `Libapp_Button` | `LibappButton.tsx` | `Libapp_Button.md` | Bouton pilule `9999px` (`primary`, `secondary`, `tertiary` ; tons rouge/gris foncé ou blanc ; tailles 240×48 et 120×36 ; `240×48`, `240×40`, `120×34`, `Hug×24`) |
 | **Actions & Boutons** | `Libapp_ButtonIcon` | `LibappButtonIcon.tsx` | `Libapp_ButtonIcon.md` | Bouton rond icône seule (`32×32px`, `Primary`, `Secondary`, `Tertiary`) |
 | **Actions & Boutons** | `Libapp_ButtonLink` | `LibappButtonLink.tsx` | `Libapp_ButtonLink.md` | Lien d'action textuel (`min-h: 24px`, icône `Left`/`Right`/`Inactive`, thème `Default`/`Dark`) |
 | **Actions & Boutons** | `Libapp_Quickaccess` | `LibappQuickaccess.tsx` | `Libapp_Quickaccess.md` | Raccourci circulaire (`58×88px` taille `56`, `58×78px` taille `48`) avec libellé court |

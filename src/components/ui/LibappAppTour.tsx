@@ -80,7 +80,7 @@ export const LibappAppTour: React.FC<LibappAppTourProps> = ({
               {primaryLabel}
             </LibappButton>
             {secondaryLabel && (
-              <LibappButton variant="secondary" size="md" onClick={onSecondaryClick}>
+              <LibappButton variant="secondary" size="lg" onClick={onSecondaryClick}>
                 {secondaryLabel}
               </LibappButton>
             )}

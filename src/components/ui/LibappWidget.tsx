@@ -114,7 +114,7 @@ export const LibappWidget: React.FC<LibappWidgetProps> = ({
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2"><Label>Cagnotte</Label><Amount value={cashback.amount} /></div>
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2"><Sub>Remboursements en attente</Sub><Sub>{cashback.pending}</Sub></div>
             <div className="flex justify-center">
-              <LibappButton variant="primary" size="md" onClick={cashback.onCta}>
+              <LibappButton variant="primary" size="sm" onClick={cashback.onCta}>
                 {cashback.ctaLabel ?? 'Encaisser ma cagnotte'} <AppIcon name="external-link" aria-hidden className="h-4 w-4" />
               </LibappButton>
             </div>

@@ -5,7 +5,7 @@ import { MobileFrame } from "@/components/screens/MobileFrame";
 import { Switch } from "@/components/screens/Gaps";
 import { LibappAmountTile } from "@/components/ui/LibappAmountTile";
 import { LibappAppTour } from "@/components/ui/LibappAppTour";
-import { LibappButton, type ButtonSize, type ButtonVariant } from "@/components/ui/LibappButton";
+import { LibappButton, type ButtonSize, type ButtonTone } from "@/components/ui/LibappButton";
 import { LibappButtonIcon } from "@/components/ui/LibappButtonIcon";
 import { LibappButtonLink } from "@/components/ui/LibappButtonLink";
 import { LibappCBDetail } from "@/components/ui/LibappCBDetail";
@@ -94,8 +94,8 @@ function ComposantsPage() {
   const [tour, setTour] = useState(false);
   const [toast, setToast] = useState<ToasterStatus | null>(null);
 
-  const variants: ButtonVariant[] = ["primary", "primary-alt", "secondary", "tertiary"];
-  const sizes: ButtonSize[] = ["lg", "md", "sm", "xs"];
+  const sizes: ButtonSize[] = ["lg", "sm"];
+  const tones: ButtonTone[] = ["default", "inverse"];
   const inputs: { style: InputStyle; state: InputState; value: string; label: string; extra?: object }[] = [
     { style: "Field", state: "Default", value: "", label: "Champ / défaut" },
     { style: "Field", state: "Filled", value: "Jean Dupont", label: "Champ / rempli" },
@@ -147,12 +147,19 @@ function ComposantsPage() {
               </div>
             </Case>
           ))}
-          {variants.map((v) => (
-            <Case key={v} label={v}>
-              <div className="flex flex-col items-start gap-2">
-                {sizes.map((s) => <LibappButton key={s} variant={v} size={s}>Taille {s}</LibappButton>)}
-                <LibappButton variant={v} icon={icon}>Icône à gauche</LibappButton>
-                <LibappButton variant={v} icon={icon} iconPosition="right">Icône à droite</LibappButton>
+          {(["primary", "secondary"] as const).flatMap((v) => tones.map((t) => (
+            <Case key={`${v}-${t}`} label={`${v} — ${t === "default" ? (v === "primary" ? "rouge" : "gris foncé") : "blanc"} — 240×48 / 120×36`}>
+              <div className={`flex flex-col items-start gap-2 rounded-lg p-3 ${t === "inverse" ? "bg-[var(--color-bg-brand-default)]" : ""}`}>
+                {sizes.map((s) => <LibappButton key={s} variant={v} tone={t} size={s}>{s === "lg" ? "Continuer" : "Valider"}</LibappButton>)}
+                <LibappButton variant={v} tone={t} icon={icon}>Icône à gauche</LibappButton>
+              </div>
+            </Case>
+          )))}
+          {tones.map((t) => (
+            <Case key={`tertiary-${t}`} label={`tertiary — ${t === "default" ? "rouge" : "blanc"} — pictogramme obligatoire`}>
+              <div className={`flex flex-col items-start gap-2 rounded-lg p-3 ${t === "inverse" ? "bg-[var(--color-bg-brand-default)]" : ""}`}>
+                <LibappButton variant="tertiary" tone={t} icon={icon}>Icône à gauche</LibappButton>
+                <LibappButton variant="tertiary" tone={t} icon={icon} iconPosition="right">Icône à droite</LibappButton>
               </div>
             </Case>
           ))}

@@ -89,7 +89,7 @@ export const Tooltips: React.FC<TooltipsProps> = ({
           variant="primary"
           size="sm"
           onClick={onNext}
-          className="w-[120px] h-[36px] text-[16px]"
+          
         >
           {ctaLabel}
         </LibappButton>

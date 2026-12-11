@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createRef } from "react";
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
@@ -22,5 +23,19 @@ describe("boutons à libellé tronqué", () => {
     expect(ref.current).toBe(screen.getByRole("button", { name: "Continuer" }));
     ref.current?.focus();
     expect(ref.current).toHaveFocus();
+  });
+  it("ne propose que deux tailles : 48px (240px max) et 36px (120px)", () => {
+    const css = readFileSync("src/tokens.css", "utf8");
+    expect(css).toContain("--button-lg-height: 48px;");
+    expect(css).toContain("--button-lg-max-width: 240px;");
+    expect(css).toContain("--button-sm-height: 36px;");
+    expect(css).toContain("--button-sm-width: 120px;");
+    expect(css).not.toMatch(/--button-[a-z-]*disabled/);
+  });
+  it("affiche le pictogramme obligatoire du bouton tertiaire en blanc", () => {
+    render(<LibappButton variant="tertiary" tone="inverse" icon={<svg data-testid="picto" />}>Terminer plus tard</LibappButton>);
+    const b = screen.getByRole("button", { name: "Terminer plus tard" });
+    expect(b.className).toContain("--button-tertiary-inverse-text");
+    expect(screen.getByTestId("picto")).toBeInTheDocument();
   });
 });

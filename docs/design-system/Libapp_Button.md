@@ -5,7 +5,7 @@ Bouton d'action principal de l'application mobile Société Générale (DS App) 
 
 * **Écrans types identifiés :**
   * **En bas de formulaire / tunnel :** Empilement vertical, en `fill` (largeur disponible) ou `hug` (largeur du contenu) avec le bouton `Primary` rouge plein (`Continuer`, `Suivant`), suivi du `Secondary` contour noir (`Retour`) et du `Tertiary` rouge sans fond avec icône (`Abandonner ma simulation`, `Terminer plus tard`).
-  * **Dans les cartes et en-têtes :** Variante compacte (`120x34` ou `Hugx24`) sur fond rouge (`J'en profite` en `Primary Alt` blanc/rouge) ou dans les modales.
+  * **Dans les cartes et en-têtes :** Petite taille `sm` (`120x36`), en `tone="inverse"` blanc sur fond rouge (`J'en profite`) ou dans les modales.
 * **Accessibilité (RGAA / WCAG) :** Zone tactile minimale de `24px` de hauteur (en particulier sur `Tertiary`), focus clavier visible (`3:1`), et icône obligatoire sur la variante `Tertiary` pour signifier l'interactivité sans fond ni bordure.
 
 ## Anatomie
@@ -14,29 +14,22 @@ Bouton d'action principal de l'application mobile Société Générale (DS App) 
 3. **Libellé (`Label`) :** Texte court en `Text/SemiBold 16px` (grandes tailles) ou `14px` (tailles compactes).
 
 ## Propriétés & Variantes officielles
-* **`variant` :**
-  * `primary` *(défaut)* : Fond rouge marque (`#E9041E`), texte blanc (`#FFFFFF`). Désactivé : fond `#F8B4BC`, texte blanc.
-  * `primary-alt` : Fond blanc (`#FFFFFF`), texte rouge marque (`#E9041E`) — utilisé sur fond rouge (ex. écran `Jauge`).
-  * `secondary` : Fond transparent/blanc, bordure noire (`#000000`), texte noir (`#000000`). Désactivé : bordure `rgba(0,0,0,0.4)`, texte `rgba(0,0,0,0.4)`.
-  * `tertiary` : Sans fond ni bordure, texte rouge marque (`#E9041E`) + **icône obligatoire**. Désactivé : texte et icône `rgba(0,0,0,0.4)`.
-* **`size` :**
-  * `lg` (`240px × 48px`) : CTA principal pleine largeur standard en pied de page/modale.
-  * `md` (`240px × 40px`) : Action secondaire empilée sous le CTA principal.
-  * `sm` (`120px × 34px`) : Action intégrée dans une carte ou bannière.
-  * `xs` (`Hug × 24px`) : Action tertiaire compacte / lien d'action avec icône.
-* **`width` :** `standard` (défaut, conserve les tailles historiques), `fill` (100 % de la largeur disponible sans limite à 240 px), `hug` (largeur du contenu, limitée au parent). Indépendant de `size`, notamment pour `primary` et `secondary` sur mobile.
-* **`iconPosition` :** `none` | `left` | `right` (forcé à `left` ou `right` sur `tertiary`).
-* **`disabled` (boolean) :** Désactive l'interaction et applique les tokens `disabled`.
+* **`variant` :** trois types seulement.
+  * `primary` *(défaut)* : bouton plein. `tone="default"` rouge marque, texte blanc ; `tone="inverse"` blanc, texte rouge (sur fond sombre ou rouge).
+  * `secondary` : bouton à contour. `tone="default"` contour et texte gris foncé ; `tone="inverse"` contour et texte blancs.
+  * `tertiary` : texte seul, sans fond ni contour, rouge (`default`) ou blanc (`inverse`), avec **pictogramme obligatoire** à gauche ou à droite (exigé par le typage).
+* **`size` (primary / secondary) :** deux tailles seulement.
+  * `lg` *(défaut)* : `48px` de haut, `240px` de large maximum.
+  * `sm` : `36px` de haut, `120px` de large.
+* **`width` :** `standard` (défaut, tailles ci-dessus), `fill` (100 % de la largeur disponible), `hug` (largeur du contenu, limitée au parent).
+* **`iconPosition` :** `left` | `right`.
+* **Jamais de bouton désactivé :** la prop `disabled` est ignorée, aucun token désactivé.
 
 ## Dimensions & Tokens appliqués
-* **Rayon de bordure :** `9999px` (`--button-radius`)
-* **Tailles officielles :** `240x48`, `240x40`, `120x34`, `Hugx24`
-* **Typographie :** `Text/SemiBold 16px` (`lg`/`md`), `Text/SemiBold 14px` (`sm`/`xs`)
-* **Couleurs :**
-  * `primary` : fond `var(--button-primary-bg-default)` (`#E9041E`), disabled `var(--button-primary-bg-disabled)` (`#F8B4BC`), texte `var(--button-primary-text-default)` (`#FFFFFF`)
-  * `primary-alt` : fond `var(--button-primary-alt-bg-default)` (`#FFFFFF`), texte `var(--button-primary-alt-text-default)` (`#E9041E`)
-  * `secondary` : bordure `var(--button-secondary-border-default)` (`#000000`), texte `var(--button-secondary-text-default)` (`#000000`)
-  * `tertiary` : texte `var(--button-tertiary-text-default)` (`#E9041E`)
+* **Rayon :** `--button-radius` (pilule).
+* **Tailles :** `--button-lg-height` / `--button-lg-max-width` (48 × 240 max), `--button-sm-height` / `--button-sm-width` (36 × 120).
+* **Typographie :** `Text/SemiBold 16px`.
+* **Couleurs :** `--button-primary-bg-default` / `--button-primary-text-default`, `--button-primary-inverse-bg` / `--button-primary-inverse-text`, `--button-secondary-border-default` / `--button-secondary-text-default`, `--button-secondary-inverse-border` / `--button-secondary-inverse-text`, `--button-tertiary-text-default`, `--button-tertiary-inverse-text`.
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**

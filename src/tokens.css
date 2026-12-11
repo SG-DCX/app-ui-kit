@@ -191,16 +191,19 @@
   /* Libapp_Button */
   --button-radius: var(--primitive-dimension-pill);
   --button-primary-bg-default: var(--color-bg-brand-default);
-  --button-primary-bg-disabled: var(--primitive-color-red-200);
   --button-primary-text-default: var(--color-text-inverse);
-  --button-primary-alt-bg-default: var(--color-bg-surface);
-  --button-primary-alt-text-default: var(--color-text-brand-default);
+  --button-lg-height: 48px;
+  --button-lg-max-width: 240px;
+  --button-sm-height: 36px;
+  --button-sm-width: 120px;
+  --button-primary-inverse-bg: var(--color-bg-surface);
+  --button-primary-inverse-text: var(--color-text-brand-default);
+  --button-secondary-inverse-border: var(--color-text-inverse);
+  --button-secondary-inverse-text: var(--color-text-inverse);
+  --button-tertiary-inverse-text: var(--color-text-inverse);
   --button-secondary-border-default: var(--color-border-primary);
-  --button-secondary-border-disabled: var(--color-border-tertiary);
   --button-secondary-text-default: var(--color-text-primary);
-  --button-secondary-text-disabled: var(--color-text-disabled);
   --button-tertiary-text-default: var(--color-text-brand-default);
-  --button-tertiary-text-disabled: var(--color-text-disabled);
 
   /* Libapp_ButtonIcon */
   --buttonicon-primary-bg: var(--color-bg-brand-default);

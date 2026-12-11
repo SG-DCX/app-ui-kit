@@ -46,14 +46,30 @@
   "systemSwitch": {
     "$description": "Références des contrôles système pour les maquettes web (iOS / Android Material 2), hors composants Libapp.",
     "$type": "color",
-    "iosTrackOn": { "$value": "#34C759" },
-    "iosTrackOff": { "$value": "#E9E9EB" },
-    "iosThumb": { "$value": "{primitive.color.white.00}" },
-    "androidTrackOn": { "$value": "#80CBC4" },
-    "androidTrackOff": { "$value": "#BDBDBD" },
-    "androidThumbOn": { "$value": "#009688" },
-    "androidThumbOff": { "$value": "#FAFAFA" },
-    "focusRing": { "$value": "{color.border.status.info}" }
+    "iosTrackOn": {
+      "$value": "#34C759"
+    },
+    "iosTrackOff": {
+      "$value": "#E9E9EB"
+    },
+    "iosThumb": {
+      "$value": "{primitive.color.white.00}"
+    },
+    "androidTrackOn": {
+      "$value": "#80CBC4"
+    },
+    "androidTrackOff": {
+      "$value": "#BDBDBD"
+    },
+    "androidThumbOn": {
+      "$value": "#009688"
+    },
+    "androidThumbOff": {
+      "$value": "#FAFAFA"
+    },
+    "focusRing": {
+      "$value": "{color.border.status.info}"
+    }
   },
   "fontFamily": {
     "$type": "fontFamily",
@@ -785,21 +801,15 @@
           "$type": "color",
           "$value": "{color.background.brand.default}"
         },
-        "bgDisabled": {
-          "$type": "color",
-          "$value": "{primitive.color.red.200}"
-        },
         "textDefault": {
           "$type": "color",
           "$value": "{color.text.inverse}"
-        }
-      },
-      "primaryAlt": {
-        "bgDefault": {
+        },
+        "inverseBg": {
           "$type": "color",
           "$value": "{color.background.surface}"
         },
-        "textDefault": {
+        "inverseText": {
           "$type": "color",
           "$value": "{color.text.brand.default}"
         }
@@ -809,17 +819,17 @@
           "$type": "color",
           "$value": "{color.border.primary}"
         },
-        "borderDisabled": {
-          "$type": "color",
-          "$value": "{color.border.tertiary}"
-        },
         "textDefault": {
           "$type": "color",
           "$value": "{color.text.primary}"
         },
-        "textDisabled": {
+        "inverseBorder": {
           "$type": "color",
-          "$value": "{color.text.disabled}"
+          "$value": "{color.text.inverse}"
+        },
+        "inverseText": {
+          "$type": "color",
+          "$value": "{color.text.inverse}"
         }
       },
       "tertiary": {
@@ -827,13 +837,33 @@
           "$type": "color",
           "$value": "{color.text.brand.default}"
         },
-        "textDisabled": {
-          "$type": "color",
-          "$value": "{color.text.disabled}"
-        },
         "minHeight": {
           "$type": "dimension",
           "$value": "{primitive.dimension.24}"
+        },
+        "inverseText": {
+          "$type": "color",
+          "$value": "{color.text.inverse}"
+        }
+      },
+      "lg": {
+        "height": {
+          "$type": "dimension",
+          "$value": "48px"
+        },
+        "maxWidth": {
+          "$type": "dimension",
+          "$value": "240px"
+        }
+      },
+      "sm": {
+        "height": {
+          "$type": "dimension",
+          "$value": "36px"
+        },
+        "width": {
+          "$type": "dimension",
+          "$value": "120px"
         }
       }
     },

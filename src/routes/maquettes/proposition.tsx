@@ -46,13 +46,13 @@ function Page() {
           <Card className="text-center">
             <LibappTitle title="Poursuivez votre projet" size="H2" />
             <p className="my-2 text-[13px]" style={s}>Votre Conseiller vous accompagne en agence ou par téléphone pour répondre à vos questions, ajuster votre projet, et initier une demande de financement.</p>
-            <LibappButton variant="primary" size="md" icon={<AppIcon name="calendar" size={16} />}>Prendre rendez-vous</LibappButton>
+            <LibappButton variant="primary" size="lg" icon={<AppIcon name="calendar" size={16} />}>Prendre rendez-vous</LibappButton>
           </Card>
           <Banner title="VOTRE PROJET IMMOBILIER">
             <Row label="Montant de l'acquisition" value="450 000 €" bold /><Row label="Coût des travaux" value="20 000 €" bold /><Row label="Apport réévalué" value="53 000 €" bold />
             <p className="mt-4 text-center font-bold">Testez différents scénarios</p>
             <p className="my-2 text-center text-[12px]" style={s}>Modifiez les valeurs ci-dessus pour tester différents scénarios et obtenir un nouveau résultat.</p>
-            <div className="flex justify-center"><LibappButton variant="secondary" size="md" icon={<AppIcon name="edit" size={16} />}>Ajuster mon projet</LibappButton></div>
+            <div className="flex justify-center"><LibappButton variant="secondary" size="lg" icon={<AppIcon name="edit" size={16} />}>Ajuster mon projet</LibappButton></div>
           </Banner>
           <LibappTitle title="La simulation en détail" size="H2" />
           <Card><p className="text-[12px]" style={s}>Retrouvez les documents réglementaires relatifs à votre simulation dans votre Messagerie Sécurisée. Accédez à votre avis de faisabilité, un atout pour appuyer votre offre d'achat.</p><div className="mt-2"><LibappButtonLink label="Télécharger mon avis de faisabilité" /></div></Card>

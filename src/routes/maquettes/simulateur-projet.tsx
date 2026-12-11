@@ -42,9 +42,9 @@ function Page() {
           <RadioGroup label="Localisation du bien *" options={["France", "Autre pays"]} value={v["loc"] ?? ""} onChange={set("loc")} />
         </div>
         <div className="mx-auto mt-8 flex max-w-[240px] flex-col items-center gap-3">
-          <LibappButton variant="primary" size="lg" className="w-full" onClick={() => navigate({ to: "/maquettes/simulateur-charges" })}>Continuer</LibappButton>
-          <LibappButton variant="secondary" size="md" className="w-full">Retour</LibappButton>
-          <LibappButton variant="tertiary" size="xs" icon={<AppIcon name="logout" size={16} />}>Abandonner ma simulation</LibappButton>
+          <LibappButton variant="primary" size="lg" width="fill" onClick={() => navigate({ to: "/maquettes/simulateur-charges" })}>Continuer</LibappButton>
+          <LibappButton variant="secondary" size="lg" width="fill">Retour</LibappButton>
+          <LibappButton variant="tertiary" icon={<AppIcon name="logout" size={16} />}>Abandonner ma simulation</LibappButton>
         </div>
       </div>
       <div className="fixed bottom-0 left-1/2 w-full max-w-[390px] -translate-x-1/2"><LibappTabbar variant="simulator" activeTab={nav} onTabChange={setNav} /></div>
