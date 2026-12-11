@@ -11,7 +11,7 @@ Champ de saisie en forme de pilule (`9999px`) dédié à la recherche instantan�
 ## Anatomie
 Selon les 4 structures officielles de la section *Anatomy* :
 
-1. **`Title_base` (INSTANCE — optionnel) :** Libellé supérieur du champ (avec astérisque obligatoire `*` ou icône d'aide `i` si utilisé comme champ de formulaire) et sous-titre descriptif optionnel. Absent lorsque la searchbar est embarquée dans un header.
+1. **`Title_base` (INSTANCE — optionnel) :** Libellé supérieur du champ en `Source Sans Pro Regular 16px` (`--input-label-font-weight` = `400`, `--input-label-font-size` = `16px`, couleur `--input-label-text`), avec astérisque obligatoire `*` ou icône d'aide `i` si utilisé comme champ de formulaire, et sous-titre descriptif optionnel. Absent lorsque la searchbar est embarquée dans un header.
 2. **Conteneur pilule (`InputContainer`) :** Zone de saisie arrondie (`9999px`) contenant :
    * **`Text` (TEXT) :** Placeholder gris (`#747374`) ou valeur saisie en noir (`#000000`).
    * **`Vector 2109 (Stroke)` (VECTOR) :** Curseur vertical rouge marque (`#E9041E`) visible à l'état focus/saisie.

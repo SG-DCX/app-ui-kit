@@ -230,6 +230,9 @@
   --field-error-tip-offset: var(--primitive-dimension-32);
 
   /* Libapp_Input */
+  --input-label-text: var(--color-text-primary);
+  --input-label-font-size: 16px;
+  --input-label-font-weight: 400; /* Regular : libellé de champ en 16 pt */
   --input-bg-default: var(--color-bg-status-neutral);
   --input-border-default: var(--primitive-color-blue-950);
   --input-border-error: var(--color-border-status-danger);

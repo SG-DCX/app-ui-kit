@@ -131,6 +131,7 @@ Lors de la création d'un nouveau prototype dans Lovable :
 * **Listes groupées (menu, services) :** `Libapp_GroupTile`, jamais des `Libapp_Tile` empilées.
 * **Sections de l'accueil (comptes courants, épargne, crédit, services, cashback, paiement mobile) :** `Libapp_Widget` (fiche `Libapp_Widget.md`). Les comptes courants affichent la ligne du compte puis les cartes rattachées dans la même carte.
 * **Boutons et libellés d'action :** texte en SemiBold (600), jamais en Bold.
+* **Libellés de champ (`Libapp_Input`, `Libapp_Searchbar`) :** Regular (400) en `16px` (`--input-label-font-weight`, `--input-label-font-size`), jamais en SemiBold.
 * **Icônes :** utiliser les 70 pictogrammes officiels via `AppIcon` dès qu'un équivalent existe ; inventaire, tailles, accessibilité et exceptions dans `Icones_App.md`, galerie `/icones`.
 * **Illustrations de cartes :** utiliser l’image officielle correspondant à `cardType` dans le widget et le détail, jamais un dégradé de remplacement ; sept modèles et correspondances dans [Cartes.md](./Cartes.md).
 * **Toggle / Switch :** contrôle système iOS ou Android, exception au kit Libapp ; adaptation web et usage natif documentés dans [Controles_Systeme.md](./Controles_Systeme.md).

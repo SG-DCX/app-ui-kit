@@ -61,7 +61,14 @@ export const LibappSearchbar: React.FC<LibappSearchbarProps> = ({
   return (
     <div className={`flex flex-col gap-1.5 w-full ${className}`}>
       {context === 'standalone' && label && (
-        <label htmlFor={fieldId} className="text-[14px] font-semibold text-[var(--color-text-primary)]">
+        <label
+          htmlFor={fieldId}
+          className="text-[var(--input-label-text)]"
+          style={{
+            fontSize: 'var(--input-label-font-size)',
+            fontWeight: 'var(--input-label-font-weight)',
+          }}
+        >
           {label}
           {required && (
             <span className="text-[var(--color-text-brand-default)] ml-0.5">*</span>

@@ -4,7 +4,7 @@
 Champ de saisie universel de l'application Société Générale (DS App — `50 variants`), couvrant la saisie texte standard, les montants financiers (`Inputs price`, `Inputs transfert`), les quantités avec incrémentation (`Quantity`), la recherche (`Search`), les mots de passe (`Password`), les zones multi-lignes (`Textarea`) et les actions intégrées (`Inputs Action`).
 
 ## Anatomie
-1. **`Atoms/Label` (INSTANCE, `69px × 24px`) :** Libellé supérieur (`Source Sans Pro SemiBold 16px` ou `Regular 16px`), accompagné optionnellement de `Etats/Information` (`24px × 24px`).
+1. **`Atoms/Label` (INSTANCE, `69px × 24px`) :** Libellé supérieur en `Source Sans Pro Regular 16px` (`--input-label-font-weight` = `400`, `--input-label-font-size` = `16px`, couleur `--input-label-text`), accompagné optionnellement de `Etats/Information` (`24px × 24px`).
 2. **Conteneur de saisie (`Frame 74`) :** Fond `--input-bg-default` (`#FBFBFB`), bordure `--input-border-default` (`#010035` ou `#545454`), coins arrondis (`8px`), contenant selon le style :
    * **`Préfixe` (optionnel) :** Texte ou icône avant la valeur.
    * **Champ de saisie (`Value` / `Placeholder`) :** `Source Sans Pro SemiBold 16px` (standard) ou `32px` (`Inputs transfert`).

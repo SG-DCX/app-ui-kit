@@ -48,6 +48,19 @@ describe("Composants du kit et tokens", () => {
       expect(readFileSync(path.join(uiDir, file), "utf8")).toContain("shadow-[var(--shadow-elevated)]");
     }
   });
+  it("met les libellés de champ en Regular 16px", () => {
+    expect(tokensCss).toContain("--input-label-font-weight: 400;");
+    expect(tokensCss).toContain("--input-label-font-size: 16px;");
+    const w3c = JSON.parse(read("src/tokens.w3c.json"));
+    expect(w3c.component.input.labelFontWeight.$value).toBe(400);
+    expect(w3c.component.input.labelFontSize.$value).toBe("16px");
+    for (const file of ["LibappInput.tsx", "LibappSearchbar.tsx"]) {
+      const src = readFileSync(path.join(uiDir, file), "utf8");
+      expect(src).toContain("var(--input-label-font-weight)");
+      expect(src).toContain("var(--input-label-font-size)");
+      expect(src).not.toMatch(/<label[^>]*font-semibold/);
+    }
+  });
 });
 
 const iconDir = path.join(root, "src/components/icons/svg");

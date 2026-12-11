@@ -50,3 +50,7 @@
 
 # Bulles d’erreur des champs
 - [x] Uniformiser les erreurs sans contour avec une pointe vers le champ (saisie, recherche et cases à cocher), documenter et vérifier le catalogue.
+
+# Libellés de champ en Regular 16 px
+- [x] Passer les libellés de `LibappInput` et `LibappSearchbar` en Regular 16 px via de nouveaux tokens CSS et W3C.
+- [x] Aligner les fiches, les guides et `AGENTS.md`, puis vérifier le catalogue et enregistrer dans Git.

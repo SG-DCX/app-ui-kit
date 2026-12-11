@@ -82,7 +82,14 @@ export const LibappInput: React.FC<LibappInputProps> = ({
     <div className={`flex flex-col gap-2 w-full ${className}`}>
       {/* Atoms/Label */}
       <div className="flex items-center gap-1.5">
-        <label htmlFor={fieldId} className="text-[16px] font-semibold text-[var(--color-text-primary)]">
+        <label
+          htmlFor={fieldId}
+          className="text-[var(--input-label-text)]"
+          style={{
+            fontSize: 'var(--input-label-font-size)',
+            fontWeight: 'var(--input-label-font-weight)',
+          }}
+        >
           {label}
         </label>
         {onInfoClick && (
