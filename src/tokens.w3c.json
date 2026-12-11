@@ -953,6 +953,18 @@
       "bgDisabled": {
         "$type": "color",
         "$value": "{color.background.brand.disabled}"
+      },
+      "labelText": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "labelGap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.8}"
+      },
+      "labelFontSize": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.14}"
       }
     },
     "buttonLink": {

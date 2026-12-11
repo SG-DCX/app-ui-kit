@@ -213,6 +213,13 @@ function ComposantsPage() {
               <LibappButtonIcon icon={icon} variantStyle="Primary" showFocus aria-label="Focus" />
             </div>
           </Case>
+          <Case label="Variante avec libellé (comme les quickaccess)">
+            <div className="flex gap-6">
+              <LibappButtonIcon icon={<AppIcon name="send" size={16} />} variantStyle="Primary" label="Envoyer" />
+              <LibappButtonIcon icon={<AppIcon name="hand-money-bag" size={16} />} variantStyle="Secondary" label="Demander" />
+              <LibappButtonIcon icon={<AppIcon name="qr-code" size={16} />} variantStyle="Tertiary" label="QR code" />
+            </div>
+          </Case>
         </Section>
 
         <Section name="ButtonLink">

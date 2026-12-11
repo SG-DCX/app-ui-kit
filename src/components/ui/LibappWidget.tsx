@@ -103,7 +103,7 @@ export const LibappWidget: React.FC<LibappWidgetProps> = ({
                   key={a.label}
                   icon={a.icon}
                   variantStyle={a.primary ? 'Primary' : 'Secondary'}
-                  aria-label={a.label}
+                  label={a.label}
                   onClick={a.onClick}
                 />
               ))}

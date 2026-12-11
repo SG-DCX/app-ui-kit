@@ -18,14 +18,14 @@ const wero = () => (
 );
 
 describe("Actions du widget Wero", () => {
-  it("rend des boutons icônes classiques, sans libellé visible", () => {
+  it("rend des boutons icônes avec leur libellé visible dessous", () => {
     render(wero());
 
     for (const name of ["Demander", "QR code", "Envoyer"]) {
       const button = screen.getByRole("button", { name });
-      // Le nom est porté par aria-label : rien n'est écrit sous l'icône.
-      expect(screen.queryByText(name)).toBeNull();
-      expect(button.textContent).toBe("");
+      // Le libellé est affiché sous la pastille et sert de nom accessible.
+      expect(screen.getByText(name)).toBeInTheDocument();
+      expect(button.textContent).toBe(name);
     }
   });
 
@@ -35,10 +35,10 @@ describe("Actions du widget Wero", () => {
     const demander = screen.getByRole("button", { name: "Demander" });
     const envoyer = screen.getByRole("button", { name: "Envoyer" });
 
-    expect(demander.className).toContain("w-[32px]");
-    expect(demander.className).toContain("h-[32px]");
-    expect(demander.className).toContain("rounded-[9999px]");
-    expect(demander.className).toContain("var(--buttonicon-secondary-bg)");
-    expect(envoyer.className).toContain("var(--buttonicon-primary-bg)");
+    const pastille = demander.querySelector("span[aria-hidden]");
+    expect(pastille?.className).toContain("w-[32px]");
+    expect(pastille?.className).toContain("rounded-[9999px]");
+    expect(pastille?.className).toContain("var(--buttonicon-secondary-bg)");
+    expect(envoyer.querySelector("span[aria-hidden]")?.className).toContain("var(--buttonicon-primary-bg)");
   });
 });

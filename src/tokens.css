@@ -239,6 +239,9 @@
   --buttonicon-secondary-icon: var(--color-icon-primary);
   --buttonicon-tertiary-icon: var(--color-icon-secondary);
   --buttonicon-bg-disabled: var(--color-bg-brand-disabled);
+  --buttonicon-label-text: var(--color-text-primary);
+  --buttonicon-label-gap: 8px;
+  --buttonicon-label-font-size: 14px;
 
   /* Libapp_ButtonLink */
   --buttonlink-default-text: var(--color-text-secondary);

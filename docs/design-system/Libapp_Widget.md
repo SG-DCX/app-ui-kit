@@ -19,16 +19,16 @@ Bloc de section de l'accueil : un titre `Libapp_Title` H2 (avec points `⋮` 16�
 | `Mandats` | Gestion déléguée | « Nos mandats » / « Expertise et accompagnement » |
 | `Patrimoine` | Patrimoine | « Mon patrimoine » / « Tableau de bord financier et patrimonial » |
 | `Cashback` | Cashback | Logo, « Cagnotte » + montant vert, « Remboursements en attente » + montant, bouton primaire « Encaisser ma cagnotte » |
-| `Wero` | Paiement mobile | Tuile service (logo Wero 48×15, « Accéder au service », chevron), filet, boutons icônes classiques `Libapp_ButtonIcon` (32×32, icône 16×16, aucun texte visible) : Demander, QR code Wero, Envoyer (primaire rouge) |
+| `Wero` | Paiement mobile | Tuile service (logo Wero 48×15, « Accéder au service », chevron), filet, boutons icônes `Libapp_ButtonIcon` en variante avec libellé : Demander, QR code Wero, Envoyer (primaire rouge) |
 
 ## Props
-`type`, `title`, `onDotsClick`, `account { label, number, amount?, onClick? }`, `cards[] { label, number, amount, tag?, cardType?, visual? }`, `service { label, description?, visual?, onClick? }`, `cashback { logo?, amount, pending, ctaLabel?, onCta? }`, `actions[] { label, icon, primary?, onClick? }` (`label` = nom accessible du bouton icône, jamais affiché), `className`. `cardType` sélectionne l'une des sept illustrations officielles : voir [Cartes.md](./Cartes.md). Sans type, Visa ; `visual` reste prioritaire si fourni.
+`type`, `title`, `onDotsClick`, `account { label, number, amount?, onClick? }`, `cards[] { label, number, amount, tag?, cardType?, visual? }`, `service { label, description?, visual?, onClick? }`, `cashback { logo?, amount, pending, ctaLabel?, onCta? }`, `actions[] { label, icon, primary?, onClick? }` (`label` = libellé affiché sous la pastille et nom accessible du bouton), `className`. `cardType` sélectionne l'une des sept illustrations officielles : voir [Cartes.md](./Cartes.md). Sans type, Visa ; `visual` reste prioritaire si fourni.
 
 ## Mesures
 * Section : 358–390 px de large ; titre 24 px de haut ; ligne de tuile ~81 px ; visuel 49×49 ; chevron 16×16.
 * Hauteurs de référence : Épargne 108 px, Paiement mobile (sans actions) 113 px, Crédit 113–170 px, Compte avec carte 261 px.
 * Cashback : bouton primaire `size="lg"` (248 × 48) centré, pictogramme 16 px fourni par la prop `icon` avec `iconPosition="right"` — le libellé et l'icône sont toujours sur la même ligne, jamais l'icône dans le libellé.
-* Wero : rangée de boutons icônes classiques `Libapp_ButtonIcon` (cercle 32 × 32, pictogramme 16 × 16), répartis sur la largeur de la carte ; le nom de l'action est porté par `aria-label` et n'est jamais affiché sous l'icône.
+* Wero : rangée de boutons icônes `Libapp_ButtonIcon` en variante `label` (pastille 32 × 32, pictogramme 16 × 16, libellé SemiBold 14 px sous la pastille à 8 px, comme les quickaccess), répartis sur la largeur de la carte.
 
 ## Typographie
 * Libellé : Montserrat Bold 14 px, `--widget-label-text` (#000000).
@@ -40,7 +40,7 @@ Bloc de section de l'accueil : un titre `Libapp_Title` H2 (avec points `⋮` 16�
 `--widget-gap`, `--widget-padding` (16px), `--widget-radius` (12px), `--widget-bg` (blanc), `--widget-border`, `--widget-divider`, `--widget-label-text`, `--widget-number-text`, `--widget-amount-text`, `--widget-chevron`, `--widget-visual-bg`, `--widget-focus-ring`. Les anciens tokens `--widget-card-visual-from` / `-to` restent pour compatibilité, mais ne sont plus utilisés : les cartes sont des images officielles.
 
 ## Accessibilité
-`<section aria-label={title}>` ; lignes cliquables rendues en `<button>` avec focus visible ; visuels décoratifs `aria-hidden` ; chaque action Wero est un bouton icône sans texte visible, donc nommé par son `aria-label`.
+`<section aria-label={title}>` ; lignes cliquables rendues en `<button>` avec focus visible ; visuels décoratifs `aria-hidden` ; chaque action Wero est un bouton icône dont le libellé visible sert de nom accessible.
 
 ## Exemple
 ```tsx

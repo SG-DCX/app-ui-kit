@@ -867,7 +867,7 @@ Indicateur d'avancement multi-étapes (Stepper) affiché immédiatement sous `Li
 # Composant : Libapp_Quickaccess
 
 ## Rôle & Contexte d'usage
-Bouton d'accès rapide circulaire surmontant un libellé court, affiché en rangée horizontale sur la Home Page (`Mes raccourcis` : `RIB`, `Relevés`, `Budget`, `Bourse`, `Carbo`, `Banxup`) et sur l'écran `Compte bancaire`. Les actions `WERO` (`Demander`, `QR code`, `Envoyer`) ne sont pas des quickaccess : ce sont des boutons icônes classiques du `Libapp_Widget`.
+Bouton d'accès rapide circulaire surmontant un libellé court, affiché en rangée horizontale sur la Home Page (`Mes raccourcis` : `RIB`, `Relevés`, `Budget`, `Bourse`, `Carbo`, `Banxup`) et sur l'écran `Compte bancaire`. Les actions `WERO` (`Demander`, `QR code`, `Envoyer`) ne sont pas des quickaccess : ce sont des `Libapp_ButtonIcon` en variante avec libellé, posés dans le `Libapp_Widget`.
 
 ## Anatomie
 1. **Pastille circulaire (`CircleButton`) :** Conteneur rond (`48px × 48px` ou `56px × 56px`) abritant l'icône (`QR_Code_Scan` / pictogramme métier).
