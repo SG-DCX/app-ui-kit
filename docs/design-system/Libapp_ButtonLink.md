@@ -34,3 +34,6 @@ Lien d'action textuel inline ou autonome permettant de naviguer vers une vue sec
 * **À éviter :**
   * Ne pas utiliser `Libapp_ButtonLink` pour valider un formulaire principal (utiliser `Libapp_Button` `Primary`).
 
+
+## Débordement du libellé
+Texte et icône restent sur une seule ligne, dans la largeur du parent. Le texte trop long est tronqué avec des points de suspension ; l'icône ne rétrécit pas et le lecteur d'écran conserve le libellé complet.

@@ -27,3 +27,6 @@ Bouton d'action de liste ou de navigation contextuelle associant un libellé en 
 * **À éviter :**
   * Ne pas le confondre avec un lien textuel simple sans chevron (`Libapp_ButtonLink`).
 
+
+## Débordement du libellé
+Texte et icône restent sur une seule ligne, dans la largeur du parent. Le texte trop long est tronqué avec des points de suspension ; l'icône ne rétrécit pas et le lecteur d'écran conserve le libellé complet.

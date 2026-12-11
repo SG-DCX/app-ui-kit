@@ -45,6 +45,8 @@ export const Route = createFileRoute("/composants")({
       { name: "description", content: "Tous les composants LibApp et leurs états, pour vérifier visuellement leur conformité." },
       { property: "og:title", content: "Catalogue des composants | App-UI-kit" },
       { property: "og:description", content: "Tous les composants LibApp et leurs états." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ComposantsPage,
@@ -136,6 +138,16 @@ function ComposantsPage() {
         </nav>
 
         <Section name="Button">
+          {(["primary", "secondary"] as const).map((v) => (
+            <Case key={`${v}-width`} label={`${v} — Fill / Hug / texte tronqué`}>
+              <div data-button-width={v} className="flex min-w-0 flex-col items-start gap-2">
+                <LibappButton variant={v} width="fill">Valider le virement</LibappButton>
+                <LibappButton variant={v} width="hug">Continuer</LibappButton>
+                <LibappButton variant={v} width="fill" icon={icon}>Confirmer le virement vers le compte de mon bénéficiaire</LibappButton>
+                <LibappButton variant={v} width="hug" icon={icon} iconPosition="right">Consulter tous les détails du virement vers mon bénéficiaire</LibappButton>
+              </div>
+            </Case>
+          ))}
           {variants.map((v) => (
             <Case key={v} label={v}>
               <div className="flex flex-col items-start gap-2">
@@ -159,6 +171,7 @@ function ComposantsPage() {
         </Section>
 
         <Section name="ButtonLink">
+          <Case label="Libellé long tronqué"><LibappButtonLink label="Consulter tous les détails de la simulation de financement" statusIcon="Right" icon={icon} /></Case>
           {(["Default", "Dark"] as const).map((t) => (
             <Case key={t} label={`Thème ${t}`} dark={t === "Dark"}>
               <div className="flex flex-col items-start gap-2">
@@ -172,6 +185,7 @@ function ComposantsPage() {
 
         <Section name="ChevronButton">
           <Case label="Défaut"><LibappChevronButton label="Mentions légales" /></Case>
+          <Case label="Libellé long tronqué"><LibappChevronButton label="Consulter les informations légales et les conditions du service" /></Case>
         </Section>
 
         <Section name="Input">

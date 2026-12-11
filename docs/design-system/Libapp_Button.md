@@ -4,7 +4,7 @@
 Bouton d'action principal de l'application mobile Société Générale (DS App) permettant de déclencher une action primaire, secondaire ou tertiaire.
 
 * **Écrans types identifiés :**
-  * **En bas de formulaire / tunnel :** Empilement vertical centré (`width: 240px`) avec le bouton `Primary` rouge plein (`Continuer`, `Suivant`), suivi du `Secondary` contour noir (`Retour`) et du `Tertiary` rouge sans fond avec icône (`Abandonner ma simulation`, `Terminer plus tard`).
+  * **En bas de formulaire / tunnel :** Empilement vertical, en `fill` (largeur disponible) ou `hug` (largeur du contenu) avec le bouton `Primary` rouge plein (`Continuer`, `Suivant`), suivi du `Secondary` contour noir (`Retour`) et du `Tertiary` rouge sans fond avec icône (`Abandonner ma simulation`, `Terminer plus tard`).
   * **Dans les cartes et en-têtes :** Variante compacte (`120x34` ou `Hugx24`) sur fond rouge (`J'en profite` en `Primary Alt` blanc/rouge) ou dans les modales.
 * **Accessibilité (RGAA / WCAG) :** Zone tactile minimale de `24px` de hauteur (en particulier sur `Tertiary`), focus clavier visible (`3:1`), et icône obligatoire sur la variante `Tertiary` pour signifier l'interactivité sans fond ni bordure.
 
@@ -24,6 +24,7 @@ Bouton d'action principal de l'application mobile Société Générale (DS App) 
   * `md` (`240px × 40px`) : Action secondaire empilée sous le CTA principal.
   * `sm` (`120px × 34px`) : Action intégrée dans une carte ou bannière.
   * `xs` (`Hug × 24px`) : Action tertiaire compacte / lien d'action avec icône.
+* **`width` :** `standard` (défaut, conserve les tailles historiques), `fill` (100 % de la largeur disponible sans limite à 240 px), `hug` (largeur du contenu, limitée au parent). Indépendant de `size`, notamment pour `primary` et `secondary` sur mobile.
 * **`iconPosition` :** `none` | `left` | `right` (forcé à `left` ou `right` sur `tertiary`).
 * **`disabled` (boolean) :** Désactive l'interaction et applique les tokens `disabled`.
 
@@ -52,3 +53,14 @@ Bouton d'action principal de l'application mobile Société Générale (DS App) 
 
 ## Accessibilité RAAM 1.1
 - Jamais de bouton désactivé : la prop `disabled` est ignorée, le bouton reste actif et l'écran explique l'erreur après l'appui.
+
+## Largeur et débordement
+- Texte et icône toujours sur une seule ligne, icône non réductible.
+- Libellé trop long : troncature visuelle avec points de suspension, sans modifier le nom complet annoncé au lecteur d'écran.
+- `fill` respecte les marges de l'écran et remplit son parent ; ne pas ajouter de conteneur limité à 240 px si l'action doit prendre toute la largeur.
+- `hug` suit le contenu et se limite à la largeur disponible. La hauteur reste celle de `size`.
+
+```tsx
+<LibappButton variant="primary" width="fill">Valider le virement</LibappButton>
+<LibappButton variant="secondary" width="hug">Retour</LibappButton>
+```

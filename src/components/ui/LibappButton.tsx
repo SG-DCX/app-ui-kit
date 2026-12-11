@@ -2,32 +2,42 @@ import React from 'react';
 
 export type ButtonVariant = 'primary' | 'primary-alt' | 'secondary' | 'tertiary';
 export type ButtonSize = 'lg' | 'md' | 'sm' | 'xs';
+export type ButtonWidth = 'standard' | 'fill' | 'hug';
 
 export interface LibappButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
+  /** Fill occupe la largeur disponible ; hug suit le contenu, sans dépasser son parent. */
+  width?: ButtonWidth;
   icon?: React.ReactNode;
   iconPosition?: 'left' | 'right';
   children: React.ReactNode;
 }
 
-export const LibappButton: React.FC<LibappButtonProps> = ({
+export const LibappButton = React.forwardRef<HTMLButtonElement, LibappButtonProps>(({
   variant = 'primary',
   size = 'lg',
+  width = 'standard',
   icon,
   iconPosition = 'left',
   disabled: _disabled,
   children,
   className = '',
   ...props
-}) => {
+}, ref) => {
   // RAAM / DCX : jamais de bouton désactivé, la prop `disabled` est ignorée.
   const disabled = false;
   const sizeClasses: Record<ButtonSize, string> = {
-    lg: 'w-full max-w-[240px] h-[48px] px-5 text-[16px]',
-    md: 'w-full max-w-[240px] h-[40px] px-4 text-[16px]',
-    sm: 'min-w-[120px] h-[34px] px-4 text-[14px]',
+    lg: 'h-[48px] px-5 text-[16px]',
+    md: 'h-[40px] px-4 text-[16px]',
+    sm: 'h-[34px] px-4 text-[14px]',
     xs: 'min-h-[24px] px-2 text-[14px]',
+  };
+
+  const widthClasses: Record<ButtonWidth, string> = {
+    standard: size === 'lg' || size === 'md' ? 'w-full max-w-[240px]' : size === 'sm' ? 'w-fit min-w-[min(120px,100%)] max-w-full' : 'w-fit max-w-full',
+    fill: 'w-full max-w-full',
+    hug: 'w-fit max-w-full',
   };
 
   const variantClasses: Record<ButtonVariant, string> = {
@@ -47,13 +57,15 @@ export const LibappButton: React.FC<LibappButtonProps> = ({
 
   return (
     <button
+      ref={ref}
       type="button"
-      className={`inline-flex items-center justify-center gap-2 rounded-[9999px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] focus-visible:ring-offset-2 ${sizeClasses[size]} ${variantClasses[variant]} ${className}`}
+      className={`inline-flex min-w-0 flex-nowrap whitespace-nowrap items-center justify-center gap-2 rounded-[var(--button-radius)] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] focus-visible:ring-offset-2 ${sizeClasses[size]} ${widthClasses[width]} ${variantClasses[variant]} ${className}`}
       {...props}
     >
-      {icon && iconPosition === 'left' && <span className="shrink-0 flex items-center">{icon}</span>}
-      <span className="truncate">{children}</span>
-      {icon && iconPosition === 'right' && <span className="shrink-0 flex items-center">{icon}</span>}
+      {icon && iconPosition === 'left' && <span aria-hidden="true" className="shrink-0 flex flex-nowrap items-center">{icon}</span>}
+      <span className="min-w-0 truncate">{children}</span>
+      {icon && iconPosition === 'right' && <span aria-hidden="true" className="shrink-0 flex flex-nowrap items-center">{icon}</span>}
     </button>
   );
-};
+});
+LibappButton.displayName = "LibappButton";

@@ -27,3 +27,8 @@
 - [x] Créer une jauge réutilisable avec extrémités arrondies et l'intégrer au kit.
 - [x] Remplacer la tuile flottante par le volet bas replié de la maquette et aligner le panneau légal.
 - [x] Vérifier sur mobile et desktop, exécuter les tests du kit et enregistrer dans Git.
+
+# Comportement des boutons
+- [x] Ajouter les largeurs fill et hug, empêcher le retour à la ligne et tronquer les libellés.
+- [x] Documenter les règles et ajouter les cas au catalogue visuel.
+- [x] Vérifier les largeurs et la troncature sur mobile et desktop, exécuter les tests et enregistrer dans Git.

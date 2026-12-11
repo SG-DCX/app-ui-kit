@@ -10,14 +10,14 @@ export interface LibappButtonLinkProps extends React.ButtonHTMLAttributes<HTMLBu
   icon?: React.ReactNode;
 }
 
-export const LibappButtonLink: React.FC<LibappButtonLinkProps> = ({
+export const LibappButtonLink = React.forwardRef<HTMLButtonElement, LibappButtonLinkProps>(({
   label,
   statusIcon = 'Inactive',
   theme = 'Default',
   icon,
   className = '',
   ...props
-}) => {
+}, ref) => {
   const colorClass =
     theme === 'Dark'
       ? 'text-[var(--buttonlink-dark-text)]'
@@ -25,21 +25,23 @@ export const LibappButtonLink: React.FC<LibappButtonLinkProps> = ({
 
   return (
     <button
+      ref={ref}
       type="button"
-      className={`inline-flex items-center justify-center gap-[8px] min-h-[24px] px-1 bg-transparent border-0 text-[16px] font-semibold cursor-pointer hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-current rounded ${colorClass} ${className}`}
+      className={`inline-flex min-w-0 max-w-full flex-nowrap whitespace-nowrap items-center justify-center gap-[8px] min-h-[24px] px-1 bg-transparent border-0 text-[16px] font-semibold cursor-pointer hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-current rounded ${colorClass} ${className}`}
       {...props}
     >
       {statusIcon === 'Left' && icon && (
-        <span className="w-[24px] h-[24px] flex items-center justify-center shrink-0">
+        <span aria-hidden="true" className="w-[24px] h-[24px] flex items-center justify-center shrink-0">
           {icon}
         </span>
       )}
-      <span>{label}</span>
+      <span className="min-w-0 truncate">{label}</span>
       {statusIcon === 'Right' && icon && (
-        <span className="w-[24px] h-[24px] flex items-center justify-center shrink-0">
+        <span aria-hidden="true" className="w-[24px] h-[24px] flex items-center justify-center shrink-0">
           {icon}
         </span>
       )}
     </button>
   );
-};
+});
+LibappButtonLink.displayName = "LibappButtonLink";
