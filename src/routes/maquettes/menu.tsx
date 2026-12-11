@@ -32,7 +32,7 @@ function Page() {
             <Card>
               <button type="button" className="flex w-full items-center gap-3 text-left">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full" style={{ background: "var(--color-bg-default)" }}><AppIcon name="user" /></span>
-                <span className="flex-1"><b style={t}>Camille Rosaline</b><br /><span className="text-[13px]" style={s}>Coordonnées • Identité • Résidence</span></span><AppIcon name="chevron-down" size={18} className="-rotate-90" />
+                <span className="flex-1"><b style={t}>Camille Rosaline</b><br /><span className="text-[13px]" style={s}>Coordonnées • Identité • Résidence</span></span><AppIcon name="chevron-down" size={16} className="-rotate-90" />
               </button>
               <p className="mt-3 border-t pt-2 text-[12px]" style={{ ...s, borderColor: "var(--primitive-color-grey-300)" }}>Dernière connexion : <u>12/10/2026 à 16h56</u></p>
             </Card>

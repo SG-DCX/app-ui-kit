@@ -78,7 +78,7 @@ export function Accordion({ title, children }: { title: string; children: ReactN
     <Missing name="Accordéon">
       <div className="rounded-lg p-3" style={{ background: "var(--color-bg-surface)" }}>
         <button type="button" onClick={() => setOpen(!open)} className="flex w-full items-center justify-between text-[14px] font-semibold" style={txt} aria-expanded={open}>
-          {title}<AppIcon name="chevron-down" size={18} className={open ? "rotate-180" : undefined} />
+          {title}<AppIcon name="chevron-down" size={16} className={open ? "rotate-180" : undefined} />
         </button>
         {open && <div className="mt-2">{children}</div>}
       </div>

@@ -27,7 +27,7 @@ function Page() {
         <LibappHeader variant="search-actions" title="Compte bancaire" onBack={() => navigate({ to: "/maquettes" })} />
         <div className="px-4 pt-2" style={{ background: "var(--color-bg-surface)" }}>
           <LibappTabs type="Détails de compte" color="black" tabs={[{ id: "indicatif", label: "Solde indicatif" }, { id: "avenir", label: "A venir" }]} activeTab={tab} onTabChange={setTab} />
-          <p className="mt-4 flex items-center justify-center gap-1 text-[28px] font-bold" style={{ color: "var(--color-text-status-success)", fontFamily: "var(--font-heading)" }}>578,76 € <AppIcon name="info" size={14} /></p>
+          <p className="mt-4 flex items-center justify-center gap-1 text-[28px] font-bold" style={{ color: "var(--color-text-status-success)", fontFamily: "var(--font-heading)" }}>578,76 € <AppIcon name="info" size={16} /></p>
           <p className="text-center text-[12px]" style={s}>Autorisation de découvert : <u>500,00 €</u></p>
           <div className="mt-4 flex justify-between pb-4">
             <LibappQuickaccess size={48} label="RIB" icon={<AppIcon name="file-rib" />} />

@@ -121,7 +121,7 @@ function ComposantsPage() {
   const headers: HeaderVariant[] = ["home-tabs", "search-actions", "logout-only", "overlap", "preconnection"];
   const tabIds: TabId[] = ["accueil", "virements", "cartes", "sobot", "menu"];
   const searchStates: SearchbarState[] = ["default", "error"];
-  const icon = <AppIcon name="send" size={20} />;
+  const icon = <AppIcon name="send" size={24} />;
 
   return (
     <MobileFrame>

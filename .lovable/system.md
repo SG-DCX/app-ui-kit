@@ -13,3 +13,5 @@ Les notifications de l’accueil sont des ReviveHome compactes sans image, balay
 La documentation détaillée du kit est conservée dans `docs/design-system/LOVABLE_KNOWLEDGE.md` et les fiches associées. Les références sous `.lovable/rules/` sont produites lors de la publication ; ne pas les modifier à la main. Le catalogue `/composants` et les maquettes sont des surfaces de vérification, non des composants à réutiliser.
 
 La jauge avant connexion utilise LibappHeader avec variant="preconnection" : en-tête blanc et dessin officiel SG avec signature, sans titre ni actions. Le SVG de référence sous src/assets/logos conserve les tracés fournis et les proportions intrinsèques ; ne pas recréer le logo. La barre de statut du dessin est illustrative, jamais une lecture de l’état système. Voir Libapp_Header.md pour les usages.
+
+- Pictogrammes : 5 tailles seulement (16, 24, 32, 48, 64 px), marges intérieures 1 / 1,5 / 2 / 3 / 4 px, traits 1,2 / 1,5 / 1,8 / 2,1 / 2,4 px, dessin centré qui remplit la zone utile sur un axe. Voir `Icones_App.md`.

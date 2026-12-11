@@ -175,3 +175,5 @@ Lors de la création d'un nouveau prototype dans Lovable :
 * **Messages de statut** : toasters et mises à jour dynamiques annoncés au lecteur d'écran (VoiceOver / TalkBack) sans déplacer le focus.
 * **Gestes** : toute action par balayage (carrousel, fermeture) a une alternative par simple appui (pastilles, bouton fermer).
 * **Temps** : pas de contenu qui avance automatiquement sans moyen de le mettre en pause.
+
+- Pictogrammes : 5 tailles seulement (16, 24, 32, 48, 64 px), marges intérieures 1 / 1,5 / 2 / 3 / 4 px, traits 1,2 / 1,5 / 1,8 / 2,1 / 2,4 px, dessin centré qui remplit la zone utile sur un axe. Voir `Icones_App.md`.

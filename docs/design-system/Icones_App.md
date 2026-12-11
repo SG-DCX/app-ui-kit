@@ -133,3 +133,19 @@ Les tracés filaires héritent de `currentColor`. Les variantes sélectionnées 
 ### Autres exceptions
 
 La planche ne fournit pas tous les pictogrammes nécessaires. Les composants conservent donc provisoirement les icônes suivantes : horloge « Terminer plus tard », cadeau des offres, contact « HeartHandshake », croix de fermeture, alertes, coche simple, moins, étincelles hors tabbar, bouclier coché, aide SoBot hors tabbar, image et signaux de la barre d’état iOS. Elles ne doivent pas être remplacées par une icône officielle au sens différent.
+
+## Tailles, marges et traits (règle DCX)
+
+| Taille | Marge intérieure | Zone utile | Trait |
+|---|---|---|---|
+| 16 px | 1 px | 14 px | 1,2 px |
+| 24 px | 1,5 px | 21 px | 1,5 px |
+| 32 px | 2 px | 28 px | 1,8 px |
+| 48 px | 3 px | 42 px | 2,1 px |
+| 64 px | 4 px | 56 px | 2,4 px |
+
+- Seules ces 5 tailles existent : `<AppIcon size={16 | 24 | 32 | 48 | 64}>`.
+- Le pictogramme est centré et occupe 100 % de la zone utile en largeur ou en hauteur.
+- Chaque taille a son propre fichier (`src/components/icons/svg/<taille>/`) avec l'épaisseur de trait de sa taille ; le dessin n'est jamais simplement mis à l'échelle.
+- Sources : `src/components/icons/source/` ; régénération : `python scripts/generate-app-icons.py`.
+- Tokens : `--icon-size-*`, `--icon-padding-*`, `--icon-stroke-*`.

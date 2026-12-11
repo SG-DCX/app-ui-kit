@@ -191,6 +191,22 @@
   /* Libapp_Button */
   --button-radius: var(--primitive-dimension-pill);
   --button-primary-bg-default: var(--color-bg-brand-default);
+  /* Pictogrammes : 5 tailles, marge intérieure et trait */
+  --icon-size-16: 16px;
+  --icon-padding-16: 1px;
+  --icon-stroke-16: 1.2px;
+  --icon-size-24: 24px;
+  --icon-padding-24: 1.5px;
+  --icon-stroke-24: 1.5px;
+  --icon-size-32: 32px;
+  --icon-padding-32: 2px;
+  --icon-stroke-32: 1.8px;
+  --icon-size-48: 48px;
+  --icon-padding-48: 3px;
+  --icon-stroke-48: 2.1px;
+  --icon-size-64: 64px;
+  --icon-padding-64: 4px;
+  --icon-stroke-64: 2.4px;
   --button-primary-text-default: var(--color-text-inverse);
   --button-lg-height: 48px;
   --button-lg-width: 248px;

@@ -26,7 +26,7 @@ function Page() {
         <div className="mt-16 px-6">
           <LibappGauge value={56} label="Seuil du compte">
             <p className="m-0 text-[22px] font-bold" style={{ fontFamily: "var(--font-heading)" }}>Bienvenue</p>
-            <p className="m-0 flex items-center gap-2 text-[24px] font-bold">{show ? "1 245 €" : "**** €"}<LibappButtonIcon variantStyle="Tertiary" aria-label={show ? "Masquer le solde" : "Afficher le solde"} onClick={() => setShow(!show)} icon={<AppIcon name={show ? "eye-off" : "eye"} size={20} />} /></p>
+            <p className="m-0 flex items-center gap-2 text-[24px] font-bold">{show ? "1 245 €" : "**** €"}<LibappButtonIcon variantStyle="Tertiary" aria-label={show ? "Masquer le solde" : "Afficher le solde"} onClick={() => setShow(!show)} icon={<AppIcon name={show ? "eye-off" : "eye"} size={24} />} /></p>
             <p className="m-0 text-[12px] text-[var(--color-text-secondary)]">Soit 56% du seuil max. configuré</p>
           </LibappGauge>
         </div>

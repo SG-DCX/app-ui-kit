@@ -64,7 +64,7 @@ describe("Composants du kit et tokens", () => {
   });
 });
 
-const iconDir = path.join(root, "src/components/icons/svg");
+const iconDir = path.join(root, "src/components/icons/source");
 const iconFiles = readdirSync(iconDir).filter((file) => file.endsWith(".svg")).sort();
 const mockupDir = path.join(root, "src/routes/maquettes");
 const mockupFiles = readdirSync(mockupDir).filter((file) => file.endsWith(".tsx")).sort();
@@ -80,7 +80,7 @@ describe("Bibliothèque officielle d'icônes App", () => {
   it("expose chaque SVG dans AppIcon", () => {
     const component = read("src/components/icons/AppIcon.tsx");
     for (const file of iconFiles) {
-      expect(component).toContain(`./svg/${file}?raw`);
+      expect(component).toContain(`"${file.replace(".svg", "")}",`);
     }
   });
 

@@ -122,7 +122,7 @@ function Page() {
             <LibappQuickaccess label="Budget" icon={<AppIcon name="donut-chart" />} />
             <LibappQuickaccess label="Bourse" icon={<AppIcon name="coins-trend" />} />
             <LibappQuickaccess label="Carbo" icon={<AppIcon name="carbo" size={32} />} />
-            <LibappQuickaccess label="Banxup" icon={<AppIcon name="banxup" size={34} />} />
+            <LibappQuickaccess label="Banxup" icon={<AppIcon name="banxup" size={32} />} />
           </div>
         </div>
         <div className="mt-6 px-4">
