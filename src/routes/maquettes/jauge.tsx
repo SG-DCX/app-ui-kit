@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { MobileFrame } from "@/components/screens/MobileFrame";
-import { Missing } from "@/components/screens/Gaps";
+import { LibappHeader } from "@/components/ui/LibappHeader";
 import { LibappButton } from "@/components/ui/LibappButton";
 import { LibappButtonLink } from "@/components/ui/LibappButtonLink";
 import { LibappTile } from "@/components/ui/LibappTile";
@@ -19,16 +19,10 @@ function Page() {
   const [show, setShow] = useState(false);
   const [legal, setLegal] = useState(false);
   const [questions, setQuestions] = useState(false);
-  const t = { color: "var(--color-text-primary)" };
   return (
     <MobileFrame>
       <div className="flex flex-1 flex-col pb-[150px] bg-[var(--color-bg-default)]">
-        <Missing name="Header pré-connexion (logo régional, fond blanc)">
-          <div className="flex items-center justify-between px-4 py-3">
-            <span className="font-bold" style={{ ...t, fontFamily: "var(--font-heading)" }}>SG <span className="text-[11px]" style={{ color: "var(--color-text-brand-default)" }}>AUVERGNE RHÔNE ALPES</span></span>
-            <span className="flex gap-3"><LibappButtonIcon variantStyle="Tertiary" aria-label="Mentions légales" icon={<AppIcon name="info" size={20} />} onClick={() => setLegal(true)} /><AppIcon name="bell" size={20} aria-label="Notifications" /></span>
-          </div>
-        </Missing>
+        <LibappHeader variant="preconnection" />
         <div className="mt-16 px-6">
           <LibappGauge value={56} label="Seuil du compte">
             <p className="m-0 text-[22px] font-bold" style={{ fontFamily: "var(--font-heading)" }}>Bienvenue</p>
@@ -39,6 +33,7 @@ function Page() {
         <div className="mt-10 flex flex-col items-center gap-4 px-6">
           <LibappButton variant="primary" size="lg">Accéder à mes comptes</LibappButton>
           <LibappButtonLink label="Aides & urgences" />
+          <LibappButtonLink label="Informations légales" onClick={() => setLegal(true)} />
         </div>
       </div>
       <LibAppDrawer open={legal} onClose={() => setLegal(false)} title="Informations légales">

@@ -7,6 +7,7 @@ En-tête principal de l'application mobile Société Générale (DS App), placé
 * **Variante Sous-page Brand (`search-actions` / `logout-only`) :** Utilisée sur les pages internes à forte identité marque avec retour arrière (`Chevron`), titre centré et actions contextuelles à droite (`Search` + `Dots`, ou `Logout` seul).
 * **Variante Illustration chevauchante (`overlap`) :** Utilisée sur les fiches produit/service ou pages de détail mettant en avant un visuel encadré (`Illustration`, ex. logo partenaire/service) qui déborde à cheval sur le bord inférieur du header.
 * **Variante Standard / Tunnel (`surface` — issue des écrans types) :** Fond blanc (`--color-bg-surface`) utilisé dans les parcours multi-étapes (`Simulateur de financement`, `Ouverture de compte`) et écrans secondaires (`Compte bancaire`, `Profil`), souvent suivi d'un composant Stepper.
+* **Variante Pré-connexion (`preconnection`) :** En-tête de la jauge avant connexion, selon `div.pdf` : fond blanc, statut iOS noir et logo SG avec la signature « L’avenir c’est vous ». Aucun retour, titre, onglet ni action.
 
 ## Anatomie
 Selon les 4 configurations officielles de la section *Anatomy* :
@@ -39,6 +40,7 @@ Selon les 4 configurations officielles de la section *Anatomy* :
 
 ## Propriétés & Variantes officielles
 * **`variant` :**
+  * `preconnection` : Composition officielle blanche de la jauge, sans actions ; ignore les paramètres de titre, d’onglets et d’actions.
   * `home-tabs` : Barre d'actions (`Contact`, `Notification`, `Logout`) + `Libapp_Tabs` intégré en bas.
   * `search-actions` : Retour `Chevron` + `Titre page` + actions `Search` et `Dots`.
   * `logout-only` : `Titre page` centré + action `Logout` à droite (sans chevron retour).
@@ -49,6 +51,8 @@ Selon les 4 configurations officielles de la section *Anatomy* :
 * **`illustration` (ReactNode, pour `overlap`) :** Contenu visuel / animation Lottie du badge chevauchant.
 
 ## Dimensions & Tokens appliqués
+* **Pré-connexion :** Proportions originales `390 × 82,583252`, largeur fluide plafonnée par `--header-width`, fond `--header-surface-bg`. Les dimensions intrinsèques du SVG sont conservées, sans reconstruire le logo ou les pictogrammes système. La barre de statut est une illustration de maquette, pas l’état réel du téléphone.
+* **Source officielle :** `src/assets/logos/header-preconnection-source.pdf` (fichier reçu inchangé) ; rendu vectoriel `src/assets/logos/header-preconnection.svg`. Les couleurs du dessin de marque sont conservées telles que fournies : exception aux tokens pour les assets officiels, pas pour les styles du composant.
 * **Largeur :** `390px` (pleine largeur viewport).
 * **Hauteur :**
   * Variantes standard (`search-actions`, `logout-only`, `overlap`) : `~96px` à `104px` (incluant `44px` de Status Bar iOS + `52px`–`60px` de barre de navigation) `[À confirmer sur page Measurements]`.
@@ -62,6 +66,8 @@ Selon les 4 configurations officielles de la section *Anatomy* :
   * Fond médaillon : `var(--header-brand-overlap-bg)` (`#FFFFFF`)
 
 ## Règles d'usage (À faire / À éviter)
+* Pour la jauge pré-connexion, utiliser `<LibappHeader variant="preconnection" />`. Ne pas ajouter de logo régional ou d’actions à cette variante. Placer l’accès aux informations légales hors du header pour conserver la composition fournie.
+* Le logo a un texte alternatif « SG — L’avenir c’est vous » ; la barre de statut illustrative n’est pas annoncée séparément. Le composant accepte les attributs HTML, `className` et une ref sur l’en-tête.
 * **À faire :**
   * Conserver systématiquement la zone supérieure dédiée à la `Status Bar` iOS (`09:41`, icônes blanches sur fond rouge).
   * Limiter les actions à droite à **3 icônes maximum** (`Contact`, `Notification`, `Logout`) sur la variante `home-tabs`, et **2 icônes maximum** (`Search`, `Dots`) sur la variante `search-actions`.

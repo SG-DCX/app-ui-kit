@@ -64,3 +64,8 @@
 
 # Pastilles de notifications
 - [x] Retirer les pastilles de l’accueil, conserver le balayage et vérifier les tests.
+
+# Header de pré-connexion
+- [x] Ajouter au composant Header la variante du PDF, en préservant le logo officiel.
+- [x] Afficher la variante dans le catalogue et remplacer le header provisoire de la jauge.
+- [x] Aligner les tokens et les guides, vérifier l’affichage et enregistrer dans Git.

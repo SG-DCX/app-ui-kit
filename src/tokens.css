@@ -159,6 +159,7 @@
 
   /* === NIVEAU 3 : COMPONENT TOKENS (100% ALIASÉS) === */
   /* Libapp_Header */
+  --header-width: var(--primitive-dimension-390);
   --header-brand-bg: var(--color-bg-brand-default);
   --header-brand-text-default: var(--color-text-inverse);
   --header-brand-icon: var(--color-icon-inverse);

@@ -1,6 +1,19 @@
 {
   "components": [
     {
+      "name": "LibappHeader",
+      "usage": "En-tête mobile du kit ; utiliser preconnection pour la jauge avant connexion, avec la composition SG officielle sur fond blanc.",
+      "examples": [
+        { "label": "Jauge avant connexion", "code": "<LibappHeader variant=\"preconnection\" />" },
+        { "label": "Détail avec recherche", "code": "<LibappHeader variant=\"search-actions\" title=\"Mes comptes\" onBack={goBack} onSearch={openSearch} onMore={openMenu} />" }
+      ],
+      "antipatterns": [
+        "Ne pas reconstruire le logo SG à partir de texte ou de formes approximatives.",
+        "Ne pas ajouter un titre, des onglets ou des actions dans la variante preconnection.",
+        "Ne pas présenter la barre de statut illustrative comme des données réelles du téléphone."
+      ]
+    },
+    {
       "name": "LibappInput",
       "usage": "Champ de saisie ; fournir infoText pour une aide optionnelle à côté du libellé.",
       "examples": [

@@ -1,10 +1,11 @@
 import React from 'react';
 import { HeartHandshake, Wifi, Battery, Signal } from 'lucide-react';
 import { AppIcon } from '@/components/icons/AppIcon';
+import preconnectionHeader from '@/assets/logos/header-preconnection.svg';
 
-export type HeaderVariant = 'home-tabs' | 'search-actions' | 'logout-only' | 'overlap';
+export type HeaderVariant = 'home-tabs' | 'search-actions' | 'logout-only' | 'overlap' | 'preconnection';
 
-export interface LibappHeaderProps {
+export interface LibappHeaderProps extends React.HTMLAttributes<HTMLElement> {
   variant?: HeaderVariant;
   title?: string;
   tabs?: string[];
@@ -31,7 +32,8 @@ const StatusBarIOS: React.FC = () => (
   </div>
 );
 
-export const LibappHeader: React.FC<LibappHeaderProps> = ({
+/** En-tête mobile ; preconnection conserve le dessin officiel de la jauge avant connexion. */
+export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
   variant = 'search-actions',
   title = 'Titre',
   tabs = ['Comptes', 'Emprunter', 'Epargner', 'Assurer'],
@@ -45,9 +47,30 @@ export const LibappHeader: React.FC<LibappHeaderProps> = ({
   onLogout,
   illustration,
   className = '',
-}) => {
+  ...props
+}, ref) => {
+  if (variant === 'preconnection') {
+    return (
+      <header
+        {...props}
+        ref={ref}
+        className={`relative w-full max-w-[var(--header-width)] bg-[var(--header-surface-bg)] text-[var(--header-surface-text-default)] ${className}`}
+      >
+        <img
+          src={preconnectionHeader}
+          alt="SG — L’avenir c’est vous"
+          width={390}
+          height={82.583252}
+          fetchPriority="high"
+          className="block w-full h-auto"
+        />
+      </header>
+    );
+  }
   return (
     <header
+      {...props}
+      ref={ref}
       className={`relative w-full max-w-[390px] bg-[var(--header-brand-bg)] text-[var(--header-brand-text-default)] ${
         variant === 'overlap' ? 'pb-7' : ''
       } ${className}`}
@@ -174,4 +197,5 @@ export const LibappHeader: React.FC<LibappHeaderProps> = ({
       )}
     </header>
   );
-};
+});
+LibappHeader.displayName = 'LibappHeader';

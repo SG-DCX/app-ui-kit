@@ -119,7 +119,7 @@ function ComposantsPage() {
   const tagTypes: TagType[] = ["Filled", "Stroke"];
   const tagColors: TagColor[] = ["Red", "Grey", "Default", "Light"];
   const positions: TooltipPosition[] = ["Top", "Bottom", "Left", "Right"];
-  const headers: HeaderVariant[] = ["home-tabs", "search-actions", "logout-only", "overlap"];
+  const headers: HeaderVariant[] = ["home-tabs", "search-actions", "logout-only", "overlap", "preconnection"];
   const tabIds: TabId[] = ["accueil", "virements", "cartes", "sobot", "menu"];
   const searchStates: SearchbarState[] = ["default", "error"];
   const icon = <AppIcon name="send" size={20} />;
@@ -244,7 +244,7 @@ function ComposantsPage() {
 
         <Section name="Header">
           {headers.map((h) => (
-            <Case key={h} label={h}>
+            <Case key={h} label={h === "preconnection" ? "Pré-connexion — Jauge" : h}>
               <LibappHeader variant={h} title="Mes comptes" tabs={["Comptes", "Budget"]} activeTab="Comptes" onTabChange={noop} onBack={noop} onSearch={noop} onMore={noop} onContact={noop} onNotifications={noop} onLogout={noop} className="!static" />
             </Case>
           ))}
