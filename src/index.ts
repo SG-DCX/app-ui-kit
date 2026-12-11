@@ -4,7 +4,7 @@ export { LibappAmountTile, type LibappAmountTileProps } from './components/ui/Li
 export { LibappAppTour, type LibappAppTourProps } from './components/ui/LibappAppTour';
 export { LibappButton, type LibappButtonProps } from './components/ui/LibappButton';
 export { LibappButtonIcon, type LibappButtonIconProps } from './components/ui/LibappButtonIcon';
-export { LibappButtonLink, type LibappButtonLinkProps } from './components/ui/LibappButtonLink';
+export { LibappButtonLink, type LibappButtonLinkProps, type ButtonIconType } from './components/ui/LibappButtonLink';
 export { LibappCBDetail, type LibappCBDetailProps } from './components/ui/LibappCBDetail';
 export { LibappCarousseldot, type LibappCarousseldotProps } from './components/ui/LibappCarousseldot';
 export { LibappCheckbox, type LibappCheckboxProps } from './components/ui/LibappCheckbox';

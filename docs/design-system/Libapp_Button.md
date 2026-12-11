@@ -57,3 +57,7 @@ Bouton d'action principal de l'application mobile Société Générale (DS App) 
 <LibappButton variant="secondary" size="sm">Retour</LibappButton>
 ```
 - Flèches et chevrons dans les boutons (ButtonLink, tertiaire…) : pictogramme en 16 px, jamais 24 px.
+
+## Espacement des flèches
+
+Avec `iconType="arrow"` (flèche ou chevron, à gauche ou à droite), l'icône fait 16 px et se place à 4 px du texte (`--button-arrow-gap`). Les autres pictogrammes restent à 8 px (`--button-icon-gap`).

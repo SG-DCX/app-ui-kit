@@ -176,7 +176,8 @@ function ComposantsPage() {
 
         <Section name="ButtonLink">
           <Case label="Libellé court"><LibappButtonLink label="Voir le détail" statusIcon="Right" icon={icon} /></Case>
-          <Case label="Chevron à droite (remplace ChevronButton)"><LibappButtonLink label="Informations légales" statusIcon="Right" icon={<AppIcon name="chevron-down" size={16} className="-rotate-90" />} /></Case>
+          <Case label="Flèche (4 px) vs pictogramme (8 px)"><div className="flex flex-col items-start gap-2"><LibappButtonLink label="Flèche à gauche" statusIcon="Left" iconType="arrow" icon={<AppIcon name="chevron-down" size={16} className="rotate-90" />} /><LibappButtonLink label="Pictogramme à droite" statusIcon="Right" icon={icon} /><LibappButton variant="tertiary" iconType="arrow" iconPosition="right" icon={<AppIcon name="chevron-down" size={16} className="-rotate-90" />}>Tertiaire flèche</LibappButton></div></Case>
+          <Case label="Chevron à droite (remplace ChevronButton)"><LibappButtonLink label="Informations légales" statusIcon="Right" iconType="arrow" icon={<AppIcon name="chevron-down" size={16} className="-rotate-90" />} /></Case>
           {(["Default", "Dark"] as const).map((t) => (
             <Case key={t} label={`Thème ${t}`} dark={t === "Dark"}>
               <div className="flex flex-col items-start gap-2">

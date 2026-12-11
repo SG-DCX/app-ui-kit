@@ -210,6 +210,9 @@
   --button-primary-text-default: var(--color-text-inverse);
   --button-lg-height: 48px;
   --button-lg-width: 248px;
+  --button-icon-gap: 8px;
+  --button-arrow-gap: 4px;
+  --button-arrow-size: 16px;
   --button-lg-max-chars: 22;
   --button-sm-max-chars: 10;
   --button-sm-height: 36px;

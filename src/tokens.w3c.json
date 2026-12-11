@@ -869,6 +869,18 @@
           "$type": "dimension",
           "$value": "120px"
         }
+      },
+      "iconGap": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "arrowGap": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "arrowSize": {
+        "$type": "dimension",
+        "$value": "16px"
       }
     },
     "buttonIcon": {

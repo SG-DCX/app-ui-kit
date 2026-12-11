@@ -37,7 +37,7 @@ function Page() {
         </div>
       </div>
       <LibAppDrawer open={legal} onClose={() => setLegal(false)} title="Informations légales">
-        <div className="flex flex-col gap-6 py-4">{["Mentions légales", "Cookies", "Déclaration d'accessibilité"].map(label => <LibappButtonLink statusIcon="Right" icon={<AppIcon name="chevron-down" size={16} className="-rotate-90" />} key={label} label={label} onClick={() => setLegal(false)} className="justify-between" />)}</div>
+        <div className="flex flex-col gap-6 py-4">{["Mentions légales", "Cookies", "Déclaration d'accessibilité"].map(label => <LibappButtonLink statusIcon="Right" iconType="arrow" icon={<AppIcon name="chevron-down" size={16} className="-rotate-90" />} key={label} label={label} onClick={() => setLegal(false)} className="justify-between" />)}</div>
       </LibAppDrawer>
       <LibAppDrawer open={questions} onClose={() => setQuestions(false)} title="Posez-moi une question" collapsedContent={
         <LibappTile type="SoBot" title="Posez-moi une question" subtitle="Je veux une attestation d'assurance" onClick={() => setQuestions(true)} className="max-w-none rounded-b-none rounded-t-[var(--drawer-radius-top)] border-0 shadow-none [&>div:last-child>svg]:rotate-180" />

@@ -1,6 +1,7 @@
 import React from 'react';
 
 export type ButtonLinkStatusIcon = 'Inactive' | 'Left' | 'Right';
+export type ButtonIconType = 'pictogram' | 'arrow';
 export type ButtonLinkTheme = 'Default' | 'Dark';
 
 export interface LibappButtonLinkProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -8,6 +9,8 @@ export interface LibappButtonLinkProps extends React.ButtonHTMLAttributes<HTMLBu
   statusIcon?: ButtonLinkStatusIcon;
   theme?: ButtonLinkTheme;
   icon?: React.ReactNode;
+  /** 'arrow' : flèche/chevron 16 px à 4 px du texte ; 'pictogram' : 24 px à 8 px. */
+  iconType?: ButtonIconType;
 }
 
 export const LibappButtonLink = React.forwardRef<HTMLButtonElement, LibappButtonLinkProps>(({
@@ -15,6 +18,7 @@ export const LibappButtonLink = React.forwardRef<HTMLButtonElement, LibappButton
   statusIcon = 'Inactive',
   theme = 'Default',
   icon,
+  iconType = 'pictogram',
   className = '',
   ...props
 }, ref) => {
@@ -23,22 +27,25 @@ export const LibappButtonLink = React.forwardRef<HTMLButtonElement, LibappButton
       ? 'text-[var(--buttonlink-dark-text)]'
       : 'text-[var(--buttonlink-default-text)]';
 
+  const box = iconType === 'arrow' ? 'w-[var(--button-arrow-size)] h-[var(--button-arrow-size)]' : 'w-[24px] h-[24px]';
+  const gap = iconType === 'arrow' ? 'gap-[var(--button-arrow-gap)]' : 'gap-[var(--button-icon-gap)]';
+
   return (
     <button
       ref={ref}
       type="button"
       style={{ fontFamily: "var(--font-body)" }}
-      className={`inline-flex min-w-0 max-w-full flex-nowrap whitespace-nowrap items-center justify-center gap-[8px] min-h-[24px] p-0 bg-transparent border-0 text-[16px] font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-current rounded ${colorClass} ${className}`}
+      className={`inline-flex min-w-0 max-w-full flex-nowrap whitespace-nowrap items-center justify-center ${gap} min-h-[24px] p-0 bg-transparent border-0 text-[16px] font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-current rounded ${colorClass} ${className}`}
       {...props}
     >
       {statusIcon === 'Left' && icon && (
-        <span aria-hidden="true" className="w-[24px] h-[24px] flex items-center justify-center shrink-0">
+        <span aria-hidden="true" className={`${box} flex items-center justify-center shrink-0`} data-icon-type={iconType}>
           {icon}
         </span>
       )}
       <span className="underline">{label}</span>
       {statusIcon === 'Right' && icon && (
-        <span aria-hidden="true" className="w-[24px] h-[24px] flex items-center justify-center shrink-0">
+        <span aria-hidden="true" className={`${box} flex items-center justify-center shrink-0`} data-icon-type={iconType}>
           {icon}
         </span>
       )}

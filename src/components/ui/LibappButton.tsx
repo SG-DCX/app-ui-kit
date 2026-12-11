@@ -7,10 +7,14 @@ export type ButtonSize = 'lg' | 'sm';
 /** default = rouge (primaire, tertiaire) ou gris foncé (secondaire) ; inverse = blanc, sur fond sombre. */
 export type ButtonTone = 'default' | 'inverse';
 
+/** 'arrow' : flèche/chevron 16 px à 4 px du texte ; 'pictogram' : 8 px. */
+export type ButtonIconType = 'pictogram' | 'arrow';
+
 interface BaseButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   size?: ButtonSize;
   tone?: ButtonTone;
   iconPosition?: 'left' | 'right';
+  iconType?: ButtonIconType;
   children: React.ReactNode;
 }
 
@@ -56,6 +60,7 @@ export const LibappButton = React.forwardRef<HTMLButtonElement, LibappButtonProp
   tone = 'default',
   icon,
   iconPosition = 'left',
+  iconType = 'pictogram',
   disabled: _disabled,
   children,
   className = '',
@@ -70,6 +75,8 @@ export const LibappButton = React.forwardRef<HTMLButtonElement, LibappButtonProp
       console.warn(`[LibappButton] « ${text} » dépasse ${BUTTON_MAX_CHARS[size]} caractères (taille ${size}) : raccourcir le libellé.`);
     }
   }
+  const gap = iconType === 'arrow' ? 'gap-[var(--button-arrow-gap)]' : 'gap-[var(--button-icon-gap)]';
+  const iconBox = iconType === 'arrow' ? 'w-[var(--button-arrow-size)] h-[var(--button-arrow-size)] justify-center' : '';
   const sizing = isTertiary ? 'min-h-[24px] px-0 text-[16px]' : sizeClasses[size];
 
   return (
@@ -79,12 +86,12 @@ export const LibappButton = React.forwardRef<HTMLButtonElement, LibappButtonProp
       data-variant={variant}
       data-size={isTertiary ? undefined : size}
       data-tone={tone}
-      className={`inline-flex cursor-pointer flex-nowrap whitespace-nowrap items-center justify-center gap-2 rounded-[var(--button-radius)] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] focus-visible:ring-offset-2 ${sizing} ${widthClass} ${variantClasses[variant][tone]} ${className}`}
+      className={`inline-flex cursor-pointer flex-nowrap whitespace-nowrap items-center justify-center ${gap} rounded-[var(--button-radius)] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] focus-visible:ring-offset-2 ${sizing} ${widthClass} ${variantClasses[variant][tone]} ${className}`}
       {...props}
     >
-      {icon && iconPosition === 'left' && <span aria-hidden="true" className="shrink-0 flex flex-nowrap items-center">{icon}</span>}
+      {icon && iconPosition === 'left' && <span aria-hidden="true" className={`shrink-0 flex flex-nowrap items-center ${iconBox}`} data-icon-type={iconType}>{icon}</span>}
       <span>{children}</span>
-      {icon && iconPosition === 'right' && <span aria-hidden="true" className="shrink-0 flex flex-nowrap items-center">{icon}</span>}
+      {icon && iconPosition === 'right' && <span aria-hidden="true" className={`shrink-0 flex flex-nowrap items-center ${iconBox}`} data-icon-type={iconType}>{icon}</span>}
     </button>
   );
 });
