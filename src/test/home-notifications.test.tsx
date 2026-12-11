@@ -5,12 +5,13 @@ import { HomeNotifications } from "@/routes/maquettes/accueil";
 afterEach(cleanup);
 
 describe("Notifications ReviveHome de l'accueil", () => {
-  it("présente plusieurs tuiles dans un carrousel paginé", () => {
+  it("présente plusieurs tuiles sans pastilles de pagination", () => {
     render(<HomeNotifications />);
 
     expect(screen.getByRole("region", { name: "Notifications" })).toBeInTheDocument();
     expect(screen.getAllByRole("group", { name: /sur 3/ })).toHaveLength(3);
-    expect(screen.getAllByRole("button", { name: /Afficher la notification/ })).toHaveLength(3);
+    expect(screen.queryByRole("list", { name: "Pagination des notifications" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Afficher la notification/ })).not.toBeInTheDocument();
   });
 
   it("mesure 300px de large pour laisser apparaître la tuile suivante", () => {
@@ -37,7 +38,7 @@ describe("Notifications ReviveHome de l'accueil", () => {
 
     expect(screen.queryByRole("heading", { name: "Crédit : opération de 100 €" })).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Virement reçu" })).toBeInTheDocument();
-    expect(screen.getAllByRole("button", { name: /Afficher la notification/ })).toHaveLength(2);
+    expect(screen.getAllByRole("group", { name: /sur 2/ })).toHaveLength(2);
   });
 
   it("retire le carrousel lorsque toutes les notifications sont fermées", () => {

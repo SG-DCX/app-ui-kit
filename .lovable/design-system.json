@@ -1,0 +1,46 @@
+{
+  "components": [
+    {
+      "name": "LibappInput",
+      "usage": "Champ de saisie ; fournir infoText pour une aide optionnelle à côté du libellé.",
+      "examples": [
+        {
+          "label": "Aide contextuelle",
+          "code": "<LibappInput label=\"Montant\" value=\"\" onChange={setValue} infoText=\"Montant hors frais de notaire.\" />"
+        }
+      ],
+      "antipatterns": [
+        "Ne pas remplacer le libellé ou une erreur par l’info-bulle.",
+        "Ne pas afficher une icône info décorative sans aide accessible."
+      ]
+    },
+    {
+      "name": "LibappSearchbar",
+      "usage": "Recherche autonome avec aide optionnelle ; ne pas ajouter de libellé dans un header.",
+      "examples": [
+        {
+          "label": "Aide contextuelle",
+          "code": "<LibappSearchbar label=\"Recherche\" value={query} onChange={setQuery} infoText=\"Recherche par bénéficiaire ou montant.\" />"
+        }
+      ],
+      "antipatterns": [
+        "Ne pas remplacer le libellé ou une erreur par l’info-bulle.",
+        "Ne pas afficher une icône info décorative sans aide accessible."
+      ]
+    },
+    {
+      "name": "LibappFieldInfo",
+      "usage": "Déclencheur partagé d’aide contextuelle, composé par les champs.",
+      "examples": [
+        {
+          "label": "Aide contextuelle",
+          "code": "<LibappFieldInfo label=\"Montant\">Montant hors frais de notaire.</LibappFieldInfo>"
+        }
+      ],
+      "antipatterns": [
+        "Ne pas remplacer le libellé ou une erreur par l’info-bulle.",
+        "Ne pas afficher une icône info décorative sans aide accessible."
+      ]
+    }
+  ]
+}

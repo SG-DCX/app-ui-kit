@@ -45,3 +45,6 @@ Barre de navigation principale ancrée en bas de l'écran (`bottom: 0`) permetta
   * Ne jamais afficher `Libapp_Tabbar` dans un tunnel d'acquisition bloquant (`Ouverture de compte`) ou par-dessus une modale plein écran.
   * Ne pas tronquer les libellés avec des points de suspension (`...`).
 
+
+## Harmonisation des variantes filaires
+Référence visuelle : `NewTabBar-SGIA-2.pdf`. La maison (corps) et les flèches de Virements avaient des contours plus épais que Cartes, SG IA et Menu. Leurs tracés vectoriels sont affinés à une épaisseur optique commune de 1,5 unité dans le viewBox 32, en conservant les silhouettes officielles. Le toit de la maison, les trois autres variantes filaires et toutes les variantes pleines restent inchangés. Ne pas ajouter de stroke autour des contours déjà vectorisés.

@@ -23,8 +23,9 @@ const kitFiles = readdirSync(uiDir).filter(
 const tokensCss = read("src/tokens.css");
 
 describe("Composants du kit et tokens", () => {
-  it("contient les 32 composants du kit", () => {
-    expect(kitFiles).toHaveLength(32);
+  it("contient les 32 composants du kit et leur aide de champ partagée", () => {
+    expect(kitFiles.filter((file) => file !== 'LibappFieldInfo.tsx')).toHaveLength(32);
+    expect(kitFiles).toContain('LibappFieldInfo.tsx');
   });
   it.each(kitFiles)("%s n'utilise aucune couleur hexadécimale en dur", (file) => {
     const hex = readFileSync(path.join(uiDir, file), "utf8").match(/#[0-9a-fA-F]{3,8}\b/g);

@@ -230,6 +230,16 @@
   --field-error-tip-offset: var(--primitive-dimension-32);
 
   /* Libapp_Input */
+  --field-info-icon: var(--color-icon-status-info);
+  --field-info-bg: var(--tooltip-bg-default);
+  --field-info-text: var(--tooltip-body-text);
+  --field-info-size: 24px;
+  --field-info-width: 265px;
+  --field-info-padding: var(--primitive-dimension-16);
+  --field-info-radius: var(--primitive-dimension-8);
+  --field-info-font-size: 14px;
+  --field-info-focus-width: 2px;
+  --field-info-focus-offset: 2px;
   --input-label-text: var(--color-text-primary);
   --input-label-font-size: 16px;
   --input-label-font-weight: 400; /* Regular : libellé de champ en 16 pt */
@@ -431,4 +441,40 @@
   background: var(--field-error-bg);
   clip-path: polygon(50% 0, 0 100%, 100% 100%);
   pointer-events: none;
+}
+
+.libapp-field-info-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--field-info-size);
+  height: var(--field-info-size);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--field-info-icon);
+  cursor: pointer;
+  border-radius: var(--field-info-radius);
+}
+.libapp-field-info-trigger:focus-visible {
+  outline: var(--field-info-focus-width) solid var(--field-info-icon);
+  outline-offset: var(--field-info-focus-offset);
+}
+.libapp-field-info-trigger svg {
+  width: var(--field-info-size);
+  height: var(--field-info-size);
+}
+.libapp-field-info-content {
+  z-index: 50;
+  width: var(--field-info-width);
+  max-width: var(--radix-popover-content-available-width);
+  padding: var(--field-info-padding);
+  border-radius: var(--field-info-radius);
+  background: var(--field-info-bg);
+  color: var(--field-info-text);
+  font-family: var(--font-body);
+  font-size: var(--field-info-font-size);
+  box-shadow: var(--shadow-elevated);
+  overflow-wrap: anywhere;
 }

@@ -1,4 +1,47 @@
 {
+  "fieldInfo": {
+    "$description": "Aide contextuelle optionnelle des champs",
+    "icon": {
+      "$type": "color",
+      "$value": "{color.icon.status.info}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.background.status.neutral}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.text.secondary}"
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "265px"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "fontSize": {
+      "$type": "dimension",
+      "$value": "14px"
+    },
+    "focusWidth": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "focusOffset": {
+      "$type": "dimension",
+      "$value": "2px"
+    }
+  },
   "$schema": "https://tr.designtokens.org/format/",
   "systemSwitch": {
     "$description": "Références des contrôles système pour les maquettes web (iOS / Android Material 2), hors composants Libapp.",

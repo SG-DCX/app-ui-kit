@@ -56,3 +56,8 @@ Selon les 4 structures officielles de la section *Anatomy* :
 
 ## Bulle d’erreur
 Le message d’erreur est présenté sous le champ dans une bulle rose clair sans contour ni ombre, avec une pointe dirigée vers le champ. Les tokens communs `--field-error-*` pilotent le fond, le texte, les espacements et la pointe. Le contour rouge du champ reste visible. Le message conserve `role="alert"` et est relié au champ par `aria-describedby`.
+
+## Info-bulle optionnelle du libellé
+`infoText` ajoute l’icône officielle info bleue cerclée à côté du libellé Regular 16 px. Un toucher ou Entrée/Espace ouvre une bulle avec pointe, sans déplacer le champ. Échap, un toucher hors de la bulle ou un second toucher sur l’icône la ferme. Le focus revient sur le déclencheur ; le texte d’aide est également relié au champ pour le lecteur d’écran, sans remplacer une éventuelle erreur. Les tokens `--field-info-*` et l’ombre `--shadow-elevated` pilotent le rendu. L’option est absente si `infoText` n’est pas fourni.
+
+L’info-bulle du libellé est réservée à `context="standalone"` ; aucun libellé ni déclencheur supplémentaire dans un en-tête.

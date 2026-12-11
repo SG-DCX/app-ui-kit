@@ -185,6 +185,9 @@ function ComposantsPage() {
         </Section>
 
         <Section name="Input">
+          <Case label="Avec info-bulle (toucher ou clavier)">
+            <LibappInput label="Montant du projet" value="" onChange={noop} infoText="Indiquez le coût total du projet, hors frais de notaire." />
+          </Case>
           {inputs.map((i) => (
             <Case key={i.label} label={i.label}>
               <LibappInput label="Libellé" value={i.value} onChange={noop} placeholder="Texte d'exemple" inputStyle={i.style} state={i.state} {...i.extra} />
@@ -198,6 +201,9 @@ function ComposantsPage() {
         </Section>
 
         <Section name="Searchbar">
+          <Case label="Avec info-bulle (toucher ou clavier)">
+            <LibappSearchbar label="Recherche d’opérations" value="" onChange={noop} infoText="Recherchez par libellé, montant ou nom du bénéficiaire." />
+          </Case>
           {searchStates.map((s) => (
             <Case key={s} label={s}>
               <LibappSearchbar value="" onChange={noop} placeholder="Rechercher" label="Recherche" state={s} {...(s === "error" ? { errorMessage: "Aucun résultat" } : {})} />

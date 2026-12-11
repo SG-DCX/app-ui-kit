@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { MobileFrame } from "@/components/screens/MobileFrame";
-import { LibappCarousseldot } from "@/components/ui/LibappCarousseldot";
 import { LibappHeader } from "@/components/ui/LibappHeader";
 import { LibappReviveHome } from "@/components/ui/LibappReviveHome";
 import { LibappReviveHomeOffers } from "@/components/ui/LibappReviveHomeOffers";
@@ -93,15 +92,6 @@ export function HomeNotifications() {
             />
           </div>
         ))}
-      </div>
-      <div className="mt-1 flex justify-center">
-        <LibappCarousseldot
-          totalItems={notifications.length}
-          activeIndex={activeIndex}
-          onSelect={scrollToNotification}
-          ariaLabel="Pagination des notifications"
-          getDotAriaLabel={(index, total) => `Afficher la notification ${index + 1} sur ${total}`}
-        />
       </div>
     </section>
   );

@@ -36,7 +36,7 @@ use the editor.
 - Style only with CSS variables from `src/tokens.css` (imported in `src/styles.css`; W3C source `src/tokens.w3c.json`); no hard-coded hex. Why: token-driven theming.
 - Mobile frame: 390px wide, centered on desktop. Why: DS reference viewport.
 - Home page: cards and notification tiles start 16px below the header, never overlapping it (see `docs/design-system/HomePage_Layout.md`). Why: DCX layout rule.
-- Home notifications use a swipeable `LibappReviveHome` carousel synchronized with `LibappCarousseldot`; notifications have no image and can be dismissed individually. Why: DCX notification pattern.
+- Home notifications use a swipeable `LibappReviveHome` carousel without pagination dots; notifications have no image and can be dismissed individually. Why: DCX notification pattern.
 - Reserve shadow gutters inside the notification scroll container, offset by outer margins and matching scroll padding. Why: scrolling clips shadows without gutters; offsets preserve card alignment and header spacing.
 - Screens rebuilt from DCX mockups live in `src/routes/maquettes/`; any element with no kit component goes through `src/components/screens/Gaps.tsx` and is wrapped in `<Missing name>` (dashed outline + "Manquant" tag). Why: make kit gaps visible to designers.
 - Grouped lists of navigable tiles (menu, services) use `LibappGroupTile` (doc `docs/design-system/Libapp_GroupTile.md`, tokens `--grouptile-*`), not stacked `LibappTile`. Why: official DCX Libapp_GroupTile added to the kit.
@@ -60,3 +60,8 @@ use the editor.
 - Stretch the integrated Search and Inputs Action button across the full input interior height and flush to its right edge, retaining visible focus. Why: the action belongs to the field rather than floating inside it.
 
 - Use the shared `libapp-field-error` theme style and `--field-error-*` tokens for every field error: borderless bubble with a pointer, independent of the input border. Why: all input styles, search and checkbox errors must follow the same accessible visual pattern.
+
+- Fields compose LibappFieldInfo via `infoText`. Why: share accessible touch/keyboard help.
+
+- Keep TabbarIcon outlines optically consistent; preserve filled art and IDs. Why: balanced navigation.
+- Export kit components from src/index.ts. Why: stable imports for library consumers.

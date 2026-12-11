@@ -54,3 +54,13 @@
 # Libellés de champ en Regular 16 px
 - [x] Passer les libellés de `LibappInput` et `LibappSearchbar` en Regular 16 px via de nouveaux tokens CSS et W3C.
 - [x] Aligner les fiches, les guides et `AGENTS.md`, puis vérifier le catalogue et enregistrer dans Git.
+
+# Info-bulles des champs
+- [x] Ajouter l’option commune aux champs Input et Searchbar et les exemples du catalogue.
+- [x] Vérifier ouverture/fermeture, clavier, description accessible et absence de régression.
+
+# Harmonisation des icônes de tabbar
+- [x] Comparer les variantes filaires avec le nouveau PDF, harmoniser les tracés et vérifier le catalogue.
+
+# Pastilles de notifications
+- [x] Retirer les pastilles de l’accueil, conserver le balayage et vérifier les tests.

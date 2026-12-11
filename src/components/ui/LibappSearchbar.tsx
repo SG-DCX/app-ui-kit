@@ -1,17 +1,19 @@
 import React, { useRef, useId } from 'react';
 import { X } from 'lucide-react';
 import { AppIcon } from '@/components/icons/AppIcon';
+import { LibappFieldInfo } from './LibappFieldInfo';
 
 export type SearchbarState = 'default' | 'error' | 'disabled';
 export type SearchbarContext = 'standalone' | 'header';
 
-export interface LibappSearchbarProps {
+export interface LibappSearchbarProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'onSubmit'> {
   value: string;
   onChange: (value: string) => void;
   onSubmit?: (value: string) => void;
   onClear?: () => void;
   placeholder?: string;
   label?: string;
+  infoText?: string;
   required?: boolean;
   errorMessage?: string;
   state?: SearchbarState;
@@ -19,19 +21,21 @@ export interface LibappSearchbarProps {
   className?: string;
 }
 
-export const LibappSearchbar: React.FC<LibappSearchbarProps> = ({
+export const LibappSearchbar = React.forwardRef<HTMLDivElement, LibappSearchbarProps>(({ 
   value,
   onChange,
   onSubmit,
   onClear,
   placeholder = 'Rechercher une opération',
   label,
+  infoText,
   required = false,
   errorMessage,
   state = 'default',
   context = 'standalone',
   className = '',
-}) => {
+  ...props
+}, ref) => {
   const fieldId = useId();
   const errorId = `${fieldId}-error`;
   const inputRef = useRef<HTMLInputElement>(null);
@@ -59,8 +63,9 @@ export const LibappSearchbar: React.FC<LibappSearchbarProps> = ({
   })();
 
   return (
-    <div className={`flex flex-col gap-1.5 w-full ${className}`}>
+    <div {...props} ref={ref} className={`flex flex-col gap-1.5 w-full ${className}`}>
       {context === 'standalone' && label && (
+        <div className="flex items-center gap-1.5">
         <label
           htmlFor={fieldId}
           className="text-[var(--input-label-text)]"
@@ -74,7 +79,10 @@ export const LibappSearchbar: React.FC<LibappSearchbarProps> = ({
             <span className="text-[var(--color-text-brand-default)] ml-0.5">*</span>
           )}
         </label>
+        {infoText && <LibappFieldInfo label={label}>{infoText}</LibappFieldInfo>}
+        </div>
       )}
+      {context === 'standalone' && label && infoText && <span id={`${fieldId}-info`} className="sr-only">{infoText}</span>}
 
       <form
         onSubmit={handleFormSubmit}
@@ -87,7 +95,7 @@ export const LibappSearchbar: React.FC<LibappSearchbarProps> = ({
         <input
           ref={inputRef}
           id={fieldId}
-          aria-describedby={isError && errorMessage ? errorId : undefined}
+          aria-describedby={[context === 'standalone' && label && infoText ? `${fieldId}-info` : '', isError && errorMessage ? errorId : ''].filter(Boolean).join(' ') || undefined}
           type="search"
           value={value}
           disabled={isDisabled}
@@ -134,4 +142,5 @@ export const LibappSearchbar: React.FC<LibappSearchbarProps> = ({
       )}
     </div>
   );
-};
+});
+LibappSearchbar.displayName = 'LibappSearchbar';

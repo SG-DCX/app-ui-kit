@@ -1,6 +1,7 @@
 import React, { useId, useState } from 'react';
 import { Minus } from 'lucide-react';
 import { AppIcon } from '@/components/icons/AppIcon';
+import { LibappFieldInfo } from './LibappFieldInfo';
 
 export type InputStyle =
   | 'Field'
@@ -24,7 +25,7 @@ export type InputState =
   | 'Textarea'
   | 'Show';
 
-export interface LibappInputProps {
+export interface LibappInputProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
   label: string;
   value: string;
   onChange: (value: string) => void;
@@ -39,10 +40,11 @@ export interface LibappInputProps {
   maxLength?: number;
   onSearchAction?: () => void;
   onInfoClick?: () => void;
+  infoText?: string;
   className?: string;
 }
 
-export const LibappInput: React.FC<LibappInputProps> = ({
+export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({ 
   label,
   value,
   onChange,
@@ -57,10 +59,12 @@ export const LibappInput: React.FC<LibappInputProps> = ({
   maxLength = 100,
   onSearchAction,
   onInfoClick,
+  infoText,
   className = '',
-}) => {
+  ...props
+}, ref) => {
   const fieldId = useId();
-  const describedBy = [helperText && state !== 'Error' ? `${fieldId}-help` : '', state === 'Error' && errorMessage ? `${fieldId}-error` : ''].filter(Boolean).join(' ') || undefined;
+  const describedBy = [infoText ? `${fieldId}-info` : '', helperText && state !== 'Error' ? `${fieldId}-help` : '', state === 'Error' && errorMessage ? `${fieldId}-error` : ''].filter(Boolean).join(' ') || undefined;
   const [passwordVisible, setPasswordVisible] = useState(state === 'Show');
   const isDisabled = state === 'Disabled';
   const isReadOnly = state === 'ReadOnly';
@@ -79,7 +83,7 @@ export const LibappInput: React.FC<LibappInputProps> = ({
   };
 
   return (
-    <div className={`flex flex-col gap-2 w-full ${className}`}>
+    <div {...props} ref={ref} className={`flex flex-col gap-2 w-full ${className}`}>
       {/* Atoms/Label */}
       <div className="flex items-center gap-1.5">
         <label
@@ -92,17 +96,11 @@ export const LibappInput: React.FC<LibappInputProps> = ({
         >
           {label}
         </label>
-        {onInfoClick && (
-          <button
-            type="button"
-            onClick={onInfoClick}
-            aria-label={`Information sur ${label}`}
-            className="p-0 bg-transparent border-0 text-[var(--color-icon-status-info)] cursor-pointer flex items-center"
-          >
-            <AppIcon name="info" className="w-5 h-5" />
-          </button>
+        {(infoText || onInfoClick) && (
+          <LibappFieldInfo label={label} onClick={onInfoClick}>{infoText}</LibappFieldInfo>
         )}
       </div>
+      {infoText && <span id={`${fieldId}-info`} className="sr-only">{infoText}</span>}
 
       {/* Conteneur de saisie */}
       <div
@@ -240,4 +238,5 @@ export const LibappInput: React.FC<LibappInputProps> = ({
       )}
     </div>
   );
-};
+});
+LibappInput.displayName = 'LibappInput';

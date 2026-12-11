@@ -25,7 +25,7 @@
 
 ### A. Accueil Connecté (`HomePage` — `HP`)
 1. **En-tête (`Libapp_Header` `variant="home-tabs"`) :** Bandeau rouge marque (`#E9041E`) avec Status Bar iOS, actions rapides (`Contact`, `Notification`, `Logout`) et instance `Libapp_Tabs` (`Comptes`, `Emprunter`, `Epargner`, `Assurer`).
-2. **Notifications (sans chevauchement) :** Carrousel de cartes compactes `Libapp_ReviveHome` sans image, placé à `16px` sous le bas du header (aucune superposition, cf. `HomePage_Layout.md`). Les tuiles se balayent horizontalement, sont synchronisées avec `Libapp_Carousseldot` et se ferment individuellement.
+2. **Notifications (sans chevauchement) :** Carrousel de cartes compactes `Libapp_ReviveHome` sans image, placé à `16px` sous le bas du header (aucune superposition, cf. `HomePage_Layout.md`). Les tuiles se balayent horizontalement, ne comportent pas de pastilles de pagination et se ferment individuellement.
 3. **Bannière avantages (`Libapp_ReviveHomeOffers`) :** Encart `"Les offres du moment / Découvrez vos avantages"` avec bouton `"J'en profite"`.
 4. **Sections de comptes (`Libapp_Widget`) :** Titres `"Mes comptes courants"`, `"Mon épargne"` suivis des tuiles de comptes et soldes.
 5. **Raccourcis rapides (`Libapp_Title` `size="H2"` + `Libapp_Quickaccess`) :** Rangée horizontale d'icônes circulaires (`RIB`, `Relevés`, `Budget`, `Bourse`, `WERO`).
@@ -1460,3 +1460,6 @@ Selon la planche officielle *Anatomy* :
 
 ## Messages d’erreur des champs
 Tous les champs de saisie (tous les styles de Libapp_Input), Libapp_Searchbar et Libapp_Checkbox utilisent une bulle rose clair sans contour ni ombre, avec une pointe vers le champ. Utiliser le style partagé `libapp-field-error` et les tokens `--field-error-*`. Le contour rouge du champ est conservé ; les messages restent annoncés et associés au champ.
+
+## Info-bulles des champs
+Utiliser `infoText` sur LibappInput et LibappSearchbar (hors header) pour ajouter une aide contextuelle près du libellé. Icône info officielle bleue, ouverture au toucher ou au clavier, fermeture par Échap ou hors de la bulle, texte relié au champ et focus visible. Ne pas remplacer les erreurs par cette aide.
