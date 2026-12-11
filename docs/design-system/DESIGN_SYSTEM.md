@@ -46,7 +46,7 @@
 3. **Formulaire séquentiel :**
    * Mention `* Champs obligatoires` en tête.
    * Champs `Libapp_Input` (`Field`, `Inputs price`, `Quantity`), sélecteurs exclusifs (`Oui` / `Non`), cases à cocher `Libapp_Checkbox`, et encarts d'aide métier `Libapp_MessageInfo` (`status="info"`).
-4. **Pile d'actions en bas de page (empilée ; largeur `standard` ou `hug`, jamais pleine largeur) :**
+4. **Pile d'actions en bas de page (empilée ; taille fixe 248 × 48 ou 120 × 36) :**
    * CTA principal : `Libapp_Button` `variant="primary"` `size="lg"` (`Continuer`, `Suivant`).
    * Action secondaire : `Libapp_Button` `variant="secondary"` `size="md"` (`Retour`).
    * Action d'abandon : `Libapp_Button` `variant="tertiary"` `size="xs"` avec icône (`Abandonner ma simulation`, `Terminer plus tard`).
@@ -152,8 +152,8 @@ Lors de la création d'un nouveau prototype dans Lovable :
 
 ### Boutons
 * **Jamais d'état `disabled`** : le bouton reste actif ; au clic invalide, afficher l'erreur (texte + icône sous chaque champ concerné, focus et défilement vers le premier champ en erreur, toaster d'erreur si aucun champ précis n'est en cause).
-* Placé en bas d'écran (zone du pouce) : `primary` et `secondary` en largeur **standard** (248 × 48 max ou 120 × 36) ou **hug** ; jamais pleine largeur.
-* Texte et icône restent sur **une seule ligne**, sans jamais être tronqués (pas de « … ») : le libellé doit être court et tenir dans la largeur maximum du bouton.
+* Placé en bas d'écran (zone du pouce) : `primary` et `secondary` en taille **fixe** 248 × 48 ou 120 × 36 ; la largeur ne varie jamais avec le texte.
+* Texte et icône restent sur **une seule ligne**, sans jamais être tronqués (pas de « … ») : 22 caractères maximum en grand, 10 en petit.
 * Jamais deux boutons côte à côte (empilement vertical, action principale en premier), sauf barre d'action sticky.
 * Libellé concis qui dit ce que l'on obtient (« Valider le virement »), jamais « OK » seul.
 

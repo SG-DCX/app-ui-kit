@@ -56,7 +56,7 @@ export const LibappReviveHomeOffers = React.forwardRef<HTMLDivElement, LibappRev
           variant="primary"
           size="sm"
           onClick={onAction}
-          width="hug" className="shrink-0"
+          className="shrink-0"
         >
           {ctaLabel}
         </LibappButton>

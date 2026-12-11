@@ -81,7 +81,7 @@ function Case({ label, children, dark = false, fullWidth = false }: { label: str
 }
 
 function OpenButton({ label, onClick }: { label: string; onClick: () => void }) {
-  return <LibappButton variant="secondary" size="sm" onClick={onClick}>{label}</LibappButton>;
+  return <LibappButton variant="secondary" size="lg" onClick={onClick}>{label}</LibappButton>;
 }
 
 function ComposantsPage() {
@@ -138,12 +138,10 @@ function ComposantsPage() {
 
         <Section name="Button">
           {(["primary", "secondary"] as const).map((v) => (
-            <Case key={`${v}-width`} label={`${v} — Standard / Hug`}>
-              <div data-button-width={v} className="flex min-w-0 flex-col items-start gap-2">
-                <LibappButton variant={v} width="hug">Valider le virement</LibappButton>
-                <LibappButton variant={v} width="hug">Continuer</LibappButton>
-                <LibappButton variant={v} width="hug" icon={icon}>Confirmer</LibappButton>
-                <LibappButton variant={v} width="hug" icon={icon} iconPosition="right">Consulter tous les détails du virement vers mon bénéficiaire</LibappButton>
+            <Case key={`${v}-max`} label={`${v} — libellé à la longueur maximum (22 / 10 caractères)`}>
+              <div className="flex flex-col items-start gap-2">
+                <LibappButton variant={v}>Accéder à mes comptes</LibappButton>
+                <LibappButton variant={v} size="sm">Encaisser</LibappButton>
               </div>
             </Case>
           ))}
@@ -287,7 +285,7 @@ function ComposantsPage() {
           {(["Assurance", "Carbo", "Bourse", "Banxup", "Synoe", "Mandats", "Patrimoine"] as const).map((t) => (
             <Case key={t} label={t}><LibappWidget type={t} title={t} service={{ label: t, description: "Description du service", visual: <AppIcon name="shield" />, onClick: noop }} /></Case>
           ))}
-          <Case label="Cashback"><LibappWidget type="Cashback" title="Cashback" cashback={{ amount: "12,40 €", pending: "3,10 € en attente", ctaLabel: "Voir les offres", onCta: noop }} /></Case>
+          <Case label="Cashback"><LibappWidget type="Cashback" title="Cashback" cashback={{ amount: "12,40 €", pending: "3,10 € en attente", ctaLabel: "Mes offres", onCta: noop }} /></Case>
           <Case label="Wero"><LibappWidget type="Wero" title="Wero" service={{ label: "Wero", description: "Paiement entre amis" }} actions={[{ label: "Demander", icon: <AppIcon name="hand-money-bag" /> }, { label: "QR code", icon: <AppIcon name="qr-code" /> }, { label: "Envoyer", icon: <AppIcon name="send" />, primary: true }]} /></Case>
         </Section>
 
@@ -327,7 +325,7 @@ function ComposantsPage() {
         </Section>
 
         <Section name="ReviveCategory">
-          <Case label="Défaut"><LibappReviveCategory title="Préparer sa retraite" description="Nos solutions pour anticiper." ctaLabel="En savoir plus" watermarkIcon={<AppIcon name="piggy-bank" size={64} />} onAction={noop} /></Case>
+          <Case label="Défaut"><LibappReviveCategory title="Préparer sa retraite" description="Nos solutions pour anticiper." ctaLabel="Découvrir" watermarkIcon={<AppIcon name="piggy-bank" size={64} />} onAction={noop} /></Case>
         </Section>
 
         <Section name="Carousseldot">
@@ -379,7 +377,7 @@ function ComposantsPage() {
         </Section>
 
         <Section name="AppTour">
-          <Case label="Ouvrir"><OpenButton label="Ouvrir la visite guidée" onClick={() => setTour(true)} /></Case>
+          <Case label="Ouvrir"><OpenButton label="Voir la visite guidée" onClick={() => setTour(true)} /></Case>
         </Section>
 
         <Section name="Drawer">

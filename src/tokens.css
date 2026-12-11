@@ -193,7 +193,9 @@
   --button-primary-bg-default: var(--color-bg-brand-default);
   --button-primary-text-default: var(--color-text-inverse);
   --button-lg-height: 48px;
-  --button-lg-max-width: 248px;
+  --button-lg-width: 248px;
+  --button-lg-max-chars: 22;
+  --button-sm-max-chars: 10;
   --button-sm-height: 36px;
   --button-sm-width: 120px;
   --button-primary-inverse-bg: var(--color-bg-surface);

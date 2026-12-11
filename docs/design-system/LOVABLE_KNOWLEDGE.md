@@ -46,7 +46,7 @@
 3. **Formulaire séquentiel :**
    * Mention `* Champs obligatoires` en tête.
    * Champs `Libapp_Input` (`Field`, `Inputs price`, `Quantity`), sélecteurs exclusifs (`Oui` / `Non`), cases à cocher `Libapp_Checkbox`, et encarts d'aide métier `Libapp_MessageInfo` (`status="info"`).
-4. **Pile d'actions en bas de page (empilée ; largeur `standard` ou `hug`, jamais pleine largeur) :**
+4. **Pile d'actions en bas de page (empilée ; taille fixe 248 × 48 ou 120 × 36) :**
    * CTA principal : `Libapp_Button` `variant="primary"` `size="lg"` (`Continuer`, `Suivant`).
    * Action secondaire : `Libapp_Button` `variant="secondary"` `size="md"` (`Retour`).
    * Action d'abandon : `Libapp_Button` `variant="tertiary"` `size="xs"` avec icône (`Abandonner ma simulation`, `Terminer plus tard`).
@@ -269,7 +269,7 @@ Tuile financière détaillée permettant d'afficher un plafond ou un montant de 
 Bouton d'action principal de l'application mobile Société Générale (DS App) permettant de déclencher une action primaire, secondaire ou tertiaire.
 
 * **Écrans types identifiés :**
-  * **En bas de formulaire / tunnel :** Empilement vertical centré (`max-width: 248px`) avec le bouton `Primary` rouge plein (`Continuer`, `Suivant`), suivi du `Secondary` contour noir (`Retour`) et du `Tertiary` rouge sans fond avec icône (`Abandonner ma simulation`, `Terminer plus tard`).
+  * **En bas de formulaire / tunnel :** Empilement vertical centré (boutons fixes 248 × 48) avec le bouton `Primary` rouge plein (`Continuer`, `Suivant`), suivi du `Secondary` contour noir (`Retour`) et du `Tertiary` rouge sans fond avec icône (`Abandonner ma simulation`, `Terminer plus tard`).
   * **Dans les cartes et en-têtes :** Petite taille `sm` (`120x36`), en `tone="inverse"` blanc sur fond rouge (`J'en profite`) ou dans les modales.
 * **Accessibilité (RGAA / WCAG) :** Zone tactile minimale de `24px` de hauteur (en particulier sur `Tertiary`), focus clavier visible (`3:1`), et icône obligatoire sur la variante `Tertiary` pour signifier l'interactivité sans fond ni bordure.
 
@@ -284,15 +284,15 @@ Bouton d'action principal de l'application mobile Société Générale (DS App) 
   * `secondary` : bouton à contour. `tone="default"` contour et texte gris foncé ; `tone="inverse"` contour et texte blancs.
   * `tertiary` : texte seul, sans fond ni contour, rouge (`default`) ou blanc (`inverse`), avec **pictogramme obligatoire** à gauche ou à droite (exigé par le typage).
 * **`size` (primary / secondary) :** deux tailles seulement.
-  * `lg` *(défaut)* : `48px` de haut, `248px` de large maximum.
+  * `lg` *(défaut)* : `48px` de haut, `248px` de large, fixe.
   * `sm` : `36px` de haut, `120px` de large.
-* **`width` :** `standard` (défaut, tailles ci-dessus) ou `hug` (largeur du contenu, sous la largeur maximum). Jamais de bouton pleine largeur dans l'app mobile.
+* **`width` :** aucune option : largeur et hauteur fixes (248 × 48 ou 120 × 36), jamais modifiées par le texte. Libellé limité à **22 caractères** (grand) et **10 caractères** (petit), jamais coupé.
 * **`iconPosition` :** `left` | `right`.
 * **Jamais de bouton désactivé :** la prop `disabled` est ignorée, aucun token désactivé.
 
 ## Dimensions & Tokens appliqués
 * **Rayon :** `--button-radius` (pilule).
-* **Tailles :** `--button-lg-height` / `--button-lg-max-width` (48 × 248 max), `--button-sm-height` / `--button-sm-width` (36 × 120).
+* **Tailles :** `--button-lg-height` / `--button-lg-width` (248 × 48, fixe), `--button-sm-height` / `--button-sm-width` (36 × 120).
 * **Typographie :** `Text/SemiBold 16px`.
 * **Couleurs :** `--button-primary-bg-default` / `--button-primary-text-default`, `--button-primary-inverse-bg` / `--button-primary-inverse-text`, `--button-secondary-border-default` / `--button-secondary-text-default`, `--button-secondary-inverse-border` / `--button-secondary-inverse-text`, `--button-tertiary-text-default`, `--button-tertiary-inverse-text`.
 
@@ -384,7 +384,7 @@ Lien d'action textuel inline ou autonome permettant de naviguer vers une vue sec
 
 
 ## Débordement du libellé
-* Texte et icône restent sur **une seule ligne**, sans jamais être tronqués (pas de « … ») : le libellé doit être court et tenir dans la largeur maximum du bouton.
+* Texte et icône restent sur **une seule ligne**, sans jamais être tronqués (pas de « … ») : 22 caractères maximum en grand, 10 en petit.
 
 ## Variante avec chevron à droite
 ChevronButton n’est pas un composant du kit officiel. Utiliser le même ButtonLink, avec `statusIcon="Right"` et le chevron officiel à la place de l’icône droite. Le texte reste souligné, SemiBold, avec la même couleur que le chevron.
@@ -1430,8 +1430,8 @@ Selon la planche officielle *Anatomy* :
 
 ### Boutons
 * **Jamais d'état `disabled`** : le bouton reste actif ; au clic invalide, afficher l'erreur (texte + icône sous chaque champ concerné, focus et défilement vers le premier champ en erreur, toaster d'erreur si aucun champ précis n'est en cause).
-* Placé en bas d'écran (zone du pouce) : `primary` et `secondary` en largeur **standard** (248 × 48 max ou 120 × 36) ou **hug** ; jamais pleine largeur.
-* Texte et icône restent sur **une seule ligne**, sans jamais être tronqués (pas de « … ») : le libellé doit être court et tenir dans la largeur maximum du bouton.
+* Placé en bas d'écran (zone du pouce) : `primary` et `secondary` en taille **fixe** 248 × 48 ou 120 × 36 ; la largeur ne varie jamais avec le texte.
+* Texte et icône restent sur **une seule ligne**, sans jamais être tronqués (pas de « … ») : 22 caractères maximum en grand, 10 en petit.
 * Jamais deux boutons côte à côte (empilement vertical, action principale en premier), sauf barre d'action sticky.
 * Libellé concis qui dit ce que l'on obtient (« Valider le virement »), jamais « OK » seul.
 

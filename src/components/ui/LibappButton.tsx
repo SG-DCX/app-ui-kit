@@ -2,16 +2,13 @@ import React from 'react';
 
 /** Trois types DCX : primaire (plein), secondaire (contour), tertiaire (texte + pictogramme). */
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary';
-/** Deux tailles : lg = 48 px de haut, 248 px max ; sm = 36 px de haut, 120 px. */
+/** Deux tailles fixes, jamais modifiées par le texte : lg = 248 × 48 ; sm = 120 × 36. */
 export type ButtonSize = 'lg' | 'sm';
-export type ButtonWidth = 'standard' | 'hug';
 /** default = rouge (primaire, tertiaire) ou gris foncé (secondaire) ; inverse = blanc, sur fond sombre. */
 export type ButtonTone = 'default' | 'inverse';
 
 interface BaseButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   size?: ButtonSize;
-  /** Fill occupe la largeur disponible ; hug suit le contenu, sans dépasser son parent. */
-  width?: ButtonWidth;
   tone?: ButtonTone;
   iconPosition?: 'left' | 'right';
   children: React.ReactNode;
@@ -27,6 +24,9 @@ interface TertiaryButtonProps extends BaseButtonProps {
   /** Pictogramme obligatoire (accessibilité), à gauche ou à droite. */
   icon: React.ReactNode;
 }
+
+/** Nombre maximum de caractères du libellé : le texte n'est jamais coupé, le bouton jamais élargi. */
+export const BUTTON_MAX_CHARS: Record<ButtonSize, number> = { lg: 22, sm: 10 };
 
 export type LibappButtonProps = FilledButtonProps | TertiaryButtonProps;
 
@@ -53,7 +53,6 @@ const variantClasses: Record<ButtonVariant, Record<ButtonTone, string>> = {
 export const LibappButton = React.forwardRef<HTMLButtonElement, LibappButtonProps>(({
   variant = 'primary',
   size = 'lg',
-  width = 'standard',
   tone = 'default',
   icon,
   iconPosition = 'left',
@@ -64,10 +63,13 @@ export const LibappButton = React.forwardRef<HTMLButtonElement, LibappButtonProp
 }, ref) => {
   // RAAM / DCX : jamais de bouton désactivé, la prop `disabled` est ignorée.
   const isTertiary = variant === 'tertiary';
-  const widthClasses: Record<ButtonWidth, string> = {
-    standard: isTertiary ? 'w-fit max-w-full' : size === 'lg' ? 'w-full max-w-[var(--button-lg-max-width)]' : 'w-[var(--button-sm-width)] max-w-full',
-    hug: isTertiary ? 'w-fit max-w-full' : 'w-fit max-w-[min(100%,var(--button-lg-max-width))]',
-  };
+  const widthClass = isTertiary ? 'w-fit max-w-full' : size === 'lg' ? 'w-[var(--button-lg-width)] shrink-0' : 'w-[var(--button-sm-width)] shrink-0';
+  if (!isTertiary && import.meta.env?.DEV) {
+    const text = React.Children.toArray(children).filter((c) => typeof c === 'string' || typeof c === 'number').join('').trim();
+    if (text.length > BUTTON_MAX_CHARS[size]) {
+      console.warn(`[LibappButton] « ${text} » dépasse ${BUTTON_MAX_CHARS[size]} caractères (taille ${size}) : raccourcir le libellé.`);
+    }
+  }
   const sizing = isTertiary ? 'min-h-[24px] px-0 text-[16px]' : sizeClasses[size];
 
   return (
@@ -77,7 +79,7 @@ export const LibappButton = React.forwardRef<HTMLButtonElement, LibappButtonProp
       data-variant={variant}
       data-size={isTertiary ? undefined : size}
       data-tone={tone}
-      className={`inline-flex min-w-0 cursor-pointer flex-nowrap whitespace-nowrap items-center justify-center gap-2 rounded-[var(--button-radius)] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] focus-visible:ring-offset-2 ${sizing} ${widthClasses[width]} ${variantClasses[variant][tone]} ${className}`}
+      className={`inline-flex cursor-pointer flex-nowrap whitespace-nowrap items-center justify-center gap-2 rounded-[var(--button-radius)] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] focus-visible:ring-offset-2 ${sizing} ${widthClass} ${variantClasses[variant][tone]} ${className}`}
       {...props}
     >
       {icon && iconPosition === 'left' && <span aria-hidden="true" className="shrink-0 flex flex-nowrap items-center">{icon}</span>}

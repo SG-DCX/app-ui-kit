@@ -64,7 +64,7 @@ function Page() {
         </div>
         {step < 3 && (
           <div className="mx-auto mt-8 flex max-w-[248px] flex-col items-center gap-3">
-            <LibappButton variant="primary" size="lg" onClick={() => setStep(step + 1)}>{step === 1 ? "Continuer" : "Ajouter le bénéficiaire"}</LibappButton>
+            <LibappButton variant="primary" size="lg" onClick={() => setStep(step + 1)}>{step === 1 ? "Continuer" : "Ajouter bénéficiaire"}</LibappButton>
             <LibappButton variant="secondary" size="lg" onClick={() => navigate({ to: "/maquettes" })}>Abandonner</LibappButton>
           </div>
         )}

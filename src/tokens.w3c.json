@@ -851,9 +851,13 @@
           "$type": "dimension",
           "$value": "48px"
         },
-        "maxWidth": {
+        "width": {
           "$type": "dimension",
           "$value": "248px"
+        },
+        "maxChars": {
+          "$type": "number",
+          "$value": 22
         }
       },
       "sm": {

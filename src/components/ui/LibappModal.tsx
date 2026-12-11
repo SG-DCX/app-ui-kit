@@ -1,3 +1,4 @@
+import { LibappButton } from './LibappButton';
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
 
@@ -100,23 +101,11 @@ export const LibappModal: React.FC<LibappModalProps> = ({
         {(primaryAction || secondaryAction) && (
           <div className="flex flex-col items-center gap-2.5 w-full pt-2">
             {primaryAction && (
-              <button
-                type="button"
-                onClick={primaryAction.onClick}
-                className="w-full max-w-[var(--button-lg-max-width)] h-[48px] rounded-[9999px] bg-[var(--button-primary-bg-default)] text-[var(--button-primary-text-default)] text-[15px] font-semibold border-0 cursor-pointer transition-opacity hover:opacity-90"
-              >
-                {primaryAction.label}
-              </button>
+              <LibappButton variant="primary" size="lg" onClick={primaryAction.onClick}>{primaryAction.label}</LibappButton>
             )}
 
             {secondaryAction && (
-              <button
-                type="button"
-                onClick={secondaryAction.onClick}
-                className="w-full max-w-[var(--button-lg-max-width)] h-[40px] rounded-[9999px] bg-transparent border border-[var(--button-secondary-border-default)] text-[var(--button-secondary-text-default)] text-[14px] font-semibold cursor-pointer transition-colors hover:bg-[var(--color-bg-default)]"
-              >
-                {secondaryAction.label}
-              </button>
+              <LibappButton variant="secondary" size="lg" onClick={secondaryAction.onClick}>{secondaryAction.label}</LibappButton>
             )}
           </div>
         )}
