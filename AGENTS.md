@@ -36,6 +36,7 @@ use the editor.
 - Style only with CSS variables from `src/tokens.css` (imported in `src/styles.css`; W3C source `src/tokens.w3c.json`); no hard-coded hex. Why: token-driven theming.
 - Mobile frame: 390px wide, centered on desktop. Why: DS reference viewport.
 - Home page: cards and notification tiles start 16px below the header, never overlapping it (see `docs/design-system/HomePage_Layout.md`). Why: DCX layout rule.
+- Header action icons sit in a 24×24 zone, 8px apart and 16px from the screen edge, via `--header-icon-size` / `--header-icon-gap` / `--header-icon-edge`. Why: DCX spacing rule for header pictograms.
 - Home notifications use a swipeable `LibappReviveHome` carousel without pagination dots; notifications have no image and can be dismissed individually. Why: DCX notification pattern.
 - Reserve shadow gutters inside the notification scroll container, offset by outer margins and matching scroll padding. Why: scrolling clips shadows without gutters; offsets preserve card alignment and header spacing.
 - Screens rebuilt from DCX mockups live in `src/routes/maquettes/`; any element with no kit component goes through `src/components/screens/Gaps.tsx` and is wrapped in `<Missing name>` (dashed outline + "Manquant" tag). Why: make kit gaps visible to designers.

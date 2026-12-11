@@ -701,6 +701,21 @@
       "width": {
         "$type": "dimension",
         "$value": "{primitive.dimension.390}"
+      },
+      "iconSize": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.24}",
+        "$description": "Zone du pictogramme du header"
+      },
+      "iconGap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.8}",
+        "$description": "Espace entre deux pictogrammes du header"
+      },
+      "iconEdge": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}",
+        "$description": "Marge entre un pictogramme et le bord de l'écran"
       }
     },
     "tabbar": {

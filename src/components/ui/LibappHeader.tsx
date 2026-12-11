@@ -22,6 +22,10 @@ export interface LibappHeaderProps extends React.HTMLAttributes<HTMLElement> {
   className?: string;
 }
 
+/** Zone de pictogramme du header : 24 × 24, espacée de 8 px, à 16 px du bord. */
+const headerIconButtonClass =
+  'flex h-11 w-[var(--header-icon-size)] shrink-0 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer';
+
 const StatusBarIOS: React.FC = () => (
   <div className="flex items-center justify-between px-4 pt-2.5 pb-1 text-[12px] font-semibold text-[var(--header-brand-text-default)] select-none">
     <span>09:41</span>
@@ -80,12 +84,12 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
 
       {variant === 'home-tabs' && (
         <div className="flex flex-col">
-          <div className="flex items-center justify-end gap-1 px-[6px] h-11">
+          <div className="flex items-center justify-end gap-[var(--header-icon-gap)] px-[var(--header-icon-edge)] h-11">
             <button
               type="button"
               onClick={onContact}
               aria-label="Contact"
-              className="flex h-11 w-11 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
+              className={headerIconButtonClass}
             >
               <AppIcon name="phone-mail" size={24} />
             </button>
@@ -93,7 +97,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
               type="button"
               onClick={onNotifications}
               aria-label="Notifications"
-              className="flex h-11 w-11 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
+              className={headerIconButtonClass}
             >
               <AppIcon name="bell" size={24} />
             </button>
@@ -101,7 +105,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
               type="button"
               onClick={onLogout}
               aria-label="Déconnexion"
-              className="flex h-11 w-11 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
+              className={headerIconButtonClass}
             >
               <AppIcon name="logout" size={24} />
             </button>
@@ -119,14 +123,14 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
       )}
 
       {variant !== 'home-tabs' && (
-        <div className="relative flex items-center justify-between px-[6px] h-12">
+        <div className="relative flex items-center justify-between px-[var(--header-icon-edge)] h-12">
           <div className="w-[88px] flex items-center justify-start">
             {variant !== 'logout-only' && (
               <button
                 type="button"
                 onClick={onBack}
                 aria-label="Retour"
-                className="flex h-11 w-11 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
+                className={headerIconButtonClass}
               >
                 <AppIcon name="chevron-down" size={24} className="rotate-90" />
               </button>
@@ -137,14 +141,14 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
             {title}
           </h1>
 
-          <div className="w-[88px] flex items-center justify-end gap-1">
+          <div className="w-[88px] flex items-center justify-end gap-[var(--header-icon-gap)]">
             {variant === 'search-actions' && (
               <>
                 <button
                   type="button"
                   onClick={onSearch}
                   aria-label="Rechercher"
-                  className="flex h-11 w-11 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
+                  className={headerIconButtonClass}
                 >
                   <AppIcon name="search" size={24} />
                 </button>
@@ -152,7 +156,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
                   type="button"
                   onClick={onMore}
                   aria-label="Plus d'options"
-                  className="flex h-11 w-11 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
+                  className={headerIconButtonClass}
                 >
                   <AppIcon name="more-vertical" size={24} />
                 </button>
@@ -164,7 +168,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
                 type="button"
                 onClick={onLogout}
                 aria-label="Déconnexion"
-                className="flex h-11 w-11 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer"
+                className={headerIconButtonClass}
               >
                 <AppIcon name="logout" size={24} />
               </button>

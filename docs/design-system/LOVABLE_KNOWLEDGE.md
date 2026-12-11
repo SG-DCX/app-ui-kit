@@ -577,6 +577,7 @@ Selon les 4 configurations officielles de la section *Anatomy* :
 
 ## Dimensions & Tokens appliqués
 * **Largeur :** `390px` (pleine largeur viewport).
+* **Zones de pictogrammes :** chaque action occupe une zone de `24px × 24px` (`--header-icon-size`), espacée de `8px` de sa voisine (`--header-icon-gap`) et placée à `16px` du bord de l'écran (`--header-icon-edge`). La rangée conserve `44px` de haut.
 * **Hauteur :**
   * Variantes standard (`search-actions`, `logout-only`, `overlap`) : `~96px` à `104px` (incluant `44px` de Status Bar iOS + `52px`–`60px` de barre de navigation) `[À confirmer sur page Measurements]`.
   * Variante `home-tabs` : `~136px` à `144px` (incluant la rangée `Libapp_Tabs` en bas) `[À confirmer]`.
@@ -592,6 +593,7 @@ Selon les 4 configurations officielles de la section *Anatomy* :
 * **À faire :**
   * Conserver systématiquement la zone supérieure dédiée à la `Status Bar` iOS (`09:41`, icônes blanches sur fond rouge).
   * Limiter les actions à droite à **3 icônes maximum** (`Contact`, `Notification`, `Logout`) sur la variante `home-tabs`, et **2 icônes maximum** (`Search`, `Dots`) sur la variante `search-actions`.
+  * Respecter les zones de pictogrammes : `24px × 24px`, `8px` entre deux pictogrammes, `16px` du bord. Ne pas agrandir les zones ni resserrer l'espacement.
   * Prévoir une marge supérieure (`margin-top` ou `padding-top` d'environ `32px`–`36px`) sur le premier élément de la page lorsqu'on utilise la variante `overlap` afin que le médaillon ne masque pas de texte.
 * **À éviter :**
   * Ne jamais combiner un `Chevron` retour avec la barre d'onglets `Libapp_Tabs` dans le même header.
