@@ -1,6 +1,18 @@
 {
   "components": [
     {
+      "name": "LibAppDrawer",
+      "usage": "Panneau bas pour une tâche ciblée ; collapsedContent fournit un aperçu persistant lorsqu’il est fermé. Les deux états utilisent l’ombre dédiée du drawer.",
+      "examples": [
+        { "label": "Informations légales", "code": "<LibAppDrawer open={open} onClose={() => setOpen(false)} title=\"Informations légales\"><p>Informations et liens légaux</p></LibAppDrawer>" }
+      ],
+      "antipatterns": [
+        "Ne pas remplacer l’ombre du drawer par celle des tuiles ou bannières.",
+        "Ne pas rogner l’ombre avec un conteneur intermédiaire masquant les débordements.",
+        "Ne pas superposer deux drawers ouverts."
+      ]
+    },
+    {
       "name": "LibappHeader",
       "usage": "En-tête mobile du kit ; utiliser preconnection pour la jauge avant connexion, avec la composition SG officielle sur fond blanc.",
       "examples": [

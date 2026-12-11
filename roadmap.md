@@ -69,3 +69,7 @@
 - [x] Ajouter au composant Header la variante du PDF, en préservant le logo officiel.
 - [x] Afficher la variante dans le catalogue et remplacer le header provisoire de la jauge.
 - [x] Aligner les tokens et les guides, vérifier l’affichage et enregistrer dans Git.
+
+# Ombre dédiée des drawers
+- [x] Appliquer les valeurs DCX aux états ouverts et repliés via les tokens CSS et W3C.
+- [x] Aligner les guides, vérifier les deux états à l’écran et enregistrer dans Git.

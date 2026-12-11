@@ -29,7 +29,7 @@ Panneau modale coulissant depuis le bas de l'écran (*Bottom Sheet*), superposé
 
 ## Dimensions & Tokens appliqués
 * **Largeur :** `390px` (100% du viewport mobile).
-* **Ombre :** `var(--shadow-elevated)` dans les états replié et ouvert : X `0`, Y `2px`, flou `4px`, étalement `0`, noir à `12%` (token DCX existant).
+* **Ombre :** `var(--drawer-shadow)` → `--shadow-drawer` dans les états replié et ouvert : X `2px`, Y `-2px`, flou `13,8px`, étalement `-3px`, noir à `20%`. Cette ombre dédiée ne remplace pas `--shadow-elevated` des tuiles et bannières. Ne pas rogner l’ombre avec un conteneur intermédiaire masquant les débordements.
 * **Hauteur :** Dynamique selon le contenu (`min-height: 160px`, `max-height: 85vh`) `[À confirmer]`.
 * **Arrondis supérieurs :** `16px 16px 0px 0px` (`--drawer-radius-top`) `[À confirmer]`.
 * **Padding interne :** `20px 16px calc(20px + env(safe-area-inset-bottom)) 16px` `[À confirmer]`.

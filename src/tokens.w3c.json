@@ -606,6 +606,16 @@
   },
   "shadow": {
     "$type": "shadow",
+    "drawer": {
+      "$description": "Ombre dédiée aux panneaux bas ouverts et repliés",
+      "$value": {
+        "color": "rgba(0, 0, 0, 0.20)",
+        "offsetX": "2px",
+        "offsetY": "-2px",
+        "blur": "13.8px",
+        "spread": "-3px"
+      }
+    },
     "tabbar": {
       "$value": {
         "color": "rgba(0, 0, 0, 0.06)",
@@ -1052,6 +1062,10 @@
       }
     },
     "drawer": {
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{shadow.drawer}"
+      },
       "overlayBg": {
         "$type": "color",
         "$value": "{primitive.color.black.alpha-40}"

@@ -125,6 +125,8 @@ Lors de la création d'un nouveau prototype dans Lovable :
 
 # Composant : LibApp_Drawer
 
+**Ombre DCX :** dans les états ouverts et repliés, utiliser `--drawer-shadow` (alias de `--shadow-drawer`) : X `2px`, Y `-2px`, flou `13,8px`, étalement `-3px`, noir à `20%`. Ne pas réutiliser l’ombre des tuiles et bannières ; ne pas rogner l’ombre du panneau avec un conteneur intermédiaire.
+
 ## Rôle & Contexte d'usage
 Panneau modale coulissant depuis le bas de l'écran (*Bottom Sheet*), superposé à l'écran actif avec un voile d'assombrissement (`--drawer-overlay-bg`).
 

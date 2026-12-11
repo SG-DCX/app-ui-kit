@@ -1,5 +1,7 @@
 # SG DS App / LibApp
 
+Les drawers ouverts et repliés utilisent leur ombre dédiée `--drawer-shadow`, distincte de `--shadow-elevated` des tuiles et bannières. Ne pas masquer cette ombre avec un conteneur intermédiaire ; voir la fiche LibApp_Drawer.md.
+
 Utiliser les composants exportés par la bibliothèque plutôt que des copies. Le thème canonique est `src/styles.css`, qui charge les tokens de `src/tokens.css`. Ne jamais écrire de couleurs hexadécimales dans les composants ou les pages ; utiliser les tokens du kit. Les libellés de champs sont Regular, les actions SemiBold. Préserver les libellés accessibles complets même lorsque leur affichage est tronqué.
 
 Les champs Input et Searchbar acceptent `infoText` pour une aide contextuelle optionnelle. Ils composent le déclencheur partagé LibappFieldInfo : icône info officielle, activation au toucher ou au clavier, fermeture par Échap ou hors de la bulle, retour du focus. Cette aide ne remplace ni le libellé ni le message d’erreur. Searchbar ne montre pas de libellé supplémentaire dans un header.

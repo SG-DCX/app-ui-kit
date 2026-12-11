@@ -99,6 +99,8 @@
   --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
   /* Ombre "Elevated/Default" DCX : tuiles, cartes et bannières Revive */
   --shadow-elevated: 0 2px 4px rgba(0, 0, 0, 0.12);
+  /* Ombre dédiée aux panneaux bas, ouverts et repliés (DCX). */
+  --shadow-drawer: 2px -2px 13.8px -3px rgba(0, 0, 0, 0.20);
 
   /* Text */
   --color-text-primary: var(--primitive-color-black-00);
@@ -275,6 +277,7 @@
   --drawer-close-icon: var(--color-icon-primary);
   --drawer-divider-color: var(--color-border-disabled);
   --drawer-radius-top: var(--primitive-dimension-16);
+  --drawer-shadow: var(--shadow-drawer);
 
   /* Libapp_Modal */
   --modal-overlay-bg: var(--primitive-color-black-alpha-40);
