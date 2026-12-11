@@ -1,3 +1,5 @@
+import './theme.css';
+
 export { LibappAmountTile, type LibappAmountTileProps } from './components/ui/LibappAmountTile';
 export { LibappAppTour, type LibappAppTourProps } from './components/ui/LibappAppTour';
 export { LibappButton, type LibappButtonProps } from './components/ui/LibappButton';

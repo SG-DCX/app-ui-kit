@@ -73,3 +73,7 @@
 # Ombre dédiée des drawers
 - [x] Appliquer les valeurs DCX aux états ouverts et repliés via les tokens CSS et W3C.
 - [x] Aligner les guides, vérifier les deux états à l’écran et enregistrer dans Git.
+
+# Transmission du thème aux consommateurs
+- [x] Séparer le thème partagé des styles de l’aperçu et embarquer les polices officielles.
+- [x] Vérifier les imports, l’affichage et les tests ; conserver le classement de bibliothèque locale sans version npm inventée.
