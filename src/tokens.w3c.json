@@ -1289,6 +1289,11 @@
       "heightLarge": {
         "$type": "dimension",
         "$value": "{primitive.dimension.88}"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$description": "Ombre de la pastille circulaire",
+        "$value": "{shadow.elevated}"
       }
     },
     "secretcode": {

@@ -873,8 +873,8 @@ Bouton d'accès rapide circulaire surmontant un libellé court, affiché en rang
 
 ## Propriétés & Variantes officielles
 * **`Style` :**
-  * `Secondary` : Fond teinté `#F1F1FA` (`--quickaccess-bg-default` → `Color/background/brand/light`) avec ombre légère, icône noire/rouge.
-  * `Tertiary` : Même fond teinté `#F1F1FA` (`--color-bg-brand-light`), icône noire/rouge.
+  * `Secondary` : Fond teinté `#F1F1FA` (`--quickaccess-bg-default` → `Color/background/brand/light`) avec l'ombre relevée `--quickaccess-shadow`, icône noire/rouge.
+  * `Tertiary` : Même fond teinté `#F1F1FA` (`--color-bg-brand-light`) et même ombre, icône noire/rouge.
 * **`Size` :**
   * `56` : Cercle `56px`, dimensions globales `58px × 88px`, icône `32px × 32px`, texte `Text/SemiBold 16px`.
   * `48` : Cercle `48px`, dimensions globales `58px × 78px`, icône `24px × 24px`, texte `Caption/Semibold 14px` (`Source Sans Pro SemiBold 14px`).
@@ -889,6 +889,7 @@ Bouton d'accès rapide circulaire surmontant un libellé court, affiché en rang
   * Fond pastille : `var(--quickaccess-bg-default)` (`#F1F1FA` / `Color/background/brand/light`)
   * Icône : `var(--quickaccess-icon-default)` (`#000000` ou `#E9041E`)
   * Texte : `var(--quickaccess-text-default)` (`#000000`)
+* **Ombre de la pastille :** `var(--quickaccess-shadow)` → `var(--shadow-elevated)` (X 0, Y 2, Blur 4, Spread 0, noir 12 %)
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**
@@ -1405,8 +1406,8 @@ Selon la planche officielle *Anatomy* :
 * **Accueil :** cartes et notifications à `16px` sous le header, sans chevauchement.
 * **Notifications de l'accueil :** carrousel horizontal de `Libapp_ReviveHome` compactes sans image, tuiles de `300px` de large laissant voir la suivante, avec balayage, `Libapp_Carousseldot` synchronisé et fermeture individuelle ; retrait du carrousel lorsque toutes sont fermées.
 * **Bannières Revive (`Libapp_ReviveHomeOffers`) :** fond `#F1F1FA` (`--reviveoffers-bg`), sans filet ni coins arrondis, de bord à bord sur l'accueil.
-* **Ombre des tuiles et bannières :** toutes les tuiles, cartes et bannières Revive portent l'ombre DCX `Elevated/Default` (`--shadow-elevated` = `0 2px 4px rgba(0,0,0,0.12)`).
-* **Raccourcis de l'accueil :** `Libapp_Quickaccess` avec pastille sur fond `#F1F1FA` (`--quickaccess-bg-default`).
+* **Ombre des tuiles et bannières :** toutes les tuiles, cartes, bannières Revive et pastilles quick access portent l'ombre DCX `Elevated/Default` (`--shadow-elevated` = `0 2px 4px rgba(0,0,0,0.12)`).
+* **Raccourcis de l'accueil :** `Libapp_Quickaccess` avec pastille sur fond `#F1F1FA` (`--quickaccess-bg-default`) et ombre relevée `--quickaccess-shadow` (`--shadow-elevated`).
 * **Listes groupées (menu, services) :** `Libapp_GroupTile`, jamais des `Libapp_Tile` empilées.
 * **Sections de l'accueil (comptes courants, épargne, crédit, services, cashback, paiement mobile) :** `Libapp_Widget` (fiche `Libapp_Widget.md`). Les comptes courants affichent la ligne du compte puis les cartes rattachées dans la même carte.
 * **Boutons et libellés d'action :** texte en SemiBold (600), jamais en Bold.

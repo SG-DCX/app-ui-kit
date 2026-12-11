@@ -335,6 +335,7 @@
   --quickaccess-bg-default: var(--color-bg-brand-light);
   --quickaccess-icon-default: var(--color-icon-primary);
   --quickaccess-text-default: var(--color-text-primary);
+  --quickaccess-shadow: var(--shadow-elevated);
 
   /* Libapp_Secretcode */
   --secretcode-dot-filled-bg: var(--primitive-color-black-00);

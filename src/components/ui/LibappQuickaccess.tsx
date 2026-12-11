@@ -31,7 +31,7 @@ export const LibappQuickaccess: React.FC<LibappQuickaccessProps> = ({
       } flex flex-col items-center justify-start gap-[8px] bg-transparent border-0 p-0 cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] rounded-lg ${className}`}
     >
       <span
-        className={`flex items-center justify-center rounded-full shadow-sm transition-transform group-hover:scale-105 ${
+        className={`flex items-center justify-center rounded-full shadow-[var(--quickaccess-shadow)] transition-transform group-hover:scale-105 ${
           isLarge ? 'w-[56px] h-[56px]' : 'w-[48px] h-[48px]'
         } ${
           variantStyle === 'Tertiary'

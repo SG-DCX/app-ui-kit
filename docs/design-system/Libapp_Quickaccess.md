@@ -9,8 +9,8 @@ Bouton d'accès rapide circulaire surmontant un libellé court, affiché en rang
 
 ## Propriétés & Variantes officielles
 * **`Style` :**
-  * `Secondary` : Fond teinté `#F1F1FA` (`--quickaccess-bg-default` → `Color/background/brand/light`) avec ombre légère, icône noire/rouge.
-  * `Tertiary` : Même fond teinté `#F1F1FA` (`--color-bg-brand-light`), icône noire/rouge.
+  * `Secondary` : Fond teinté `#F1F1FA` (`--quickaccess-bg-default` → `Color/background/brand/light`) avec l'ombre relevée `--quickaccess-shadow`, icône noire/rouge.
+  * `Tertiary` : Même fond teinté `#F1F1FA` (`--color-bg-brand-light`) et même ombre, icône noire/rouge.
 * **`Size` :**
   * `56` : Cercle `56px`, dimensions globales `58px × 88px`, icône `32px × 32px`, texte `Text/SemiBold 16px`.
   * `48` : Cercle `48px`, dimensions globales `58px × 78px`, icône `24px × 24px`, texte `Caption/Semibold 14px` (`Source Sans Pro SemiBold 14px`).
@@ -25,6 +25,7 @@ Bouton d'accès rapide circulaire surmontant un libellé court, affiché en rang
   * Fond pastille : `var(--quickaccess-bg-default)` (`#F1F1FA` / `Color/background/brand/light`)
   * Icône : `var(--quickaccess-icon-default)` (`#000000` ou `#E9041E`)
   * Texte : `var(--quickaccess-text-default)` (`#000000`)
+* **Ombre de la pastille :** `var(--quickaccess-shadow)` → `var(--shadow-elevated)` (X 0, Y 2, Blur 4, Spread 0, noir 12 %)
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**
