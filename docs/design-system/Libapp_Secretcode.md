@@ -34,3 +34,12 @@ Indicateur visuel de saisie du code secret à 6 chiffres (authentification forte
 * **À éviter :**
   * Ne jamais afficher les chiffres en clair dans `Libapp_Secretcode`.
 
+
+## Règles DCX (mise à jour)
+
+- Ronds de 32 px (`--secretcode-dot-size`), espacés de 8 px, avec un contour de 1,5 px lorsqu'ils sont vides. Un rond rempli est noir, avec une grande étoile blanche pleine de 16 px dessinée en vectoriel.
+- Remplissage animé (~150 ms) à chaque chiffre ; aucune animation si l'utilisateur réduit les mouvements.
+- Effacement : un chiffre à la fois, bouton **jamais désactivé**.
+- `state="error"` + `errorMessage` : ronds et icône d'effacement en rouge, message rouge sur fond rose clair sous les ronds, annoncé (`role="alert"`).
+- « Valider » n'est jamais désactivé : saisie incomplète → erreur « Saisissez les 6 chiffres… » ; code incorrect → message de l'écran (tentatives restantes). L'erreur disparaît dès qu'on tape ou qu'on efface.
+- La logique de validation est dans l'écran ; voir `SecretcodeDemo` et `/maquettes/code-secret`. Le pavé numérique et le clavier sonore ne font pas partie du kit (`<Missing>`).

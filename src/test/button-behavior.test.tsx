@@ -18,7 +18,7 @@ describe("boutons sans troncature", () => {
     expect(BUTTON_MAX_CHARS).toEqual({ lg: 22, sm: 10 });
   });
   it("conserve le libellé complet des liens et chevrons", () => {
-    render(<><LibappButtonLink label={label} /><LibappButtonLink label={label} statusIcon="Right" icon={<AppIcon name="chevron-down" className="-rotate-90" />} /></>);
+    render(<><LibappButtonLink label={label} /><LibappButtonLink label={label} statusIcon="Right" icon={<AppIcon name="chevron-down" size={16} className="-rotate-90" />} /></>);
     expect(screen.getAllByRole("button", { name: label })).toHaveLength(2);
   });
   it("transmet la référence pour permettre la gestion du focus", () => {

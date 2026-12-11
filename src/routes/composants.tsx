@@ -26,6 +26,7 @@ import { LibappReviveHome } from "@/components/ui/LibappReviveHome";
 import { LibappReviveHomeOffers } from "@/components/ui/LibappReviveHomeOffers";
 import { LibappSearchbar, type SearchbarState } from "@/components/ui/LibappSearchbar";
 import { LibappSecretcode } from "@/components/ui/LibappSecretcode";
+import { SecretcodeDemo } from "@/components/screens/SecretcodeDemo";
 import { LibappTabbar, type TabId } from "@/components/ui/LibappTabbar";
 import { LibappTabs } from "@/components/ui/LibappTabs";
 import { LibappTile, type TileType } from "@/components/ui/LibappTile";
@@ -175,8 +176,7 @@ function ComposantsPage() {
 
         <Section name="ButtonLink">
           <Case label="Libellé court"><LibappButtonLink label="Voir le détail" statusIcon="Right" icon={icon} /></Case>
-          <Case label="Chevron à droite (remplace ChevronButton)"><LibappButtonLink label="Informations légales" statusIcon="Right" icon={<AppIcon name="chevron-down" className="-rotate-90" />} /></Case>
-          <Case label="Chevron à droite"><LibappButtonLink label="Informations légales" statusIcon="Right" icon={<AppIcon name="chevron-down" className="-rotate-90" />} /></Case>
+          <Case label="Chevron à droite (remplace ChevronButton)"><LibappButtonLink label="Informations légales" statusIcon="Right" icon={<AppIcon name="chevron-down" size={16} className="-rotate-90" />} /></Case>
           {(["Default", "Dark"] as const).map((t) => (
             <Case key={t} label={`Thème ${t}`} dark={t === "Dark"}>
               <div className="flex flex-col items-start gap-2">
@@ -230,6 +230,9 @@ function ComposantsPage() {
 
         <Section name="Secretcode">
           {[0, 3, 6].map((n) => <Case key={n} label={`${n} chiffre(s) saisi(s)`}><LibappSecretcode filledCount={n} onDelete={noop} /></Case>)}
+          <Case label="Erreur — saisie incomplète"><LibappSecretcode filledCount={3} onDelete={noop} state="error" errorMessage="Saisissez les 6 chiffres de votre code secret." /></Case>
+          <Case label="Erreur — code incorrect"><LibappSecretcode filledCount={6} onDelete={noop} state="error" errorMessage="Le code secret saisi est incorrect. Il vous reste 2 tentatives." /></Case>
+          <Case label="Démo interactive (code 123456)"><SecretcodeDemo /></Case>
         </Section>
 
         <Section name="Tabs">

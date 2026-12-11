@@ -56,3 +56,4 @@ Bouton d'action principal de l'application mobile Société Générale (DS App) 
 <LibappButton variant="primary">Valider le virement</LibappButton>
 <LibappButton variant="secondary" size="sm">Retour</LibappButton>
 ```
+- Flèches et chevrons dans les boutons (ButtonLink, tertiaire…) : pictogramme en 16 px, jamais 24 px.

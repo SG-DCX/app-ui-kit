@@ -50,3 +50,4 @@ ChevronButton n’est pas un composant du kit officiel. Utiliser le même Button
 ```
 
 La planche `Libapp_ButtonLink.pdf` montre trois présentations : texte seul, icône gauche, icône droite. Le soulignement est permanent, pas réservé au survol.
+- Flèches et chevrons dans les boutons (ButtonLink, tertiaire…) : pictogramme en 16 px, jamais 24 px.

@@ -1302,7 +1302,39 @@
       },
       "dotSize": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.32}"
+        "$value": "32px"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "dotBorderWidth": {
+        "$type": "dimension",
+        "$value": "1.5px"
+      },
+      "starSize": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "errorBg": {
+        "$type": "color",
+        "$value": "{color.bg.status.danger}"
+      },
+      "errorBorder": {
+        "$type": "color",
+        "$value": "{color.border.status.danger}"
+      },
+      "deleteErrorIcon": {
+        "$type": "color",
+        "$value": "{color.icon.status.danger}"
+      },
+      "messageBg": {
+        "$type": "color",
+        "$value": "{color.bg.status.danger-light}"
+      },
+      "messageText": {
+        "$type": "color",
+        "$value": "{color.text.status.danger}"
       }
     },
     "tag": {

@@ -41,7 +41,7 @@ function Page() {
             aria-label="Menu"
             items={ITEMS.map(([icon, title, sub]) => ({ title, subtitle: sub, visual: <AppIcon name={icon} />, onClick: () => {} }))}
           />
-          <LibappButtonLink statusIcon="Right" icon={<AppIcon name="chevron-down" className="-rotate-90" />} label="Informations légales" />
+          <LibappButtonLink statusIcon="Right" icon={<AppIcon name="chevron-down" size={16} className="-rotate-90" />} label="Informations légales" />
           <p className="text-center text-[12px]" style={s}>V.5.18.4 (51841742)</p>
         </div>
       </div>

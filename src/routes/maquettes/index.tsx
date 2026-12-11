@@ -16,6 +16,7 @@ const PAGES = [
   ["/maquettes/simulateur-projet", "Simulateur — Étape 1 Projet"],
   ["/maquettes/simulateur-charges", "Simulateur — Étape 18 Charges"],
   ["/maquettes/proposition", "Proposition de financement"],
+  ["/maquettes/code-secret", "Changement code secret — saisie et erreurs"],
 ] as const;
 
 function Maquettes() {

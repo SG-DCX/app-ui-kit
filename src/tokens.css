@@ -339,6 +339,15 @@
   --secretcode-dot-filled-text: var(--color-text-inverse);
   --secretcode-dot-empty-border: var(--color-border-primary);
   --secretcode-delete-icon: var(--color-icon-primary);
+  --secretcode-dot-size: 32px;
+  --secretcode-gap: 8px;
+  --secretcode-dot-border-width: 1.5px;
+  --secretcode-star-size: 16px;
+  --secretcode-error-bg: var(--color-bg-status-danger);
+  --secretcode-error-border: var(--color-border-status-danger);
+  --secretcode-delete-error-icon: var(--color-icon-status-danger);
+  --secretcode-message-bg: var(--color-bg-status-danger-light);
+  --secretcode-message-text: var(--color-text-status-danger);
 
   /* Tag (WIP_Tag) */
   --tag-red-bg: var(--color-bg-brand-default);

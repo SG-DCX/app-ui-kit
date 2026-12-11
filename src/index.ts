@@ -23,7 +23,7 @@ export { LibappReviveCategory, type LibappReviveCategoryProps } from './componen
 export { LibappReviveHome, type LibappReviveHomeProps } from './components/ui/LibappReviveHome';
 export { LibappReviveHomeOffers, type LibappReviveHomeOffersProps } from './components/ui/LibappReviveHomeOffers';
 export { LibappSearchbar, type LibappSearchbarProps } from './components/ui/LibappSearchbar';
-export { LibappSecretcode, type LibappSecretcodeProps } from './components/ui/LibappSecretcode';
+export { LibappSecretcode, type LibappSecretcodeProps, type SecretcodeState } from './components/ui/LibappSecretcode';
 export { LibappTabbar, type LibappTabbarProps } from './components/ui/LibappTabbar';
 export { LibappTabs, type LibappTabsProps } from './components/ui/LibappTabs';
 export { LibappTile, type LibappTileProps } from './components/ui/LibappTile';

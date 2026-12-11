@@ -16,6 +16,7 @@ import { Route as NoticeRouteImport } from './routes/notice'
 import { Route as MaquettesIndexRouteImport } from './routes/maquettes/index'
 import { Route as MaquettesAccueilRouteImport } from './routes/maquettes/accueil'
 import { Route as MaquettesBeneficiaireRouteImport } from './routes/maquettes/beneficiaire'
+import { Route as MaquettesCodeSecretRouteImport } from './routes/maquettes/code-secret'
 import { Route as MaquettesCompteRouteImport } from './routes/maquettes/compte'
 import { Route as MaquettesJaugeRouteImport } from './routes/maquettes/jauge'
 import { Route as MaquettesMenuRouteImport } from './routes/maquettes/menu'
@@ -58,6 +59,11 @@ const MaquettesBeneficiaireRoute = MaquettesBeneficiaireRouteImport.update({
   path: '/maquettes/beneficiaire',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MaquettesCodeSecretRoute = MaquettesCodeSecretRouteImport.update({
+  id: '/maquettes/code-secret',
+  path: '/maquettes/code-secret',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MaquettesCompteRoute = MaquettesCompteRouteImport.update({
   id: '/maquettes/compte',
   path: '/maquettes/compte',
@@ -98,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/notice': typeof NoticeRoute
   '/maquettes/accueil': typeof MaquettesAccueilRoute
   '/maquettes/beneficiaire': typeof MaquettesBeneficiaireRoute
+  '/maquettes/code-secret': typeof MaquettesCodeSecretRoute
   '/maquettes/compte': typeof MaquettesCompteRoute
   '/maquettes/jauge': typeof MaquettesJaugeRoute
   '/maquettes/menu': typeof MaquettesMenuRoute
@@ -113,6 +120,7 @@ export interface FileRoutesByTo {
   '/notice': typeof NoticeRoute
   '/maquettes/accueil': typeof MaquettesAccueilRoute
   '/maquettes/beneficiaire': typeof MaquettesBeneficiaireRoute
+  '/maquettes/code-secret': typeof MaquettesCodeSecretRoute
   '/maquettes/compte': typeof MaquettesCompteRoute
   '/maquettes/jauge': typeof MaquettesJaugeRoute
   '/maquettes/menu': typeof MaquettesMenuRoute
@@ -129,6 +137,7 @@ export interface FileRoutesById {
   '/notice': typeof NoticeRoute
   '/maquettes/accueil': typeof MaquettesAccueilRoute
   '/maquettes/beneficiaire': typeof MaquettesBeneficiaireRoute
+  '/maquettes/code-secret': typeof MaquettesCodeSecretRoute
   '/maquettes/compte': typeof MaquettesCompteRoute
   '/maquettes/jauge': typeof MaquettesJaugeRoute
   '/maquettes/menu': typeof MaquettesMenuRoute
@@ -146,6 +155,7 @@ export interface FileRouteTypes {
     | '/notice'
     | '/maquettes/accueil'
     | '/maquettes/beneficiaire'
+    | '/maquettes/code-secret'
     | '/maquettes/compte'
     | '/maquettes/jauge'
     | '/maquettes/menu'
@@ -161,6 +171,7 @@ export interface FileRouteTypes {
     | '/notice'
     | '/maquettes/accueil'
     | '/maquettes/beneficiaire'
+    | '/maquettes/code-secret'
     | '/maquettes/compte'
     | '/maquettes/jauge'
     | '/maquettes/menu'
@@ -176,6 +187,7 @@ export interface FileRouteTypes {
     | '/notice'
     | '/maquettes/accueil'
     | '/maquettes/beneficiaire'
+    | '/maquettes/code-secret'
     | '/maquettes/compte'
     | '/maquettes/jauge'
     | '/maquettes/menu'
@@ -192,6 +204,7 @@ export interface RootRouteChildren {
   NoticeRoute: typeof NoticeRoute
   MaquettesAccueilRoute: typeof MaquettesAccueilRoute
   MaquettesBeneficiaireRoute: typeof MaquettesBeneficiaireRoute
+  MaquettesCodeSecretRoute: typeof MaquettesCodeSecretRoute
   MaquettesCompteRoute: typeof MaquettesCompteRoute
   MaquettesJaugeRoute: typeof MaquettesJaugeRoute
   MaquettesMenuRoute: typeof MaquettesMenuRoute
@@ -252,6 +265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MaquettesBeneficiaireRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/maquettes/code-secret': {
+      id: '/maquettes/code-secret'
+      path: '/maquettes/code-secret'
+      fullPath: '/maquettes/code-secret'
+      preLoaderRoute: typeof MaquettesCodeSecretRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/maquettes/compte': {
       id: '/maquettes/compte'
       path: '/maquettes/compte'
@@ -304,6 +324,7 @@ const rootRouteChildren: RootRouteChildren = {
   NoticeRoute: NoticeRoute,
   MaquettesAccueilRoute: MaquettesAccueilRoute,
   MaquettesBeneficiaireRoute: MaquettesBeneficiaireRoute,
+  MaquettesCodeSecretRoute: MaquettesCodeSecretRoute,
   MaquettesCompteRoute: MaquettesCompteRoute,
   MaquettesJaugeRoute: MaquettesJaugeRoute,
   MaquettesMenuRoute: MaquettesMenuRoute,

@@ -77,3 +77,4 @@
 # Transmission du thème aux consommateurs
 - [x] Séparer le thème partagé des styles de l’aperçu et embarquer les polices officielles.
 - [x] Vérifier les imports, l’affichage et les tests ; conserver le classement de bibliothèque locale sans version npm inventée.
+- [x] Flèches/chevrons des boutons et ButtonLink en 16 px
