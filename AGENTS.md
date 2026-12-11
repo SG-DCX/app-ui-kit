@@ -53,6 +53,7 @@ use the editor.
 - The visual catalogue `/composants` (`src/routes/composants.tsx`) shows every kit component with all its variants and states; add any new component or variant there. Why: designers check visual conformity in one place.
 
 - LibappButton: 3 variants, sizes lg/sm, `tone` default/inverse, tertiary needs an icon, fixed sizes only (no width option), labels capped by BUTTON_MAX_CHARS, never truncated. Why: DCX spec; width never follows text.
+- Pass a button's pictogram through the `icon` prop (`iconPosition`, `iconType`), never as a child next to the label text. Why: an icon inside the label wraps onto a second line under the text.
 
 - Keep `LibappReviveHomeOffers` edge-to-edge with no corner radius or maximum card width, placing it outside padded screen content. Why: the component must be a banner in every usage, not a card fixed by page overrides.
 

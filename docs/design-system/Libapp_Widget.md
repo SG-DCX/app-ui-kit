@@ -27,6 +27,7 @@ Bloc de section de l'accueil : un titre `Libapp_Title` H2 (avec points `⋮` 16�
 ## Mesures
 * Section : 358–390 px de large ; titre 24 px de haut ; ligne de tuile ~81 px ; visuel 49×49 ; chevron 16×16.
 * Hauteurs de référence : Épargne 108 px, Paiement mobile (sans actions) 113 px, Crédit 113–170 px, Compte avec carte 261 px.
+* Cashback : bouton primaire `size="lg"` (248 × 48) centré, pictogramme 16 px fourni par la prop `icon` avec `iconPosition="right"` — le libellé et l'icône sont toujours sur la même ligne, jamais l'icône dans le libellé.
 
 ## Typographie
 * Libellé : Montserrat Bold 14 px, `--widget-label-text` (#000000).
