@@ -21,6 +21,6 @@
 
 ## Détails techniques
 - `Tag.tsx` : `variant?: 'highlight' | 'neutral'`, `neutral` par défaut. Les props `type`, `color`, `showClose` et `onClose` sont supprimées. Le composant transmet sa ref et les props du `span`.
-- Tokens : nouveau primitif `--primitive-color-plum-700` (#933661, relevé sur votre capture), puis `--tag-highlight-bg/text`, `--tag-neutral-bg` (`grey-100`), `--tag-neutral-text` (`--color-text-secondary`), `--tag-radius` (6 px), `--tag-padding-x` (8 px), `--tag-padding-y` (2 px), `--tag-font-size` (16 px) et `--tag-line-height` (22 px). Les anciens `--tag-red/grey/default/light-*` sont supprimés, en CSS comme en W3C.
+- Tokens : nouveau primitif `--primitive-color-plum-700` (#9F2D62), puis `--tag-highlight-bg/text`, `--tag-neutral-bg` (`grey-100`), `--tag-neutral-text` (`--color-text-secondary`), `--tag-radius` (6 px), `--tag-padding-x` (8 px), `--tag-padding-y` (2 px), `--tag-font-size` (16 px) et `--tag-line-height` (22 px). Les anciens `--tag-red/grey/default/light-*` sont supprimés, en CSS comme en W3C.
 - Ajout d'un test : deux variantes uniquement, avec la graisse SemiBold pour le neutre et Regular pour le mis en avant.
 - Contrôle à l'écran de `/composants#tag` et du widget comptes.
