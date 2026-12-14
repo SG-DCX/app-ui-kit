@@ -171,7 +171,8 @@
   --header-surface-text-default: var(--color-text-primary);
   --header-surface-icon: var(--color-icon-primary);
   --header-icon-size: var(--icon-size-24);
-  --header-icon-gap: var(--primitive-dimension-8);
+  --header-icon-gap: var(--primitive-dimension-24);
+  --header-side-width: calc(var(--header-icon-size) * 2 + var(--header-icon-gap));
   --header-icon-edge: var(--primitive-dimension-16);
 
   /* Libapp_Tabbar */

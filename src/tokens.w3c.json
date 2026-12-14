@@ -709,7 +709,7 @@
       },
       "iconGap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{primitive.dimension.24}",
         "$description": "Espace entre deux pictogrammes du header"
       },
       "iconEdge": {

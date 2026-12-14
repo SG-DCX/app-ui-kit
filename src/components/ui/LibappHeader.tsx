@@ -113,7 +113,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
 
       {variant !== 'home-tabs' && (
         <div className="relative flex items-center justify-between px-[var(--header-icon-edge)] h-12">
-          <div className="w-[88px] flex items-center justify-start">
+          <div className="w-[var(--header-side-width)] flex items-center justify-start">
             {variant !== 'logout-only' && (
               <button
                 type="button"
@@ -130,7 +130,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
             {title}
           </h1>
 
-          <div className="w-[88px] flex items-center justify-end gap-[var(--header-icon-gap)]">
+          <div className="w-[var(--header-side-width)] flex items-center justify-end gap-[var(--header-icon-gap)]">
             {variant === 'search-actions' && (
               <>
                 <button
