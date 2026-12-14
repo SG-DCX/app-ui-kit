@@ -361,6 +361,11 @@
   --quickaccess-bg-default: var(--color-bg-brand-light);
   --quickaccess-icon-default: var(--color-icon-primary);
   --quickaccess-text-default: var(--color-text-primary);
+  --quickaccess-size: 56px;
+  --quickaccess-icon-size: 32px;
+  --quickaccess-label-font-size: 16px;
+  --quickaccess-label-line-height: 20px;
+  --quickaccess-label-gap: 8px;
   --quickaccess-shadow: var(--shadow-elevated);
 
   /* Libapp_Secretcode */

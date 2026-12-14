@@ -35,3 +35,6 @@ Bouton d'accès rapide circulaire surmontant un libellé court, affiché en rang
 * **À éviter :**
   * Ne jamais mettre de libellé sur deux lignes sous l'icône.
 
+
+## Mesures (règle DCX, une seule taille)
+Rond 56 × 56 (`--quickaccess-size`), pictogramme AppIcon 32 × 32 (`--quickaccess-icon-size`), libellé Source Sans Pro SemiBold 16 px (`--quickaccess-label-font-size`) à 8 px sous le rond, sur une ligne, jamais tronqué. La taille 48 n'existe plus.

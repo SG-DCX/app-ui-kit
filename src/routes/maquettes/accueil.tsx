@@ -117,10 +117,10 @@ function Page() {
         <div className="mt-6 px-4">
           <LibappTitle title="Mes raccourcis" size="H2" />
           <div className="mt-3 grid grid-cols-4 gap-y-4">
-            <LibappQuickaccess label="RIB" icon={<AppIcon name="file-rib" />} />
-            <LibappQuickaccess label="Relevés" icon={<AppIcon name="file-euro-text" />} />
-            <LibappQuickaccess label="Budget" icon={<AppIcon name="donut-chart" />} />
-            <LibappQuickaccess label="Bourse" icon={<AppIcon name="coins-trend" />} />
+            <LibappQuickaccess label="RIB" icon={<AppIcon name="file-rib" size={32} />} />
+            <LibappQuickaccess label="Relevés" icon={<AppIcon name="file-euro-text" size={32} />} />
+            <LibappQuickaccess label="Budget" icon={<AppIcon name="donut-chart" size={32} />} />
+            <LibappQuickaccess label="Bourse" icon={<AppIcon name="coins-trend" size={32} />} />
             <LibappQuickaccess label="Carbo" icon={<AppIcon name="carbo" size={32} />} />
             <LibappQuickaccess label="Banxup" icon={<AppIcon name="banxup" size={32} />} />
           </div>

@@ -1356,6 +1356,26 @@
         "$type": "shadow",
         "$description": "Ombre de la pastille circulaire",
         "$value": "{shadow.elevated}"
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": "56px"
+      },
+      "iconSize": {
+        "$type": "dimension",
+        "$value": "32px"
+      },
+      "labelFontSize": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "labelLineHeight": {
+        "$type": "dimension",
+        "$value": "20px"
+      },
+      "labelGap": {
+        "$type": "dimension",
+        "$value": "8px"
       }
     },
     "secretcode": {

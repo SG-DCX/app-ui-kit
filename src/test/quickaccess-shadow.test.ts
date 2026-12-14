@@ -21,3 +21,12 @@ describe("quick access : ombre relevée", () => {
     });
   });
 });
+
+describe("quick access : mesures", () => {
+  it("rond 56, picto 32, texte 16 px", () => {
+    expect(css).toMatch(/--quickaccess-size:\s*56px;/);
+    expect(css).toMatch(/--quickaccess-icon-size:\s*32px;/);
+    expect(css).toMatch(/--quickaccess-label-font-size:\s*16px;/);
+    expect(component).not.toContain("truncate");
+  });
+});

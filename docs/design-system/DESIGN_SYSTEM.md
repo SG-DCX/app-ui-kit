@@ -181,3 +181,5 @@ Lors de la création d'un nouveau prototype dans Lovable :
 - Flèches et chevrons dans les boutons (ButtonLink, tertiaire…) : pictogramme en 16 px, jamais 24 px.
 
 - **Barres système** : header = `LibappStatusBar` (54 px) en haut ; tab bar, drawers et barres d’action bas = `LibappHomeIndicator` (34 px). Toujours présentes, car la ligne de flottaison en dépend.
+
+- **Accès rapides** : rond 56 × 56, picto 32 px, libellé Source Sans Pro SemiBold 16 px, une seule taille.

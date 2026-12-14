@@ -31,10 +31,10 @@ function Page() {
           <p className="mt-4 flex items-center justify-center gap-1 text-[28px] font-bold" style={{ color: "var(--color-text-status-success)", fontFamily: "var(--font-heading)" }}>578,76 € <AppIcon name="info" size={16} /></p>
           <p className="text-center text-[12px]" style={s}>Autorisation de découvert : <u>500,00 €</u></p>
           <div className="mt-4 flex justify-between pb-4">
-            <LibappQuickaccess size={48} label="RIB" icon={<AppIcon name="file-rib" />} />
-            <LibappQuickaccess size={48} label="Relevés" icon={<AppIcon name="file-euro-text" />} />
-            <LibappQuickaccess size={48} label="Budget" icon={<AppIcon name="donut-chart" />} />
-            <LibappQuickaccess size={48} label="Prélèv." icon={<AppIcon name="payment-schedule" />} />
+            <LibappQuickaccess label="RIB" icon={<AppIcon name="file-rib" size={32} />} />
+            <LibappQuickaccess label="Relevés" icon={<AppIcon name="file-euro-text" size={32} />} />
+            <LibappQuickaccess label="Budget" icon={<AppIcon name="donut-chart" size={32} />} />
+            <LibappQuickaccess label="Prélèv." icon={<AppIcon name="payment-schedule" size={32} />} />
           </div>
           </div>
         </div>
