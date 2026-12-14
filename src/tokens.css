@@ -260,7 +260,12 @@
   --buttonicon-bg-disabled: var(--color-bg-brand-disabled);
   --buttonicon-label-text: var(--color-text-primary);
   --buttonicon-label-gap: 8px;
-  --buttonicon-label-font-size: 14px;
+  --buttonicon-label-font-size: 16px;
+  --buttonicon-label-line-height: 20px;
+  --buttonicon-label-size: 56px;
+  --buttonicon-label-icon-size: 32px;
+  --buttonicon-label-bg: var(--color-bg-surface);
+  --buttonicon-label-shadow: var(--shadow-elevated);
 
   /* Libapp_ButtonLink */
   --buttonlink-default-text: var(--color-text-secondary);

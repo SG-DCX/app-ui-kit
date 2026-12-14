@@ -7,7 +7,7 @@ Bouton circulaire compact contenant uniquement une icône (`32px × 32px`), util
 1. **Conteneur circulaire (`CircleButton`) :** `32px × 32px`, `border-radius: 9999px`, `padding: 8px`.
 2. **`Icon` (INSTANCE, ex. `Search`) :** Pictogramme centré de `16px × 16px`.
 3. **Anneau de focus (`FocusRing` — propriété `Show focus`) :** Contour externe visible pour la navigation clavier.
-4. **`Label` (TEXT — propriété `label`, optionnelle) :** Libellé centré sous la pastille, espacé de `8px`, SemiBold `14px`.
+4. **`Label` (TEXT — propriété `label`, optionnelle) :** Libellé centré sous la pastille, espacé de `8px`, SemiBold `16px` ; pastille 56 × 56 à ombre portée `--shadow-elevated`, sans contour, picto 32 × 32 (mêmes mesures que les quickaccess).
 
 ## Propriétés & Variantes officielles
 * **`Style` :**
@@ -27,7 +27,7 @@ Bouton circulaire compact contenant uniquement une icône (`32px × 32px`), util
   * `Primary` : `var(--buttonicon-primary-bg)` (`#E9041E`), icône `var(--buttonicon-primary-icon)` (`#FFFFFF`)
   * `Secondary` : `var(--buttonicon-secondary-bg)` (`#FBFBFB`), bordure `var(--buttonicon-secondary-border)` (`#545454`), icône `var(--buttonicon-secondary-icon)` (`#000000`)
   * `Disabled` : `var(--buttonicon-bg-disabled)` (`#747374`)
-* **Variante avec libellé :** écart pastille / texte `var(--buttonicon-label-gap)` (`8px`), taille `var(--buttonicon-label-font-size)` (`14px`, SemiBold), couleur `var(--buttonicon-label-text)`.
+* **Variante avec libellé :** écart pastille / texte `var(--buttonicon-label-gap)` (`8px`), taille `var(--buttonicon-label-font-size)` (`16px`, SemiBold), pastille `var(--buttonicon-label-size)` (`56px`), picto `var(--buttonicon-label-icon-size)` (`32px`), ombre `var(--buttonicon-label-shadow)`, aucun contour, couleur `var(--buttonicon-label-text)`.
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**

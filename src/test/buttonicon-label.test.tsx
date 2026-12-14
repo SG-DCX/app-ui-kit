@@ -19,17 +19,25 @@ describe("Variante avec libellé du Libapp_ButtonIcon", () => {
     expect(button.textContent).toBe("Envoyer");
   });
 
-  it("conserve la pastille 32 × 32 et l'écartement de 8 px avec le libellé", () => {
+  it("utilise la pastille 56 × 56 à ombre portée sans contour et l'écartement de 8 px avec le libellé", () => {
     render(<LibappButtonIcon icon={icon} variantStyle="Secondary" label="Demander" />);
 
     const button = screen.getByRole("button", { name: "Demander" });
     const circle = button.querySelector("span[aria-hidden]");
 
-    expect(circle?.className).toContain("w-[32px]");
-    expect(circle?.className).toContain("h-[32px]");
+    expect(circle?.className).toContain("w-[var(--buttonicon-label-size)]");
+    expect(circle?.className).toContain("shadow-[var(--buttonicon-label-shadow)]");
+    expect(circle?.className).toContain("border-0");
     expect(circle?.className).toContain("rounded-[9999px]");
     expect(button.className).toContain("var(--buttonicon-label-gap)");
     expect(button.className).toContain("flex-col");
+  });
+
+  it("reprend les mesures des quickaccess", () => {
+    const css = require("node:fs").readFileSync("src/tokens.css", "utf8");
+    expect(css).toContain("--buttonicon-label-size: 56px;");
+    expect(css).toContain("--buttonicon-label-icon-size: 32px;");
+    expect(css).toContain("--buttonicon-label-font-size: 16px;");
   });
 
   it("reste un cercle nu nommé par aria-label sans libellé", () => {

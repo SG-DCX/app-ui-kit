@@ -215,9 +215,9 @@ function ComposantsPage() {
           </Case>
           <Case label="Variante avec libellé (comme les quickaccess)">
             <div className="flex gap-6">
-              <LibappButtonIcon icon={<AppIcon name="send" size={16} />} variantStyle="Primary" label="Envoyer" />
-              <LibappButtonIcon icon={<AppIcon name="hand-money-bag" size={16} />} variantStyle="Secondary" label="Demander" />
-              <LibappButtonIcon icon={<AppIcon name="qr-code" size={16} />} variantStyle="Tertiary" label="QR code" />
+              <LibappButtonIcon icon={<AppIcon name="send" size={32} />} variantStyle="Primary" label="Envoyer" />
+              <LibappButtonIcon icon={<AppIcon name="hand-money-bag" size={32} />} variantStyle="Secondary" label="Demander" />
+              <LibappButtonIcon icon={<AppIcon name="qr-code" size={32} />} variantStyle="Tertiary" label="QR code" />
             </div>
           </Case>
         </Section>
@@ -338,7 +338,7 @@ function ComposantsPage() {
             <Case key={t} label={t}><LibappWidget type={t} title={t} service={{ label: t, description: "Description du service", visual: <AppIcon name="shield" />, onClick: noop }} /></Case>
           ))}
           <Case label="Cashback"><LibappWidget type="Cashback" title="Cashback" cashback={{ amount: "12,40 €", pending: "3,10 € en attente", ctaLabel: "Mes offres", onCta: noop }} /></Case>
-          <Case label="Wero"><LibappWidget type="Wero" title="Wero" service={{ label: "Wero", description: "Paiement entre amis" }} actions={[{ label: "Demander", icon: <AppIcon name="hand-money-bag" size={16} /> }, { label: "QR code", icon: <AppIcon name="qr-code" size={16} /> }, { label: "Envoyer", icon: <AppIcon name="send" size={16} />, primary: true }]} /></Case>
+          <Case label="Wero"><LibappWidget type="Wero" title="Wero" service={{ label: "Wero", description: "Paiement entre amis" }} actions={[{ label: "Demander", icon: <AppIcon name="hand-money-bag" size={32} /> }, { label: "QR code", icon: <AppIcon name="qr-code" size={32} /> }, { label: "Envoyer", icon: <AppIcon name="send" size={32} />, primary: true }]} /></Case>
         </Section>
 
         <Section name="CBDetail">
