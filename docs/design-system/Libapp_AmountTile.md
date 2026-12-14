@@ -1,5 +1,8 @@
 # Composant : Libapp_AmountTile
 
+> ⚠️ **À vérifier :** la présence de ce composant dans le Storybook officiel n'est pas confirmée. Avant de l'utiliser, vérifier qu'il existe vraiment ; dans les maquettes, l'envelopper dans `<ToVerify name>`.
+
+
 ## Rôle & Contexte d'usage
 Tuile financière détaillée permettant d'afficher un plafond ou un montant de référence (ex. *Plafond de paiement : 3 000,00 €*, *Plafond de retrait*) accompagné soit d'une ventilation textuelle des sous-plafonds, soit d'une barre de progression (`Libapp_ProgressBar`), d'un bouton d'action (`Libapp_Button` ex. *Augmenter*) et d'un séparateur inférieur (`Divider`).
 

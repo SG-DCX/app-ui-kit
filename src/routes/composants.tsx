@@ -1,7 +1,8 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AppIcon } from "@/components/icons/AppIcon";
-import { Switch } from "@/components/screens/Gaps";
+import { Switch, ToVerifyTag } from "@/components/screens/Gaps";
+import { isUnverified } from "@/lib/unverified-components";
 import { LibappAmountTile } from "@/components/ui/LibappAmountTile";
 import { LibappAppTour } from "@/components/ui/LibappAppTour";
 import { LibappButton, type ButtonSize, type ButtonTone } from "@/components/ui/LibappButton";
@@ -82,7 +83,11 @@ function Section({ name, children }: { name: SectionName; children: ReactNode })
         <div className="flex items-baseline gap-3">
           <h2 className="m-0 text-[24px] font-bold text-[var(--color-text-primary)]">{name}</h2>
           {responsive && <span className="text-[13px] text-[var(--color-text-secondary)]">largeur adaptée à l'écran</span>}
+          {isUnverified(name) && <ToVerifyTag />}
         </div>
+        {isUnverified(name) && (
+          <p className="m-0 text-[14px] text-[var(--color-text-status-warning)]">Présence dans le Storybook non confirmée : vérifiez que ce composant existe vraiment avant de l'utiliser.</p>
+        )}
         <div className="flex flex-wrap items-start gap-x-8 gap-y-6">{children}</div>
       </section>
     </SectionCtx.Provider>
@@ -373,8 +378,8 @@ function ComposantsPage() {
         </Section>
 
         <Section name="ReviveHomeOffers">
-          <Case label="Avec croix" fullWidth><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" onAction={noop} onDismiss={noop} /></Case>
-          <Case label="Sans croix" fullWidth><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" onAction={noop} /></Case>
+          <Case label="Avec croix, sur fond de page" fullWidth><div className="bg-[var(--color-bg-default)] py-6"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" onAction={noop} onDismiss={noop} /></div></Case>
+          <Case label="Sans croix, sur fond de page" fullWidth><div className="bg-[var(--color-bg-default)] py-6"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" onAction={noop} /></div></Case>
         </Section>
 
         <Section name="Revive">

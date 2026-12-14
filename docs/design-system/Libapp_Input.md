@@ -1,5 +1,8 @@
 # Composant : Libapp_Input
 
+> ⚠️ **À vérifier :** la présence de ce composant dans le Storybook officiel n'est pas confirmée. Avant de l'utiliser, vérifier qu'il existe vraiment ; dans les maquettes, l'envelopper dans `<ToVerify name>`.
+
+
 ## Rôle & Contexte d'usage
 Champ de saisie universel de l'application Société Générale (DS App — `50 variants`), couvrant la saisie texte standard, les montants financiers (`Inputs price`, `Inputs transfert`), les quantités avec incrémentation (`Quantity`), la recherche (`Search`), les mots de passe (`Password`), les zones multi-lignes (`Textarea`) et les actions intégrées (`Inputs Action`).
 

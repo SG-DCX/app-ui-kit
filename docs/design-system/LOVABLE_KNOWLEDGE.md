@@ -1367,6 +1367,10 @@ Selon la planche officielle *Anatomy* :
 * **À éviter :**
   * Ne pas afficher plusieurs tooltips simultanément sur le même écran.
 
+## Composants à vérifier
+
+Input, OptionCard, AmountTile et ProgressBar ne sont peut-être pas présents dans le Storybook officiel (liste : `src/lib/unverified-components.ts`). Tout usage doit être signalé « À vérifier » (`ToVerify` dans les maquettes, tag dans `/composants`) et mentionné dans la réponse. Retirer un composant de la liste une fois son existence confirmée.
+
 ## Règles DCX en vigueur (mises à jour designers)
 
 * **Fond de page :** `#FBFBFB` (`--color-bg-default` → `--primitive-color-grey-50`), jamais le gris `#F4F5F6` des maquettes.

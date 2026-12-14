@@ -15,6 +15,25 @@ export function Missing({ name, children }: { name: string; children: ReactNode 
   );
 }
 
+/** Pastille « À vérifier dans le Storybook » pour un composant dont l'existence n'est pas confirmée. */
+export function ToVerifyTag({ name }: { name?: string }) {
+  return (
+    <span className="inline-flex items-center rounded-[4px] border px-2 py-[2px] text-[13px] font-semibold" style={{ borderColor: "var(--color-border-status-warning)", color: "var(--color-text-status-warning)", background: "var(--color-bg-status-warning-light)" }}>
+      {name ? `À vérifier : ${name}` : "À vérifier dans le Storybook"}
+    </span>
+  );
+}
+
+/** Enveloppe l'usage d'un composant non confirmé dans le Storybook (pointillés orange). */
+export function ToVerify({ name, children }: { name: string; children: ReactNode }) {
+  return (
+    <div className="relative rounded-lg border-2 border-dashed p-1" style={{ borderColor: "var(--color-border-status-warning)" }} title={`Vérifier que ${name} existe dans le Storybook`}>
+      <div className="absolute -top-3 right-2 z-10"><ToVerifyTag name={name} /></div>
+      {children}
+    </div>
+  );
+}
+
 const txt = { color: "var(--color-text-primary)" };
 const sub = { color: "var(--color-text-secondary)" };
 

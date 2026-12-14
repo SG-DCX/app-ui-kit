@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { MobileFrame } from "@/components/screens/MobileFrame";
-import { Missing, Switch, Card } from "@/components/screens/Gaps";
+import { Missing, Switch, Card, ToVerify } from "@/components/screens/Gaps";
 import { LibappHeader } from "@/components/ui/LibappHeader";
 import { LibappProgressStep } from "@/components/ui/LibappProgressStep";
 import { LibappMessageInfo } from "@/components/ui/LibappMessageInfo";
@@ -43,8 +43,8 @@ function Page() {
           {step === 1 && (<>
             <LibappTitle title="Informations personnelles" size="H2" />
             <LibappMessageInfo status="info" message="Les informations liées à votre bénéficiaire doivent être complètes et correctes pour que le virement soit effectué. Elles sont indiquées sur le document des coordonnées bancaires du bénéficiaire." />
-            <LibappInput label="Nom et Prénom ou raison sociale" value={nom} onChange={setNom} state="Valid" />
-            <LibappInput label="Libellé personnalisé (facultatif)" value={lib} onChange={setLib} state="Valid" helperText="Sans libellé, seuls le nom et prénom du bénéficiaire apparaîtront" />
+            <ToVerify name="Input"><LibappInput label="Nom et Prénom ou raison sociale" value={nom} onChange={setNom} state="Valid" /></ToVerify>
+            <ToVerify name="Input"><LibappInput label="Libellé personnalisé (facultatif)" value={lib} onChange={setLib} state="Valid" helperText="Sans libellé, seuls le nom et prénom du bénéficiaire apparaîtront" /></ToVerify>
             <LibappTitle title="Un virement prévu dans une autre devise que l'euro ?" size="H2" />
             <Switch label="Saisissez dès maintenant l'adresse de résidence de votre bénéficiaire" checked={devise} onChange={setDevise} />
           </>)}
