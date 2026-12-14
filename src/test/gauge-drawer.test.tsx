@@ -8,9 +8,22 @@ import { LibappButton } from '@/components/ui/LibappButton';
 afterEach(cleanup);
 
 describe('Jauge et panneau bas', () => {
-  it('expose la progression de 56 % de la maquette', () => {
-    render(<LibappGauge value={56} label="Seuil du compte" />);
+  it('expose la progression de 56 % et la phrase calculée', () => {
+    render(<LibappGauge value={56} amount="2 345,56 €" />);
     expect(screen.getByRole('meter', { name: 'Seuil du compte' })).toHaveAttribute('aria-valuenow', '56');
+    expect(screen.getByText('Soit 56% du seuil max. configuré')).toBeInTheDocument();
+  });
+
+  it('masque puis affiche le solde', () => {
+    function Example() {
+      const [hidden, setHidden] = useState(false);
+      return <LibappGauge value={56} amount="2 345,56 €" hidden={hidden} onToggleHidden={() => setHidden(!hidden)} />;
+    }
+    render(<Example />);
+    fireEvent.click(screen.getByRole('button', { name: 'Masquer le solde' }));
+    expect(screen.getByText('**** €')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Afficher le solde' }));
+    expect(screen.getByText('2 345,56 €')).toBeInTheDocument();
   });
 
   it('permet de passer du volet replié au panneau puis de le refermer', () => {

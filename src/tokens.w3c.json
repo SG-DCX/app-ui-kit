@@ -1283,6 +1283,14 @@
         "$value": "{primitive.dimension.33}"
       }
     },
+    "gauge": {
+      "width": { "$type": "dimension", "$value": "340px" },
+      "stroke": { "$type": "dimension", "$value": "16px" },
+      "fill": { "$type": "color", "$value": "{color.background.status.success}" },
+      "track": { "$type": "color", "$value": "{primitive.color.grey.100}" },
+      "titleSize": { "$type": "dimension", "$value": "24px" },
+      "amountSize": { "$type": "dimension", "$value": "32px" }
+    },
     "progressBar": {
       "percentageText": {
         "$type": "color",

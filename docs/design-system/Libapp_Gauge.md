@@ -1,12 +1,22 @@
-# Libapp_Gauge — Jauge de seuil
+# Composant : Libapp_Gauge
 
-Composant réutilisable de l'accueil avant connexion, intégré dans `/maquettes/jauge`.
+Jauge « Bienvenue » du premier écran avant connexion — **son seul usage aujourd'hui**.
 
-- `value` : progression de 0 à 100, bornée dans cet intervalle.
-- `label` : nom accessible de la jauge.
-- `children` : bienvenue, montant masqué/visible et indication de seuil.
-- `className` : adaptation du placement.
+## Anatomie
+- Arc de 210° ouvert vers le bas, 340 px de large max., trait 16 px aux bouts arrondis (`--gauge-width`, `--gauge-stroke`).
+- Progression en vert succès (`--gauge-fill`), piste gris très clair (`--gauge-track`).
+- Au centre : « Bienvenue » Montserrat Bold 24 px ; montant Montserrat Bold 32 px suivi de l'œil (24 px, gris) ; phrase Source Sans Pro Regular 14 px grise « Soit N% du seuil max. configuré », calculée depuis `value`.
 
-La piste et la progression sont des arcs SVG avec extrémités arrondies (`strokeLinecap="round"`). Le tracé n'est pas recadré par un conteneur masquant ses bouts. Largeur fluide, maximum 320 px.
+## Props
+`value` (0–100), `amount` (formaté), `title`, `caption`, `label`, `hidden`, `onToggleHidden`, `className`.
 
-Couleurs issues des tokens existants `--progressbar-track-bg` et `--progressbar-fill-bg` ; textes via `--color-text-primary` et `--color-text-secondary`.
+## Accessibilité
+`role="meter"` avec valeur annoncée ; bouton œil nommé « Masquer le solde » / « Afficher le solde », `aria-pressed`. Solde masqué : « **** € ».
+
+## Exemple
+```tsx
+<LibappGauge value={56} amount="2 345,56 €" hidden={!show} onToggleHidden={() => setShow(!show)} />
+```
+
+## À éviter
+Recomposer le texte autour d'un arc nu ; utiliser la jauge ailleurs qu'avant connexion sans validation DCX.

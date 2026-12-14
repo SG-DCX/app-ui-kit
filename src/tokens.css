@@ -494,6 +494,14 @@
   --tooltip-title-text: var(--color-text-primary);
   --tooltip-body-text: var(--color-text-secondary);
 
+  /* Gauge (jauge avant connexion) */
+  --gauge-width: 340px;
+  --gauge-stroke: 16px;
+  --gauge-fill: var(--color-bg-status-success);
+  --gauge-track: var(--primitive-color-grey-100);
+  --gauge-title-size: 24px;
+  --gauge-amount-size: 32px;
+
   /* Revive (bannière publicitaire ciblée) */
   --revive-bg: var(--color-bg-surface);
   --revive-shadow: var(--shadow-elevated);

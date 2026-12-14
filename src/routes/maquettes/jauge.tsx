@@ -8,7 +8,6 @@ import { LibappButtonLink } from "@/components/ui/LibappButtonLink";
 import { LibappTile } from "@/components/ui/LibappTile";
 import { LibAppDrawer } from "@/components/ui/LibAppDrawer";
 import { LibappGauge } from "@/components/ui/LibappGauge";
-import { LibappButtonIcon } from "@/components/ui/LibappButtonIcon";
 
 export const Route = createFileRoute("/maquettes/jauge")({
   head: () => ({ meta: [{ title: "Maquette — Jauge | App-UI-kit" }, { name: "description", content: "Écran pré-connexion avec jauge et panneau de questions." }, { property: "og:title", content: "Maquette — Jauge | App-UI-kit" }, { property: "og:description", content: "Accueil avant connexion avec jauge et assistance dans un panneau bas." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
@@ -16,7 +15,7 @@ export const Route = createFileRoute("/maquettes/jauge")({
 });
 
 function Page() {
-  const [show, setShow] = useState(false);
+  const [show, setShow] = useState(true);
   const [legal, setLegal] = useState(false);
   const [questions, setQuestions] = useState(false);
   return (
@@ -24,11 +23,7 @@ function Page() {
       <div className="flex flex-1 flex-col pb-[150px] bg-[var(--color-bg-default)]">
         <LibappHeader variant="preconnection" />
         <div className="mt-16 px-6">
-          <LibappGauge value={56} label="Seuil du compte">
-            <p className="m-0 text-[22px] font-bold" style={{ fontFamily: "var(--font-heading)" }}>Bienvenue</p>
-            <p className="m-0 flex items-center gap-2 text-[24px] font-bold">{show ? "1 245 €" : "**** €"}<LibappButtonIcon variantStyle="Tertiary" aria-label={show ? "Masquer le solde" : "Afficher le solde"} onClick={() => setShow(!show)} icon={<AppIcon name={show ? "eye-off" : "eye"} size={24} />} /></p>
-            <p className="m-0 text-[12px] text-[var(--color-text-secondary)]">Soit 56% du seuil max. configuré</p>
-          </LibappGauge>
+          <LibappGauge value={56} amount="2 345,56 €" hidden={!show} onToggleHidden={() => setShow(!show)} />
         </div>
         <div className="mt-10 flex flex-col items-center gap-4 px-6">
           <LibappButton variant="primary" size="lg">Accéder à mes comptes</LibappButton>

@@ -391,7 +391,8 @@ function ComposantsPage() {
         </Section>
 
         <Section name="Gauge">
-          {[0, 56, 100].map((v) => <Case key={v} label={`${v} %`}><LibappGauge value={v} label={`Seuil utilisé ${v} %`}><span className="text-[20px] font-bold">{v} %</span></LibappGauge></Case>)}
+          {[0, 56, 100].map((v) => <Case key={v} label={`${v} %`}><LibappGauge value={v} amount="2 345,56 €" onToggleHidden={noop} /></Case>)}
+          <Case label="Solde masqué"><LibappGauge value={56} amount="2 345,56 €" hidden onToggleHidden={noop} /></Case>
         </Section>
 
         <Section name="ProgressBar">
