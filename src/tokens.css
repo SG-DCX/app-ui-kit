@@ -480,16 +480,13 @@
   --title-text-default: var(--color-text-primary);
 
   /* Libapp_MessageInfo */
-  --messageinfo-info-bg: var(--color-bg-status-info-light);
-  --messageinfo-info-icon: var(--color-icon-status-info);
-  --messageinfo-success-bg: var(--color-bg-status-success-light);
-  --messageinfo-success-icon: var(--color-icon-status-success);
-  --messageinfo-warning-bg: var(--color-bg-status-warning-light);
-  --messageinfo-warning-icon: var(--color-icon-status-warning);
-  --messageinfo-danger-bg: var(--color-bg-status-danger-light);
-  --messageinfo-danger-icon: var(--color-icon-status-danger);
-  --messageinfo-neutral-bg: var(--color-bg-status-neutral);
-  --messageinfo-neutral-icon: var(--color-icon-status-neutral);
+  --messageinfo-bg: var(--color-bg-status-info-light);
+  --messageinfo-border: var(--color-border-status-info);
+  --messageinfo-icon: var(--color-icon-status-info);
+  --messageinfo-text: var(--color-text-secondary);
+  --messageinfo-radius: 12px;
+  --messageinfo-padding: var(--primitive-dimension-16);
+  --messageinfo-gap: var(--primitive-dimension-16);
 
   /* Libapp_Toaster */
   --toaster-bg-default: var(--primitive-color-blue-900);

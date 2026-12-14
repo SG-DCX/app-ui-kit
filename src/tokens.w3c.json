@@ -1706,48 +1706,6 @@
         "$value": "{color.icon.primary}"
       }
     },
-    "messageInfo": {
-      "infoBg": {
-        "$type": "color",
-        "$value": "{color.background.status.info-light}"
-      },
-      "infoIcon": {
-        "$type": "color",
-        "$value": "{color.icon.status.info}"
-      },
-      "successBg": {
-        "$type": "color",
-        "$value": "{color.background.status.success-light}"
-      },
-      "successIcon": {
-        "$type": "color",
-        "$value": "{color.icon.status.success}"
-      },
-      "warningBg": {
-        "$type": "color",
-        "$value": "{color.background.status.warning-light}"
-      },
-      "warningIcon": {
-        "$type": "color",
-        "$value": "{color.icon.status.warning}"
-      },
-      "dangerBg": {
-        "$type": "color",
-        "$value": "{color.background.status.danger-light}"
-      },
-      "dangerIcon": {
-        "$type": "color",
-        "$value": "{color.icon.status.danger}"
-      },
-      "neutralBg": {
-        "$type": "color",
-        "$value": "{color.background.status.neutral}"
-      },
-      "neutralIcon": {
-        "$type": "color",
-        "$value": "{color.icon.status.neutral}"
-      }
-    },
     "toaster": {
       "bgDefault": {
         "$type": "color",
@@ -2050,6 +2008,36 @@
         "$type": "shadow",
         "$value": "{shadow.elevated}",
         "$description": "Version prochaine (alerting) de ReviveHome"
+      }
+    },
+    "messageInfo": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.background.status.info-light}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.status.info}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{color.icon.status.info}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.secondary}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}"
       }
     }
   }

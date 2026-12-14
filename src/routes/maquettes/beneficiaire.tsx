@@ -42,7 +42,7 @@ function Page() {
         <div className="mt-4 flex flex-col gap-4 px-4">
           {step === 1 && (<>
             <LibappTitle title="Informations personnelles" size="H2" />
-            <LibappMessageInfo status="info" message="Les informations liées à votre bénéficiaire doivent être complètes et correctes pour que le virement soit effectué. Elles sont indiquées sur le document des coordonnées bancaires du bénéficiaire." />
+            <LibappMessageInfo message="Les informations liées à votre bénéficiaire doivent être complètes et correctes pour que le virement soit effectué. Elles sont indiquées sur le document des coordonnées bancaires du bénéficiaire." />
             <ToVerify name="Input"><LibappInput label="Nom et Prénom ou raison sociale" value={nom} onChange={setNom} state="Valid" /></ToVerify>
             <ToVerify name="Input"><LibappInput label="Libellé personnalisé (facultatif)" value={lib} onChange={setLib} state="Valid" helperText="Sans libellé, seuls le nom et prénom du bénéficiaire apparaîtront" /></ToVerify>
             <LibappTitle title="Un virement prévu dans une autre devise que l'euro ?" size="H2" />

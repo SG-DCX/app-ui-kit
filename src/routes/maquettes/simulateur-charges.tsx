@@ -35,7 +35,7 @@ function Page() {
           <RadioGroup label="Au cours des deux dernières années, le co-emprunteur a-t-il été propriétaire de sa résidence principale ?" options={["Oui", "Non"]} value={v["prop"] ?? ""} onChange={set("prop")} />
           <LibappTitle title="Crédits et leasings" size="H2" />
           <RadioGroup label="Le co-emprunteur a-t-il un crédit ou leasing en cours, y compris chez SG ? *" options={["Oui", "Non"]} value={v["cred"] ?? ""} onChange={set("cred")} />
-          <LibappMessageInfo status="info" message="Indiquez les crédits du co-emprunteur, à l'exclusion des crédits contractés avec l'emprunteur." />
+          <LibappMessageInfo message="Indiquez les crédits du co-emprunteur, à l'exclusion des crédits contractés avec l'emprunteur." />
         </div>
         <div className="mx-auto mt-8 flex max-w-[248px] flex-col items-center gap-3">
           <LibappButton variant="primary" size="lg" onClick={() => navigate({ to: "/maquettes/proposition" })}>Continuer</LibappButton>

@@ -69,6 +69,7 @@ use the editor.
 - Keep TabbarIcon outlines optically consistent; preserve filled art and IDs. Why: balanced navigation.
 - Every tile (LibappTile, LibappGroupTile) has an 8px radius and drop shadow via `--tile-*` / `--grouptile-*` tokens, never a border. Why: DCX tile rule.
 - Component and version statuses (current / to-verify / next) live only in `src/lib/component-status.ts`; wrap screen usages of non-current entries in `StatusFrame` and tell the user. Why: designers must see which elements are unconfirmed or upcoming.
+- LibappMessageInfo has a single info version (no status, title or icon toggle), styled via `--messageinfo-*`. Why: DCX ships only the info message.
 - Export kit components from src/index.ts. Why: stable imports for library consumers.
 - Headers include LibappStatusBar; tab bars and drawers include LibappHomeIndicator. Why: the fold line depends on iOS system bars.
 - Monochrome pictograms use --color-icon-primary, never the brand red; only logos, status icons and selected tab art keep their colours. Why: DCX icon colour rule.

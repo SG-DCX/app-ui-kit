@@ -36,7 +36,7 @@ function Page() {
         <LibappHeader variant="search-actions" title="Simulateur de financement" onBack={() => navigate({ to: "/maquettes" })} />
         <div className="mt-4 flex flex-col gap-4 px-4">
           <div><LibappTitle title="Votre projet d'achat" size="H1" /><p className="text-[12px]" style={s}>Simulation de financement réalisée le 14/11/2025</p></div>
-          <LibappMessageInfo status="success" message="Bonne nouvelle ! Votre projet semble finançable*, découvrez le résultat." />
+          <LibappMessageInfo message="Bonne nouvelle ! Votre projet semble finançable*, découvrez le résultat." />
           <Banner title="POUR UN BIEN À 450 000 €">
             <p className="text-center text-[13px]">Mensualité hors assurance</p>
             <p className="text-center text-[24px] font-bold" style={{ fontFamily: "var(--font-heading)" }}>2 300,00 €<span className="text-[12px]">/mois</span></p>
@@ -58,7 +58,7 @@ function Page() {
           <Card><p className="text-[12px]" style={s}>Retrouvez les documents réglementaires relatifs à votre simulation dans votre Messagerie Sécurisée. Accédez à votre avis de faisabilité, un atout pour appuyer votre offre d'achat.</p><div className="mt-2"><LibappButtonLink label="Télécharger mon avis de faisabilité" /></div></Card>
           <Accordion title="Taux et mensualités">
             <Row label="Taux débiteur fixe" value="3,45 %" /><Row label="TAEG" value="3,50 %" /><Row label="Mensualité avec assurance" value="2450 € / mois" /><Row label="Mensualité sans assurance" value="2300 € / mois" bold />
-            <LibappMessageInfo className="mt-3" status="info" message="L'assurance est obligatoire pour sécuriser votre crédit. Elle vous protège en cas d'imprévu (décès, invalidité, etc.)." />
+            <LibappMessageInfo className="mt-3" message="L'assurance est obligatoire pour sécuriser votre crédit. Elle vous protège en cas d'imprévu (décès, invalidité, etc.)." />
           </Accordion>
           <Accordion title="Assurance"><Row label="Cotisation mensuelle" value="75 €" /><Row label="TAEA" value="0,66 %" /><Row label="Coût à 8 ans" value="4 800,10 €" /><Row label="Coût total" value="9 000,01 €" bold /></Accordion>
           <Accordion title="Financement du projet">
@@ -68,7 +68,7 @@ function Page() {
           <Accordion title="Coût du crédit">
             {([["Intérêt du prêt", "228 000 €"], ["Assurance emprunteur", "+ 34 600 €"], ["Frais de dossier", "+ 4 500 €"], ["Frais de garantie", "+ 1 000 €"], ["Frais de tenue de compte", "+ 2 000 €"], ["Autres frais", "+ 2 000 €"]] as [string, string][]).map(([l, x]) => <Row key={l} label={l} value={x} />)}
             <Row label="Coût total du crédit" value="504 500 €" bold />
-            <LibappMessageInfo className="mt-3" status="info" message="Ce montant inclut l'ensemble des frais liés au financement sur toute la durée du prêt : intérêts, frais bancaires et assurance emprunteur." />
+            <LibappMessageInfo className="mt-3" message="Ce montant inclut l'ensemble des frais liés au financement sur toute la durée du prêt : intérêts, frais bancaires et assurance emprunteur." />
           </Accordion>
           <p className="text-[11px]" style={s}>*Le résultat affiché correspond à une simulation de financement réalisée à partir des informations connues à ce stade du parcours. Il ne constitue ni un accord de principe, ni une offre de crédit.</p>
           <div className="flex justify-center pb-4"><LibappButton variant="primary" size="lg" icon={<AppIcon name="calendar" size={16} />}>Prendre rendez-vous</LibappButton></div>

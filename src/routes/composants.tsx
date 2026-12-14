@@ -15,7 +15,7 @@ import { LibappGauge } from "@/components/ui/LibappGauge";
 import { LibappGroupTile } from "@/components/ui/LibappGroupTile";
 import { LibappHeader, type HeaderVariant } from "@/components/ui/LibappHeader";
 import { LibappInput, type InputState, type InputStyle } from "@/components/ui/LibappInput";
-import { LibappMessageInfo, type MessageInfoStatus } from "@/components/ui/LibappMessageInfo";
+import { LibappMessageInfo } from "@/components/ui/LibappMessageInfo";
 import { LibappModal } from "@/components/ui/LibappModal";
 import { LibappOptionCard } from "@/components/ui/LibappOptionCard";
 import { LibappProgressBar } from "@/components/ui/LibappProgressBar";
@@ -161,7 +161,6 @@ function ComposantsPage() {
   ];
   const tiles: TileType[] = ["CompteDetail", "CompteDetail Disabled", "Tile Avatar", "SoBot"];
   const cardTypes: CardType[] = ["Visa", "Visa Evolution", "Visa Premier", "Visa Infinite", "Mastercard", "Gold Mastercard", "Service Eclair CIRRUS"];
-  const statuses: MessageInfoStatus[] = ["info", "success", "warning", "danger", "neutral"];
   const toasts: ToasterStatus[] = ["neutral", "info", "success", "warning", "danger"];
   const tagTypes: TagType[] = ["Filled", "Stroke"];
   const tagColors: TagColor[] = ["Red", "Grey", "Default", "Light"];
@@ -425,8 +424,8 @@ function ComposantsPage() {
         </Section>
 
         <Section name="MessageInfo">
-          {statuses.map((s) => <Case key={s} label={s}><LibappMessageInfo status={s} title="Titre du message" message="Texte d'information associé." /></Case>)}
-          <Case label="Sans icône ni titre"><LibappMessageInfo message="Message simple." showIcon={false} /></Case>
+          <Case label="Info — texte long"><LibappMessageInfo message="Ce nom vous sera rappelé lors de la validation de vos prochaines opérations, nous vous conseillons d'opter pour un nom que vous pourrez identifier facilement." /></Case>
+          <Case label="Info — texte court"><LibappMessageInfo message="Votre RIB a bien été enregistré." /></Case>
         </Section>
 
         <Section name="Tag">
