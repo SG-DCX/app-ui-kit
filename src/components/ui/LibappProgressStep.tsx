@@ -1,56 +1,47 @@
 import React from 'react';
 
-export interface LibappProgressStepProps {
+export interface LibappProgressStepProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Nombre total d'étapes. */
   totalSteps: 3 | 4 | 5;
+  /** Étape en cours (1 à totalSteps). */
   currentStep: number;
+  /** Remplissage du segment de l'étape en cours, en %. */
   currentStepProgress?: number;
+  /** Titre de l'étape en cours. */
   stepTitle?: string;
+  /** Affiche la ligne pastille + titre + compteur. */
   showTitleStep?: boolean;
-  className?: string;
 }
 
-export const LibappProgressStep: React.FC<LibappProgressStepProps> = ({
-  totalSteps = 3,
-  currentStep,
-  currentStepProgress = 50,
-  stepTitle = 'Étape 1',
-  showTitleStep = true,
-  className = '',
-}) => {
-  return (
-    <div
-      className={`w-full max-w-[390px] min-h-[72px] px-[18px] pt-[16px] pb-[18px] flex flex-col gap-[8px] ${className}`}
-    >
-      {/* Segments progress_bar */}
-      <div className="flex items-center gap-[8px] w-full">
+/** Barre d'étapes mobile : segments prune sur piste grise, pastille numérotée, titre et compteur « n/total » à droite. */
+export const LibappProgressStep = React.forwardRef<HTMLDivElement, LibappProgressStepProps>(
+  ({ totalSteps = 3, currentStep, currentStepProgress = 50, stepTitle = 'Étape 1', showTitleStep = true, className = '', ...rest }, ref) => (
+    <div ref={ref} {...rest} className={`w-full max-w-[390px] flex flex-col gap-[var(--primitive-dimension-8)] ${className}`}>
+      <div className="flex items-center gap-[var(--primitive-dimension-8)] w-full" aria-hidden="true">
         {Array.from({ length: totalSteps }).map((_, idx) => {
-          const stepNumber = idx + 1;
-          let fillPercent = 0;
-          if (stepNumber < currentStep) fillPercent = 100;
-          else if (stepNumber === currentStep) {
-            fillPercent = Math.min(100, Math.max(0, currentStepProgress));
-          }
-
+          const n = idx + 1;
+          const fill = n < currentStep ? 100 : n === currentStep ? Math.min(100, Math.max(0, currentStepProgress)) : 0;
           return (
-            <div
-              key={stepNumber}
-              className="flex-1 h-[8px] rounded-full bg-[var(--progressstep-track-default)] overflow-hidden"
-            >
-              <div
-                style={{ width: `${fillPercent}%` }}
-                className="h-full bg-[var(--progressstep-fill-active)] rounded-full transition-all duration-300"
-              />
+            <div key={n} className="flex-1 h-[8px] rounded-full bg-[var(--progressstep-track-default)] overflow-hidden">
+              <div style={{ width: `${fill}%` }} className="h-full bg-[var(--progressstep-fill-active)] rounded-full transition-all duration-300" />
             </div>
           );
         })}
       </div>
-
-      {/* Title step_base */}
       {showTitleStep && (
-        <span className="text-[16px] font-semibold text-[var(--progressstep-title-text)] leading-tight">
-          {stepTitle}
-        </span>
+        <div className="flex items-end justify-between gap-[var(--primitive-dimension-8)]">
+          <div className="flex items-center gap-[var(--primitive-dimension-8)] min-w-0">
+            <span aria-hidden="true" className="flex shrink-0 items-center justify-center rounded-full w-[var(--progressstep-badge-size)] h-[var(--progressstep-badge-size)] bg-[var(--progressstep-badge-bg)] text-[var(--progressstep-badge-text)] text-[16px] font-bold">
+              {currentStep}
+            </span>
+            <span className="text-[18px] font-bold leading-tight text-[var(--progressstep-title-text)]">{stepTitle}</span>
+          </div>
+          <span aria-label={`Étape ${currentStep} sur ${totalSteps}`} className="shrink-0 text-[16px] text-[var(--progressstep-counter-text)]">
+            {currentStep}/{totalSteps}
+          </span>
+        </div>
       )}
     </div>
-  );
-};
+  ),
+);
+LibappProgressStep.displayName = 'LibappProgressStep';

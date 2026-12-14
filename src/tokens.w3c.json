@@ -1348,11 +1348,11 @@
     "progressStep": {
       "fillActive": {
         "$type": "color",
-        "$value": "{color.background.brand.default}"
+        "$value": "{primitive.color.plum.700}"
       },
       "trackDefault": {
         "$type": "color",
-        "$value": "{color.background.brand.light}"
+        "$value": "{primitive.color.grey.100}"
       },
       "titleText": {
         "$type": "color",
@@ -1365,6 +1365,22 @@
       "barHeight": {
         "$type": "dimension",
         "$value": "{primitive.dimension.8}"
+      },
+      "badgeSize": {
+        "$type": "dimension",
+        "$value": "32px"
+      },
+      "badgeBg": {
+        "$type": "color",
+        "$value": "{primitive.color.plum.700}"
+      },
+      "badgeText": {
+        "$type": "color",
+        "$value": "{color.text.inverse}"
+      },
+      "counterText": {
+        "$type": "color",
+        "$value": "{color.text.secondary}"
       }
     },
     "quickaccess": {

@@ -365,8 +365,12 @@
   --progressbar-track-bg: var(--primitive-color-grey-300);
 
   /* Libapp_ProgressStep */
-  --progressstep-fill-active: var(--color-bg-brand-default);
-  --progressstep-track-default: var(--color-bg-brand-light);
+  --progressstep-fill-active: var(--primitive-color-plum-700);
+  --progressstep-track-default: var(--primitive-color-grey-100);
+  --progressstep-badge-size: 32px;
+  --progressstep-badge-bg: var(--primitive-color-plum-700);
+  --progressstep-badge-text: var(--color-text-inverse);
+  --progressstep-counter-text: var(--color-text-secondary);
   --progressstep-title-text: var(--color-text-primary);
 
   /* Libapp_Quickaccess */

@@ -30,3 +30,7 @@ Indicateur d'avancement multi-étapes (Stepper) affiché immédiatement sous `Li
 * **À éviter :**
   * Ne pas dépasser 5 segments visibles dans `Libapp_ProgressStep`.
 
+
+## Version mobile (en vigueur)
+- Segments remplis en prune `--progressstep-fill-active` (#9F2D62), piste grise `--progressstep-track-default` (#F4F5F6).
+- Sous la barre : pastille prune 32 px avec le numéro de l'étape en blanc, titre gras noir, et à droite le compteur gris « n/total » (lu « Étape n sur total »).
