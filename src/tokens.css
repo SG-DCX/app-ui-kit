@@ -51,6 +51,7 @@
 
   --primitive-color-purple-900: #6829B3;
   --primitive-color-purple-800: #9A3DAE;
+  --primitive-color-plum-700: #9F2D62;
   --primitive-color-burgundy-900: #9F2D62;
   --primitive-color-yellow-800: #FFF48D;
 
@@ -395,14 +396,15 @@
   --secretcode-message-text: var(--color-text-status-danger);
 
   /* Tag (WIP_Tag) */
-  --tag-red-bg: var(--color-bg-brand-default);
-  --tag-red-text: var(--color-text-inverse);
-  --tag-grey-bg: var(--color-bg-brand-disabled);
-  --tag-grey-text: var(--color-text-inverse);
-  --tag-default-bg: var(--primitive-color-grey-100);
-  --tag-default-text: var(--color-text-secondary);
-  --tag-light-bg: var(--color-bg-brand-inverse);
-  --tag-light-text: var(--color-text-primary);
+  --tag-highlight-bg: var(--primitive-color-plum-700);
+  --tag-highlight-text: var(--color-text-inverse);
+  --tag-neutral-bg: var(--primitive-color-grey-100);
+  --tag-neutral-text: var(--color-text-secondary);
+  --tag-radius: 6px;
+  --tag-padding-x: var(--primitive-dimension-8);
+  --tag-padding-y: 2px;
+  --tag-font-size: 16px;
+  --tag-line-height: 22px;
 
   /* Libapp_AmountTile */
   --amounttile-title-text: var(--color-text-primary);
@@ -417,11 +419,14 @@
   --grouptile-bg: var(--color-bg-surface);
   --grouptile-shadow: var(--shadow-elevated);
   --tile-radius: 8px;
-  --revivehome-next-width: 300px;
+  --revivehome-next-width: 316px;
+  --revivehome-next-height: 136px;
+  --revivehome-next-padding-left: var(--primitive-dimension-16);
+  --revivehome-next-padding-right: 28px;
   --revivehome-next-radius: 8px;
   --revivehome-next-padding: var(--primitive-dimension-16);
   --revivehome-next-gap: var(--primitive-dimension-16);
-  --revivehome-next-visual-size: 56px;
+  --revivehome-next-visual-size: 48px;
   --revivehome-next-visual-bg: var(--grouptile-visual-bg);
   --revivehome-next-shadow: var(--shadow-elevated);
   --tile-shadow: var(--shadow-elevated);

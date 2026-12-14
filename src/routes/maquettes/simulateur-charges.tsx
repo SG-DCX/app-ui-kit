@@ -27,7 +27,7 @@ function Page() {
         <LibappHeader variant="search-actions" title="Simulateur de financement" onBack={() => navigate({ to: "/maquettes/simulateur-projet" })} onMore={() => {}} />
         <div className="px-4 pt-4"><LibappProgressStep totalSteps={5} currentStep={5} currentStepProgress={60} stepTitle="6 Charges" /></div>
         <div className="mt-4 flex flex-col gap-4 px-4">
-          <div><Tag label="ETAPE 2/2 : PRÉNOM NOM" type="Filled" color="Red" /></div>
+          <div><Tag label="ETAPE 2/2 : PRÉNOM NOM" /></div>
           <LibappTitle title="Charges du co-emprunteur" size="H1" />
           <p className="text-[12px]" style={{ color: "var(--color-text-secondary)" }}>Tous les champs sont obligatoires</p>
           <LibappTitle title="Situation et charges du logement" size="H2" />

@@ -1,14 +1,11 @@
 import React from 'react';
 import { Scan, X } from 'lucide-react';
 import { LibappButtonIcon } from './LibappButtonIcon';
-import { Tag } from './Tag';
 
 export interface LibappReviveHomeProps {
   title: string;
   description: string;
   date?: string;
-  showDate?: boolean;
-  tagLabel?: string;
   visual?: React.ReactNode;
   onClick?: () => void;
   onDismiss?: () => void;
@@ -26,8 +23,6 @@ export const LibappReviveHome: React.FC<LibappReviveHomeProps> = ({
   title,
   description,
   date,
-  showDate = true,
-  tagLabel,
   visual,
   onClick,
   onDismiss,
@@ -52,11 +47,6 @@ export const LibappReviveHome: React.FC<LibappReviveHomeProps> = ({
 
   const texts = (
     <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-      {tagLabel && (
-        <div className="mb-1">
-          <Tag label={tagLabel} type="Filled" color="Red" />
-        </div>
-      )}
       <p
         style={{ fontFamily: 'var(--font-body, "Source Sans 3", sans-serif)' }}
         className="text-[14px] text-[var(--color-text-secondary)] m-0 leading-snug"
@@ -72,7 +62,7 @@ export const LibappReviveHome: React.FC<LibappReviveHomeProps> = ({
     </div>
   );
 
-  const dateRow = showDate && date && (
+  const dateRow = date && (
     <span
       style={{ fontFamily: 'var(--font-body, "Source Sans 3", sans-serif)' }}
       className="block text-right text-[12px] text-[var(--color-text-tertiary)]"
@@ -85,10 +75,10 @@ export const LibappReviveHome: React.FC<LibappReviveHomeProps> = ({
     return (
       <article
         onClick={onClick}
-        className={`w-[var(--revivehome-next-width)] rounded-[var(--revivehome-next-radius)] bg-[var(--color-bg-surface)] shadow-[var(--revivehome-next-shadow)] flex flex-col gap-[var(--revivehome-next-gap)] p-[var(--revivehome-next-padding)] ${onClick ? 'cursor-pointer' : ''} ${className}`}
+        className={`w-[var(--revivehome-next-width)] h-[var(--revivehome-next-height)] shrink-0 overflow-hidden rounded-[var(--revivehome-next-radius)] bg-[var(--color-bg-surface)] shadow-[var(--revivehome-next-shadow)] flex flex-col justify-center gap-[var(--revivehome-next-gap)] pl-[var(--revivehome-next-padding-left)] pr-[var(--revivehome-next-padding-right)] ${onClick ? 'cursor-pointer' : ''} ${className}`}
       >
         <div className="flex items-center justify-between gap-2 min-h-[24px]">
-          {showDate && date ? (
+          {date ? (
             <span style={{ fontFamily: 'var(--font-body, "Source Sans 3", sans-serif)' }} className="text-[14px] leading-[20px] text-[var(--color-text-secondary)]">{date}</span>
           ) : <span />}
           {onDismiss && (
@@ -96,7 +86,7 @@ export const LibappReviveHome: React.FC<LibappReviveHomeProps> = ({
               type="button"
               aria-label={dismissLabel}
               onClick={(event) => { event.stopPropagation(); onDismiss(); }}
-              className="-mr-1 flex h-8 w-8 items-center justify-center rounded-full bg-transparent border-0 cursor-pointer text-[var(--color-icon-primary)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--color-border-status-info)]"
+              className="-mr-2 flex h-8 w-8 items-center justify-center rounded-full bg-transparent border-0 cursor-pointer text-[var(--color-icon-primary)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--color-border-status-info)]"
             >
               <X className="h-5 w-5" strokeWidth={2} />
             </button>

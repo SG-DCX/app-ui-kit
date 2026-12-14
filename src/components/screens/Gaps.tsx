@@ -2,14 +2,13 @@ import type { ReactNode } from "react";
 import { useEffect, useId, useState } from "react";
 import * as SwitchPrimitives from "@radix-ui/react-switch";
 import { AppIcon } from "@/components/icons/AppIcon";
-import { Tag } from "@/components/ui/Tag";
 import { detectSwitchPlatform, type SwitchPlatform } from './switch-platform';
 
 /** Encadre un élément construit hors kit, faute de composant LibApp correspondant. */
 export function Missing({ name, children }: { name: string; children: ReactNode }) {
   return (
     <div className="relative rounded-lg border-2 border-dashed p-1" style={{ borderColor: "var(--color-border-status-warning)" }} title={`Composant manquant dans le kit : ${name}`}>
-      <div className="absolute -top-3 right-2 z-10"><Tag label={`Manquant : ${name}`} type="Filled" color="Red" /></div>
+      <div className="absolute -top-3 right-2 z-10"><span className="inline-flex items-center rounded-[4px] px-2 py-[2px] text-[13px] font-semibold" style={{ background: "var(--color-bg-brand-default)", color: "var(--color-text-inverse)" }}>{`Manquant : ${name}`}</span></div>
       {children}
     </div>
   );

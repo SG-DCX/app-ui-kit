@@ -212,6 +212,12 @@
         "800": {
           "$value": "#FFF48D"
         }
+      },
+      "plum": {
+        "700": {
+          "$type": "color",
+          "$value": "#9F2D62"
+        }
       }
     },
     "dimension": {
@@ -1471,41 +1477,41 @@
       }
     },
     "tag": {
-      "redBg": {
+      "highlightBg": {
         "$type": "color",
-        "$value": "{color.background.brand.default}"
+        "$value": "{primitive.color.plum.700}"
       },
-      "redText": {
-        "$type": "color",
-        "$value": "{color.text.inverse}"
-      },
-      "greyBg": {
-        "$type": "color",
-        "$value": "{color.background.brand.disabled}"
-      },
-      "greyText": {
+      "highlightText": {
         "$type": "color",
         "$value": "{color.text.inverse}"
       },
-      "defaultBg": {
+      "neutralBg": {
         "$type": "color",
         "$value": "{primitive.color.grey.100}"
       },
-      "defaultText": {
+      "neutralText": {
         "$type": "color",
         "$value": "{color.text.secondary}"
       },
-      "lightBg": {
-        "$type": "color",
-        "$value": "{color.background.brand.inverse}"
-      },
-      "lightText": {
-        "$type": "color",
-        "$value": "{color.text.primary}"
-      },
       "radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.4}"
+        "$value": "6px"
+      },
+      "paddingX": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.8}"
+      },
+      "paddingY": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "fontSize": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": "22px"
       }
     },
     "amountTile": {
@@ -1982,7 +1988,7 @@
     "reviveHomeNext": {
       "width": {
         "$type": "dimension",
-        "$value": "300px"
+        "$value": "316px"
       },
       "radius": {
         "$type": "dimension",
@@ -1998,7 +2004,7 @@
       },
       "visualSize": {
         "$type": "dimension",
-        "$value": "56px"
+        "$value": "48px"
       },
       "visualBg": {
         "$type": "color",
@@ -2008,6 +2014,18 @@
         "$type": "shadow",
         "$value": "{shadow.elevated}",
         "$description": "Version prochaine (alerting) de ReviveHome"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "136px"
+      },
+      "paddingLeft": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}"
+      },
+      "paddingRight": {
+        "$type": "dimension",
+        "$value": "28px"
       }
     },
     "messageInfo": {

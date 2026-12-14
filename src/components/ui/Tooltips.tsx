@@ -50,7 +50,7 @@ export const Tooltips: React.FC<TooltipsProps> = ({
       {/* En-tête : Tag progression + Croix fermeture */}
       <div className="flex items-center justify-between">
         {stepTag ? (
-          <Tag label={stepTag} type="Filled" color="Default" className="h-[20px] px-2 text-[12px]" />
+          <Tag label={stepTag} />
         ) : (
           <span />
         )}

@@ -13,7 +13,6 @@ Carte éditoriale, de relance contextuelle ou de notification affichée sur la H
 ## Propriétés & Variantes officielles
 * **`Show Date` (boolean, défaut `true`) :** Affiche ou masque la date en pied de carte.
 * **`title` & `description` (string) :** Titre (`Heading/H3 14px`) et descriptif (`Caption/Regular 14px`).
-* **`tagLabel` (string, optionnel) :** Libellé du tag placé au-dessus du titre dans la variante avec visuel latéral.
 * **`visual` (ReactNode, optionnel) :** Image affichée à gauche dans la variante éditoriale ; utiliser un `<img>` en `object-cover`, avec une alternative textuelle lorsque l'image apporte de l'information. Ne pas renseigner cette propriété pour les notifications de l'accueil.
 * **`date` (string, optionnel) :** Date affichée en bas de carte.
 * **`onDismiss` (callback, optionnel) :** Affiche la croix et ferme la notification courante.
@@ -48,6 +47,7 @@ Carte éditoriale, de relance contextuelle ou de notification affichée sur la H
 | Version | Statut | Description |
 |---|---|---|
 | `version="current"` (défaut) | Actuel | Croix en haut, pictogramme + titre, date en bas. Utilisée sur l'accueil. |
-| `version="next"` | **Prochain** (bientôt développé) | Template alerting : date à gauche et croix à droite sur la première ligne ; carré de visuel 56 px sur fond #F1F1FA (`--revivehome-next-visual-bg`) avec pictogramme (`icon`) ; ligne d'info grise (`info`, ex. numéro de compte) au-dessus du titre Montserrat Bold 14/22, deux lignes max. Radius 8 px, ombre portée, sans contour, 300 px de large. |
+| `version="next"` | **Prochain** (bientôt développé) | Template alerting : date à gauche et croix à droite sur la première ligne ; carré de visuel 48 px sur fond #F1F1FA (`--revivehome-next-visual-bg`) avec pictogramme (`icon`) ; ligne d'info grise (`info`, ex. numéro de compte) au-dessus du titre Montserrat Bold 14/22, deux lignes max. Radius 8 px, ombre portée, sans contour, 316 × 136 px, padding gauche 16 px, droit 28 px, haut et bas 0, écart 16 px entre la ligne date et le contenu. |
 
 Dans une maquette, toute utilisation de `version="next"` est encadrée par `<StatusFrame status="next" name="ReviveHome (prochaine)">`.
+\nVersions supprimées : « Sans date » et « Avec tag » n'existent pas ; la date est toujours affichée.

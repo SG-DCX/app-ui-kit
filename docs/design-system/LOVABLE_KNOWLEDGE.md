@@ -905,7 +905,6 @@ Carte éditoriale ou de relance contextuelle affichée sur la Home Page (`HP`) a
 ## Propriétés & Variantes officielles
 * **`Show Date` (boolean, défaut `true`) :** Affiche ou masque la date en pied de carte.
 * **`title` & `description` (string) :** Titre (`Heading/H3 14px`) et descriptif (`Caption/Regular 14px`).
-* **`tagLabel` (string, optionnel) :** Libellé du tag superposé au visuel.
 * **`date` (string, optionnel) :** Date affichée en bas de carte.
 
 ## Dimensions & Tokens appliqués

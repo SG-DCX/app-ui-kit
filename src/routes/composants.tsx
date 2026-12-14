@@ -35,7 +35,7 @@ import { LibappTitle } from "@/components/ui/LibappTitle";
 import { LibappToaster, type ToasterStatus } from "@/components/ui/LibappToaster";
 import { LibappWidget } from "@/components/ui/LibappWidget";
 import { LibAppDrawer } from "@/components/ui/LibAppDrawer";
-import { Tag, type TagColor, type TagType } from "@/components/ui/Tag";
+import { Tag } from "@/components/ui/Tag";
 import { Tooltips, type TooltipPosition } from "@/components/ui/Tooltips";
 import type { CardType } from "@/assets/cards/catalog";
 
@@ -162,8 +162,6 @@ function ComposantsPage() {
   const tiles: TileType[] = ["CompteDetail", "CompteDetail Disabled", "Tile Avatar", "SoBot"];
   const cardTypes: CardType[] = ["Visa", "Visa Evolution", "Visa Premier", "Visa Infinite", "Mastercard", "Gold Mastercard", "Service Eclair CIRRUS"];
   const toasts: ToasterStatus[] = ["neutral", "info", "success", "warning", "danger"];
-  const tagTypes: TagType[] = ["Filled", "Stroke"];
-  const tagColors: TagColor[] = ["Red", "Grey", "Default", "Light"];
   const positions: TooltipPosition[] = ["Top", "Bottom", "Left", "Right"];
   const headers: HeaderVariant[] = ["home-tabs", "search-actions", "logout-only", "overlap", "preconnection"];
   const tabIds: TabId[] = ["accueil", "virements", "cartes", "sobot", "menu"];
@@ -384,8 +382,6 @@ function ComposantsPage() {
 
         <Section name="ReviveHome">
           <Case label="Notification complète"><div className="w-[300px]"><LibappReviveHome title="Opération de 100 € sur votre compte" description="Crédit" date="Aujourd'hui" onDismiss={noop} dismissLabel="Fermer" /></div></Case>
-          <Case label="Sans date"><div className="w-[300px]"><LibappReviveHome title="Nouveau message de votre conseiller" description="Messagerie" showDate={false} onDismiss={noop} /></div></Case>
-          <Case label="Avec tag"><div className="w-[300px]"><LibappReviveHome title="Offre réservée" description="Épargne" tagLabel="Nouveau" date="Hier" /></div></Case>
           <Case label="Version prochaine — alerting" status="next"><LibappReviveHome version="next" date="3 décembre 2026" info="Compte N°0385 76543 7632" title="Vous avez reçu un virement instantané" description="Virement" icon={<AppIcon name="transfer-euro" size={32} />} onDismiss={noop} /></Case>
           <Case label="Version prochaine — sans croix" status="next"><LibappReviveHome version="next" date="Aujourd'hui" info="Carte •••• 4821" title="Paiement refusé : plafond atteint" description="Carte" icon={<AppIcon name="transfer-euro" size={32} />} /></Case>
         </Section>
@@ -429,14 +425,8 @@ function ComposantsPage() {
         </Section>
 
         <Section name="Tag">
-          {tagTypes.map((t) => (
-            <Case key={t} label={t}>
-              <div className="flex flex-wrap gap-2">
-                {tagColors.map((c) => <Tag key={c} label={c} type={t} color={c} />)}
-                <Tag label="Fermable" type={t} showClose onClose={noop} />
-              </div>
-            </Case>
-          ))}
+          <Case label="highlight — mis en avant"><Tag variant="highlight" label="Découvrir" /></Case>
+          <Case label="neutral — neutre"><Tag label="Débit différé" /></Case>
         </Section>
 
         <Section name="Tooltips">
