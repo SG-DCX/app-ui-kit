@@ -1,8 +1,8 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AppIcon } from "@/components/icons/AppIcon";
-import { Switch, ToVerifyTag } from "@/components/screens/Gaps";
-import { isUnverified } from "@/lib/unverified-components";
+import { Switch, StatusTag } from "@/components/screens/Gaps";
+import { sectionStatuses, statusOf, type ComponentStatus } from "@/lib/component-status";
 import { LibappAmountTile } from "@/components/ui/LibappAmountTile";
 import { LibappAppTour } from "@/components/ui/LibappAppTour";
 import { LibappButton, type ButtonSize, type ButtonTone } from "@/components/ui/LibappButton";
@@ -72,20 +72,27 @@ type ViewMode = "320" | "390" | "430" | "compare";
 
 const ViewCtx = createContext<ViewMode>("390");
 const SectionCtx = createContext(false);
+type StatusFilter = "all" | ComponentStatus;
+const FilterCtx = createContext<StatusFilter>("all");
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 function Section({ name, children }: { name: SectionName; children: ReactNode }) {
   const responsive = RESPONSIVE.includes(name);
+  const filter = useContext(FilterCtx);
+  const statuses = sectionStatuses(name);
+  if (filter !== "all" && !statuses.includes(filter)) return null;
+  const own = statusOf(name);
   return (
     <SectionCtx.Provider value={responsive}>
       <section id={slug(name)} className="flex scroll-mt-6 flex-col gap-4 border-t border-[var(--color-border-tertiary)] pt-8">
         <div className="flex items-baseline gap-3">
           <h2 className="m-0 text-[24px] font-bold text-[var(--color-text-primary)]">{name}</h2>
           {responsive && <span className="text-[13px] text-[var(--color-text-secondary)]">largeur adaptée à l'écran</span>}
-          {isUnverified(name) && <ToVerifyTag />}
+          {own !== "current" && <StatusTag status={own} />}
+          {own === "current" && statuses.includes("next") && <StatusTag status="next" name="nouvelle version" />}
         </div>
-        {isUnverified(name) && (
+        {own === "to-verify" && (
           <p className="m-0 text-[14px] text-[var(--color-text-status-warning)]">Présence dans le Storybook non confirmée : vérifiez que ce composant existe vraiment avant de l'utiliser.</p>
         )}
         <div className="flex flex-wrap items-start gap-x-8 gap-y-6">{children}</div>
@@ -95,7 +102,7 @@ function Section({ name, children }: { name: SectionName; children: ReactNode })
 }
 
 /** Planche à l'échelle 1:1 : 390 px par défaut, sans marge ajoutée sauf les 16 px d'écran pour les composants non pleine largeur. */
-function Case({ label, children, dark = false, fullWidth = false }: { label: string; children: ReactNode; dark?: boolean; fullWidth?: boolean }) {
+function Case({ label, children, dark = false, fullWidth = false, status }: { label: string; children: ReactNode; dark?: boolean; fullWidth?: boolean; status?: "next" }) {
   const mode = useContext(ViewCtx);
   const responsive = useContext(SectionCtx);
   const widths: number[] = mode === "compare" ? (responsive ? [...WIDTHS] : [390]) : [Number(mode)];
@@ -104,7 +111,7 @@ function Case({ label, children, dark = false, fullWidth = false }: { label: str
       {widths.map((w) => (
         <figure key={w} className="m-0 flex shrink-0 flex-col gap-2" style={{ width: w }}>
           <figcaption className="text-[13px] text-[var(--color-text-secondary)]">
-            <span className="font-semibold text-[var(--color-text-primary)]">{label}</span> — {w} px
+            <span className="font-semibold text-[var(--color-text-primary)]">{label}</span> — {w} px{status && <> <StatusTag status={status} /></>}
           </figcaption>
           <div
             data-artboard={w}
@@ -164,13 +171,18 @@ function ComposantsPage() {
   const searchStates: SearchbarState[] = ["default", "error"];
   const icon = <AppIcon name="send" size={24} />;
 
-  const filtered = useMemo(() => GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => i.toLowerCase().includes(query.trim().toLowerCase())) })).filter((g) => g.items.length > 0), [query]);
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const filtered = useMemo(() => GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => i.toLowerCase().includes(query.trim().toLowerCase()) && (statusFilter === "all" || sectionStatuses(i).includes(statusFilter))) })).filter((g) => g.items.length > 0), [query, statusFilter]);
 
   return (
     <ViewCtx.Provider value={view}>
+    <FilterCtx.Provider value={statusFilter}>
     <div className="min-h-screen bg-[var(--color-bg-default)] lg:grid lg:grid-cols-[260px_1fr]">
       <aside className="border-r border-[var(--color-border-tertiary)] bg-[var(--color-bg-surface)] p-4 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
         <Link to="/" className="mb-4 block text-[14px] font-semibold text-[var(--color-text-secondary)]">← Accueil du kit</Link>
+        <div className="mb-3">
+          <LibappTabs color="black" activeTab={statusFilter} onTabChange={(v) => setStatusFilter(v as StatusFilter)} tabs={[{ id: "all", label: "Tous" }, { id: "current", label: "Actuels" }, { id: "to-verify", label: "À vérifier" }, { id: "next", label: "Prochains" }]} />
+        </div>
         <LibappSearchbar label="Rechercher un composant" value={query} onChange={setQuery} placeholder="Button, Header…" />
         <nav aria-label="Composants" className="mt-4 flex flex-col gap-4">
           {filtered.map((g) => (
@@ -375,6 +387,8 @@ function ComposantsPage() {
           <Case label="Notification complète"><div className="w-[300px]"><LibappReviveHome title="Opération de 100 € sur votre compte" description="Crédit" date="Aujourd'hui" onDismiss={noop} dismissLabel="Fermer" /></div></Case>
           <Case label="Sans date"><div className="w-[300px]"><LibappReviveHome title="Nouveau message de votre conseiller" description="Messagerie" showDate={false} onDismiss={noop} /></div></Case>
           <Case label="Avec tag"><div className="w-[300px]"><LibappReviveHome title="Offre réservée" description="Épargne" tagLabel="Nouveau" date="Hier" /></div></Case>
+          <Case label="Version prochaine — alerting" status="next"><LibappReviveHome version="next" date="3 décembre 2026" info="Compte N°0385 76543 7632" title="Vous avez reçu un virement instantané" description="Virement" icon={<AppIcon name="transfer-euro" size={32} />} onDismiss={noop} /></Case>
+          <Case label="Version prochaine — sans croix" status="next"><LibappReviveHome version="next" date="Aujourd'hui" info="Carte •••• 4821" title="Paiement refusé : plafond atteint" description="Carte" icon={<AppIcon name="transfer-euro" size={32} />} /></Case>
         </Section>
 
         <Section name="ReviveHomeOffers">
@@ -456,6 +470,7 @@ function ComposantsPage() {
       <LibAppDrawer open={drawer} onClose={() => setDrawer(false)} title="Panneau bas" showHandle showCloseButton>
         <p className="m-0 text-[16px]">Contenu du panneau.</p>
       </LibAppDrawer>
+    </FilterCtx.Provider>
     </ViewCtx.Provider>
   );
 }

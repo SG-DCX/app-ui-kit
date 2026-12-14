@@ -9,3 +9,12 @@ describe("composants à vérifier", () => {
     expect(isUnverified("Input")).toBe(true);
   });
 });
+
+import { statusOf, sectionStatuses } from "@/lib/component-status";
+describe("statuts des composants", () => {
+  it("la nouvelle notification est Prochaine, l'actuelle reste Actuelle", () => {
+    expect(statusOf("ReviveHome")).toBe("current");
+    expect(statusOf("ReviveHome:next")).toBe("next");
+    expect(sectionStatuses("ReviveHome").sort()).toEqual(["current", "next"]);
+  });
+});

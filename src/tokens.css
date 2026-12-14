@@ -417,6 +417,13 @@
   --grouptile-bg: var(--color-bg-surface);
   --grouptile-shadow: var(--shadow-elevated);
   --tile-radius: 8px;
+  --revivehome-next-width: 300px;
+  --revivehome-next-radius: 8px;
+  --revivehome-next-padding: var(--primitive-dimension-16);
+  --revivehome-next-gap: var(--primitive-dimension-16);
+  --revivehome-next-visual-size: 56px;
+  --revivehome-next-visual-bg: var(--grouptile-visual-bg);
+  --revivehome-next-shadow: var(--shadow-elevated);
   --tile-shadow: var(--shadow-elevated);
   --grouptile-divider-color: var(--primitive-color-grey-300);
   --grouptile-title-text: var(--color-text-primary);

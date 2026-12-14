@@ -2020,6 +2020,37 @@
         "$type": "color",
         "$value": "{color.text.primary}"
       }
+    },
+    "reviveHomeNext": {
+      "width": {
+        "$type": "dimension",
+        "$value": "300px"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}"
+      },
+      "visualSize": {
+        "$type": "dimension",
+        "$value": "56px"
+      },
+      "visualBg": {
+        "$type": "color",
+        "$value": "{component.groupTile.visualBg}"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{shadow.elevated}",
+        "$description": "Version prochaine (alerting) de ReviveHome"
+      }
     }
   }
 }

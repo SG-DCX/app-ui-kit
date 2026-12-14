@@ -15,24 +15,30 @@ export function Missing({ name, children }: { name: string; children: ReactNode 
   );
 }
 
-/** Pastille « À vérifier dans le Storybook » pour un composant dont l'existence n'est pas confirmée. */
-export function ToVerifyTag({ name }: { name?: string }) {
+/** Pastille de statut : orange « À vérifier », bleu « Prochain ». */
+export function StatusTag({ status, name }: { status: "to-verify" | "next"; name?: string }) {
+  const c = status === "next"
+    ? { b: "var(--color-border-status-info)", t: "var(--color-text-status-info)", bg: "var(--color-bg-status-info-light)", l: "Prochain" }
+    : { b: "var(--color-border-status-warning)", t: "var(--color-text-status-warning)", bg: "var(--color-bg-status-warning-light)", l: "À vérifier" };
   return (
-    <span className="inline-flex items-center rounded-[4px] border px-2 py-[2px] text-[13px] font-semibold" style={{ borderColor: "var(--color-border-status-warning)", color: "var(--color-text-status-warning)", background: "var(--color-bg-status-warning-light)" }}>
-      {name ? `À vérifier : ${name}` : "À vérifier dans le Storybook"}
+    <span className="inline-flex items-center rounded-[4px] border px-2 py-[2px] text-[13px] font-semibold" style={{ borderColor: c.b, color: c.t, background: c.bg }}>
+      {name ? `${c.l} : ${name}` : status === "next" ? "Prochain — bientôt développé" : "À vérifier dans le Storybook"}
     </span>
   );
 }
+export const ToVerifyTag = ({ name }: { name?: string }) => <StatusTag status="to-verify" {...(name ? { name } : {})} />;
 
-/** Enveloppe l'usage d'un composant non confirmé dans le Storybook (pointillés orange). */
-export function ToVerify({ name, children }: { name: string; children: ReactNode }) {
+/** Encadre l'usage d'un composant non confirmé (orange) ou à venir (bleu) dans une maquette. */
+export function StatusFrame({ status, name, children }: { status: "to-verify" | "next"; name: string; children: ReactNode }) {
+  const color = status === "next" ? "var(--color-border-status-info)" : "var(--color-border-status-warning)";
   return (
-    <div className="relative rounded-lg border-2 border-dashed p-1" style={{ borderColor: "var(--color-border-status-warning)" }} title={`Vérifier que ${name} existe dans le Storybook`}>
-      <div className="absolute -top-3 right-2 z-10"><ToVerifyTag name={name} /></div>
+    <div className="relative rounded-lg border-2 border-dashed p-1" style={{ borderColor: color }} title={status === "next" ? `${name} sera développé prochainement` : `Vérifier que ${name} existe dans le Storybook`}>
+      <div className="absolute -top-3 right-2 z-10"><StatusTag status={status} name={name} /></div>
       {children}
     </div>
   );
 }
+export const ToVerify = ({ name, children }: { name: string; children: ReactNode }) => <StatusFrame status="to-verify" name={name}>{children}</StatusFrame>;
 
 const txt = { color: "var(--color-text-primary)" };
 const sub = { color: "var(--color-text-secondary)" };

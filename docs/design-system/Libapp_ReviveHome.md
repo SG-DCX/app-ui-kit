@@ -42,3 +42,12 @@ Carte éditoriale, de relance contextuelle ou de notification affichée sur la H
   * Ne pas surcharger le visuel avec plus d'un `Libapp_Tag`.
   * Ne pas empiler verticalement les notifications ReviveHome en haut de l'accueil.
 
+
+## Versions
+
+| Version | Statut | Description |
+|---|---|---|
+| `version="current"` (défaut) | Actuel | Croix en haut, pictogramme + titre, date en bas. Utilisée sur l'accueil. |
+| `version="next"` | **Prochain** (bientôt développé) | Template alerting : date à gauche et croix à droite sur la première ligne ; carré de visuel 56 px sur fond #F1F1FA (`--revivehome-next-visual-bg`) avec pictogramme (`icon`) ; ligne d'info grise (`info`, ex. numéro de compte) au-dessus du titre Montserrat Bold 14/22, deux lignes max. Radius 8 px, ombre portée, sans contour, 300 px de large. |
+
+Dans une maquette, toute utilisation de `version="next"` est encadrée par `<StatusFrame status="next" name="ReviveHome (prochaine)">`.
