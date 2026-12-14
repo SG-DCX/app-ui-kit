@@ -38,7 +38,7 @@ export const LibappAppTour: React.FC<LibappAppTourProps> = ({
     >
       {/* StatusBar simulée */}
       <div className="flex items-center justify-between px-5 pt-2.5 text-[12px] font-semibold">
-        <span>9:41</span>
+        <span>09:41</span>
         <span>5G • 100%</span>
       </div>
 

@@ -302,7 +302,7 @@ function ComposantsPage() {
         <Section name="Header">
           {headers.map((h) => (
             <Case key={h} label={h === "preconnection" ? "Pré-connexion — Jauge" : h} fullWidth>
-              <LibappHeader variant={h} title="Mes comptes" tabs={["Comptes", "Budget"]} activeTab="Comptes" onTabChange={noop} onBack={noop} onSearch={noop} onMore={noop} onContact={noop} onNotifications={noop} onLogout={noop} className="!static" />
+              <LibappHeader variant={h} title="Titre" activeTab="Comptes" onTabChange={noop} onBack={noop} onSearch={noop} onMore={noop} onContact={noop} onNotifications={noop} onLogout={noop} className="!static" />
             </Case>
           ))}
         </Section>

@@ -18,7 +18,7 @@ export const LibappStatusBar = React.forwardRef<HTMLDivElement, LibappStatusBarP
         tone === 'light' ? 'text-[var(--statusbar-text-light)]' : 'text-[var(--statusbar-text-dark)]'
       } ${className}`}
     >
-      <span className="w-[54px] text-center">9:41</span>
+      <span className="w-[54px] text-center">09:41</span>
       <span className="flex items-center gap-[6px]">
         <Signal className="h-[14px] w-[17px]" strokeWidth={2.4} />
         <Wifi className="h-[14px] w-[16px]" strokeWidth={2.4} />
