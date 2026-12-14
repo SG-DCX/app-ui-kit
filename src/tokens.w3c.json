@@ -1793,7 +1793,7 @@
       },
       "visualBg": {
         "$type": "color",
-        "$value": "{color.background.default}"
+        "$value": "{primitive.color.blue.50}"
       },
       "visualIcon": {
         "$type": "color",

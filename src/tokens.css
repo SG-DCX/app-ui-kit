@@ -410,7 +410,7 @@
   --grouptile-divider-color: var(--primitive-color-grey-300);
   --grouptile-title-text: var(--color-text-primary);
   --grouptile-subtitle-text: var(--color-text-secondary);
-  --grouptile-visual-bg: var(--color-bg-default);
+  --grouptile-visual-bg: var(--primitive-color-blue-50);
   --grouptile-visual-icon: var(--color-icon-primary);
   --grouptile-chevron-color: var(--color-icon-primary);
   --grouptile-focus-ring: var(--color-border-status-info);

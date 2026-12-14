@@ -4,7 +4,7 @@
 Carte blanche unique (`350px` de large) qui regroupe **2 à 7 tuiles navigables** séparées par un filet : listes de menu (Documents, Connexion & Sécurité, Paramètres…), listes de comptes ou de services. À utiliser à la place de plusieurs `Libapp_Tile` empilées dès que les entrées forment un même groupe.
 
 ## Anatomie
-1. **Visuel tile** (`49px × 49px`, placeholder/icône `32px × 32px`) — masquable.
+1. **Visuel tile** (`49px × 49px`, placeholder/icône `32px × 32px`) — masquable. Fond `--grouptile-visual-bg` = `#F1F1FA` (bleu clair DCX, jamais le gris `#F4F5F6`).
 2. **Label** : `Heading/H3 14px` (Montserrat Bold).
 3. **N°****** / texte descriptif** : `Caption/Regular 14px` (Source Sans Pro) — masquable.
 4. **Chevron_right** (`16px × 16px`).
@@ -29,6 +29,8 @@ Padding conteneur `16px` sur les 4 côtés, rayon `12px`, chaque tuile ≈ `81px
 
 ## Tokens (`src/tokens.css`, `component.groupTile` dans `tokens.w3c.json`)
 `--grouptile-width`, `--grouptile-padding`, `--grouptile-radius`, `--grouptile-bg`, `--grouptile-border-color`, `--grouptile-divider-color`, `--grouptile-title-text`, `--grouptile-subtitle-text`, `--grouptile-visual-bg`, `--grouptile-visual-icon`, `--grouptile-chevron-color`, `--grouptile-focus-ring`.
+
+Le visuel de tuile utilise `--grouptile-visual-bg` = `{primitive.color.blue.50}` (`#F1F1FA`), la même teinte que les bannières Revive et les accès rapides.
 
 ## Accessibilité
 * Rendue en liste `<ul>/<li>` ; passer `aria-label` pour nommer le groupe.
