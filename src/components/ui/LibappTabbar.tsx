@@ -95,7 +95,7 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
                       data-badge="conversation"
                       aria-hidden="true"
                       viewBox="0 0 19 13"
-                      className="absolute -top-1.5 left-[14px] h-[var(--tabbar-conversation-badge-height)] w-[var(--tabbar-conversation-badge-width)]"
+                      className="absolute -top-[2px] left-[14px] h-[var(--tabbar-conversation-badge-height)] w-[var(--tabbar-conversation-badge-width)]"
                     >
                       <path d="M0 6.08C0 2.72211 2.72211 0 6.08 0H12.4449C16.0652 0 19 2.93481 19 6.55508C19 10.1145 16.1145 13 12.5551 13H0.6281C0.28121 13 0 12.7188 0 12.3719V6.08Z" fill="var(--tabbar-badge-bg)" />
                       <circle cx="5.5" cy="6.5" r="1.5" fill="var(--color-text-inverse)" />
