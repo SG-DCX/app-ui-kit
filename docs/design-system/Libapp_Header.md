@@ -85,3 +85,6 @@ Selon les 4 configurations officielles de la section *Anatomy* :
 * Pictogrammes d'action en 24 px dans des zones tactiles de 44 px : contact (`phone-mail`, téléphone + enveloppe), notifications, déconnexion.
 * Marges de 16 px à gauche et à droite sur toutes les variantes (bord du pictogramme ou du texte).
 * Rubriques : composant `LibappTabs` en `color="white"`, 16 px sous le trait.
+
+## Barre de statut (règle DCX)
+Tout header intègre `LibappStatusBar` (54 px, 9:41 en SemiBold 17 px), illustrative et masquée au lecteur d'écran. La variante `preconnection` la contient déjà dans son dessin officiel.

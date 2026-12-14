@@ -1,3 +1,4 @@
+import { LibappHomeIndicator } from './LibappHomeIndicator';
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
 
@@ -31,8 +32,9 @@ export const LibAppDrawer: React.FC<LibAppDrawerProps> = ({
   }, [open, onClose]);
 
   if (!open) return collapsedContent ? (
-    <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[390px] -translate-x-1/2 rounded-t-[var(--drawer-radius-top)] bg-[var(--drawer-bg-default)] shadow-[var(--drawer-shadow)] pb-[calc(24px+env(safe-area-inset-bottom,12px))]">
+    <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[390px] -translate-x-1/2 rounded-t-[var(--drawer-radius-top)] bg-[var(--drawer-bg-default)] shadow-[var(--drawer-shadow)] pb-[env(safe-area-inset-bottom,0px)]">
       {collapsedContent}
+      <LibappHomeIndicator />
     </div>
   ) : null;
 
@@ -50,7 +52,7 @@ export const LibAppDrawer: React.FC<LibAppDrawerProps> = ({
       />
 
       <div
-        className={`relative z-10 w-full max-w-[390px] max-h-[85vh] flex flex-col bg-[var(--drawer-bg-default)] rounded-t-[16px] shadow-[var(--drawer-shadow)] pt-3 pb-[calc(20px+env(safe-area-inset-bottom,12px))] px-4 ${className}`}
+        className={`relative z-10 w-full max-w-[390px] max-h-[85vh] flex flex-col bg-[var(--drawer-bg-default)] rounded-t-[16px] shadow-[var(--drawer-shadow)] pt-3 pb-[env(safe-area-inset-bottom,0px)] px-4 ${className}`}
       >
         {showHandle && (
           <div className="flex justify-center pb-3">
@@ -90,6 +92,7 @@ export const LibAppDrawer: React.FC<LibAppDrawerProps> = ({
         <div className="overflow-y-auto text-[14px] text-[var(--drawer-body-text)]">
           {children}
         </div>
+        <LibappHomeIndicator className="shrink-0" />
       </div>
     </div>
   );

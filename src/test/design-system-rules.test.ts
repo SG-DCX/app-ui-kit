@@ -24,7 +24,7 @@ const tokensCss = read("src/tokens.css");
 
 describe("Composants du kit et tokens", () => {
   it("contient les 32 composants du kit et leur aide de champ partagée", () => {
-    expect(kitFiles.filter((file) => file !== 'LibappFieldInfo.tsx')).toHaveLength(32);
+    expect(kitFiles.filter((file) => !['LibappFieldInfo.tsx','LibappStatusBar.tsx','LibappHomeIndicator.tsx'].includes(file))).toHaveLength(32);
     expect(kitFiles).toContain('LibappFieldInfo.tsx');
   });
   it.each(kitFiles)("%s n'utilise aucune couleur hexadécimale en dur", (file) => {

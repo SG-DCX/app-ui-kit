@@ -51,3 +51,7 @@ Référence visuelle : `NewTabBar-SGIA-2.pdf`. La maison (corps) et les flèches
 
 ## État « conversation en cours » (SG IA)
 Quand une conversation avec SG IA a été lancée puis refermée mais reste ouverte, la bulle officielle (SVG 19 × 13 px, pointe en bas à gauche) rouge avec trois points blancs s'affiche en haut à droite du pictogramme SG IA (prop `assistantConversation`, tokens `--tabbar-conversation-badge-*`). Elle rappelle la conversation non terminée. Elle ne contient jamais de chiffre ni de texte et ne remplace pas la pastille simple. Le lecteur d'écran annonce « SG IA, conversation en cours ».
+
+## Barres système et proportions (règle DCX)
+- La tab bar intègre toujours `LibappHomeIndicator` (zone 34 px, barre 134 × 5 px) : la ligne de flottaison en dépend.
+- Rangée d'onglets 49 px, pictogrammes 24 px, libellés 13 px / 16 px (`--tabbar-label-*`), Regular gris inactif, SemiBold foncé actif.

@@ -776,6 +776,26 @@
         "$type": "dimension",
         "$description": "Bulle conversation en cours SG IA",
         "$value": "13px"
+      },
+      "rowHeight": {
+        "$type": "dimension",
+        "$value": "49px"
+      },
+      "labelFontSize": {
+        "$type": "dimension",
+        "$value": "13px"
+      },
+      "labelLineHeight": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "labelWeightDefault": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "labelWeightActive": {
+        "$type": "fontWeight",
+        "$value": 600
       }
     },
     "tabs": {
@@ -1884,6 +1904,46 @@
           "$type": "dimension",
           "$value": "2.4px"
         }
+      }
+    },
+    "statusBar": {
+      "height": {
+        "$type": "dimension",
+        "$value": "54px"
+      },
+      "fontSize": {
+        "$type": "dimension",
+        "$value": "17px"
+      },
+      "textLight": {
+        "$type": "color",
+        "$value": "{color.text.inverse}"
+      },
+      "textDark": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      }
+    },
+    "homeIndicator": {
+      "height": {
+        "$type": "dimension",
+        "$value": "34px"
+      },
+      "bottom": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "barWidth": {
+        "$type": "dimension",
+        "$value": "134px"
+      },
+      "barHeight": {
+        "$type": "dimension",
+        "$value": "5px"
+      },
+      "barDark": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
       }
     }
   }

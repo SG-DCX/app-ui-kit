@@ -1,5 +1,6 @@
 import React from 'react';
 import { AppIcon, type AppIconName } from '@/components/icons/AppIcon';
+import { LibappHomeIndicator } from './LibappHomeIndicator';
 import { TabbarIcon, type TabbarIconName } from '@/components/icons/TabbarIcon';
 
 const appIcon = (name: AppIconName) => {
@@ -69,9 +70,9 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
   return (
     <nav
       aria-label="Navigation principale"
-      className={`w-full max-w-[390px] bg-[var(--tabbar-bg-default)] border-t border-[var(--tabbar-border-top)] shadow-[var(--tabbar-shadow)] pb-[env(safe-area-inset-bottom,16px)] ${className}`}
+      className={`w-full max-w-[390px] bg-[var(--tabbar-bg-default)] border-t border-[var(--tabbar-border-top)] shadow-[var(--tabbar-shadow)] ${className}`}
     >
-      <ul className="grid grid-cols-5 h-[56px] m-0 p-0 list-none">
+      <ul className="grid grid-cols-5 h-[var(--tabbar-row-height)] m-0 p-0 list-none">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           const badge = badges[tab.id];
@@ -108,10 +109,10 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
                 </span>
 
                 <span
-                  className={`text-[10px] leading-[12px] tracking-tight whitespace-nowrap transition-colors ${
+                  className={`text-[length:var(--tabbar-label-font-size)] leading-[var(--tabbar-label-line-height)] whitespace-nowrap transition-colors ${
                     isActive
                       ? 'font-semibold text-[var(--tabbar-item-text-active)]'
-                      : 'font-medium text-[var(--tabbar-item-text-default)]'
+                      : 'font-normal text-[var(--tabbar-item-text-default)]'
                   }`}
                 >
                   {tab.label}
@@ -122,6 +123,7 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
           );
         })}
       </ul>
+      <LibappHomeIndicator />
     </nav>
   );
 };

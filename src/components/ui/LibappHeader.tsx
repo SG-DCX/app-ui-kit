@@ -1,5 +1,5 @@
 import React from 'react';
-import { Wifi, Battery, Signal } from 'lucide-react';
+import { LibappStatusBar } from './LibappStatusBar';
 import { AppIcon } from '@/components/icons/AppIcon';
 import { LibappTabs } from './LibappTabs';
 import preconnectionHeader from '@/assets/logos/header-preconnection.svg';
@@ -25,17 +25,6 @@ export interface LibappHeaderProps extends React.HTMLAttributes<HTMLElement> {
 /** Zone de pictogramme du header : 24 × 24, espacée de 8 px, à 16 px du bord. */
 const headerIconButtonClass =
   'flex h-11 w-[var(--header-icon-size)] shrink-0 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer';
-
-const StatusBarIOS: React.FC = () => (
-  <div className="flex items-center justify-between px-4 pt-2.5 pb-1 text-[12px] font-semibold text-[var(--header-brand-text-default)] select-none">
-    <span>09:41</span>
-    <div className="flex items-center gap-1.5">
-      <Signal className="w-3.5 h-3.5" />
-      <Wifi className="w-3.5 h-3.5" />
-      <Battery className="w-4 h-4" />
-    </div>
-  </div>
-);
 
 /** En-tête mobile ; preconnection conserve le dessin officiel de la jauge avant connexion. */
 export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
@@ -80,7 +69,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
         variant === 'overlap' ? 'pb-7' : ''
       } ${className}`}
     >
-      <StatusBarIOS />
+      <LibappStatusBar tone="light" />
 
       {variant === 'home-tabs' && (
         <div className="flex flex-col">

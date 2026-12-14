@@ -175,6 +175,23 @@
   --header-icon-edge: var(--primitive-dimension-16);
 
   /* Libapp_Tabbar */
+  --statusbar-height: 54px;
+  --statusbar-padding-x: 16px;
+  --statusbar-padding-top: 4px;
+  --statusbar-font-size: 17px;
+  --statusbar-text-light: var(--color-text-inverse);
+  --statusbar-text-dark: var(--color-text-primary);
+  --home-indicator-height: 34px;
+  --home-indicator-bottom: 8px;
+  --home-indicator-bar-width: 134px;
+  --home-indicator-bar-height: 5px;
+  --home-indicator-bar-dark: var(--color-text-primary);
+  --home-indicator-bar-light: var(--color-text-inverse);
+  --tabbar-row-height: 49px;
+  --tabbar-label-font-size: 13px;
+  --tabbar-label-line-height: 16px;
+  --tabbar-label-weight-default: 400;
+  --tabbar-label-weight-active: 600;
   --tabbar-bg-default: var(--color-bg-surface);
   --tabbar-border-top: var(--color-border-disabled);
   --tabbar-shadow: var(--shadow-tabbar);
