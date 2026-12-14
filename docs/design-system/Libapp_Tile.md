@@ -7,7 +7,7 @@ Tuile de liste polyvalente de l'application mobile (`358px` de large), utilisée
 3. Une **entrée d'assistance / SoBot** (`SoBot`) avec visuel carré (`48px × 48px`), titre (`"Besoin d'aide ?"`), sous-titre (`"Posez-moi une question"`) et chevron droit (`16px × 16px`).
 
 ## Anatomie
-1. **Conteneur tuile (`TileContainer`, `358px` de large) :** Fond blanc (`#FFFFFF`), coins arrondis (`12px`), `padding: 16px`.
+1. **Conteneur tuile (`TileContainer`, `358px` de large) :** Fond blanc (`#FFFFFF`), coins arrondis (`8px`, `--tile-radius`), ombre portée (`--tile-shadow`), sans contour, `padding: 16px`.
 2. **Slot gauche (`LeadingSlot`) :**
    * `Operation_a_venir_intraday` / `Autres_depenses` : `32px × 32px`
    * `Avatar` (pour `Type: Tile Avatar`) : `64px × 64px`

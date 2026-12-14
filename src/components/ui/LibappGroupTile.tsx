@@ -31,7 +31,7 @@ export const LibappGroupTile: React.FC<LibappGroupTileProps> = ({
   return (
     <ul
       aria-label={ariaLabel}
-      className={`w-full max-w-[var(--grouptile-width)] px-[var(--grouptile-padding)] rounded-[var(--grouptile-radius)] bg-[var(--grouptile-bg)] border border-[var(--grouptile-border-color)] ${className}`}
+      className={`w-full max-w-[var(--grouptile-width)] px-[var(--grouptile-padding)] rounded-[var(--grouptile-radius)] bg-[var(--grouptile-bg)] shadow-[var(--grouptile-shadow)] ${className}`}
     >
       {list.map((item, i) => (
         <li key={`${item.title}-${i}`} className={i > 0 ? 'border-t border-[var(--grouptile-divider-color)]' : ''}>

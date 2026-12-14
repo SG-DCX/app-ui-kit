@@ -46,7 +46,7 @@ describe("Composants du kit et tokens", () => {
       spread: "0px",
     });
     for (const file of ["LibappReviveHome.tsx", "LibappTile.tsx", "LibappWidget.tsx"]) {
-      expect(readFileSync(path.join(uiDir, file), "utf8")).toContain("shadow-[var(--shadow-elevated)]");
+      expect(readFileSync(path.join(uiDir, file), "utf8")).toMatch(/shadow-\[var\(--(shadow-elevated|tile-shadow)\)\]/);
     }
     expect(tokensCss).toContain("--revive-shadow: var(--shadow-elevated);");
     // « Les offres du moment » n'a pas d'ombre portée.

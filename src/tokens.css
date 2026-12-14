@@ -413,9 +413,11 @@
   /* Libapp_GroupTile */
   --grouptile-width: 350px;
   --grouptile-padding: 16px;
-  --grouptile-radius: 12px;
+  --grouptile-radius: 8px;
   --grouptile-bg: var(--color-bg-surface);
-  --grouptile-border-color: var(--color-border-disabled);
+  --grouptile-shadow: var(--shadow-elevated);
+  --tile-radius: 8px;
+  --tile-shadow: var(--shadow-elevated);
   --grouptile-divider-color: var(--primitive-color-grey-300);
   --grouptile-title-text: var(--color-text-primary);
   --grouptile-subtitle-text: var(--color-text-secondary);

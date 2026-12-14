@@ -1284,12 +1284,30 @@
       }
     },
     "gauge": {
-      "width": { "$type": "dimension", "$value": "340px" },
-      "stroke": { "$type": "dimension", "$value": "16px" },
-      "fill": { "$type": "color", "$value": "{color.background.status.success}" },
-      "track": { "$type": "color", "$value": "{primitive.color.grey.100}" },
-      "titleSize": { "$type": "dimension", "$value": "24px" },
-      "amountSize": { "$type": "dimension", "$value": "32px" }
+      "width": {
+        "$type": "dimension",
+        "$value": "340px"
+      },
+      "stroke": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{color.background.status.success}"
+      },
+      "track": {
+        "$type": "color",
+        "$value": "{primitive.color.grey.100}"
+      },
+      "titleSize": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "amountSize": {
+        "$type": "dimension",
+        "$value": "32px"
+      }
     },
     "progressBar": {
       "percentageText": {
@@ -1668,6 +1686,14 @@
       "width": {
         "$type": "dimension",
         "$value": "{primitive.dimension.358}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{shadow.elevated}"
       }
     },
     "title": {
@@ -1789,15 +1815,11 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "12px"
+        "$value": "8px"
       },
       "bg": {
         "$type": "color",
         "$value": "{color.background.surface}"
-      },
-      "borderColor": {
-        "$type": "color",
-        "$value": "{color.border.disabled}"
       },
       "dividerColor": {
         "$type": "color",
@@ -1826,6 +1848,11 @@
       "focusRing": {
         "$type": "color",
         "$value": "{color.border.status.info}"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{shadow.elevated}",
+        "$description": "Ombre portée du GroupTile, jamais de contour"
       }
     },
     "widget": {
