@@ -20,9 +20,10 @@ import { LibappOptionCard } from "@/components/ui/LibappOptionCard";
 import { LibappProgressBar } from "@/components/ui/LibappProgressBar";
 import { LibappProgressStep } from "@/components/ui/LibappProgressStep";
 import { LibappQuickaccess } from "@/components/ui/LibappQuickaccess";
-import { LibappReviveCategory } from "@/components/ui/LibappReviveCategory";
 import { LibappReviveHome } from "@/components/ui/LibappReviveHome";
 import { LibappReviveHomeOffers } from "@/components/ui/LibappReviveHomeOffers";
+import { LibappRevive } from "@/components/ui/LibappRevive";
+import reviveVisual from "@/assets/photography/revive-visuel-exemple.jpg.asset.json";
 import { LibappSearchbar, type SearchbarState } from "@/components/ui/LibappSearchbar";
 import { LibappSecretcode } from "@/components/ui/LibappSecretcode";
 import { SecretcodeDemo } from "@/components/screens/SecretcodeDemo";
@@ -58,13 +59,13 @@ const GROUPS = [
   { name: "Saisie", items: ["Input", "Searchbar", "Checkbox", "Interrupteur système", "Secretcode"] },
   { name: "Navigation", items: ["Header", "Tabs", "Tabbar", "Carousseldot", "ProgressStep", "ProgressBar"] },
   { name: "Contenus", items: ["Title", "Tile", "GroupTile", "Widget", "CBDetail", "AmountTile", "OptionCard", "Quickaccess", "Gauge"] },
-  { name: "Revive", items: ["ReviveHome", "ReviveHomeOffers", "ReviveCategory"] },
+  { name: "Revive", items: ["ReviveHome", "ReviveHomeOffers", "Revive"] },
   { name: "Retours et superpositions", items: ["MessageInfo", "Tag", "Tooltips", "Toaster", "Modal", "AppTour", "Drawer"] },
 ] as const;
 type SectionName = (typeof GROUPS)[number]["items"][number];
 
 /** Sections dont la largeur suit l'écran : comparées en 320 / 390 / 430 px. */
-const RESPONSIVE: SectionName[] = ["Header", "Tabs", "Tabbar", "Tile", "GroupTile", "Widget", "ReviveHomeOffers", "MessageInfo", "Input", "Searchbar"];
+const RESPONSIVE: SectionName[] = ["Header", "Tabs", "Tabbar", "Tile", "GroupTile", "Widget", "ReviveHomeOffers", "Revive", "MessageInfo", "Input", "Searchbar"];
 const WIDTHS = [320, 390, 430] as const;
 type ViewMode = "320" | "390" | "430" | "compare";
 
@@ -372,16 +373,21 @@ function ComposantsPage() {
         </Section>
 
         <Section name="ReviveHomeOffers">
-          <Case label="with-button — bannière de bord à bord" fullWidth><LibappReviveHomeOffers variant="with-button" title="Ouvrez un Livret A" subtitle="Épargnez dès 10 €" ctaLabel="Découvrir" onAction={noop} /></Case>
-          <Case label="with-chevron — bannière de bord à bord" fullWidth><LibappReviveHomeOffers variant="with-chevron" title="Ouvrez un Livret A" subtitle="Épargnez dès 10 €" onAction={noop} /></Case>
+          <Case label="Avec croix" fullWidth><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" onAction={noop} onDismiss={noop} /></Case>
+          <Case label="Sans croix" fullWidth><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" onAction={noop} /></Case>
         </Section>
 
-        <Section name="ReviveCategory">
-          <Case label="Défaut"><LibappReviveCategory title="Préparer sa retraite" description="Nos solutions pour anticiper." ctaLabel="Découvrir" watermarkIcon={<AppIcon name="piggy-bank" size={64} />} onAction={noop} /></Case>
+        <Section name="Revive">
+          <Case label="A — visuel, titre, sous-titre, bouton"><LibappRevive visualSrc={reviveVisual.url} title="Bénéficiez de -25% HT sur votre cotisation" highlight="Bénéficiez de -25%" subtitle="Du 01/02 au 28/02 2025 inclus" cta="Découvrir" onAction={noop} onDismiss={noop} /></Case>
+          <Case label="B — visuel, tag, titre, sous-titre"><LibappRevive visualSrc={reviveVisual.url} tag="Nouveau" title="SG fait fondre l’auto, profitez-en !" subtitle="Offre jusqu’au 31 mars" onDismiss={noop} /></Case>
+          <Case label="C — tag, titre, mention légale"><LibappRevive tag="Assurance" title="Protégez votre famille" legal="Offre soumise à conditions, voir modalités en agence ou sur le site." onDismiss={noop} /></Case>
+          <Case label="Connexion — pleine largeur, sans croix"><div className="px-4"><LibappRevive placement="connexion" visualSrc={reviveVisual.url} title="Bénéficiez de -25% HT sur votre cotisation" highlight="-25%" subtitle="Du 01/02 au 28/02 2025 inclus" cta="Découvrir" /></div></Case>
+          <Case label="Carte bancaire — pleine largeur, avec croix"><div className="px-4"><LibappRevive placement="carte" visualSrc={reviveVisual.url} title="Payez sans contact avec votre mobile" subtitle="Activez Apple Pay" cta="Activer" onDismiss={noop} /></div></Case>
         </Section>
 
         <Section name="Carousseldot">
-          <Case label="Interactif (4 éléments)"><LibappCarousseldot totalItems={4} activeIndex={dot} onSelect={setDot} ariaLabel="Pagination" /></Case>
+          <Case label="Interactif (4 éléments)"><div className="bg-[var(--color-bg-surface)] p-2"><LibappCarousseldot totalItems={4} activeIndex={dot} onSelect={setDot} ariaLabel="Pagination" /></div></Case>
+          <Case label="De 2 à 10 éléments, sur fond blanc"><div className="flex flex-col items-start bg-[var(--color-bg-surface)] p-2">{[2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => <LibappCarousseldot key={n} totalItems={n} activeIndex={0} onSelect={noop} ariaLabel={`Pagination ${n} éléments`} />)}</div></Case>
         </Section>
 
         <Section name="Gauge">

@@ -45,9 +45,12 @@ describe("Composants du kit et tokens", () => {
       blur: "4px",
       spread: "0px",
     });
-    for (const file of ["LibappReviveHome.tsx", "LibappReviveHomeOffers.tsx", "LibappTile.tsx", "LibappWidget.tsx"]) {
+    for (const file of ["LibappReviveHome.tsx", "LibappTile.tsx", "LibappWidget.tsx"]) {
       expect(readFileSync(path.join(uiDir, file), "utf8")).toContain("shadow-[var(--shadow-elevated)]");
     }
+    expect(tokensCss).toContain("--revive-shadow: var(--shadow-elevated);");
+    // « Les offres du moment » n'a pas d'ombre portée.
+    expect(readFileSync(path.join(uiDir, "LibappReviveHomeOffers.tsx"), "utf8")).not.toContain("shadow-");
   });
   it("met les libellés de champ en Regular 16px", () => {
     expect(tokensCss).toContain("--input-label-font-weight: 400;");

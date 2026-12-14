@@ -347,11 +347,14 @@
   /* Libapp_Carousseldot */
   --carouseldot-bg-active: var(--color-bg-brand-default);
   --carouseldot-bg-inactive: var(--color-border-tertiary);
-  --carouseldot-border-inactive: var(--color-border-secondary);
+  --carouseldot-border-inactive: var(--color-text-secondary);
   --carouseldot-focus-ring: var(--color-border-brand-default);
   --carouseldot-touch-size: var(--primitive-dimension-32);
-  --carouseldot-visual-size-default: var(--primitive-dimension-8);
-  --carouseldot-visual-size-active: var(--primitive-dimension-10);
+  --carouseldot-visual-size-default: 14px;
+  --carouseldot-visual-size-active: 23px;
+  --carouseldot-active-fill: 15px;
+  --carouseldot-ring-width: 2px;
+  --carouseldot-gap: 6px;
 
   /* Libapp_ProgressBar */
   --progressbar-percentage-text: var(--color-text-primary);
@@ -455,14 +458,13 @@
   --switch-thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
   --switch-focus-ring: var(--color-border-status-info);
 
-  /* Libapp_ReviveCategory */
-  --revivecategory-bg: var(--color-bg-brand-light);
-  --revivecategory-title-text: var(--color-text-primary);
-  --revivecategory-body-text: var(--color-text-secondary);
-
   /* Libapp_ReviveHomeOffers */
   --reviveoffers-bg: var(--color-bg-brand-light);
   --reviveoffers-border: transparent;
+  --reviveoffers-height: 76px;
+  --reviveoffers-max-content: 398px;
+  --reviveoffers-cta-bg: var(--color-text-brand-default);
+  --reviveoffers-cta-text: var(--color-text-inverse);
 
   /* Libapp_Title */
   --title-text-default: var(--color-text-primary);
@@ -491,6 +493,26 @@
   --tooltip-bg-default: var(--color-bg-status-neutral);
   --tooltip-title-text: var(--color-text-primary);
   --tooltip-body-text: var(--color-text-secondary);
+
+  /* Revive (bannière publicitaire ciblée) */
+  --revive-bg: var(--color-bg-surface);
+  --revive-shadow: var(--shadow-elevated);
+  --revive-radius: 12px;
+  --revive-home-width: 316px;
+  --revive-height: 136px;
+  --revive-visual-width: 87px;
+  --revive-padding: 16px;
+  --revive-close-zone: 24px;
+  --revive-close-cross: 9.5px;
+  --revive-text: var(--color-text-primary);
+  --revive-subtitle-text: var(--color-text-secondary);
+  --revive-highlight-text: var(--color-text-brand-default);
+  --revive-cta-text: var(--color-text-brand-default);
+  --revive-tag-bg: var(--color-text-primary);
+  --revive-tag-text: var(--color-text-inverse);
+  --revive-title-font: var(--font-heading);
+  --revive-body-font: var(--font-body);
+
 }
 
 /* Shared by inputs, search bars and checkboxes; ships with the kit theme. */

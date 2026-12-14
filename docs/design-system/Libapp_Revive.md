@@ -1,0 +1,37 @@
+# Composant : Libapp_Revive
+
+Bannière publicitaire ciblée selon le profil (source : guide « Règles Revive »). Différente des notifications `LibappReviveHome`.
+
+## Variantes
+| Variante | Visuel | Tag | Titre | Sous-titre | Mention | Bouton |
+|---|---|---|---|---|---|---|
+| A | oui | non | oui | facultatif | non | facultatif |
+| B | oui | oui | oui | facultatif | non | non |
+| C | non | facultatif | oui | non | facultatif | non |
+
+Titre obligatoire ; une partie (`highlight`) peut être en rouge en reprenant des mots du titre. Avec un tag ou une mention légale : jamais de bouton.
+
+## Formats (`placement`)
+- `accueil` : 316 × 136 px fixes, dans le carrousel ; visuel 87 px de large (fichier 261 × 414, sans texte) ; croix.
+- `connexion` : pleine largeur entre 16 px de marge, hauteur min. 136 px qui grandit, sans croix, sous « Bienvenue ».
+- `carte` : idem, avec croix, sous la carte, avant le bloc d'activation.
+
+## Typographie
+Tag Source Sans Pro SemiBold 14/20 · Titre Montserrat Bold 14/22 · Sous-titre et mention Regular 14/22 · Bouton (lien rouge + chevron 16 px) SemiBold 16/24. Marges 16 px, croix 24 × 24 (dessin 9,5 px), ombre `--shadow-elevated`.
+
+## Caractères max
+Tag 20 (avec visuel) / 30 (sans) · Titre 45 avec sous-titre, 65 sans, 38 sans visuel · Sous-titre 30 · Mention 85 · Bouton 12. Vérifiés par `validateRevive` (`src/lib/revive-rules.ts`).
+
+## Espaces insécables
+Automatiques avant ! ? : ; % € » et après « (`formatFrenchSpacing`).
+
+## Carrousel d'accueil
+Notifications et Revive mélangées, 5 tuiles max (`capCarouselTiles`), la suivante dépasse à droite, chaque tuile se ferme définitivement.
+
+## Exemple
+```tsx
+<LibappRevive visualSrc={visuel} title="Bénéficiez de -25% HT sur votre cotisation" highlight="Bénéficiez de -25%" subtitle="Du 01/02 au 28/02 2025 inclus" cta="Découvrir" onAction={go} onDismiss={close} />
+```
+
+## À éviter
+Bouton avec tag ou mention ; texte dans l'image ; plus de 5 tuiles ; titre tronqué par un texte trop long.

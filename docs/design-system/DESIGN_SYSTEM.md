@@ -90,7 +90,6 @@
 | **Cartes & Tuiles Métier** | `Libapp_AmountTile` | `LibappAmountTile.tsx` | `Libapp_AmountTile.md` | Tuile plafond financier (`340px`) avec ventilation ou `Libapp_ProgressBar` et CTA `Augmenter` |
 | **Cartes & Tuiles Métier** | `Libapp_CB Detail` | `LibappCBDetail.tsx` | `LibappCBDetail.md` | Visuel carte bancaire (`286×176px`) + 2 actions (`Changer ma carte`, `Ajouter une option`) |
 | **Cartes & Tuiles Métier** | `Libapp_OptionCard` | `LibappOptionCard.tsx` | `Libapp_OptionCard.md` | Carte option carte pleine largeur (`390×112px`) avec visuel gauche et statut `Actif` / `Non souscrit` |
-| **Cartes & Tuiles Métier** | `Libapp_ReviveCategory` | `LibappReviveCategory.tsx` | `Libapp_ReviveCategory.md` | Carte univers lavande (`335×112px`, `#F1F1FA`) avec filigrane et bouton `Accéder` |
 | **Cartes & Tuiles Métier** | `Libapp_ReviveHome` | `LibappReviveHome.tsx` | `Libapp_ReviveHome.md` | Carte éditoriale HP (`304px`) avec visuel, `Tag`, descriptif 2 lignes et date |
 | **Cartes & Tuiles Métier** | `Libapp_ReviveHomeOffers` | `LibappReviveHomeOffers.tsx` | `Libapp_ReviveHomeOffers.md` | Bannière `"Les offres du moment"` (pleine largeur, sans arrondis) avec CTA `"J'en profite"` ou chevron |
 | **Feedback & Progression** | `Libapp_Gauge` | `LibappGauge.tsx` | `Libapp_Gauge.md` | Jauge de seuil en arc à extrémités arrondies pour la pré-connexion |
@@ -185,3 +184,10 @@ Lors de la création d'un nouveau prototype dans Lovable :
 - **Accès rapides** : rond 56 × 56, picto 32 px, libellé Source Sans Pro SemiBold 16 px, une seule taille.
 
 - **Pictogrammes** : noirs (`--color-icon-primary`) par défaut, jamais rouges. Exceptions : logos de marque (Carbo, Banxup…) en couleurs, icônes de statut (succès, alerte, erreur), accents des icônes sélectionnées de la tab bar.
+
+### Bannières Revive et « Les offres du moment »
+- `LibappRevive` : bannière publicitaire ciblée, 3 variantes A/B/C, 316 × 136 à l'accueil, pleine largeur sur Connexion et Carte bancaire (fiche `Libapp_Revive.md`).
+- Carrousel d'accueil : notifications + Revive, 5 tuiles maximum.
+- `LibappReviveHomeOffers` (« Les offres du moment ») : 76 px, bord à bord sur #F1F1FA, **sans ombre portée, sans pictogramme**, bouton rouge arrondi, croix facultative (`onDismiss`) ; sous-titre retiré sous 340 px.
+- Carousseldot : actif = disque rouge plein cerclé de rouge, inactifs = anneaux gris ; posé sur fond blanc, un point par élément.
+- `LibappReviveCategory` est retiré du kit.

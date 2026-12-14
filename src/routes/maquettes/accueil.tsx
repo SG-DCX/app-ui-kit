@@ -5,6 +5,9 @@ import { MobileFrame } from "@/components/screens/MobileFrame";
 import { LibappHeader } from "@/components/ui/LibappHeader";
 import { LibappReviveHome } from "@/components/ui/LibappReviveHome";
 import { LibappReviveHomeOffers } from "@/components/ui/LibappReviveHomeOffers";
+import { LibappRevive } from "@/components/ui/LibappRevive";
+import { capCarouselTiles } from "@/lib/revive-rules";
+import reviveVisual from "@/assets/photography/revive-visuel-exemple.jpg.asset.json";
 import { LibappTitle } from "@/components/ui/LibappTitle";
 import { LibappWidget } from "@/components/ui/LibappWidget";
 import { LibappQuickaccess } from "@/components/ui/LibappQuickaccess";
@@ -16,21 +19,36 @@ export const Route = createFileRoute("/maquettes/accueil")({
 });
 
 type HomeNotification = {
+  kind: "notification";
   id: string;
   title: string;
   description: string;
   date: string;
 };
 
-const NOTIFICATION_SLIDE_WIDTH = 300;
-const NOTIFICATION_SLIDE_GAP = 12;
-const NOTIFICATION_STEP = NOTIFICATION_SLIDE_WIDTH + NOTIFICATION_SLIDE_GAP;
+type HomeRevive = {
+  kind: "revive";
+  id: string;
+  title: string;
+  highlight?: string | undefined;
+  subtitle?: string | undefined;
+  tag?: string | undefined;
+  cta?: string | undefined;
+};
 
-const initialNotifications: HomeNotification[] = [
-  { id: "credit", title: "Crédit : opération de 100 €", description: "Compte Adrien", date: "3 octobre 2025" },
-  { id: "virement", title: "Virement reçu", description: "Compte Adrien", date: "2 octobre 2025" },
-  { id: "carte", title: "Nouvelle carte disponible", description: "Carte Visa Premier", date: "1 octobre 2025" },
-];
+type HomeTile = HomeNotification | HomeRevive;
+
+const NOTIFICATION_SLIDE_WIDTH = 300;
+const REVIVE_SLIDE_WIDTH = 316;
+const NOTIFICATION_SLIDE_GAP = 12;
+
+const initialNotifications: HomeTile[] = capCarouselTiles<HomeTile>([
+  { kind: "notification", id: "credit", title: "Crédit : opération de 100 €", description: "Compte Adrien", date: "3 octobre 2025" },
+  { kind: "revive", id: "cotisation", title: "Bénéficiez de -25% HT sur votre cotisation", highlight: "Bénéficiez de -25%", subtitle: "Du 01/02 au 28/02 2025 inclus", cta: "Découvrir" },
+  { kind: "notification", id: "virement", title: "Virement reçu", description: "Compte Adrien", date: "2 octobre 2025" },
+  { kind: "notification", id: "carte", title: "Nouvelle carte disponible", description: "Carte Visa Premier", date: "1 octobre 2025" },
+  { kind: "revive", id: "auto", tag: "Nouveau", title: "SG fait fondre l’auto, profitez-en !", subtitle: "Offre jusqu’au 31 mars" },
+]);
 
 export function HomeNotifications() {
   const [notifications, setNotifications] = useState(initialNotifications);
@@ -40,7 +58,8 @@ export function HomeNotifications() {
   const scrollToNotification = (index: number) => {
     setActiveIndex(index);
     const carousel = carouselRef.current;
-    carousel?.scrollTo({ left: index * NOTIFICATION_STEP, behavior: "smooth" });
+    const slide = carousel?.children[index] as HTMLElement | undefined;
+    if (carousel && slide) carousel.scrollTo({ left: slide.offsetLeft - carousel.offsetLeft - 16, behavior: "smooth" });
   };
 
   const dismissNotification = (id: string) => {
@@ -55,7 +74,7 @@ export function HomeNotifications() {
 
   return (
     <section className="mt-4 px-4" aria-label="Notifications" aria-roledescription="carrousel">
-      <p className="sr-only" aria-live="polite">{notifications.length} notifications affichées</p>
+      <p className="sr-only" aria-live="polite">{notifications.length} éléments affichés</p>
       <div
         ref={carouselRef}
         tabIndex={0}
@@ -63,7 +82,10 @@ export function HomeNotifications() {
         style={{ gap: NOTIFICATION_SLIDE_GAP }}
         onScroll={(event) => {
           const { scrollLeft } = event.currentTarget;
-          const nextIndex = Math.max(0, Math.min(Math.round(scrollLeft / NOTIFICATION_STEP), notifications.length - 1));
+          const slides = Array.from(event.currentTarget.children) as HTMLElement[];
+          const base = slides[0]?.offsetLeft ?? 0;
+          let nextIndex = 0;
+          slides.forEach((slide, i) => { if (Math.abs(slide.offsetLeft - base - scrollLeft) < Math.abs((slides[nextIndex]?.offsetLeft ?? 0) - base - scrollLeft)) nextIndex = i; });
           setActiveIndex((current) => current === nextIndex ? current : nextIndex);
         }}
         onKeyDown={(event) => {
@@ -77,11 +99,14 @@ export function HomeNotifications() {
           <div
             key={notification.id}
             role="group"
-            aria-roledescription="notification"
+            aria-roledescription={notification.kind === "revive" ? "offre" : "notification"}
             aria-label={`${index + 1} sur ${notifications.length}`}
             className="shrink-0 snap-start"
-            style={{ width: NOTIFICATION_SLIDE_WIDTH }}
+            style={{ width: notification.kind === "revive" ? REVIVE_SLIDE_WIDTH : NOTIFICATION_SLIDE_WIDTH }}
           >
+            {notification.kind === "revive" ? (
+              <LibappRevive visualSrc={reviveVisual.url} title={notification.title} highlight={notification.highlight} subtitle={notification.subtitle} tag={notification.tag} cta={notification.cta} onDismiss={() => dismissNotification(notification.id)} />
+            ) : (
             <LibappReviveHome
               title={notification.title}
               description={notification.description}
@@ -90,6 +115,7 @@ export function HomeNotifications() {
               dismissLabel={`Fermer la notification : ${notification.title}`}
               className="h-full! w-full!"
             />
+            )}
           </div>
         ))}
       </div>
@@ -105,7 +131,7 @@ function Page() {
       <div className="flex-1 pb-[92px]">
         <LibappHeader variant="home-tabs" activeTab={tab} onTabChange={setTab} />
         <HomeNotifications />
-        <div className="mt-4"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="Profiter" /></div>
+        <div className="mt-4"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" /></div>
         <div className="mt-6 px-4">
           <LibappWidget type="Compte" title="Mes comptes courants" onDotsClick={() => {}}
             account={{ label: "Nom du compte", number: "N° ****5643", amount: "xxx,xx €" }}

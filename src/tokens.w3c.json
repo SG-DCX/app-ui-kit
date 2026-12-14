@@ -1570,26 +1570,38 @@
         "$value": "{primitive.dimension.112}"
       }
     },
-    "reviveCategory": {
+    "revive": {
       "bg": {
         "$type": "color",
-        "$value": "{color.background.brand.light}"
+        "$value": "{color.background.surface}"
       },
-      "titleText": {
-        "$type": "color",
-        "$value": "{color.text.primary}"
-      },
-      "bodyText": {
-        "$type": "color",
-        "$value": "{color.text.secondary}"
-      },
-      "width": {
+      "homeWidth": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.335}"
+        "$value": "316px"
       },
       "height": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.112}"
+        "$value": "136px"
+      },
+      "visualWidth": {
+        "$type": "dimension",
+        "$value": "87px"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "closeZone": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "closeCross": {
+        "$type": "dimension",
+        "$value": "9.5px"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "12px"
       }
     },
     "reviveHome": {

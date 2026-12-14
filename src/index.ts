@@ -19,7 +19,6 @@ export { LibappOptionCard, type LibappOptionCardProps } from './components/ui/Li
 export { LibappProgressBar, type LibappProgressBarProps } from './components/ui/LibappProgressBar';
 export { LibappProgressStep, type LibappProgressStepProps } from './components/ui/LibappProgressStep';
 export { LibappQuickaccess, type LibappQuickaccessProps } from './components/ui/LibappQuickaccess';
-export { LibappReviveCategory, type LibappReviveCategoryProps } from './components/ui/LibappReviveCategory';
 export { LibappReviveHome, type LibappReviveHomeProps } from './components/ui/LibappReviveHome';
 export { LibappReviveHomeOffers, type LibappReviveHomeOffersProps } from './components/ui/LibappReviveHomeOffers';
 export { LibappSearchbar, type LibappSearchbarProps } from './components/ui/LibappSearchbar';
@@ -37,3 +36,5 @@ export { Tag, type TagProps } from './components/ui/Tag';
 export { Tooltips, type TooltipsProps } from './components/ui/Tooltips';
 export { AppIcon, type AppIconName } from './components/icons/AppIcon';
 export { TabbarIcon, getTabbarIconVariant, type TabbarIconName } from './components/icons/TabbarIcon';
+export { LibappRevive, type LibappReviveProps } from './components/ui/LibappRevive';
+export { formatFrenchSpacing, validateRevive, capCarouselTiles, REVIVE_MAX_TILES, REVIVE_LIMITS, type RevivePlacement } from './lib/revive-rules';

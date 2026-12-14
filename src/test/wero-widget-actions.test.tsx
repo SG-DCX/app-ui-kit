@@ -36,9 +36,9 @@ describe("Actions du widget Wero", () => {
     const envoyer = screen.getByRole("button", { name: "Envoyer" });
 
     const pastille = demander.querySelector("span[aria-hidden]");
-    expect(pastille?.className).toContain("w-[32px]");
+    expect(pastille?.className).toContain("w-[var(--buttonicon-label-size)]");
     expect(pastille?.className).toContain("rounded-[9999px]");
-    expect(pastille?.className).toContain("var(--buttonicon-secondary-bg)");
+    expect(pastille?.className).toContain("var(--buttonicon-label-bg)");
     expect(envoyer.querySelector("span[aria-hidden]")?.className).toContain("var(--buttonicon-primary-bg)");
   });
 });

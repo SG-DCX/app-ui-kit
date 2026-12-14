@@ -9,26 +9,19 @@ describe("Notifications ReviveHome de l'accueil", () => {
     render(<HomeNotifications />);
 
     expect(screen.getByRole("region", { name: "Notifications" })).toBeInTheDocument();
-    expect(screen.getAllByRole("group", { name: /sur 3/ })).toHaveLength(3);
+    expect(screen.getAllByRole("group", { name: /sur 5/ })).toHaveLength(5);
     expect(screen.queryByRole("list", { name: "Pagination des notifications" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Afficher la notification/ })).not.toBeInTheDocument();
   });
 
-  it("mesure 300px de large pour laisser apparaître la tuile suivante", () => {
+  it("donne 300px aux notifications et 316px aux bannières Revive", () => {
     render(<HomeNotifications />);
-
-    const slides = screen.getAllByRole("group", { name: /sur 3/ });
-    expect(slides).toHaveLength(3);
+    const slides = screen.getAllByRole("group", { name: /sur 5/ });
     for (const slide of slides) {
-      expect(slide).toHaveStyle({ width: "300px" });
+      const revive = slide.getAttribute("aria-roledescription") === "offre";
+      expect(slide).toHaveStyle({ width: revive ? "316px" : "300px" });
     }
-  });
-
-  it("n'affiche aucune image dans les notifications", () => {
-    render(<HomeNotifications />);
-
-    expect(screen.getByRole("region", { name: "Notifications" })).toBeInTheDocument();
-    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+    expect(slides.filter((s) => s.getAttribute("aria-roledescription") === "offre")).toHaveLength(2);
   });
 
   it("ferme uniquement la notification choisie", () => {
@@ -38,7 +31,7 @@ describe("Notifications ReviveHome de l'accueil", () => {
 
     expect(screen.queryByRole("heading", { name: "Crédit : opération de 100 €" })).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Virement reçu" })).toBeInTheDocument();
-    expect(screen.getAllByRole("group", { name: /sur 2/ })).toHaveLength(2);
+    expect(screen.getAllByRole("group", { name: /sur 4/ })).toHaveLength(4);
   });
 
   it("retire le carrousel lorsque toutes les notifications sont fermées", () => {
@@ -47,6 +40,7 @@ describe("Notifications ReviveHome de l'accueil", () => {
     for (const title of ["Crédit : opération de 100 €", "Virement reçu", "Nouvelle carte disponible"]) {
       fireEvent.click(screen.getByRole("button", { name: `Fermer la notification : ${title}` }));
     }
+    for (const button of screen.getAllByRole("button", { name: /^Fermer : / })) fireEvent.click(button);
 
     expect(screen.queryByRole("region", { name: "Notifications" })).not.toBeInTheDocument();
   });

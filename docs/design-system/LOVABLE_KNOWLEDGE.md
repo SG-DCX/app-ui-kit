@@ -90,7 +90,6 @@
 | **Cartes & Tuiles Métier** | `Libapp_AmountTile` | `LibappAmountTile.tsx` | `Libapp_AmountTile.md` | Tuile plafond financier (`340px`) avec ventilation ou `Libapp_ProgressBar` et CTA `Augmenter` |
 | **Cartes & Tuiles Métier** | `Libapp_CB Detail` | `LibappCBDetail.tsx` | `LibappCBDetail.md` | Visuel carte bancaire (`286×176px`) + 2 actions (`Changer ma carte`, `Ajouter une option`) |
 | **Cartes & Tuiles Métier** | `Libapp_OptionCard` | `LibappOptionCard.tsx` | `Libapp_OptionCard.md` | Carte option carte pleine largeur (`390×112px`) avec visuel gauche et statut `Actif` / `Non souscrit` |
-| **Cartes & Tuiles Métier** | `Libapp_ReviveCategory` | `LibappReviveCategory.tsx` | `Libapp_ReviveCategory.md` | Carte univers lavande (`335×112px`, `#F1F1FA`) avec filigrane et bouton `Accéder` |
 | **Cartes & Tuiles Métier** | `Libapp_ReviveHome` | `LibappReviveHome.tsx` | `Libapp_ReviveHome.md` | Carte éditoriale HP (`304px`) avec visuel, `Tag`, descriptif 2 lignes et date |
 | **Cartes & Tuiles Métier** | `Libapp_ReviveHomeOffers` | `LibappReviveHomeOffers.tsx` | `Libapp_ReviveHomeOffers.md` | Bannière `"Les offres du moment"` (pleine largeur, sans arrondis) avec CTA `"J'en profite"` ou chevron |
 | **Feedback & Progression** | `Libapp_Gauge` | `LibappGauge.tsx` | `Libapp_Gauge.md` | Jauge de seuil en arc à extrémités arrondies pour la pré-connexion |
@@ -904,40 +903,6 @@ Bouton d'accès rapide circulaire surmontant un libellé court, affiché en rang
 
 ---
 
-# Composant : Libapp_ReviveCategory
-
-## Rôle & Contexte d'usage
-Carte de relance ou de mise en avant d'univers produit (`Assurances`, `Crédit en cours`, `Donner vie à vos projets`), affichée dans les rubriques de la Home Page (`Emprunter`, `Epargner`, `Assurer`).
-
-## Anatomie
-1. **`Mask` (RECTANGLE, `335px × 112px`) :** Fond teinté lavande clair `--revivecategory-bg` (`#F1F1FA` / `Color/background/brand/light`), coins arrondis (`12px`).
-2. **Illustration filigrane droite (`Assurance` / `RSE_1-64`) :** Pictogramme décoratif en arrière-plan à droite (ex. parapluie pour Assurances).
-3. **`Title` (TEXT) :** Titre de catégorie en `Heading/H2` (`Montserrat Bold 16px`–`18px`), `#000000`.
-4. **`Description` (TEXT) :** Accroche courte sur 2 lignes (`Source Sans Pro Regular 14px`), `#545454`.
-5. **`Libapp_Button` (INSTANCE, `120px × 34px`) :** Bouton `Primary` rouge (`"Accéder"`) aligné en bas à droite.
-
-## Propriétés & Variantes officielles
-* **`Type` :** `Assurances` | `Crédit en cours` | `Projets`
-* **`title` (string) :** Titre de la carte.
-* **`description` (string) :** Sous-titre descriptif.
-* **`ctaLabel` (string, défaut `"Accéder"`) :** Libellé du bouton.
-
-## Dimensions & Tokens appliqués
-* **Dimensions globales :** `335px × 112px` (adaptable `100%` dans le conteneur mobile)
-* **Bouton intégré :** `120px × 34px` (`Libapp_Button` `sm` `primary`)
-* **Couleurs :**
-  * Fond : `var(--revivecategory-bg)` (`var(--color-bg-brand-light)` / `#F1F1FA`)
-  * Titre : `var(--revivecategory-title-text)` (`#000000`)
-  * Description : `var(--revivecategory-body-text)` (`#545454`)
-
-## Règles d'usage (À faire / À éviter)
-* **À faire :**
-  * Garder une description concise (2 lignes max) à gauche pour ne pas chevaucher le bouton `"Accéder"` à droite.
-* **À éviter :**
-  * Ne pas utiliser un texte de bouton long : se limiter à un verbe court (`Accéder`, `Découvrir`).
-
-
----
 
 # Composant : Libapp_ReviveHome
 
@@ -1472,3 +1437,10 @@ Utiliser `infoText` sur LibappInput et LibappSearchbar (hors header) pour ajoute
 - **Accès rapides** : rond 56 × 56, picto 32 px, libellé Source Sans Pro SemiBold 16 px, une seule taille.
 
 - **Pictogrammes** : noirs (`--color-icon-primary`) par défaut, jamais rouges. Exceptions : logos de marque (Carbo, Banxup…) en couleurs, icônes de statut (succès, alerte, erreur), accents des icônes sélectionnées de la tab bar.
+
+### Bannières Revive et « Les offres du moment »
+- `LibappRevive` : bannière publicitaire ciblée, 3 variantes A/B/C, 316 × 136 à l'accueil, pleine largeur sur Connexion et Carte bancaire (fiche `Libapp_Revive.md`).
+- Carrousel d'accueil : notifications + Revive, 5 tuiles maximum.
+- `LibappReviveHomeOffers` (« Les offres du moment ») : 76 px, bord à bord sur #F1F1FA, **sans ombre portée, sans pictogramme**, bouton rouge arrondi, croix facultative (`onDismiss`) ; sous-titre retiré sous 340 px.
+- Carousseldot : actif = disque rouge plein cerclé de rouge, inactifs = anneaux gris ; posé sur fond blanc, un point par élément.
+- `LibappReviveCategory` est retiré du kit.
