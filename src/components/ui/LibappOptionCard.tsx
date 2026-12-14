@@ -29,7 +29,7 @@ export const LibappOptionCard: React.FC<LibappOptionCardProps> = ({
       className={`w-full max-w-[390px] h-[112px] bg-[var(--color-bg-surface)] flex items-center overflow-hidden border-b border-[var(--color-border-disabled)] ${className}`}
     >
       {/* Image base (128px x 112px) */}
-      <div className="w-[128px] h-[112px] bg-[var(--color-bg-brand-light)] flex items-center justify-center shrink-0 text-[var(--color-icon-brand-default)]">
+      <div className="w-[128px] h-[112px] bg-[var(--color-bg-brand-light)] flex items-center justify-center shrink-0 text-[var(--color-icon-primary)]">
         {illustration ?? <AppIcon name="credit-card" className="w-10 h-10" />}
       </div>
 

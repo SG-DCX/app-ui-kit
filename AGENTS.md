@@ -69,3 +69,4 @@ use the editor.
 - Keep TabbarIcon outlines optically consistent; preserve filled art and IDs. Why: balanced navigation.
 - Export kit components from src/index.ts. Why: stable imports for library consumers.
 - Headers include LibappStatusBar; tab bars and drawers include LibappHomeIndicator. Why: the fold line depends on iOS system bars.
+- Monochrome pictograms use --color-icon-primary, never the brand red; only logos, status icons and selected tab art keep their colours. Why: DCX icon colour rule.

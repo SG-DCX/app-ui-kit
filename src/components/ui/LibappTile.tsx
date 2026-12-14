@@ -55,7 +55,7 @@ export const LibappTile: React.FC<LibappTileProps> = ({
             {avatarInitials}
           </div>
         ) : isSoBot ? (
-          <div className="w-[48px] h-[48px] rounded-[10px] bg-[var(--color-bg-brand-light)] text-[var(--color-icon-brand-default)] flex items-center justify-center shrink-0">
+          <div className="w-[48px] h-[48px] rounded-[10px] bg-[var(--color-bg-brand-light)] text-[var(--color-icon-primary)] flex items-center justify-center shrink-0">
             {leadingIcon ?? <MessageCircleQuestion className="w-6 h-6" />}
           </div>
         ) : (
