@@ -86,7 +86,7 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
                 type="button"
                 onClick={() => onTabChange(tab.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className="flex-1 flex flex-col items-center justify-center gap-1 bg-transparent border-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)]"
+                className="flex-1 flex flex-col items-center justify-start gap-1 pt-[var(--tabbar-row-padding-top)] bg-transparent border-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)]"
               >
                 <span className="relative flex items-center justify-center w-6 h-6">
                   {tab.tabbarIcon ? <TabbarIcon name={tab.tabbarIcon} selected={isActive} className={iconClassName} /> : IconComponent ? <IconComponent className={iconClassName} /> : null}
@@ -104,7 +104,7 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
                     </svg>
                   )}
                   {badge && !conversation && (
-                    <span data-badge="dot" className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[var(--tabbar-badge-bg)]" />
+                    <span data-badge="dot" className="absolute top-[-1px] right-[-6px] h-[var(--tabbar-badge-size)] w-[var(--tabbar-badge-size)] rounded-full bg-[var(--tabbar-badge-bg)]" />
                   )}
                 </span>
 

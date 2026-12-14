@@ -779,7 +779,7 @@
       },
       "rowHeight": {
         "$type": "dimension",
-        "$value": "49px"
+        "$value": "56px"
       },
       "labelFontSize": {
         "$type": "dimension",
@@ -796,6 +796,14 @@
       "labelWeightActive": {
         "$type": "fontWeight",
         "$value": 600
+      },
+      "rowPaddingTop": {
+        "$type": "dimension",
+        "$value": "10px"
+      },
+      "badgeSize": {
+        "$type": "dimension",
+        "$value": "12px"
       }
     },
     "tabs": {

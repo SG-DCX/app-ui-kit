@@ -187,7 +187,9 @@
   --home-indicator-bar-height: 5px;
   --home-indicator-bar-dark: var(--color-text-primary);
   --home-indicator-bar-light: var(--color-text-inverse);
-  --tabbar-row-height: 49px;
+  --tabbar-row-height: 56px;
+  --tabbar-row-padding-top: 10px;
+  --tabbar-badge-size: 12px;
   --tabbar-label-font-size: 13px;
   --tabbar-label-line-height: 16px;
   --tabbar-label-weight-default: 400;

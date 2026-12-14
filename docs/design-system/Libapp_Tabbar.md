@@ -54,4 +54,4 @@ Quand une conversation avec SG IA a été lancée puis refermée mais reste ouve
 
 ## Barres système et proportions (règle DCX)
 - La tab bar intègre toujours `LibappHomeIndicator` (zone 34 px, barre 134 × 5 px) : la ligne de flottaison en dépend.
-- Rangée d'onglets 49 px, pictogrammes 24 px, libellés 13 px / 16 px (`--tabbar-label-*`), Regular gris inactif, SemiBold foncé actif.
+- Rangée d'onglets 56 px (10 px au-dessus des pictos), pastille 12 px en haut à droite du picto, pictogrammes 24 px, libellés 13 px / 16 px (`--tabbar-label-*`), Regular gris inactif, SemiBold foncé actif.
