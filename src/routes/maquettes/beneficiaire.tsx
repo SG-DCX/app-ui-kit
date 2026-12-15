@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { MobileFrame } from "@/components/screens/MobileFrame";
@@ -9,10 +9,11 @@ import { LibappMessageInfo } from "@/components/ui/LibappMessageInfo";
 import { LibappInput } from "@/components/ui/LibappInput";
 import { LibappTitle } from "@/components/ui/LibappTitle";
 import { LibappButton } from "@/components/ui/LibappButton";
-import { LibappTabbar, type TabId } from "@/components/ui/LibappTabbar";
+import { LibappTabbar } from "@/components/ui/LibappTabbar";
+import { useNativeNavigation } from "@/components/screens/native-navigation";
 
 export const Route = createFileRoute("/maquettes/beneficiaire")({
-  head: () => ({ meta: [{ title: "Maquette — Ajout bénéficiaire | App-UI-kit" }, { name: "description", content: "Virement : ajout d'un bénéficiaire en 3 étapes." }] }),
+  head: () => ({ meta: [{ title: "Maquette — Ajout bénéficiaire | App-UI-kit" }, { name: "description", content: "Virement : ajout d'un bénéficiaire en 3 étapes." }, { property: "og:title", content: "Maquette — Ajout bénéficiaire | App-UI-kit" }, { property: "og:description", content: "Parcours de démonstration d'ajout d'un bénéficiaire en trois étapes." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 
@@ -28,16 +29,15 @@ function Recap({ title, rows }: { title: string; rows: [string, string][] }) {
 }
 
 function Page() {
-  const navigate = useNavigate();
+  const { navigate, onTabChange } = useNativeNavigation();
   const [step, setStep] = useState(1);
   const [nom, setNom] = useState("Test 1");
   const [lib, setLib] = useState("Test");
   const [devise, setDevise] = useState(false);
-  const [nav, setNav] = useState<TabId>("virements");
   return (
     <MobileFrame>
       <div className="flex-1 pb-[92px]">
-        <LibappHeader variant="search-actions" title="Ajouter un bénéficiaire" onBack={() => (step > 1 ? setStep(step - 1) : navigate({ to: "/maquettes" }))} />
+        <LibappHeader variant="search-actions" title="Ajouter un bénéficiaire" onBack={() => (step > 1 ? setStep(step - 1) : navigate({ to: "/maquettes/virements" }))} />
         {step < 3 && <div className="px-4 pt-4"><LibappProgressStep totalSteps={3} currentStep={step + 1} currentStepProgress={100} showTitleStep={false} /></div>}
         <div className="mt-4 flex flex-col gap-4 px-4">
           {step === 1 && (<>
@@ -65,11 +65,11 @@ function Page() {
         {step < 3 && (
           <div className="mx-auto mt-8 flex max-w-[248px] flex-col items-center gap-3">
             <LibappButton variant="primary" size="lg" onClick={() => setStep(step + 1)}>{step === 1 ? "Continuer" : "Ajouter bénéficiaire"}</LibappButton>
-            <LibappButton variant="secondary" size="lg" onClick={() => navigate({ to: "/maquettes" })}>Abandonner</LibappButton>
+            <LibappButton variant="secondary" size="lg" onClick={() => navigate({ to: "/maquettes/virements" })}>Abandonner</LibappButton>
           </div>
         )}
       </div>
-      <div className="fixed bottom-0 left-1/2 w-full max-w-[390px] -translate-x-1/2"><LibappTabbar variant="simulator" activeTab={nav} onTabChange={setNav} /></div>
+      <div className="fixed bottom-0 left-1/2 w-full max-w-[390px] -translate-x-1/2"><LibappTabbar variant="simulator" activeTab="virements" onTabChange={onTabChange} /></div>
     </MobileFrame>
   );
 }

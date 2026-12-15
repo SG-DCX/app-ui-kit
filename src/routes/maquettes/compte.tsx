@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { MobileFrame } from "@/components/screens/MobileFrame";
@@ -7,7 +7,8 @@ import { LibappHeader } from "@/components/ui/LibappHeader";
 import { LibappTabs } from "@/components/ui/LibappTabs";
 import { LibappQuickaccess } from "@/components/ui/LibappQuickaccess";
 import { LibappTile } from "@/components/ui/LibappTile";
-import { LibappTabbar, type TabId } from "@/components/ui/LibappTabbar";
+import { LibappTabbar } from "@/components/ui/LibappTabbar";
+import { useNativeNavigation } from "@/components/screens/native-navigation";
 
 export const Route = createFileRoute("/maquettes/compte")({
   head: () => ({ meta: [{ title: "Maquette — Compte bancaire | App-UI-kit" }, { name: "description", content: "Détail d'un compte avec opérations." }, { property: "og:title", content: "Maquette — Compte bancaire | App-UI-kit" }, { property: "og:description", content: "Détail du compte bancaire avec historique et pointage des opérations." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
@@ -15,16 +16,15 @@ export const Route = createFileRoute("/maquettes/compte")({
 });
 
 function Page() {
-  const navigate = useNavigate();
+  const { navigate, onTabChange } = useNativeNavigation();
   const [tab, setTab] = useState("indicatif");
   const [pointer, setPointer] = useState(false);
-  const [nav, setNav] = useState<TabId>("accueil");
   const s = { color: "var(--color-text-secondary)" };
   const ops: [string, string, string][] = [["Cotisation Annuelle", "Visa Premier x3845", "- 46,65 €"], ["0000001 Vir Instantané", "Emis Wero pour : Laurent Dubois", "- 13,00 €"]];
   return (
     <MobileFrame>
       <div className="flex-1 pb-[92px]">
-        <LibappHeader variant="search-actions" title="Compte bancaire" onBack={() => navigate({ to: "/maquettes" })} />
+        <LibappHeader variant="search-actions" title="Compte bancaire" onBack={() => navigate({ to: "/maquettes/accueil" })} />
         <div className="pt-2" style={{ background: "var(--color-bg-surface)" }}>
           <LibappTabs color="black" tabs={[{ id: "indicatif", label: "Solde indicatif" }, { id: "avenir", label: "A venir" }]} activeTab={tab} onTabChange={setTab} />
           <div className="px-4">
@@ -48,7 +48,7 @@ function Page() {
           <LibappTile type="CompteDetail" title="Cotisation Annuelle" subtitle="Visa Premier x3845" amount="- 46,65 €" />
         </div>
       </div>
-      <div className="fixed bottom-0 left-1/2 w-full max-w-[390px] -translate-x-1/2"><LibappTabbar variant="authenticated" activeTab={nav} onTabChange={setNav} /></div>
+      <div className="fixed bottom-0 left-1/2 w-full max-w-[390px] -translate-x-1/2"><LibappTabbar variant="authenticated" activeTab="accueil" onTabChange={onTabChange} /></div>
     </MobileFrame>
   );
 }

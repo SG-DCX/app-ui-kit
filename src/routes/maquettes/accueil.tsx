@@ -11,7 +11,8 @@ import reviveVisual from "@/assets/photography/revive-visuel-exemple.jpg.asset.j
 import { LibappTitle } from "@/components/ui/LibappTitle";
 import { LibappWidget } from "@/components/ui/LibappWidget";
 import { LibappQuickaccess } from "@/components/ui/LibappQuickaccess";
-import { LibappTabbar, type TabId } from "@/components/ui/LibappTabbar";
+import { LibappTabbar } from "@/components/ui/LibappTabbar";
+import { useNativeNavigation } from "@/components/screens/native-navigation";
 
 export const Route = createFileRoute("/maquettes/accueil")({
   head: () => ({ meta: [{ title: "Maquette — Accueil Wero | App-UI-kit" }, { name: "description", content: "Accueil connecté avec notifications, accès rapides et Wero." }, { property: "og:title", content: "Maquette — Accueil Wero | App-UI-kit" }, { property: "og:description", content: "Accueil connecté avec carrousel de notifications, cartes bancaires officielles, accès rapides et Wero." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
@@ -124,17 +125,17 @@ export function HomeNotifications() {
 }
 
 function Page() {
+  const { navigate, onTabChange } = useNativeNavigation();
   const [tab, setTab] = useState("Comptes");
-  const [nav, setNav] = useState<TabId>("accueil");
   return (
     <MobileFrame>
       <div className="flex-1 pb-[92px]">
-        <LibappHeader variant="home-tabs" activeTab={tab} onTabChange={setTab} />
+        <LibappHeader variant="home-tabs" activeTab={tab} onTabChange={setTab} onLogout={() => void navigate({ to: "/maquettes/jauge" })} />
         <HomeNotifications />
         <div className="mt-4"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" /></div>
         <div className="mt-6 px-4">
           <LibappWidget type="Compte" title="Mes comptes courants" onDotsClick={() => {}}
-            account={{ label: "Nom du compte", number: "N° ****5643", amount: "xxx,xx €" }}
+            account={{ label: "Nom du compte", number: "N° ****5643", amount: "xxx,xx €", onClick: () => void navigate({ to: "/maquettes/compte" }) }}
             cards={[{ label: "CB Visa Premier", cardType: "Visa Premier", number: "N° ****9843", amount: "- xxx,xx €", tag: "Débit différé" }]} />
         </div>
         <div className="mt-6 px-4">
@@ -157,7 +158,7 @@ function Page() {
             actions={[{ label: "Demander", icon: <AppIcon name="download" size={32} /> }, { label: "QR code", icon: <AppIcon name="qr-code" size={32} /> }, { label: "Envoyer", icon: <AppIcon name="send" size={32} />, primary: true }]} />
         </div>
       </div>
-      <div className="fixed bottom-0 left-1/2 w-full max-w-[390px] -translate-x-1/2"><LibappTabbar variant="authenticated" activeTab={nav} onTabChange={setNav} /></div>
+      <div className="fixed bottom-0 left-1/2 w-full max-w-[390px] -translate-x-1/2"><LibappTabbar variant="authenticated" activeTab="accueil" onTabChange={onTabChange} /></div>
     </MobileFrame>
   );
 }

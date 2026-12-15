@@ -8,7 +8,7 @@ const KEYS = ["0", "3", "1", "7", "5", "4", "9", "2", "8", "6"];
 export const DEMO_CODE = "123456";
 
 /** Démo de câblage : l'écran décide de l'erreur, le composant l'affiche. */
-export function SecretcodeDemo({ wrongMessage = "Le code secret saisi est incorrect. Il vous reste 2 tentatives." }: { wrongMessage?: string }) {
+export function SecretcodeDemo({ wrongMessage = "Le code secret saisi est incorrect. Il vous reste 2 tentatives.", onSuccess }: { wrongMessage?: string; onSuccess?: () => void }) {
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
@@ -17,7 +17,7 @@ export function SecretcodeDemo({ wrongMessage = "Le code secret saisi est incorr
   const validate = () => {
     if (code.length < 6) setError("Saisissez les 6 chiffres de votre code secret.");
     else if (code !== DEMO_CODE) setError(wrongMessage);
-    else setOk(true);
+    else { setOk(true); onSuccess?.(); }
   };
   return (
     <div className="flex flex-col items-center gap-6">

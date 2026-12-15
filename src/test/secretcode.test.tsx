@@ -1,9 +1,19 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { LibappSecretcode } from "@/components/ui/LibappSecretcode";
 import { SecretcodeDemo } from "@/components/screens/SecretcodeDemo";
 
 describe("LibappSecretcode", () => {
+  it("continues the connection preview only after the correct six-digit demo code", () => {
+    const onSuccess = vi.fn();
+    render(<SecretcodeDemo onSuccess={onSuccess} />);
+    fireEvent.click(screen.getByRole("button", { name: "Valider" }));
+    expect(onSuccess).not.toHaveBeenCalled();
+    for (const digit of "123456") fireEvent.click(screen.getByRole("button", { name: `Chiffre ${digit}` }));
+    fireEvent.click(screen.getByRole("button", { name: "Valider" }));
+    expect(onSuccess).toHaveBeenCalledTimes(1);
+  });
+
   it("le bouton d'effacement n'est jamais désactivé", () => {
     render(<LibappSecretcode filledCount={0} onDelete={() => {}} />);
     expect(screen.getByRole("button", { name: "Effacer le dernier chiffre" })).not.toBeDisabled();
