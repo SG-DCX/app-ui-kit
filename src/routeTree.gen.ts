@@ -18,11 +18,13 @@ import { Route as MaquettesAccueilRouteImport } from './routes/maquettes/accueil
 import { Route as MaquettesBeneficiaireRouteImport } from './routes/maquettes/beneficiaire'
 import { Route as MaquettesCodeSecretRouteImport } from './routes/maquettes/code-secret'
 import { Route as MaquettesCompteRouteImport } from './routes/maquettes/compte'
+import { Route as MaquettesConnexionRouteImport } from './routes/maquettes/connexion'
 import { Route as MaquettesJaugeRouteImport } from './routes/maquettes/jauge'
 import { Route as MaquettesMenuRouteImport } from './routes/maquettes/menu'
 import { Route as MaquettesPropositionRouteImport } from './routes/maquettes/proposition'
 import { Route as MaquettesSimulateurChargesRouteImport } from './routes/maquettes/simulateur-charges'
 import { Route as MaquettesSimulateurProjetRouteImport } from './routes/maquettes/simulateur-projet'
+import { Route as MaquettesVirementsRouteImport } from './routes/maquettes/virements'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -69,6 +71,11 @@ const MaquettesCompteRoute = MaquettesCompteRouteImport.update({
   path: '/maquettes/compte',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MaquettesConnexionRoute = MaquettesConnexionRouteImport.update({
+  id: '/maquettes/connexion',
+  path: '/maquettes/connexion',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MaquettesJaugeRoute = MaquettesJaugeRouteImport.update({
   id: '/maquettes/jauge',
   path: '/maquettes/jauge',
@@ -96,6 +103,11 @@ const MaquettesSimulateurProjetRoute =
     path: '/maquettes/simulateur-projet',
     getParentRoute: () => rootRouteImport,
   } as any)
+const MaquettesVirementsRoute = MaquettesVirementsRouteImport.update({
+  id: '/maquettes/virements',
+  path: '/maquettes/virements',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -106,11 +118,13 @@ export interface FileRoutesByFullPath {
   '/maquettes/beneficiaire': typeof MaquettesBeneficiaireRoute
   '/maquettes/code-secret': typeof MaquettesCodeSecretRoute
   '/maquettes/compte': typeof MaquettesCompteRoute
+  '/maquettes/connexion': typeof MaquettesConnexionRoute
   '/maquettes/jauge': typeof MaquettesJaugeRoute
   '/maquettes/menu': typeof MaquettesMenuRoute
   '/maquettes/proposition': typeof MaquettesPropositionRoute
   '/maquettes/simulateur-charges': typeof MaquettesSimulateurChargesRoute
   '/maquettes/simulateur-projet': typeof MaquettesSimulateurProjetRoute
+  '/maquettes/virements': typeof MaquettesVirementsRoute
   '/maquettes/': typeof MaquettesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -122,11 +136,13 @@ export interface FileRoutesByTo {
   '/maquettes/beneficiaire': typeof MaquettesBeneficiaireRoute
   '/maquettes/code-secret': typeof MaquettesCodeSecretRoute
   '/maquettes/compte': typeof MaquettesCompteRoute
+  '/maquettes/connexion': typeof MaquettesConnexionRoute
   '/maquettes/jauge': typeof MaquettesJaugeRoute
   '/maquettes/menu': typeof MaquettesMenuRoute
   '/maquettes/proposition': typeof MaquettesPropositionRoute
   '/maquettes/simulateur-charges': typeof MaquettesSimulateurChargesRoute
   '/maquettes/simulateur-projet': typeof MaquettesSimulateurProjetRoute
+  '/maquettes/virements': typeof MaquettesVirementsRoute
   '/maquettes': typeof MaquettesIndexRoute
 }
 export interface FileRoutesById {
@@ -139,11 +155,13 @@ export interface FileRoutesById {
   '/maquettes/beneficiaire': typeof MaquettesBeneficiaireRoute
   '/maquettes/code-secret': typeof MaquettesCodeSecretRoute
   '/maquettes/compte': typeof MaquettesCompteRoute
+  '/maquettes/connexion': typeof MaquettesConnexionRoute
   '/maquettes/jauge': typeof MaquettesJaugeRoute
   '/maquettes/menu': typeof MaquettesMenuRoute
   '/maquettes/proposition': typeof MaquettesPropositionRoute
   '/maquettes/simulateur-charges': typeof MaquettesSimulateurChargesRoute
   '/maquettes/simulateur-projet': typeof MaquettesSimulateurProjetRoute
+  '/maquettes/virements': typeof MaquettesVirementsRoute
   '/maquettes/': typeof MaquettesIndexRoute
 }
 export interface FileRouteTypes {
@@ -157,11 +175,13 @@ export interface FileRouteTypes {
     | '/maquettes/beneficiaire'
     | '/maquettes/code-secret'
     | '/maquettes/compte'
+    | '/maquettes/connexion'
     | '/maquettes/jauge'
     | '/maquettes/menu'
     | '/maquettes/proposition'
     | '/maquettes/simulateur-charges'
     | '/maquettes/simulateur-projet'
+    | '/maquettes/virements'
     | '/maquettes/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -173,11 +193,13 @@ export interface FileRouteTypes {
     | '/maquettes/beneficiaire'
     | '/maquettes/code-secret'
     | '/maquettes/compte'
+    | '/maquettes/connexion'
     | '/maquettes/jauge'
     | '/maquettes/menu'
     | '/maquettes/proposition'
     | '/maquettes/simulateur-charges'
     | '/maquettes/simulateur-projet'
+    | '/maquettes/virements'
     | '/maquettes'
   id:
     | '__root__'
@@ -189,11 +211,13 @@ export interface FileRouteTypes {
     | '/maquettes/beneficiaire'
     | '/maquettes/code-secret'
     | '/maquettes/compte'
+    | '/maquettes/connexion'
     | '/maquettes/jauge'
     | '/maquettes/menu'
     | '/maquettes/proposition'
     | '/maquettes/simulateur-charges'
     | '/maquettes/simulateur-projet'
+    | '/maquettes/virements'
     | '/maquettes/'
   fileRoutesById: FileRoutesById
 }
@@ -206,11 +230,13 @@ export interface RootRouteChildren {
   MaquettesBeneficiaireRoute: typeof MaquettesBeneficiaireRoute
   MaquettesCodeSecretRoute: typeof MaquettesCodeSecretRoute
   MaquettesCompteRoute: typeof MaquettesCompteRoute
+  MaquettesConnexionRoute: typeof MaquettesConnexionRoute
   MaquettesJaugeRoute: typeof MaquettesJaugeRoute
   MaquettesMenuRoute: typeof MaquettesMenuRoute
   MaquettesPropositionRoute: typeof MaquettesPropositionRoute
   MaquettesSimulateurChargesRoute: typeof MaquettesSimulateurChargesRoute
   MaquettesSimulateurProjetRoute: typeof MaquettesSimulateurProjetRoute
+  MaquettesVirementsRoute: typeof MaquettesVirementsRoute
   MaquettesIndexRoute: typeof MaquettesIndexRoute
 }
 
@@ -279,6 +305,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MaquettesCompteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/maquettes/connexion': {
+      id: '/maquettes/connexion'
+      path: '/maquettes/connexion'
+      fullPath: '/maquettes/connexion'
+      preLoaderRoute: typeof MaquettesConnexionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/maquettes/jauge': {
       id: '/maquettes/jauge'
       path: '/maquettes/jauge'
@@ -314,6 +347,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MaquettesSimulateurProjetRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/maquettes/virements': {
+      id: '/maquettes/virements'
+      path: '/maquettes/virements'
+      fullPath: '/maquettes/virements'
+      preLoaderRoute: typeof MaquettesVirementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -326,11 +366,13 @@ const rootRouteChildren: RootRouteChildren = {
   MaquettesBeneficiaireRoute: MaquettesBeneficiaireRoute,
   MaquettesCodeSecretRoute: MaquettesCodeSecretRoute,
   MaquettesCompteRoute: MaquettesCompteRoute,
+  MaquettesConnexionRoute: MaquettesConnexionRoute,
   MaquettesJaugeRoute: MaquettesJaugeRoute,
   MaquettesMenuRoute: MaquettesMenuRoute,
   MaquettesPropositionRoute: MaquettesPropositionRoute,
   MaquettesSimulateurChargesRoute: MaquettesSimulateurChargesRoute,
   MaquettesSimulateurProjetRoute: MaquettesSimulateurProjetRoute,
+  MaquettesVirementsRoute: MaquettesVirementsRoute,
   MaquettesIndexRoute: MaquettesIndexRoute,
 }
 export const routeTree = rootRouteImport
