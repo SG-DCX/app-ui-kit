@@ -19,7 +19,7 @@ Bloc de section de l'accueil : un titre `Libapp_Title` H2 (avec points `⋮` 16�
 | `Mandats` | Gestion déléguée | « Nos mandats » / « Expertise et accompagnement » |
 | `Patrimoine` | Patrimoine | « Mon patrimoine » / « Tableau de bord financier et patrimonial » |
 | `Cashback` | Cashback | Logo, « Cagnotte » + montant vert, « Remboursements en attente » + montant, bouton primaire « Encaisser ma cagnotte » |
-| `Wero` | Paiement mobile | Tuile service (logo Wero 48×15, « Accéder au service », chevron), filet, boutons icônes `Libapp_ButtonIcon` en variante avec libellé : Demander, QR code Wero, Envoyer (primaire rouge) |
+| `Wero` | Paiement mobile | Carré jaune 49×49 contenant le logo officiel, « Accéder au service », chevron gris, filet, trois boutons icônes avec libellés Demander, QR code, Envoyer (primaire rouge). Carte blanche ombrée sans contour extérieur. |
 
 ## Props
 `type`, `title`, `onDotsClick`, `account { label, number, amount?, onClick? }`, `cards[] { label, number, amount?, variant?, tag?, cardType?, visual?, onClick? }`, `service { label, description?, visual?, onClick? }`, `cashback { logo?, amount, pending, ctaLabel?, onCta? }`, `actions[] { label, icon, primary?, onClick? }` (`label` = libellé affiché sous la pastille et nom accessible du bouton), `className`. `cardType` sélectionne l'une des sept illustrations officielles : voir [Cartes.md](./Cartes.md). Sans type, Visa ; `visual` reste prioritaire si fourni.
@@ -30,7 +30,8 @@ Pour une carte rattachée, `variant="deferred"` est la valeur par défaut : four
 * Section : 358–390 px de large ; titre 24 px de haut ; ligne de tuile ~81 px ; visuel 49×49 ; chevron 16×16.
 * Hauteurs de référence : Épargne 108 px, Paiement mobile (sans actions) 113 px, Crédit 113–170 px, Compte avec carte 261 px.
 * Cashback : bouton primaire `size="lg"` (248 × 48) centré, pictogramme 16 px fourni par la prop `icon` avec `iconPosition="right"` — le libellé et l'icône sont toujours sur la même ligne, jamais l'icône dans le libellé.
-* Wero : rangée de boutons icônes `Libapp_ButtonIcon` en variante `label` (pastille 32 × 32, pictogramme 16 × 16, libellé SemiBold 14 px sous la pastille à 8 px, comme les quickaccess), répartis sur la largeur de la carte.
+* Wero : rangée de boutons icônes `Libapp_ButtonIcon` en variante `label` (pastille 56 × 56, pictogramme 32 × 32, libellé SemiBold 16 px à 8 px sous la pastille), répartis en trois colonnes égales. Demander et QR code : cercle blanc ombré ; Envoyer : cercle rouge, pictogramme blanc. Carte radius 8 px sans contour ; ligne de service avec 8 px de retrait vertical, 16 px horizontal et 24 px entre visuel et texte.
+* Dessins attendus : flèche simple descendante, QR avec repères de scan (`qr-code-scan`), flèche simple montante. Ne pas remplacer les flèches par un téléchargement avec bac ou un avion. Le logo officiel et les deux flèches simples restent en attente de fichiers fournis par le designer ; les aperçus signalent « Manquant » et réservent leurs emplacements, sans redessiner la marque.
 
 ## Typographie
 * Libellé : Montserrat Bold 14 px, `--widget-label-text` (#000000).

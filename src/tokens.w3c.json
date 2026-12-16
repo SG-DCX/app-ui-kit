@@ -2043,6 +2043,34 @@
       "cardVisualTo": {
         "$value": "{primitive.color.orange.800}",
         "$type": "color"
+      },
+      "weroRadius": {
+        "$value": "8px",
+        "$type": "dimension"
+      },
+      "weroVisualSize": {
+        "$value": "49px",
+        "$type": "dimension"
+      },
+      "weroVisualBg": {
+        "$value": "{primitive.color.yellow.800}",
+        "$type": "color"
+      },
+      "weroChevron": {
+        "$value": "{color.icon.secondary}",
+        "$type": "color"
+      },
+      "weroServiceGap": {
+        "$value": "24px",
+        "$type": "dimension"
+      },
+      "weroServicePaddingY": {
+        "$value": "8px",
+        "$type": "dimension"
+      },
+      "weroActionsPaddingTop": {
+        "$value": "12px",
+        "$type": "dimension"
       }
     },
     "icon": {

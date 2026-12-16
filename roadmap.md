@@ -16,4 +16,9 @@
 
 - [x] ProgressStep : numéro courant en gras dans le compteur (1 de 1/3).
 - [x] Accueil : zone des raccourcis blanche, Relevés et Banxup selon les pictogrammes disponibles de la capture.
-- [ ] Carbo : remplacer le logo provisoire signalé Manquant par l’arbre filaire — attend le SVG officiel fourni par le designer.
+- [x] Carbo : intégrer l’arbre du fichier App_Wero.svg et générer les cinq tailles avec les graisses DCX.
+- [x] Paiement mobile : composition Wero selon PJ dans le kit, l’accueil et le catalogue.
+- [ ] Paiement mobile : logo Wero officiel et flèches simples haut/bas — attend les fichiers du designer, emplacements signalés Manquant.
+
+- [x] Virements : reprendre la page selon la nouvelle capture avec les composants du kit et signaler la tuile carrée manquante.
+- [ ] Virements : logo Wero, pictogrammes international, PEL, suivi et plafonds — attend les SVG officiels ; zones réservées sans dessins substitués.

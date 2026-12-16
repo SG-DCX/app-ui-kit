@@ -30,6 +30,7 @@ export const appIconNames = [
   "car",
   "car-electric",
   "carbo",
+  "carbo-tree",
   "cash-stack-euro",
   "chat",
   "check-circle",

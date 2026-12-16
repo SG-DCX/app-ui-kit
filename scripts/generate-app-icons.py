@@ -1,4 +1,4 @@
-import re,os,glob,json
+import re,os,glob,json,argparse
 from lxml import etree
 from svgpathtools import parse_path
 from shapely.geometry import Polygon, MultiPolygon
@@ -31,9 +31,13 @@ def d_of(g):
             c=list(r.coords)[:-1]
             s.append("M"+" L".join(f"{x:.3f} {y:.3f}" for x,y in c)+"Z")
     return " ".join(s)
+parser=argparse.ArgumentParser()
+parser.add_argument('--only', help='Generate one named icon without rewriting the existing catalog')
+args=parser.parse_args()
 report={}
 for f in sorted(glob.glob(ORIG+"/*.svg")):
     name=os.path.basename(f)[:-4]; root=etree.parse(f).getroot()
+    if args.only and name != args.only: continue
     paths=root.iter(NS+"path"); items=[]
     mono=True
     for p in paths:
@@ -56,7 +60,8 @@ for f in sorted(glob.glob(ORIG+"/*.svg")):
             return affinity.translate(gm,size/2-(a+c)/2,size/2-(b+e)/2),k
         os.makedirs(f"{SRC}/{size}",exist_ok=True)
         if mono:
-            gm,k=fit(geom); delta=(stroke-2.4*k)/2
+            source_stroke=2.0 if name == 'carbo-tree' else 2.4
+            gm,k=fit(geom); delta=(stroke-source_stroke*k)/2
             if abs(delta)>0.005: gm=gm.buffer(delta,join_style=1,quad_segs=4)
             gm,_=fit(gm); gm=gm.simplify(0.01)
             body=f'<path fill="currentColor" fill-rule="evenodd" d="{d_of(gm)}"/>'
@@ -67,5 +72,6 @@ for f in sorted(glob.glob(ORIG+"/*.svg")):
             gm=affinity.translate(affinity.scale(geom,k,k,origin=((x0+x1)/2,(y0+y1)/2)),size/2-(x0+x1)/2,size/2-(y0+y1)/2)
         open(f"{SRC}/{size}/{name}.svg","w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}">{body}</svg>')
         report.setdefault(name,{})[size]=[round(v,2) for v in gm.bounds]+[round(gm.area,2)]
+os.makedirs('/tmp/ic',exist_ok=True)
 json.dump(report,open("/tmp/ic/report.json","w"))
 print(len(report))

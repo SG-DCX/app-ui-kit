@@ -80,3 +80,6 @@ use the editor.
 
 - Revive ads use `LibappRevive` with rules in `src/lib/revive-rules.ts`; the home carousel mixes notifications and Revive and caps at 5 tiles. Why: one source for variant, limit and spacing rules.
 - Keep the home shortcut section a full-width surface band using existing surface and page tokens; resolve its pictograms through AppIcon and mark unavailable artwork with Missing. Why: separate screen composition from reusable shortcut styling without inventing official artwork.
+- Scope Wero composition to the existing Widget type and its dedicated tokens; keep Missing artwork callouts in previews only. Why: match the payment reference without changing other Widget types or shipping preview dependencies.
+- Generate added icons with the targeted --only option and the source artwork's stroke reference, preserving uploaded originals under assets. Why: apply size-specific optical weights without rewriting unrelated icons or stacking backgrounds.
+- Keep square transfer-menu tiles in preview Gaps under Missing, not in the public barrel. Why: no official square tile variant has been supplied.

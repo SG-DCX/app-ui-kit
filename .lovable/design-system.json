@@ -127,6 +127,20 @@
         "Ne pas mettre le total ni le séparateur en gras.",
         "Ne pas confondre le titre du simulateur avec le numéro du compteur."
       ]
+    },
+    {
+      "name": "LibappWidget",
+      "usage": "Regroupe un univers de l’accueil. Wero conserve sa carte blanche sans contour, son carré jaune et trois actions avec libellés.",
+      "examples": [
+        {
+          "label": "Paiement mobile",
+          "code": "<LibappWidget type=\"Wero\" title=\"Paiement mobile\" service={{label: \"Accéder au service\", visual: weroLogo, onClick: openWero}} actions={weroActions} />"
+        }
+      ],
+      "antipatterns": [
+        "Ne pas remplacer le logo Wero par du texte ni les flèches simples par un avion ou un téléchargement avec bac.",
+        "Ne pas modifier les autres variantes pour corriger Wero."
+      ]
     }
   ]
 }

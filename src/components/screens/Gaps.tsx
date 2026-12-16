@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { useEffect, useId, useState } from "react";
+import type { ReactNode, ComponentPropsWithoutRef } from "react";
+import { forwardRef, useEffect, useId, useState } from "react";
 import * as SwitchPrimitives from "@radix-ui/react-switch";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { detectSwitchPlatform, type SwitchPlatform } from './switch-platform';
@@ -113,5 +113,19 @@ export function Accordion({ title, children }: { title: string; children: ReactN
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`rounded-lg p-4 ${className}`} style={{ background: "var(--color-bg-surface)" }}>{children}</div>;
 }
+
+export interface TransferMenuTileProps extends ComponentPropsWithoutRef<'button'> {
+  icon?: ReactNode;
+}
+
+/** Preview-only square tile: no matching official LibApp variant has been supplied. */
+export const TransferMenuTile = forwardRef<HTMLButtonElement, TransferMenuTileProps>(function TransferMenuTile({ icon, children, className = '', ...props }, ref) {
+  return (
+    <button ref={ref} type="button" className={`flex aspect-square w-full flex-col items-center justify-center gap-3 rounded-[var(--tile-radius)] border-0 bg-[var(--color-bg-surface)] px-2 py-3 text-center text-[var(--color-text-primary)] shadow-[var(--tile-shadow)] focus-visible:outline-2 focus-visible:outline-[var(--color-border-brand-default)] ${className}`} {...props}>
+      <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center">{icon}</span>
+      <span className="flex min-h-10 items-center justify-center font-[family-name:var(--font-heading)] text-[14px] font-semibold leading-5">{children}</span>
+    </button>
+  );
+});
 
 

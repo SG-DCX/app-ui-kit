@@ -27,7 +27,7 @@ export interface WidgetCard {
 export interface WidgetService { label: string; description?: string; visual?: React.ReactNode; onClick?: () => void }
 export interface WidgetAction { label: string; icon: React.ReactNode; primary?: boolean; onClick?: () => void }
 
-export interface LibappWidgetProps {
+export interface LibappWidgetProps extends Omit<React.ComponentPropsWithoutRef<'section'>, 'title'> {
   type: WidgetType;
   /** Titre de section (Libapp_Title H2 avec points). */
   title: string;
@@ -60,21 +60,21 @@ const Amount = ({ value, positive = true }: { value: string; positive?: boolean 
   <span style={head} className={`shrink-0 whitespace-nowrap text-[16px] font-semibold ${positive ? 'text-[var(--widget-amount-text)]' : 'text-[var(--widget-label-text)]'}`}>{value}</span>
 );
 
-const Row = ({ onClick, children, cols }: { onClick?: (() => void) | undefined; children: React.ReactNode; cols: string }) => {
-  const cls = `grid ${cols} w-full items-center gap-3 p-[var(--widget-padding)] text-left`;
+const Row = ({ onClick, children, cols, wero = false }: { onClick?: (() => void) | undefined; children: React.ReactNode; cols: string; wero?: boolean }) => {
+  const cls = `grid ${cols} w-full items-center text-left ${wero ? 'gap-[var(--widget-wero-service-gap)] px-[var(--widget-padding)] py-[var(--widget-wero-service-padding-y)]' : 'gap-3 p-[var(--widget-padding)]'}`;
   return onClick ? (
     <button type="button" onClick={onClick} className={`${cls} cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--widget-focus-ring)]`}>{children}</button>
   ) : <div className={cls}>{children}</div>;
 };
 
-export const LibappWidget: React.FC<LibappWidgetProps> = ({
-  type, title, onDotsClick, account, cards = [], service, cashback, actions = [], className = '',
-}) => {
+export const LibappWidget = React.forwardRef<HTMLElement, LibappWidgetProps>(function LibappWidget({
+  type, title, onDotsClick, account, cards = [], service, cashback, actions = [], className = '', ...props
+}, ref) {
   const isAccount = type === 'Epargne' || type === 'Compte' || type === 'Credit';
   return (
-    <section aria-label={title} className={`flex w-full flex-col gap-[var(--widget-gap)] ${className}`}>
+    <section ref={ref} aria-label={title} className={`flex w-full flex-col gap-[var(--widget-gap)] ${className}`} {...props}>
       <LibappTitle title={title} size="H2" {...(onDotsClick ? { onDotsClick } : {})} />
-      <div className="w-full overflow-hidden rounded-[var(--widget-radius)] border border-[var(--widget-border)] bg-[var(--widget-bg)] shadow-[var(--shadow-elevated)]">
+      <div className={`w-full overflow-hidden bg-[var(--widget-bg)] shadow-[var(--shadow-elevated)] ${type === 'Wero' ? 'rounded-[var(--widget-wero-radius)] border-0' : 'rounded-[var(--widget-radius)] border border-[var(--widget-border)]'}`}>
         {isAccount && account && (
           <Row onClick={account.onClick} cols="grid-cols-[minmax(0,1fr)_auto]">
             <span className="flex min-w-0 flex-col gap-0.5"><Label>{account.label}</Label><Sub>{account.number}</Sub></span>
@@ -104,17 +104,17 @@ export const LibappWidget: React.FC<LibappWidgetProps> = ({
         })}
 
         {service && (
-          <Row onClick={service.onClick} cols="grid-cols-[auto_minmax(0,1fr)_auto]">
-            <span aria-hidden className="flex h-[49px] w-[49px] shrink-0 items-center justify-center rounded-[8px] bg-[var(--widget-visual-bg)] text-[var(--widget-label-text)]">{service.visual}</span>
+          <Row onClick={service.onClick} cols="grid-cols-[auto_minmax(0,1fr)_auto]" wero={type === 'Wero'}>
+            <span aria-hidden className={`flex shrink-0 items-center justify-center text-[var(--widget-label-text)] ${type === 'Wero' ? 'h-[var(--widget-wero-visual-size)] w-[var(--widget-wero-visual-size)] rounded-[var(--widget-wero-radius)] bg-[var(--widget-wero-visual-bg)]' : 'h-[49px] w-[49px] rounded-[8px] bg-[var(--widget-visual-bg)]'}`}>{service.visual}</span>
             <span className="flex min-w-0 flex-col gap-0.5"><Label>{service.label}</Label>{service.description && <Sub>{service.description}</Sub>}</span>
-            <AppIcon name="chevron-down" aria-hidden className="h-4 w-4 -rotate-90 text-[var(--widget-chevron)]" />
+            <AppIcon name="chevron-down" size={16} aria-hidden className={`-rotate-90 ${type === 'Wero' ? 'text-[var(--widget-wero-chevron)]' : 'text-[var(--widget-chevron)]'}`} />
           </Row>
         )}
 
         {type === 'Wero' && actions.length > 0 && (
           <>
             <Divider />
-            <div className="flex items-center justify-around p-[var(--widget-padding)]">
+            <div className="grid grid-cols-3 items-start justify-items-center px-[var(--widget-padding)] pt-[var(--widget-wero-actions-padding-top)] pb-[var(--widget-padding)]">
               {actions.map((a) => (
                 <LibappButtonIcon
                   key={a.label}
@@ -149,6 +149,6 @@ export const LibappWidget: React.FC<LibappWidgetProps> = ({
       </div>
     </section>
   );
-};
+});
 
 export default LibappWidget;

@@ -2,6 +2,9 @@
 
 ## Source et périmètre
 
+### Ajout fourni le 16 décembre 2026 : arbre Carbo
+`carbo-tree` provient du fichier utilisateur `App_Wero.svg` (le dessin est un arbre, pas le logo Wero). L’original est conservé sans modification dans `src/assets/icons/App_Wero.svg`. Les deux tracés de l’arbre sont isolés de la pastille et de son filtre, fournis par le composant Quickaccess. Le générateur ajuste leur graisse depuis le trait source de 2 px vers les traits DCX 1,2 / 1,5 / 1,8 / 2,1 / 2,4 px et centre le dessin dans les cinq zones utiles. Régénération ciblée : `python3 scripts/generate-app-icons.py --only carbo-tree`. Le logo `carbo` n’est pas remplacé.
+
 Les **70 pictogrammes** de cette bibliothèque sont extraits en vectoriel de la planche officielle `icones_app.pdf` (export Figma du 8 décembre 2026). Les tracés d’origine sont conservés dans `src/components/icons/svg/`. Le composant d’accès est `src/components/icons/AppIcon.tsx` et la galerie visible dans le projet est `/icones`.
 
 Cette bibliothèque est un **primitive du kit** : elle ne modifie pas le nombre de 32 composants LibApp documentés.

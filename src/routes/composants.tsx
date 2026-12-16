@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AppIcon } from "@/components/icons/AppIcon";
-import { Switch, StatusTag } from "@/components/screens/Gaps";
+import { Missing, Switch, StatusTag } from "@/components/screens/Gaps";
 import { sectionStatuses, statusOf, type ComponentStatus } from "@/lib/component-status";
 import { LibappAmountTile } from "@/components/ui/LibappAmountTile";
 import { LibappAppTour } from "@/components/ui/LibappAppTour";
@@ -363,7 +363,7 @@ function ComposantsPage() {
             <Case key={t} label={t}><LibappWidget type={t} title={t} service={{ label: t, description: "Description du service", visual: <AppIcon name="shield" />, onClick: noop }} /></Case>
           ))}
           <Case label="Cashback"><LibappWidget type="Cashback" title="Cashback" cashback={{ amount: "12,40 €", pending: "3,10 € en attente", ctaLabel: "Mes offres", onCta: noop }} /></Case>
-          <Case label="Wero"><LibappWidget type="Wero" title="Wero" service={{ label: "Wero", description: "Paiement entre amis" }} actions={[{ label: "Demander", icon: <AppIcon name="hand-money-bag" size={32} /> }, { label: "QR code", icon: <AppIcon name="qr-code" size={32} /> }, { label: "Envoyer", icon: <AppIcon name="send" size={32} />, primary: true }]} /></Case>
+          <Case label="Wero"><Missing name="Wero : logo et flèches"><LibappWidget type="Wero" title="Paiement mobile" onDotsClick={noop} service={{ label: "Accéder au service", onClick: noop }} actions={[{ label: "Demander", icon: null, onClick: noop }, { label: "QR code", icon: <AppIcon name="qr-code-scan" size={32} />, onClick: noop }, { label: "Envoyer", icon: null, primary: true, onClick: noop }]} /></Missing></Case>
         </Section>
 
         <Section name="CBDetail">

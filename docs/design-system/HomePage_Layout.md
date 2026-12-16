@@ -24,7 +24,7 @@ Les notifications situées en haut de l'accueil sont des `Libapp_ReviveHome`, pa
 
 ## Zone de raccourcis
 
-Le titre « Mes raccourcis » et sa grille sont dans une bande blanche de bord à bord (`--color-bg-surface`), avec 16 px de marges intérieures. Les zones voisines gardent le fond clair `--color-bg-default`. Les six pastilles restent teintées et ombrées selon `Libapp_Quickaccess.md`. Utiliser le document euro seul pour Relevés et les personnes filaires pour Banxup ; le pictogramme arbre Carbo est en attente du SVG officiel, signalé « Manquant » dans la maquette.
+Le titre « Mes raccourcis » et sa grille sont dans une bande blanche de bord à bord (`--color-bg-surface`), avec 16 px de marges intérieures. Les zones voisines gardent le fond clair `--color-bg-default`. Les six pastilles restent teintées et ombrées selon `Libapp_Quickaccess.md`. Utiliser le document euro seul pour Relevés, `carbo-tree` pour l’arbre Carbo et les personnes filaires pour Banxup.
 
 Aucune carte, y compris la carte principale du compte, ne chevauche le header : toutes commencent à `16px` sous son bord inférieur.
 

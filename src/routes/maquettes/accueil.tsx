@@ -149,14 +149,16 @@ function Page() {
             <LibappQuickaccess label="Relevés" icon={<AppIcon name="file-euro" size={32} />} />
             <LibappQuickaccess label="Budget" icon={<AppIcon name="donut-chart" size={32} />} />
             <LibappQuickaccess label="Bourse" icon={<AppIcon name="coins-trend" size={32} />} />
-            <Missing name="Carbo"><LibappQuickaccess label="Carbo" icon={<AppIcon name="carbo" size={32} />} /></Missing>
+            <LibappQuickaccess label="Carbo" icon={<AppIcon name="carbo-tree" size={32} />} />
             <LibappQuickaccess label="Banxup" icon={<AppIcon name="users" size={32} />} />
           </div>
         </section>
         <div className="mt-6 px-4">
+          <Missing name="Wero : logo et flèches">
           <LibappWidget type="Wero" title="Paiement mobile" onDotsClick={() => {}}
-            service={{ label: "Accéder au service", visual: <span className="rounded px-1 text-[11px] font-bold" style={{ background: "var(--primitive-color-yellow-800)" }}>wero</span>, onClick: () => {} }}
-            actions={[{ label: "Demander", icon: <AppIcon name="download" size={32} /> }, { label: "QR code", icon: <AppIcon name="qr-code" size={32} /> }, { label: "Envoyer", icon: <AppIcon name="send" size={32} />, primary: true }]} />
+            service={{ label: "Accéder au service", onClick: () => {} }}
+            actions={[{ label: "Demander", icon: null }, { label: "QR code", icon: <AppIcon name="qr-code-scan" size={32} /> }, { label: "Envoyer", icon: null, primary: true }]} />
+          </Missing>
         </div>
       </div>
       <div className="fixed bottom-0 left-1/2 w-full max-w-[390px] -translate-x-1/2"><LibappTabbar variant="authenticated" activeTab="accueil" onTabChange={onTabChange} /></div>

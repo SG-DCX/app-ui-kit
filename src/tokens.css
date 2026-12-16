@@ -469,6 +469,13 @@
   --widget-card-visual-from: var(--primitive-color-yellow-800);
   --widget-card-visual-to: var(--primitive-color-orange-800);
   --widget-focus-ring: var(--color-border-brand-default);
+  --widget-wero-radius: 8px;
+  --widget-wero-visual-size: 49px;
+  --widget-wero-visual-bg: var(--primitive-color-yellow-800);
+  --widget-wero-chevron: var(--color-icon-secondary);
+  --widget-wero-service-gap: 24px;
+  --widget-wero-service-padding-y: 8px;
+  --widget-wero-actions-padding-top: 12px;
 
   /* Libapp_AppTour */
   --apptour-overlay-bg: var(--primitive-color-blue-950-alpha-60);
