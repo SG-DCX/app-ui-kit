@@ -21,7 +21,8 @@ describe('Jauge et panneau bas', () => {
     }
     render(<Example />);
     fireEvent.click(screen.getByRole('button', { name: 'Masquer le solde' }));
-    expect(screen.getByText('**** €')).toBeInTheDocument();
+    expect(screen.getByText('Solde masqué')).toBeInTheDocument();
+    expect(document.querySelector('[data-part="mask-stars"]')?.textContent).toBe('****');
     fireEvent.click(screen.getByRole('button', { name: 'Afficher le solde' }));
     expect(screen.getByText('2 345,56 €')).toBeInTheDocument();
   });
@@ -38,5 +39,21 @@ describe('Jauge et panneau bas', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Fermer' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Ouvrir' })).toBeInTheDocument();
+  });
+});
+describe("LibappGauge : animations", () => {
+  it("l'arc part de 0 puis se remplit jusqu'à la valeur", async () => {
+    const { render: r, waitFor } = await import("@testing-library/react");
+    const { LibappGauge } = await import("@/components/ui/LibappGauge");
+    const { container } = r(<LibappGauge value={56} amount="2 345,56 €" />);
+    const fill = () => container.querySelector('[data-part="gauge-fill"]')!.getAttribute("stroke-dasharray");
+    await waitFor(() => expect(fill()).toBe("56 100"));
+  });
+  it("garde montant et étoiles superposés pour le fondu de l'œil", async () => {
+    const { render: r } = await import("@testing-library/react");
+    const { LibappGauge } = await import("@/components/ui/LibappGauge");
+    const { container } = r(<LibappGauge value={56} amount="2 345,56 €" hidden />);
+    expect(container.querySelector('[data-part="amount"]')!.className).toContain("opacity-0");
+    expect(container.querySelector('[data-part="mask"]')!.className).toContain("opacity-100");
   });
 });

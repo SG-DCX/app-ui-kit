@@ -34,16 +34,57 @@ export const LibappGauge = React.forwardRef<HTMLDivElement, LibappGaugeProps>(({
 }, ref) => {
   const progress = Math.round(Math.min(100, Math.max(0, Number.isFinite(value) ? value : 0)));
   const text = caption ?? `Soit ${progress}% du seuil max. configuré`;
+  // Animation d'arrivée : l'arc part de 0 et se remplit jusqu'à la valeur après le premier rendu.
+  const [entered, setEntered] = React.useState(false);
+  React.useEffect(() => {
+    const id = requestAnimationFrame(() => setEntered(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
+  const drawn = entered ? progress : 0;
   return (
     <div ref={ref} className={`relative mx-auto aspect-[340/206] w-full max-w-[var(--gauge-width)] ${className}`}>
       <svg viewBox="0 0 340 206" className="absolute inset-0 h-full w-full overflow-visible" role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-valuetext={`${progress} %`}>
         <path d={ARC} fill="none" stroke="var(--gauge-track)" strokeWidth="var(--gauge-stroke)" strokeLinecap="round" />
-        {progress > 0 && <path d={ARC} fill="none" stroke="var(--gauge-fill)" strokeWidth="var(--gauge-stroke)" strokeLinecap="round" pathLength={100} strokeDasharray={`${progress} 100`} />}
+        {progress > 0 && (
+          <path
+            data-part="gauge-fill"
+            d={ARC}
+            fill="none"
+            stroke="var(--gauge-fill)"
+            strokeWidth="var(--gauge-stroke)"
+            strokeLinecap="round"
+            pathLength={100}
+            strokeDasharray={`${drawn} 100`}
+            style={{ opacity: entered ? 1 : 0, transition: 'stroke-dasharray var(--gauge-enter-duration) var(--gauge-easing), opacity var(--gauge-fade-duration) linear' }}
+            className="motion-reduce:transition-none!"
+          />
+        )}
       </svg>
-      <div className="absolute inset-x-6 top-[34%] flex flex-col items-center text-center text-[var(--color-text-primary)]">
+      <div
+        className={`absolute inset-x-6 top-[34%] flex flex-col items-center text-center text-[var(--color-text-primary)] transition-[opacity,translate] duration-[var(--gauge-enter-duration)] ease-[var(--gauge-easing)] motion-reduce:transition-none ${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}
+      >
         <p className="m-0 font-[family-name:var(--font-heading)] text-[length:var(--gauge-title-size)] font-bold leading-[32px]">{title}</p>
         <div className="mt-2 flex items-center gap-4">
-          <p className="m-0 whitespace-nowrap font-[family-name:var(--font-heading)] text-[length:var(--gauge-amount-size)] font-bold leading-[40px]">{hidden ? '**** €' : amount}</p>
+          <p className="m-0 whitespace-nowrap font-[family-name:var(--font-heading)] text-[length:var(--gauge-amount-size)] font-bold leading-[40px]">
+            {hidden && <span className="sr-only">Solde masqué</span>}
+            {/* Montant et étoiles superposés : fondu croisé au clic sur l'œil. */}
+            <span aria-hidden={hidden} className="inline-grid items-center justify-items-center">
+              <span
+                data-part="amount"
+                className={`col-start-1 row-start-1 transition-[opacity,filter] duration-[var(--gauge-toggle-duration)] ease-[var(--gauge-easing)] motion-reduce:transition-none ${hidden ? 'opacity-0 blur-[4px]' : 'opacity-100 blur-0'}`}
+              >
+                {amount}
+              </span>
+              <span
+                aria-hidden="true"
+                data-part="mask"
+                className={`col-start-1 row-start-1 inline-flex items-center gap-[0.25em] transition-[opacity,filter] duration-[var(--gauge-toggle-duration)] ease-[var(--gauge-easing)] motion-reduce:transition-none ${hidden ? 'opacity-100 blur-0' : 'opacity-0 blur-[4px]'}`}
+              >
+                <span data-part="mask-stars" className="inline-block translate-y-[var(--gauge-mask-offset)]">****</span>
+                <span>€</span>
+              </span>
+            </span>
+          </p>
           {onToggleHidden && (
             <button
               type="button"

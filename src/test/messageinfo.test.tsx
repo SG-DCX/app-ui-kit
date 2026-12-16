@@ -16,3 +16,17 @@ describe("MessageInfo : version Info unique", () => {
     expect(readFileSync("src/tokens.css", "utf8")).toMatch(/--messageinfo-radius:\s*12px;/);
   });
 });
+
+describe("MessageInfo : fermeture facultative", () => {
+  it("sans onDismiss, aucune croix", () => {
+    render(<LibappMessageInfo message="Info" />);
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+  it("avec onDismiss, la croix appelle la fermeture", async () => {
+    const { fireEvent } = await import("@testing-library/react");
+    let closed = false;
+    render(<LibappMessageInfo message="Info" onDismiss={() => { closed = true; }} />);
+    fireEvent.click(screen.getByRole("button", { name: "Fermer l'information" }));
+    expect(closed).toBe(true);
+  });
+});

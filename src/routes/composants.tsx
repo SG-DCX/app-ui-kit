@@ -422,6 +422,7 @@ function ComposantsPage() {
         <Section name="MessageInfo">
           <Case label="Info — texte long"><LibappMessageInfo message="Ce nom vous sera rappelé lors de la validation de vos prochaines opérations, nous vous conseillons d'opter pour un nom que vous pourrez identifier facilement." /></Case>
           <Case label="Info — texte court"><LibappMessageInfo message="Votre RIB a bien été enregistré." /></Case>
+          <Case label="Info — fermable"><LibappMessageInfo message="Ce nom vous sera rappelé lors de la validation de vos prochaines opérations." onDismiss={noop} /></Case>
         </Section>
 
         <Section name="Tag">
@@ -430,7 +431,7 @@ function ComposantsPage() {
         </Section>
 
         <Section name="Tooltips">
-          {positions.map((p) => <Case key={p} label={`Flèche ${p}`}><div className="p-4"><Tooltips title="Astuce" description="Retrouvez ici vos virements." stepTag="1/3" ctaLabel="Suivant" position={p} onNext={noop} onClose={noop} className="!static" /></div></Case>)}
+          {positions.map((p) => <Case key={p} label={`Flèche ${p}`}><div className="p-4"><Tooltips title="Le titre peut passer sur deux lignes" description="Un texte d’accompagnement qui peut passer sur deux lignes" step={1} totalSteps={3} ctaLabel="Suivant" position={p} onNext={noop} onClose={noop} className="!static" /></div></Case>)}
         </Section>
 
         <Section name="Toaster">

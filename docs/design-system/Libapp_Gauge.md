@@ -11,7 +11,7 @@ Jauge « Bienvenue » du premier écran avant connexion — **son seul usage auj
 `value` (0–100), `amount` (formaté), `title`, `caption`, `label`, `hidden`, `onToggleHidden`, `className`.
 
 ## Accessibilité
-`role="meter"` avec valeur annoncée ; bouton œil nommé « Masquer le solde » / « Afficher le solde », `aria-pressed`. Solde masqué : « **** € ».
+`role="meter"` avec valeur annoncée ; bouton œil nommé « Masquer le solde » / « Afficher le solde », `aria-pressed`. Solde masqué : « **** € », étoiles centrées en hauteur sur le « € » (`--gauge-mask-offset`), annoncé « Solde masqué » aux lecteurs d'écran.
 
 ## Exemple
 ```tsx
@@ -20,3 +20,8 @@ Jauge « Bienvenue » du premier écran avant connexion — **son seul usage auj
 
 ## À éviter
 Recomposer le texte autour d'un arc nu ; utiliser la jauge ailleurs qu'avant connexion sans validation DCX.
+
+## Animations
+* **Arrivée sur la page :** l'arc se remplit de 0 jusqu'à la valeur en `--gauge-enter-duration` (900 ms, `--gauge-easing`), pendant que le titre, le montant et la phrase apparaissent en fondu avec une légère montée.
+* **Clic sur l'œil :** fondu croisé avec léger flou entre le montant et « **** € » en `--gauge-toggle-duration` (250 ms).
+* Avec « Réduire les animations » activé sur l'appareil, tout s'affiche directement, sans mouvement.

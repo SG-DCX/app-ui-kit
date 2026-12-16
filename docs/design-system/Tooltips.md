@@ -4,34 +4,24 @@
 Bulle d'aide contextuelle ou d'étape de visite guidée (*App tour*) pointant vers un élément précis de l'interface grâce à une flèche directionnelle (`Arrow`), affichant un compteur d'étapes (`Libapp_Tag` ex. `"1/2"`), un titre, un texte explicatif et un bouton d'action (`Libapp_Button` ex. `"Suivant"`).
 
 ## Anatomie
-Selon la planche officielle *Anatomy* :
-1. **`Arrow` (FRAME) :** Pointe triangulaire orientée vers l'élément cible (haut, bas, gauche ou droite selon `Position`).
-2. **`Libapp_Tag` (INSTANCE, `36px × 20px`) :** Badge de progression d'étape (ex. `"1/2"`).
-3. **`Libapp_Icon` (INSTANCE, `24px × 24px` — `Cross`) :** Bouton de fermeture `X` en haut à droite.
-4. **`Title` (TEXT) :** Titre sur 1 à 2 lignes max (`"Le titre peut passer sur deux lignes"`), `Heading/H4` (`Montserrat SemiBold 14px`), `#000000`.
-5. **`Label` (TEXT) :** Texte d'accompagnement sur 2 lignes max (`"Un texte d'accompagnement qui peut passer sur deux lignes"`), `Caption/Regular` (`Source Sans Pro Regular 14px`), `#545454`.
-6. **`Libapp_Button` (INSTANCE, `120px × 36px`) :** Bouton `Primary` rouge (`"Suivant"`, `Text/SemiBold 16px`).
+1. **`Arrow` :** pointe triangulaire centrée sur le bord indiqué par `position` (`Top` | `Bottom` | `Left` | `Right`).
+2. **Rangée du haut :** titre à gauche (Montserrat Bold 16/22 px, 2 lignes max, `--tooltip-title-text`) et croix de fermeture 24 × 24 px à droite (« Fermer l'aide »).
+3. **Texte d'accompagnement :** Source Sans Pro Regular 16/22 px, 2 lignes max, `--tooltip-body-text`, 8 px sous le titre.
+4. **Rangée du bas (16 px sous le texte) :** compteur d'étapes à gauche sur fond tag neutre — **numéro de l'étape en gras**, « /total » en regular (ex. **1**/3), annoncé « Étape 1 sur 3 » — et bouton `LibappButton` primary `sm` 120 × 36 (« Suivant ») à droite.
 
-## Propriétés & Variantes officielles
-* **`Position` :** Orientation de la flèche `Arrow` (`Top` | `Bottom` | `Left` | `Right`).
-* **`stepTag` (string, ex. `"1/2"`) :** Compteur affiché dans `Libapp_Tag`.
-* **`title` (string) :** Titre en `Montserrat SemiBold 14px`.
-* **`description` (string) :** Texte explicatif en `Source Sans Pro Regular 14px`.
-* **`ctaLabel` (string, défaut `"Suivant"`) :** Libellé du bouton `120px × 36px`.
-* **`onNext` & `onClose` :** Callbacks de navigation et de fermeture.
+## Propriétés
+* `title`, `description` (2 lignes max chacun), `step` (défaut 1), `totalSteps` (compteur masqué sans valeur), `ctaLabel` (défaut « Suivant »), `position`, `onNext`, `onClose` (affiche la croix).
 
-## Dimensions & Tokens appliqués
-* **Dimensions globales :** `265px × 180px`
-* **Sous-instances :**
-  * `Libapp_Icon` (`Cross`) : `24px × 24px`
-  * `Libapp_Tag` : `36px × 20px`
-  * `Libapp_Button` : `120px × 36px`
-* **Typographie :**
-  * Titre : `Heading/H4` — `Montserrat SemiBold 14px`, `var(--tooltip-title-text)` (`#000000`)
-  * Description : `Caption/Regular` — `Source Sans Pro Regular 14px`, `var(--tooltip-body-text)` (`#545454`)
-  * Bouton : `Text/SemiBold 16px`
-* **Couleurs :**
-  * Fond bulle & flèche : `var(--tooltip-bg-default)` (`var(--color-bg-status-neutral)` / `#FBFBFB`)
+## Dimensions & Tokens
+* Largeur `--tooltip-width` (265 px), coins `--tooltip-radius` (12 px), marges `--tooltip-padding` (16 px), ombre `--tooltip-shadow` (= `--shadow-elevated`), sans contour.
+* Fond bulle et flèche : `--tooltip-bg-default`.
+* Typographie : `--tooltip-title-font-size` / `--tooltip-title-line-height`, `--tooltip-body-font-size` / `--tooltip-body-line-height`.
+* Espacements : `--tooltip-text-gap` (8 px), `--tooltip-footer-gap` (16 px), `--tooltip-close-size` (24 px).
+
+## Usage
+```tsx
+<Tooltips title="Le titre peut passer sur deux lignes" description="Un texte d'accompagnement qui peut passer sur deux lignes" step={1} totalSteps={3} position="Top" onNext={next} onClose={close} />
+```
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**
