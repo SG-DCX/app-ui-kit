@@ -36,8 +36,8 @@ export const LibappProgressStep = React.forwardRef<HTMLDivElement, LibappProgres
             </span>
             <span className="text-[18px] font-bold leading-tight text-[var(--progressstep-title-text)]">{stepTitle}</span>
           </div>
-          <span aria-label={`Étape ${currentStep} sur ${totalSteps}`} className="shrink-0 text-[16px] text-[var(--progressstep-counter-text)]">
-            {currentStep}/{totalSteps}
+          <span aria-label={`Étape ${currentStep} sur ${totalSteps}`} className="shrink-0 text-[16px] font-normal text-[var(--progressstep-counter-text)]">
+            <span className="font-bold">{currentStep}</span>/{totalSteps}
           </span>
         </div>
       )}

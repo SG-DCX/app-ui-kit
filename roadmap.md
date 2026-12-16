@@ -11,3 +11,7 @@
 - [x] Jauge : animation d'arrivée de l'arc + transition au clic sur l'œil (afficher/masquer le montant)
 - [x] Searchbar : deux versions côte à côte, titre facultatif, actions 32 × 32 px et croix grise sans contour
 - [x] Widget : variante de carte à débit immédiat, sans montant et avec chevron à droite
+
+- [x] ReviveHome : modèle unique d’alerting selon PJ, catalogue, carrousel partagé et documentation.
+
+- [x] ProgressStep : numéro courant en gras dans le compteur (1 de 1/3).

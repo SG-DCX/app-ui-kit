@@ -37,7 +37,7 @@ use the editor.
 - Mobile frame: 390px wide, centered on desktop. Why: DS reference viewport.
 - Home page: cards and notification tiles start 16px below the header, never overlapping it (see `docs/design-system/HomePage_Layout.md`). Why: DCX layout rule.
 - Header action icons sit in a 24×24 zone, 24px apart and 16px from the screen edge, via `--header-icon-size` / `--header-icon-gap` / `--header-icon-edge`. Why: DCX spacing rule for header pictograms.
-- Home notifications use a swipeable `LibappReviveHome` carousel without pagination dots; notifications have no image and can be dismissed individually. Why: DCX notification pattern.
+- Home notifications use only the alerting template of `LibappReviveHome`, with required date, info and dismiss callback; no version or editorial visual API. Mix it with `LibappRevive` in the swipeable carousel, at 316px per tile and without pagination dots. Keep its next status visible in mockups. Why: one canonical DCX alerting template.
 - Reserve shadow gutters inside the notification scroll container, offset by outer margins and matching scroll padding. Why: scrolling clips shadows without gutters; offsets preserve card alignment and header spacing.
 - Screens rebuilt from DCX mockups live in `src/routes/maquettes/`; any element with no kit component goes through `src/components/screens/Gaps.tsx` and is wrapped in `<Missing name>` (dashed outline + "Manquant" tag). Why: make kit gaps visible to designers.
 - Keep the preview's mockup inventory in `src/components/screens/maquette-pages.ts`, grouped by confirmed design-system universe; unknown journeys stay separate. Why: avoid presenting webviews as native kit references.

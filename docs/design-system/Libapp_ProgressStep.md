@@ -34,3 +34,5 @@ Indicateur d'avancement multi-étapes (Stepper) affiché immédiatement sous `Li
 ## Version mobile (en vigueur)
 - Segments remplis en prune `--progressstep-fill-active` (#9F2D62), piste grise `--progressstep-track-default` (#F4F5F6).
 - Sous la barre : pastille prune 32 px avec le numéro de l'étape en blanc, titre gras noir, et à droite le compteur gris « n/total » (lu « Étape n sur total »).
+
+Dans le compteur « 1/3 », le numéro courant est **Bold** ; le séparateur et le total restent Regular. La numérotation et le remplissage ne changent pas.

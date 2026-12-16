@@ -12,6 +12,7 @@ import { LibappTitle } from "@/components/ui/LibappTitle";
 import { LibappWidget } from "@/components/ui/LibappWidget";
 import { LibappQuickaccess } from "@/components/ui/LibappQuickaccess";
 import { LibappTabbar } from "@/components/ui/LibappTabbar";
+import { StatusFrame } from "@/components/screens/Gaps";
 import { useNativeNavigation } from "@/components/screens/native-navigation";
 
 export const Route = createFileRoute("/maquettes/accueil")({
@@ -39,7 +40,7 @@ type HomeRevive = {
 
 type HomeTile = HomeNotification | HomeRevive;
 
-const NOTIFICATION_SLIDE_WIDTH = 300;
+const NOTIFICATION_SLIDE_WIDTH = 316;
 const REVIVE_SLIDE_WIDTH = 316;
 const NOTIFICATION_SLIDE_GAP = 12;
 
@@ -108,14 +109,14 @@ export function HomeNotifications() {
             {notification.kind === "revive" ? (
               <LibappRevive visualSrc={reviveVisual.url} title={notification.title} highlight={notification.highlight} subtitle={notification.subtitle} tag={notification.tag} cta={notification.cta} onDismiss={() => dismissNotification(notification.id)} />
             ) : (
-            <LibappReviveHome
+            <StatusFrame status="next" name="ReviveHome — alerting"><LibappReviveHome
               title={notification.title}
-              description={notification.description}
+              info={notification.description}
               date={notification.date}
               onDismiss={() => dismissNotification(notification.id)}
               dismissLabel={`Fermer la notification : ${notification.title}`}
               className="h-full! w-full!"
-            />
+            /></StatusFrame>
             )}
           </div>
         ))}

@@ -13,7 +13,7 @@ export const COMPONENT_STATUS: Record<string, Exclude<ComponentStatus, "current"
   OptionCard: "to-verify",
   AmountTile: "to-verify",
   ProgressBar: "to-verify",
-  "ReviveHome:next": "next",
+  ReviveHome: "next",
 };
 
 export const statusOf = (key: string): ComponentStatus => COMPONENT_STATUS[key] ?? "current";

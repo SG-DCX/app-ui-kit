@@ -25,7 +25,7 @@
 
 ### A. Accueil Connecté (`HomePage` — `HP`)
 1. **En-tête (`Libapp_Header` `variant="home-tabs"`) :** Bandeau rouge marque (`#E9041E`) avec Status Bar iOS, actions rapides (`Contact`, `Notification`, `Logout`) et instance `Libapp_Tabs` (`Comptes`, `Emprunter`, `Epargner`, `Assurer`).
-2. **Notifications (sans chevauchement) :** Carrousel de cartes compactes `Libapp_ReviveHome` sans image, placé à `16px` sous le bas du header (aucune superposition, cf. `HomePage_Layout.md`). Les tuiles se balayent horizontalement, ne comportent pas de pastilles de pagination et se ferment individuellement.
+2. **Notifications (sans chevauchement) :** Carrousel partagé de notifications d’alerting `Libapp_ReviveHome` (modèle unique) et de bannières `LibappRevive`, placé à `16px` sous le bas du header (aucune superposition, cf. `HomePage_Layout.md`). Les tuiles se balayent horizontalement, ne comportent pas de pastilles de pagination et se ferment individuellement.
 3. **Bannière avantages (`Libapp_ReviveHomeOffers`) :** Encart `"Les offres du moment / Découvrez vos avantages"` avec bouton `"J'en profite"`.
 4. **Sections de comptes (`Libapp_Widget`) :** Titres `"Mes comptes courants"`, `"Mon épargne"` suivis des tuiles de comptes et soldes.
 5. **Raccourcis rapides (`Libapp_Title` `size="H2"` + `Libapp_Quickaccess`) :** Rangée horizontale d'icônes circulaires (`RIB`, `Relevés`, `Budget`, `Bourse`, `WERO`).
@@ -90,7 +90,7 @@
 | **Cartes & Tuiles Métier** | `Libapp_AmountTile` | `LibappAmountTile.tsx` | `Libapp_AmountTile.md` | Tuile plafond financier (`340px`) avec ventilation ou `Libapp_ProgressBar` et CTA `Augmenter` |
 | **Cartes & Tuiles Métier** | `Libapp_CB Detail` | `LibappCBDetail.tsx` | `LibappCBDetail.md` | Visuel carte bancaire (`286×176px`) + 2 actions (`Changer ma carte`, `Ajouter une option`) |
 | **Cartes & Tuiles Métier** | `Libapp_OptionCard` | `LibappOptionCard.tsx` | `Libapp_OptionCard.md` | Carte option carte pleine largeur (`390×112px`) avec visuel gauche et statut `Actif` / `Non souscrit` |
-| **Cartes & Tuiles Métier** | `Libapp_ReviveHome` | `LibappReviveHome.tsx` | `Libapp_ReviveHome.md` | Carte éditoriale HP (`304px`) avec visuel, `Tag`, descriptif 2 lignes et date |
+| **Cartes & Tuiles Métier** | `Libapp_ReviveHome` | `LibappReviveHome.tsx` | `Libapp_ReviveHome.md` | Modèle unique d’alerting (316 × 136 px), date et croix en haut, pictogramme carré, compte et titre |
 | **Cartes & Tuiles Métier** | `Libapp_ReviveHomeOffers` | `LibappReviveHomeOffers.tsx` | `Libapp_ReviveHomeOffers.md` | Bannière `"Les offres du moment"` (pleine largeur, sans arrondis) avec CTA `"J'en profite"` ou chevron |
 | **Feedback & Progression** | `Libapp_Jauge` | `LibappJauge.tsx` | `Libapp_Jauge.md` | Jauge de seuil en arc à extrémités arrondies pour la pré-connexion |
 | **Feedback & Progression** | `Libapp_ProgressBar` | `LibappProgressBar.tsx` | `Libapp_ProgressBar.md` | Barre de progression linéaire (`288×56px`) avec `%` en `Montserrat Bold 14px` et piste verte `#29873D` |
@@ -817,6 +817,9 @@ Selon la planche officielle *Anatomy* :
 
 # Composant : Libapp_ProgressStep
 
+
+Le compteur à droite utilise le numéro courant en Bold et « /total » en Regular (ex. **1**/3).
+
 ## Rôle & Contexte d'usage
 Indicateur d'avancement multi-étapes (Stepper) affiché immédiatement sous `Libapp_Header` dans les parcours tunnels (ex. `1 Projet` ou `6 Charges` dans le *Simulateur de financement*, `3 Profil` dans *Ouverture de compte*).
 
@@ -893,33 +896,26 @@ Bouton d'accès rapide circulaire surmontant un libellé court, affiché en rang
 
 # Composant : Libapp_ReviveHome
 
-## Rôle & Contexte d'usage
-Carte éditoriale ou de relance contextuelle affichée sur la Home Page (`HP`) avec un visuel supérieur, un tag catégorie optionnel (`Libapp_Tag`), un titre en gras, un descriptif sur 2 lignes et une date optionnelle (`Show Date`).
+## Rôle & contexte
+Notification d’alerting uniquement. Un seul modèle, conforme à la capture du 16 décembre 2026. Elle partage le carrousel horizontal de l’accueil avec les bannières `LibappRevive` : 5 tuiles maximum, balayage, fermeture individuelle, aucune pastille.
 
 ## Anatomie
-1. **`Visual` (FRAME) :** Bandeau visuel supérieur avec badge/icône `Libapp_icon` et `Libapp_Tag` optionnel.
-2. **`Descriptif` (TEXT) :** Titre de la carte en `Heading/H3` (`Montserrat Bold 14px`), `#000000`.
-3. **`Texte` (TEXT) :** Sous-titre sur 2 lignes max, `Caption/Regular` (`Source Sans Pro Regular 14px`), `#545454`.
-4. **`Date` (TEXT — conditionnel via `Show Date`) :** Mention temporelle en `Caption/Regular 14px`, `#747374` (`Color/text/tertiary`).
+- Première ligne : date grise à gauche, croix noire à droite (zone cliquable 24 px).
+- Contenu : pictogramme officiel `AppIcon` de 32 px dans un carré de 48 px sur fond `--revivehome-visual-bg` ; à droite, ligne de compte grise puis titre Montserrat Bold 14/22.
+- Carte blanche, radius 8 px, ombre Elevated, sans contour. Format de référence 316 × 136 px ; hauteur minimale extensible si le contenu l’exige, sans troncature. Padding gauche 16 px, droit 28 px, écart 16 px.
 
-## Propriétés & Variantes officielles
-* **`Show Date` (boolean, défaut `true`) :** Affiche ou masque la date en pied de carte.
-* **`title` & `description` (string) :** Titre (`Heading/H3 14px`) et descriptif (`Caption/Regular 14px`).
-* **`date` (string, optionnel) :** Date affichée en bas de carte.
+## API
+`title`, `info`, `date` et `onDismiss` sont obligatoires. `icon` personnalise le pictogramme officiel (portefeuille par défaut). `dismissLabel` nomme la fermeture. `onClick` rend le contenu activable au clavier, indépendamment de la croix. `className`, ref et attributs HTML sont transmis.
+Aucune prop `version`, `visual` ou `description` : pas de variante éditoriale, compacte, sans date, avec tag ou sans croix.
 
-## Dimensions & Tokens appliqués
-* **Largeur de référence :** `300px` (format carte carrousel horizontal sur la HP, un extrait de la tuile suivante restant visible)
-* **Typographie :**
-  * Titre : `Heading/H3` — `Montserrat Bold 14px`, `#000000`
-  * Description : `Caption/Regular` — `Source Sans Pro Regular 14px`, `#545454`
-  * Date : `Caption/Regular` — `Source Sans Pro Regular 14px`, `#747374`
+## Assemblage
+Le carrousel reste 16 px sous le header et réserve des gouttières pour ne pas couper les ombres. Notifications et bannières mesurent 316 px. Il disparaît lorsque toutes ses tuiles sont fermées.
+Le statut **Prochain** est conservé pour le modèle unique dans `component-status.ts` ; ses usages en maquette sont signalés par `StatusFrame`.
 
-## Règles d'usage (À faire / À éviter)
-* **À faire :**
-  * Limiter le texte descriptif à 2 lignes (`line-clamp-2`) pour maintenir une hauteur homogène entre les cartes d'un carrousel.
-* **À éviter :**
-  * Ne pas surcharger le visuel avec plus d'un `Libapp_Tag`.
-
+```tsx
+<LibappReviveHome date="3 décembre 2026" info="Compte N°0385 76543 7632"
+  title="Vous avez reçu un virement instantané" onDismiss={dismissAlert} />
+```
 
 ---
 
@@ -1359,13 +1355,13 @@ Input, OptionCard, AmountTile et ProgressBar ne sont peut-être pas présents da
 
 ## Statuts des composants : Actuel, À vérifier, Prochain
 
-Source unique : `src/lib/component-status.ts`. **Actuel** = présent et développé. **À vérifier** = présence dans le Storybook non confirmée (Input, OptionCard, AmountTile, ProgressBar). **Prochain** = bientôt développé (ReviveHome `version="next"`). Le catalogue `/composants` propose les onglets Tous · Actuels · À vérifier · Prochains. Dans les maquettes, encadrer un usage À vérifier ou Prochain avec `StatusFrame` (`Gaps.tsx`) et le signaler dans la réponse.
+Source unique : `src/lib/component-status.ts`. **Actuel** = présent et développé. **À vérifier** = présence dans le Storybook non confirmée (Input, OptionCard, AmountTile, ProgressBar). **Prochain** = bientôt développé (modèle unique ReviveHome d’alerting). Le catalogue `/composants` propose les onglets Tous · Actuels · À vérifier · Prochains. Dans les maquettes, encadrer un usage À vérifier ou Prochain avec `StatusFrame` (`Gaps.tsx`) et le signaler dans la réponse.
 
 ## Règles DCX en vigueur (mises à jour designers)
 
 * **Fond de page :** `#FBFBFB` (`--color-bg-default` → `--primitive-color-grey-50`), jamais le gris `#F4F5F6` des maquettes.
 * **Accueil :** cartes et notifications à `16px` sous le header, sans chevauchement.
-* **Notifications de l'accueil :** carrousel horizontal de `Libapp_ReviveHome` compactes sans image, tuiles de `300px` de large laissant voir la suivante, avec balayage, `Libapp_Carousseldot` synchronisé et fermeture individuelle ; retrait du carrousel lorsque toutes sont fermées.
+* **Notifications de l'accueil :** modèle unique d’alerting `Libapp_ReviveHome`, partagé avec les bannières `LibappRevive` dans le carrousel (316 × 136 px, 5 tuiles maximum), sans pastilles, fermeture individuelle ; retrait lorsque toutes les tuiles sont fermées.
 * **Bannières Revive (`Libapp_ReviveHomeOffers`) :** fond `#F1F1FA` (`--reviveoffers-bg`), sans filet ni coins arrondis, de bord à bord sur l'accueil.
 * **Ombre des tuiles et bannières :** toutes les tuiles, cartes, bannières Revive et pastilles quick access portent l'ombre DCX `Elevated/Default` (`--shadow-elevated` = `0 2px 4px rgba(0,0,0,0.12)`).
 * **Raccourcis de l'accueil :** `Libapp_Quickaccess` avec pastille sur fond `#F1F1FA` (`--quickaccess-bg-default`) et ombre relevée `--quickaccess-shadow` (`--shadow-elevated`).

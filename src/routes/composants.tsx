@@ -391,9 +391,7 @@ function ComposantsPage() {
         </Section>
 
         <Section name="ReviveHome">
-          <Case label="Notification complète"><div className="w-[300px]"><LibappReviveHome title="Opération de 100 € sur votre compte" description="Crédit" date="Aujourd'hui" onDismiss={noop} dismissLabel="Fermer" /></div></Case>
-          <Case label="Version prochaine — alerting" status="next"><LibappReviveHome version="next" date="3 décembre 2026" info="Compte N°0385 76543 7632" title="Vous avez reçu un virement instantané" description="Virement" icon={<AppIcon name="transfer-euro" size={32} />} onDismiss={noop} /></Case>
-          <Case label="Version prochaine — sans croix" status="next"><LibappReviveHome version="next" date="Aujourd'hui" info="Carte •••• 4821" title="Paiement refusé : plafond atteint" description="Carte" icon={<AppIcon name="transfer-euro" size={32} />} /></Case>
+          <Case label="Alerting — modèle unique" status="next"><LibappReviveHome date="3 décembre 2026" info="Compte N°0385 76543 7632" title="Vous avez reçu un virement instantané" onDismiss={noop} /></Case>
         </Section>
 
         <Section name="ReviveHomeOffers">

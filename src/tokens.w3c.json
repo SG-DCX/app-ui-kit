@@ -1708,7 +1708,7 @@
       },
       "visualBg": {
         "$type": "color",
-        "$value": "{color.background.brand.light}"
+        "$value": "{component.groupTile.visualBg}"
       },
       "titleText": {
         "$type": "color",
@@ -1720,11 +1720,68 @@
       },
       "dateText": {
         "$type": "color",
-        "$value": "{color.text.tertiary}"
+        "$value": "{color.text.secondary}"
       },
       "width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.304}"
+        "$value": "316px"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}"
+      },
+      "visualSize": {
+        "$type": "dimension",
+        "$value": "48px"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{shadow.elevated}",
+        "$description": "Modèle unique d’alerting ReviveHome"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "136px"
+      },
+      "paddingLeft": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}"
+      },
+      "paddingRight": {
+        "$type": "dimension",
+        "$value": "28px"
+      },
+      "paddingY": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "fontSize": {
+        "$type": "dimension",
+        "$value": "14px"
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": "20px"
+      },
+      "titleLineHeight": {
+        "$type": "dimension",
+        "$value": "22px"
+      },
+      "textGap": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "closeSize": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "closeOffset": {
+        "$type": "dimension",
+        "$value": "16px"
       }
     },
     "reviveHomeOffers": {
@@ -2098,49 +2155,6 @@
       "barDark": {
         "$type": "color",
         "$value": "{color.text.primary}"
-      }
-    },
-    "reviveHomeNext": {
-      "width": {
-        "$type": "dimension",
-        "$value": "316px"
-      },
-      "radius": {
-        "$type": "dimension",
-        "$value": "8px"
-      },
-      "padding": {
-        "$type": "dimension",
-        "$value": "{primitive.dimension.16}"
-      },
-      "gap": {
-        "$type": "dimension",
-        "$value": "{primitive.dimension.16}"
-      },
-      "visualSize": {
-        "$type": "dimension",
-        "$value": "48px"
-      },
-      "visualBg": {
-        "$type": "color",
-        "$value": "{component.groupTile.visualBg}"
-      },
-      "shadow": {
-        "$type": "shadow",
-        "$value": "{shadow.elevated}",
-        "$description": "Version prochaine (alerting) de ReviveHome"
-      },
-      "height": {
-        "$type": "dimension",
-        "$value": "136px"
-      },
-      "paddingLeft": {
-        "$type": "dimension",
-        "$value": "{primitive.dimension.16}"
-      },
-      "paddingRight": {
-        "$type": "dimension",
-        "$value": "28px"
       }
     },
     "messageInfo": {

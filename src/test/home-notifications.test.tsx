@@ -14,12 +14,11 @@ describe("Notifications ReviveHome de l'accueil", () => {
     expect(screen.queryByRole("button", { name: /Afficher la notification/ })).not.toBeInTheDocument();
   });
 
-  it("donne 300px aux notifications et 316px aux bannières Revive", () => {
+  it("donne 316px aux alertings comme aux bannières Revive", () => {
     render(<HomeNotifications />);
     const slides = screen.getAllByRole("group", { name: /sur 5/ });
     for (const slide of slides) {
-      const revive = slide.getAttribute("aria-roledescription") === "offre";
-      expect(slide).toHaveStyle({ width: revive ? "316px" : "300px" });
+      expect(slide).toHaveStyle({ width: "316px" });
     }
     expect(slides.filter((s) => s.getAttribute("aria-roledescription") === "offre")).toHaveLength(2);
   });

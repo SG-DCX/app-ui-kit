@@ -8,7 +8,7 @@ Les champs Input et Searchbar acceptent `infoText` pour une aide contextuelle op
 
 Utiliser les icônes officielles AppIcon et TabbarIcon. Les variantes filaires de navigation doivent rester optiquement homogènes ; les variantes sélectionnées conservent leurs silhouettes pleines et accents de marque. Ne pas simuler une sélection en remplissant la variante filaire.
 
-Les notifications de l’accueil sont des ReviveHome compactes sans image, balayables et fermables individuellement, sans pastilles de pagination. Préserver les gouttières de leur zone défilante pour ne pas couper les ombres.
+ReviveHome possède uniquement le modèle d’alerting : date et croix en haut, pictogramme dans un carré gris clair, compte gris et titre gras. Date et fermeture obligatoires, aucun autre variant. Les alertings partagent le carrousel avec les bannières LibappRevive (316 × 136 px, 5 tuiles maximum), sans pastilles. Le modèle reste signalé Prochain. Préserver les gouttières de leur zone défilante pour ne pas couper les ombres.
 
 La documentation détaillée du kit est conservée dans `docs/design-system/LOVABLE_KNOWLEDGE.md` et les fiches associées. Les références sous `.lovable/rules/` sont produites lors de la publication ; ne pas les modifier à la main. Le catalogue `/composants` et les maquettes sont des surfaces de vérification, non des composants à réutiliser.
 

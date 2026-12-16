@@ -98,6 +98,35 @@
         "Ne pas recomposer le montant et le titre autour d’un arc nu.",
         "Ne pas utiliser la jauge sur un autre écran sans validation DCX."
       ]
+    },
+    {
+      "name": "LibappReviveHome",
+      "usage": "Notification d’alerting uniquement, dans le carrousel partagé avec les bannières LibappRevive. Date, compte et fermeture obligatoires ; modèle unique signalé Prochain.",
+      "examples": [
+        {
+          "label": "Virement instantané",
+          "code": "<LibappReviveHome date=\"3 décembre 2026\" info=\"Compte N°0385 76543 7632\" title=\"Vous avez reçu un virement instantané\" onDismiss={dismissAlert} />"
+        }
+      ],
+      "antipatterns": [
+        "Ne pas créer de variantes compacte ou éditoriale, avec image, sans date, avec tag ou sans croix.",
+        "Ne pas ajouter de pastilles ni dépasser cinq tuiles dans le carrousel partagé.",
+        "Ne pas couper les ombres des tuiles."
+      ]
+    },
+    {
+      "name": "LibappProgressStep",
+      "usage": "Barre de progression des parcours mobiles ; compteur à droite avec numéro courant Bold et /total Regular.",
+      "examples": [
+        {
+          "label": "Première étape",
+          "code": "<LibappProgressStep totalSteps={3} currentStep={1} stepTitle=\"Projet\" />"
+        }
+      ],
+      "antipatterns": [
+        "Ne pas mettre le total ni le séparateur en gras.",
+        "Ne pas confondre le titre du simulateur avec le numéro du compteur."
+      ]
     }
   ]
 }
