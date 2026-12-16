@@ -291,10 +291,11 @@
   --field-error-tip-offset: var(--primitive-dimension-32);
 
   /* Libapp_Input */
-  --field-info-icon: var(--color-icon-status-info);
+  --field-info-icon: var(--color-icon-secondary);
   --field-info-bg: var(--tooltip-bg-default);
   --field-info-text: var(--tooltip-body-text);
   --field-info-size: 24px;
+  --field-info-icon-size: 16px;
   --field-info-width: 265px;
   --field-info-padding: var(--primitive-dimension-16);
   --field-info-radius: var(--primitive-dimension-8);
@@ -602,8 +603,8 @@
   outline-offset: var(--field-info-focus-offset);
 }
 .libapp-field-info-trigger svg {
-  width: var(--field-info-size);
-  height: var(--field-info-size);
+  width: var(--field-info-icon-size);
+  height: var(--field-info-icon-size);
 }
 .libapp-field-info-content {
   z-index: 50;

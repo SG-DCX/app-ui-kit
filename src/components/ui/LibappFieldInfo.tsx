@@ -20,7 +20,7 @@ export const LibappFieldInfo = React.forwardRef<HTMLButtonElement, LibappFieldIn
           onClick={onClick}
           className={`libapp-field-info-trigger ${className}`}
         >
-          <AppIcon name="info" size={24} />
+          <AppIcon name="info" size={16} />
         </button>
       </Popover.Trigger>
       {children && (

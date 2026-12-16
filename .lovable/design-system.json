@@ -64,7 +64,7 @@
     },
     {
       "name": "LibappFieldInfo",
-      "usage": "Déclencheur partagé d’aide contextuelle, composé par les champs.",
+      "usage": "Déclencheur partagé d’aide contextuelle, composé par les champs : pictogramme gris centré dans sa zone cliquable.",
       "examples": [
         {
           "label": "Aide contextuelle",

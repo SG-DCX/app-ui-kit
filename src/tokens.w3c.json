@@ -3,7 +3,7 @@
     "$description": "Aide contextuelle optionnelle des champs",
     "icon": {
       "$type": "color",
-      "$value": "{color.icon.status.info}"
+      "$value": "{color.icon.secondary}"
     },
     "bg": {
       "$type": "color",
@@ -16,6 +16,10 @@
     "size": {
       "$type": "dimension",
       "$value": "24px"
+    },
+    "iconSize": {
+      "$type": "dimension",
+      "$value": "16px"
     },
     "width": {
       "$type": "dimension",

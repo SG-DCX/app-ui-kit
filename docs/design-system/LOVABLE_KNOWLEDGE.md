@@ -1420,7 +1420,7 @@ Source unique : `src/lib/component-status.ts`. **Actuel** = présent et dévelop
 Tous les champs de saisie (tous les styles de Libapp_Input), Libapp_Searchbar et Libapp_Checkbox utilisent une bulle rose clair sans contour ni ombre, avec une pointe vers le champ. Utiliser le style partagé `libapp-field-error` et les tokens `--field-error-*`. Le contour rouge du champ est conservé ; les messages restent annoncés et associés au champ.
 
 ## Info-bulles des champs
-Utiliser `infoText` sur LibappInput et LibappSearchbar (hors header) pour ajouter une aide contextuelle près du libellé. Icône info officielle bleue, ouverture au toucher ou au clavier, fermeture par Échap ou hors de la bulle, texte relié au champ et focus visible. Ne pas remplacer les erreurs par cette aide.
+Utiliser `infoText` sur LibappInput et LibappSearchbar (hors header) pour ajouter une aide contextuelle près du libellé. Icône info officielle grise de 16 × 16 px centrée dans une zone cliquable de 24 × 24 px, ouverture au toucher ou au clavier, fermeture par Échap ou hors de la bulle, texte relié au champ et focus visible. Ne pas remplacer les erreurs par cette aide.
 
 - Pictogrammes : 5 tailles seulement (16, 24, 32, 48, 64 px), marges intérieures 1 / 1,5 / 2 / 3 / 4 px, traits 1,2 / 1,5 / 1,8 / 2,1 / 2,4 px, dessin centré qui remplit la zone utile sur un axe. Voir `Icones_App.md`.
 - Code secret : grandes étoiles pleines dans des ronds de 32 px, remplissage animé, effacement chiffre par chiffre jamais désactivé, « Valider » toujours actif avec erreur rouge (saisie incomplète ou code incorrect). Voir `Libapp_Secretcode.md`.
