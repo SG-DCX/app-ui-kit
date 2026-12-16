@@ -9,7 +9,8 @@
 - Préserver la recherche au clavier, l’effacement avec retour du focus, les erreurs accessibles et l’aide facultative du libellé.
 
 ## Catalogue et vérification
-- Présenter les deux versions dans leur véritable contexte rouge ou blanc, sans titre par défaut, avec exemples vides et saisis pour vérifier la croix.
+- Présenter **les deux versions côte à côte** dans le catalogue : header rouge à gauche et fond blanc à droite, avec le même exemple de recherche pour faciliter la comparaison.
+- Montrer chaque version sans titre par défaut, avec exemples vides et saisis pour vérifier la croix.
 - Conserver un exemple sur fond blanc avec titre et aide facultatifs, ainsi que l’état d’erreur.
 - Vérifier visuellement à **390 px** et dans le catalogue sur ordinateur : dimensions, espacements, absence de contour de la croix et absence de débordement.
 - Tester la saisie, le lancement au clic et par Entrée, puis l’effacement et le retour du focus.
