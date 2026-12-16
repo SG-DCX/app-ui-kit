@@ -7,7 +7,7 @@ import { LibappButton } from "@/components/ui/LibappButton";
 import { LibappButtonLink } from "@/components/ui/LibappButtonLink";
 import { LibappTile } from "@/components/ui/LibappTile";
 import { LibAppDrawer } from "@/components/ui/LibAppDrawer";
-import { LibappGauge } from "@/components/ui/LibappGauge";
+import { LibappJauge } from "@/components/ui/LibappJauge";
 import { useNativeNavigation } from "@/components/screens/native-navigation";
 
 export const Route = createFileRoute("/maquettes/jauge")({
@@ -25,7 +25,7 @@ function Page() {
       <div className="flex flex-1 flex-col pb-[150px] bg-[var(--color-bg-default)]">
         <LibappHeader variant="preconnection" />
         <div className="mt-16 px-6">
-          <LibappGauge value={56} amount="2 345,56 €" hidden={!show} onToggleHidden={() => setShow(!show)} />
+          <LibappJauge value={56} amount="2 345,56 €" hidden={!show} onToggleHidden={() => setShow(!show)} />
         </div>
         <div className="mt-10 flex flex-col items-center gap-4 px-6">
           <LibappButton variant="primary" size="lg" onClick={() => void navigate({ to: "/maquettes/connexion" })}>Accéder à mes comptes</LibappButton>

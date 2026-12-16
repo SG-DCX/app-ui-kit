@@ -11,7 +11,7 @@ import { LibappButtonLink } from "@/components/ui/LibappButtonLink";
 import { LibappCBDetail } from "@/components/ui/LibappCBDetail";
 import { LibappCarousseldot } from "@/components/ui/LibappCarousseldot";
 import { LibappCheckbox } from "@/components/ui/LibappCheckbox";
-import { LibappGauge } from "@/components/ui/LibappGauge";
+import { LibappJauge } from "@/components/ui/LibappJauge";
 import { LibappGroupTile } from "@/components/ui/LibappGroupTile";
 import { LibappHeader, type HeaderVariant } from "@/components/ui/LibappHeader";
 import { LibappInput, type InputState, type InputStyle } from "@/components/ui/LibappInput";
@@ -59,7 +59,7 @@ const GROUPS = [
   { name: "Actions", items: ["Button", "ButtonIcon", "ButtonLink"] },
   { name: "Saisie", items: ["Input", "Searchbar", "Checkbox", "Interrupteur système", "Secretcode"] },
   { name: "Navigation", items: ["Header", "Tabs", "Tabbar", "Carousseldot", "ProgressStep", "ProgressBar"] },
-  { name: "Contenus", items: ["Title", "Tile", "GroupTile", "Widget", "CBDetail", "AmountTile", "OptionCard", "Quickaccess", "Gauge"] },
+  { name: "Contenus", items: ["Title", "Tile", "GroupTile", "Widget", "CBDetail", "AmountTile", "OptionCard", "Quickaccess", "Jauge"] },
   { name: "Revive", items: ["ReviveHome", "ReviveHomeOffers", "Revive"] },
   { name: "Retours et superpositions", items: ["MessageInfo", "Tag", "Tooltips", "Toaster", "Modal", "AppTour", "Drawer"] },
 ] as const;
@@ -404,9 +404,9 @@ function ComposantsPage() {
           <Case label="De 2 à 10 éléments, sur fond blanc"><div className="flex flex-col items-start bg-[var(--color-bg-surface)] p-2">{[2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => <LibappCarousseldot key={n} totalItems={n} activeIndex={0} onSelect={noop} ariaLabel={`Pagination ${n} éléments`} />)}</div></Case>
         </Section>
 
-        <Section name="Gauge">
-          {[0, 56, 100].map((v) => <Case key={v} label={`${v} %`}><LibappGauge value={v} amount="2 345,56 €" onToggleHidden={noop} /></Case>)}
-          <Case label="Solde masqué"><LibappGauge value={56} amount="2 345,56 €" hidden onToggleHidden={noop} /></Case>
+        <Section name="Jauge">
+          {[0, 56, 100].map((v) => <Case key={v} label={`${v} %`}><LibappJauge value={v} amount="2 345,56 €" onToggleHidden={noop} /></Case>)}
+          <Case label="Solde masqué"><LibappJauge value={56} amount="2 345,56 €" hidden onToggleHidden={noop} /></Case>
         </Section>
 
         <Section name="ProgressBar">

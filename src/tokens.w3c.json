@@ -1289,7 +1289,7 @@
         "$value": "{primitive.dimension.33}"
       }
     },
-    "gauge": {
+    "jauge": {
       "width": {
         "$type": "dimension",
         "$value": "340px"

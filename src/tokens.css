@@ -524,18 +524,18 @@
   --tooltip-text-gap: var(--primitive-dimension-8);
   --tooltip-footer-gap: var(--primitive-dimension-16);
 
-  /* Gauge (jauge avant connexion) */
-  --gauge-width: 340px;
-  --gauge-stroke: 16px;
-  --gauge-fill: var(--color-bg-status-success);
-  --gauge-track: var(--primitive-color-grey-100);
-  --gauge-title-size: 24px;
-  --gauge-amount-size: 32px;
-  --gauge-mask-offset: 0.25em;
-  --gauge-enter-duration: 900ms;
-  --gauge-fade-duration: 150ms;
-  --gauge-toggle-duration: 250ms;
-  --gauge-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Jauge (jauge avant connexion) */
+  --jauge-width: 340px;
+  --jauge-stroke: 16px;
+  --jauge-fill: var(--color-bg-status-success);
+  --jauge-track: var(--primitive-color-grey-100);
+  --jauge-title-size: 24px;
+  --jauge-amount-size: 32px;
+  --jauge-mask-offset: 0.25em;
+  --jauge-enter-duration: 900ms;
+  --jauge-fade-duration: 150ms;
+  --jauge-toggle-duration: 250ms;
+  --jauge-easing: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Revive (bannière publicitaire ciblée) */
   --revive-bg: var(--color-bg-surface);

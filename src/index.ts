@@ -9,7 +9,7 @@ export { LibappCBDetail, type LibappCBDetailProps } from './components/ui/Libapp
 export { LibappCarousseldot, type LibappCarousseldotProps } from './components/ui/LibappCarousseldot';
 export { LibappCheckbox, type LibappCheckboxProps } from './components/ui/LibappCheckbox';
 export { LibappFieldInfo, type LibappFieldInfoProps } from './components/ui/LibappFieldInfo';
-export { LibappGauge, type LibappGaugeProps } from './components/ui/LibappGauge';
+export { LibappJauge, type LibappJaugeProps } from './components/ui/LibappJauge';
 export { LibappGroupTile, type LibappGroupTileProps } from './components/ui/LibappGroupTile';
 export { LibappHeader, type LibappHeaderProps, type HeaderVariant } from './components/ui/LibappHeader';
 export { LibappInput, type LibappInputProps } from './components/ui/LibappInput';

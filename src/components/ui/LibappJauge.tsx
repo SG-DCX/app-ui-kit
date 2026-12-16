@@ -1,7 +1,7 @@
 import React from 'react';
 import { AppIcon } from '@/components/icons/AppIcon';
 
-export interface LibappGaugeProps {
+export interface LibappJaugeProps {
   /** Part du seuil max. utilisée, de 0 à 100. */
   value: number;
   /** Montant affiché, déjà formaté (ex. « 2 345,56 € »). */
@@ -22,7 +22,7 @@ export interface LibappGaugeProps {
 const ARC = 'M 25.1 196.8 A 150 150 0 1 1 314.9 196.8';
 
 /** Jauge « Bienvenue » de l'écran avant connexion (seul usage du kit). */
-export const LibappGauge = React.forwardRef<HTMLDivElement, LibappGaugeProps>(({
+export const LibappJauge = React.forwardRef<HTMLDivElement, LibappJaugeProps>(({
   value,
   amount,
   title = 'Bienvenue',
@@ -42,45 +42,45 @@ export const LibappGauge = React.forwardRef<HTMLDivElement, LibappGaugeProps>(({
   }, []);
   const drawn = entered ? progress : 0;
   return (
-    <div ref={ref} className={`relative mx-auto aspect-[340/206] w-full max-w-[var(--gauge-width)] ${className}`}>
+    <div ref={ref} className={`relative mx-auto aspect-[340/206] w-full max-w-[var(--jauge-width)] ${className}`}>
       <svg viewBox="0 0 340 206" className="absolute inset-0 h-full w-full overflow-visible" role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-valuetext={`${progress} %`}>
-        <path d={ARC} fill="none" stroke="var(--gauge-track)" strokeWidth="var(--gauge-stroke)" strokeLinecap="round" />
+        <path d={ARC} fill="none" stroke="var(--jauge-track)" strokeWidth="var(--jauge-stroke)" strokeLinecap="round" />
         {progress > 0 && (
           <path
-            data-part="gauge-fill"
+            data-part="jauge-fill"
             d={ARC}
             fill="none"
-            stroke="var(--gauge-fill)"
-            strokeWidth="var(--gauge-stroke)"
+            stroke="var(--jauge-fill)"
+            strokeWidth="var(--jauge-stroke)"
             strokeLinecap="round"
             pathLength={100}
             strokeDasharray={`${drawn} 100`}
-            style={{ opacity: entered ? 1 : 0, transition: 'stroke-dasharray var(--gauge-enter-duration) var(--gauge-easing), opacity var(--gauge-fade-duration) linear' }}
+            style={{ opacity: entered ? 1 : 0, transition: 'stroke-dasharray var(--jauge-enter-duration) var(--jauge-easing), opacity var(--jauge-fade-duration) linear' }}
             className="motion-reduce:transition-none!"
           />
         )}
       </svg>
       <div
-        className={`absolute inset-x-6 top-[34%] flex flex-col items-center text-center text-[var(--color-text-primary)] transition-[opacity,translate] duration-[var(--gauge-enter-duration)] ease-[var(--gauge-easing)] motion-reduce:transition-none ${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}
+        className={`absolute inset-x-6 top-[34%] flex flex-col items-center text-center text-[var(--color-text-primary)] transition-[opacity,translate] duration-[var(--jauge-enter-duration)] ease-[var(--jauge-easing)] motion-reduce:transition-none ${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}
       >
-        <p className="m-0 font-[family-name:var(--font-heading)] text-[length:var(--gauge-title-size)] font-bold leading-[32px]">{title}</p>
+        <p className="m-0 font-[family-name:var(--font-heading)] text-[length:var(--jauge-title-size)] font-bold leading-[32px]">{title}</p>
         <div className="mt-2 flex items-center gap-4">
-          <p className="m-0 whitespace-nowrap font-[family-name:var(--font-heading)] text-[length:var(--gauge-amount-size)] font-bold leading-[40px]">
+          <p className="m-0 whitespace-nowrap font-[family-name:var(--font-heading)] text-[length:var(--jauge-amount-size)] font-bold leading-[40px]">
             {hidden && <span className="sr-only">Solde masqué</span>}
             {/* Montant et étoiles superposés : fondu croisé au clic sur l'œil. */}
             <span aria-hidden={hidden} className="inline-grid items-center justify-items-center">
               <span
                 data-part="amount"
-                className={`col-start-1 row-start-1 transition-[opacity,filter] duration-[var(--gauge-toggle-duration)] ease-[var(--gauge-easing)] motion-reduce:transition-none ${hidden ? 'opacity-0 blur-[4px]' : 'opacity-100 blur-0'}`}
+                className={`col-start-1 row-start-1 transition-[opacity,filter] duration-[var(--jauge-toggle-duration)] ease-[var(--jauge-easing)] motion-reduce:transition-none ${hidden ? 'opacity-0 blur-[4px]' : 'opacity-100 blur-0'}`}
               >
                 {amount}
               </span>
               <span
                 aria-hidden="true"
                 data-part="mask"
-                className={`col-start-1 row-start-1 inline-flex items-center gap-[0.25em] transition-[opacity,filter] duration-[var(--gauge-toggle-duration)] ease-[var(--gauge-easing)] motion-reduce:transition-none ${hidden ? 'opacity-100 blur-0' : 'opacity-0 blur-[4px]'}`}
+                className={`col-start-1 row-start-1 inline-flex items-center gap-[0.25em] transition-[opacity,filter] duration-[var(--jauge-toggle-duration)] ease-[var(--jauge-easing)] motion-reduce:transition-none ${hidden ? 'opacity-100 blur-0' : 'opacity-0 blur-[4px]'}`}
               >
-                <span data-part="mask-stars" className="inline-block translate-y-[var(--gauge-mask-offset)]">****</span>
+                <span data-part="mask-stars" className="inline-block translate-y-[var(--jauge-mask-offset)]">****</span>
                 <span>€</span>
               </span>
             </span>
@@ -102,4 +102,4 @@ export const LibappGauge = React.forwardRef<HTMLDivElement, LibappGaugeProps>(({
     </div>
   );
 });
-LibappGauge.displayName = 'LibappGauge';
+LibappJauge.displayName = 'LibappJauge';

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
-import { LibappGauge } from '@/components/ui/LibappGauge';
+import { LibappJauge } from '@/components/ui/LibappJauge';
 import { LibAppDrawer } from '@/components/ui/LibAppDrawer';
 import { LibappButton } from '@/components/ui/LibappButton';
 
@@ -9,7 +9,7 @@ afterEach(cleanup);
 
 describe('Jauge et panneau bas', () => {
   it('expose la progression de 56 % et la phrase calculée', () => {
-    render(<LibappGauge value={56} amount="2 345,56 €" />);
+    render(<LibappJauge value={56} amount="2 345,56 €" />);
     expect(screen.getByRole('meter', { name: 'Seuil du compte' })).toHaveAttribute('aria-valuenow', '56');
     expect(screen.getByText('Soit 56% du seuil max. configuré')).toBeInTheDocument();
   });
@@ -17,7 +17,7 @@ describe('Jauge et panneau bas', () => {
   it('masque puis affiche le solde', () => {
     function Example() {
       const [hidden, setHidden] = useState(false);
-      return <LibappGauge value={56} amount="2 345,56 €" hidden={hidden} onToggleHidden={() => setHidden(!hidden)} />;
+      return <LibappJauge value={56} amount="2 345,56 €" hidden={hidden} onToggleHidden={() => setHidden(!hidden)} />;
     }
     render(<Example />);
     fireEvent.click(screen.getByRole('button', { name: 'Masquer le solde' }));
@@ -41,19 +41,19 @@ describe('Jauge et panneau bas', () => {
     expect(screen.getByRole('button', { name: 'Ouvrir' })).toBeInTheDocument();
   });
 });
-describe("LibappGauge : animations", () => {
+describe("LibappJauge : animations", () => {
   it("l'arc part de 0 puis se remplit jusqu'à la valeur", async () => {
     const { render: r, waitFor } = await import("@testing-library/react");
-    const { LibappGauge } = await import("@/components/ui/LibappGauge");
-    const { container } = r(<LibappGauge value={56} amount="2 345,56 €" />);
-    const fill = () => container.querySelector('[data-part="gauge-fill"]')!.getAttribute("stroke-dasharray");
+    const { LibappJauge } = await import("@/components/ui/LibappJauge");
+    const { container } = r(<LibappJauge value={56} amount="2 345,56 €" />);
+    const fill = () => container.querySelector('[data-part="jauge-fill"]')?.getAttribute("stroke-dasharray");
     await waitFor(() => expect(fill()).toBe("56 100"));
   });
   it("garde montant et étoiles superposés pour le fondu de l'œil", async () => {
     const { render: r } = await import("@testing-library/react");
-    const { LibappGauge } = await import("@/components/ui/LibappGauge");
-    const { container } = r(<LibappGauge value={56} amount="2 345,56 €" hidden />);
-    expect(container.querySelector('[data-part="amount"]')!.className).toContain("opacity-0");
-    expect(container.querySelector('[data-part="mask"]')!.className).toContain("opacity-100");
+    const { LibappJauge } = await import("@/components/ui/LibappJauge");
+    const { container } = r(<LibappJauge value={56} amount="2 345,56 €" hidden />);
+    expect(container.querySelector('[data-part="amount"]')?.className).toContain("opacity-0");
+    expect(container.querySelector('[data-part="mask"]')?.className).toContain("opacity-100");
   });
 });
