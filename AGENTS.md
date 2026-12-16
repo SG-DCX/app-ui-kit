@@ -79,3 +79,4 @@ use the editor.
 - Monochrome pictograms use --color-icon-primary, never the brand red; only logos, status icons and selected tab art keep their colours. Why: DCX icon colour rule.
 
 - Revive ads use `LibappRevive` with rules in `src/lib/revive-rules.ts`; the home carousel mixes notifications and Revive and caps at 5 tiles. Why: one source for variant, limit and spacing rules.
+- Keep the home shortcut section a full-width surface band using existing surface and page tokens; resolve its pictograms through AppIcon and mark unavailable artwork with Missing. Why: separate screen composition from reusable shortcut styling without inventing official artwork.

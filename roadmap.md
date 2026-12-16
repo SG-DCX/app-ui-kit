@@ -15,3 +15,5 @@
 - [x] ReviveHome : modèle unique d’alerting selon PJ, catalogue, carrousel partagé et documentation.
 
 - [x] ProgressStep : numéro courant en gras dans le compteur (1 de 1/3).
+- [x] Accueil : zone des raccourcis blanche, Relevés et Banxup selon les pictogrammes disponibles de la capture.
+- [ ] Carbo : remplacer le logo provisoire signalé Manquant par l’arbre filaire — attend le SVG officiel fourni par le designer.

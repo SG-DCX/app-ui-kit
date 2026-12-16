@@ -12,7 +12,7 @@ import { LibappTitle } from "@/components/ui/LibappTitle";
 import { LibappWidget } from "@/components/ui/LibappWidget";
 import { LibappQuickaccess } from "@/components/ui/LibappQuickaccess";
 import { LibappTabbar } from "@/components/ui/LibappTabbar";
-import { StatusFrame } from "@/components/screens/Gaps";
+import { Missing, StatusFrame } from "@/components/screens/Gaps";
 import { useNativeNavigation } from "@/components/screens/native-navigation";
 
 export const Route = createFileRoute("/maquettes/accueil")({
@@ -142,17 +142,17 @@ function Page() {
         <div className="mt-6 px-4">
           <LibappWidget type="Epargne" title="Mon épargne" onDotsClick={() => {}} account={{ label: "Livret A", number: "N° ****6145", amount: "xxx,xx €" }} />
         </div>
-        <div className="mt-6 px-4">
+        <section aria-label="Mes raccourcis" className="mt-6 bg-[var(--color-bg-surface)] px-4 py-6">
           <LibappTitle title="Mes raccourcis" size="H2" />
           <div className="mt-3 grid grid-cols-4 gap-y-4">
             <LibappQuickaccess label="RIB" icon={<AppIcon name="file-rib" size={32} />} />
-            <LibappQuickaccess label="Relevés" icon={<AppIcon name="file-euro-text" size={32} />} />
+            <LibappQuickaccess label="Relevés" icon={<AppIcon name="file-euro" size={32} />} />
             <LibappQuickaccess label="Budget" icon={<AppIcon name="donut-chart" size={32} />} />
             <LibappQuickaccess label="Bourse" icon={<AppIcon name="coins-trend" size={32} />} />
-            <LibappQuickaccess label="Carbo" icon={<AppIcon name="carbo" size={32} />} />
-            <LibappQuickaccess label="Banxup" icon={<AppIcon name="banxup" size={32} />} />
+            <Missing name="Carbo"><LibappQuickaccess label="Carbo" icon={<AppIcon name="carbo" size={32} />} /></Missing>
+            <LibappQuickaccess label="Banxup" icon={<AppIcon name="users" size={32} />} />
           </div>
-        </div>
+        </section>
         <div className="mt-6 px-4">
           <LibappWidget type="Wero" title="Paiement mobile" onDotsClick={() => {}}
             service={{ label: "Accéder au service", visual: <span className="rounded px-1 text-[11px] font-bold" style={{ background: "var(--primitive-color-yellow-800)" }}>wero</span>, onClick: () => {} }}

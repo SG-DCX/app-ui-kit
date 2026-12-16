@@ -28,6 +28,8 @@ Bouton d'accès rapide circulaire surmontant un libellé court, affiché en rang
 * **Ombre de la pastille :** `var(--quickaccess-shadow)` → `var(--shadow-elevated)` (X 0, Y 2, Blur 4, Spread 0, noir 12 %)
 
 ## Règles d'usage (À faire / À éviter)
+* **Zone « Mes raccourcis » de l'accueil :** fond blanc `--color-bg-surface` de bord à bord, titre et grille inclus ; le reste de la page conserve `--color-bg-default`. Ne pas confondre ce fond avec les pastilles teintées.
+* **Pictogrammes de cette zone :** RIB `file-rib`, Relevés `file-euro` (euro seul), Budget `donut-chart`, Bourse `coins-trend`, Banxup `users`. Carbo attend le SVG officiel de l’arbre filaire de la capture ; signaler ce manque dans la maquette plutôt que recréer le dessin. Les logos `carbo` et `banxup` restent disponibles pour les autres usages.
 * **À faire :**
   * Utiliser un libellé d'un seul mot court (`RIB`, `Relevés`, `Budget`, `Envoyer`) tenant sur `58px` de large.
   * Aligner 3 à 4 `Libapp_Quickaccess` sur une même ligne.
