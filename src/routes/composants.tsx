@@ -25,7 +25,7 @@ import { LibappReviveHome } from "@/components/ui/LibappReviveHome";
 import { LibappReviveHomeOffers } from "@/components/ui/LibappReviveHomeOffers";
 import { LibappRevive } from "@/components/ui/LibappRevive";
 import reviveVisual from "@/assets/photography/revive-visuel-exemple.jpg.asset.json";
-import { LibappSearchbar, type SearchbarState } from "@/components/ui/LibappSearchbar";
+import { LibappSearchbar } from "@/components/ui/LibappSearchbar";
 import { LibappSecretcode } from "@/components/ui/LibappSecretcode";
 import { SecretcodeDemo } from "@/components/screens/SecretcodeDemo";
 import { LibappTabbar, type TabId } from "@/components/ui/LibappTabbar";
@@ -164,7 +164,6 @@ function ComposantsPage() {
   const positions: TooltipPosition[] = ["Top", "Bottom", "Left", "Right"];
   const headers: HeaderVariant[] = ["home-tabs", "search-actions", "logout-only", "overlap", "preconnection"];
   const tabIds: TabId[] = ["accueil", "virements", "cartes", "sobot", "menu"];
-  const searchStates: SearchbarState[] = ["default", "error"];
   const icon = <AppIcon name="send" size={24} />;
 
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
@@ -268,15 +267,26 @@ function ComposantsPage() {
         </Section>
 
         <Section name="Searchbar">
-          <Case label="Avec info-bulle (toucher ou clavier)">
+          <div className="grid w-full min-w-0 max-w-[840px] grid-cols-1 gap-6 md:grid-cols-2" data-testid="searchbar-versions">
+            {([
+              { name: "Header rouge — sans contour", context: "header" as const, dark: true },
+              { name: "Fond blanc — avec contour", context: "standalone" as const, dark: false },
+            ]).map((version) => (
+              <figure key={version.context} className="m-0 flex min-w-0 flex-col gap-2">
+                <figcaption className="text-[13px] font-semibold text-[var(--color-text-primary)]">{version.name}</figcaption>
+                <div className={`flex min-w-0 flex-col gap-4 rounded-[4px] p-4 shadow-[var(--shadow-elevated)] ${version.dark ? "bg-[var(--color-bg-brand-default)]" : "bg-[var(--color-bg-surface)]"}`}>
+                  <LibappSearchbar context={version.context} value="" onChange={noop} placeholder="Rechercher une opération" {...(version.dark ? { label: "Recherche" } : {})} />
+                  <LibappSearchbar context={version.context} value="virement" onChange={noop} placeholder="Rechercher une opération" {...(version.dark ? { label: "Recherche" } : {})} />
+                </div>
+              </figure>
+            ))}
+          </div>
+          <Case label="Titre et aide facultatifs">
             <LibappSearchbar label="Recherche d’opérations" value="" onChange={noop} infoText="Recherchez par libellé, montant ou nom du bénéficiaire." />
           </Case>
-          {searchStates.map((s) => (
-            <Case key={s} label={s}>
-              <LibappSearchbar value="" onChange={noop} placeholder="Rechercher" label="Recherche" state={s} {...(s === "error" ? { errorMessage: "Aucun résultat" } : {})} />
-            </Case>
-          ))}
-          <Case label="Dans un en-tête"><LibappSearchbar value="virement" onChange={noop} context="header" label="Recherche" /></Case>
+          <Case label="Erreur">
+            <LibappSearchbar value="" onChange={noop} placeholder="Rechercher une opération" state="error" errorMessage="Aucun résultat" />
+          </Case>
         </Section>
 
         <Section name="Checkbox">
@@ -345,7 +355,8 @@ function ComposantsPage() {
         </Section>
 
         <Section name="Widget">
-          <Case label="Compte + cartes"><LibappWidget type="Compte" title="Comptes courants" onDotsClick={noop} account={{ label: "Compte courant", number: "N° 0123456789", amount: "1 250,00 €" }} cards={[{ label: "Visa Premier", number: "•••• 1234", amount: "-120,00 €", cardType: "Visa Premier", tag: "Débit différé" }]} /></Case>
+          <Case label="Compte + carte à débit différé"><LibappWidget type="Compte" title="Comptes courants" onDotsClick={noop} account={{ label: "Compte courant", number: "N° 0123456789", amount: "1 250,00 €" }} cards={[{ label: "Visa Premier", number: "•••• 1234", amount: "-120,00 €", cardType: "Visa Premier", tag: "Débit différé" }]} /></Case>
+          <Case label="Compte + carte à débit immédiat"><LibappWidget type="Compte" title="Comptes courants" onDotsClick={noop} account={{ label: "Compte Commun", number: "N° ****5643", amount: "1 895,98 €" }} cards={[{ label: "CB Visa", number: "N° ****9843", cardType: "Visa", variant: "immediate", onClick: noop }]} /></Case>
           <Case label="Epargne"><LibappWidget type="Epargne" title="Épargne" account={{ label: "Livret A", number: "N° 98765", amount: "5 400,00 €" }} /></Case>
           <Case label="Credit"><LibappWidget type="Credit" title="Crédits" account={{ label: "Prêt immobilier", number: "N° 4567" }} /></Case>
           {(["Assurance", "Carbo", "Bourse", "Banxup", "Synoe", "Mandats", "Patrimoine"] as const).map((t) => (

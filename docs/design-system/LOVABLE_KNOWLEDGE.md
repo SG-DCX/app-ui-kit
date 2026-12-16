@@ -81,7 +81,7 @@
 | **Actions & Boutons** | `Libapp_ButtonLink` | `LibappButtonLink.tsx` | `Libapp_ButtonLink.md` | Lien d'action textuel (`min-h: 24px`, icône `Left`/`Right`/`Inactive`, thème `Default`/`Dark`) |
 | **Actions & Boutons** | `Libapp_Quickaccess` | `LibappQuickaccess.tsx` | `Libapp_Quickaccess.md` | Raccourci circulaire (`58×88px` taille `56`, `58×78px` taille `48`) avec libellé court |
 | **Formulaires & Saisie** | `Libapp_Input` | `LibappInput.tsx` | `Libapp_Input.md` | Champ universel (`Field`, `Search`, `Quantity`, `Password`, `Inputs transfert`, `Inputs price`, `Inputs Action`) |
-| **Formulaires & Saisie** | `Libapp_Searchbar` | `LibappSearchbar.tsx` | `Libapp_Searchbar.md` | Barre de recherche pilule `9999px` avec bouton effacement `X` et loupe rouge `Libapp_ButtonIcon` |
+| **Formulaires & Saisie** | `Libapp_Searchbar` | `LibappSearchbar.tsx` | `Libapp_Searchbar.md` | Pilule de `48px`, deux contextes, titre facultatif, croix grise sans contour et loupe rouge de `32px` |
 | **Formulaires & Saisie** | `Libapp_Checkbox` | `LibappCheckbox.tsx` | `Libapp_Checkbox.md` | Case à cocher `24×24px` avec libellé et gestion d'erreur |
 | **Formulaires & Saisie** | `Libapp_Secretcode` | `LibappSecretcode.tsx` | `Libapp_Secretcode.md` | Saisie code secret 6 pastilles (`358×32px`) avec bouton `Delete` |
 | **Cartes & Tuiles Métier** | `Libapp_Tile` | `LibappTile.tsx` | `Libapp_Tile.md` | Tuile de liste `358px` (`CompteDetail` `76px`, `CompteDetail Disabled`, `SoBot` `80px`, `Tile Avatar` `96px`) |
@@ -988,14 +988,14 @@ Selon les 4 structures officielles de la section *Anatomy* :
 * **`context` (`header` | `standalone`, défaut `standalone`) :**
   * `header` : Sans `Title_base`, fond blanc pur sur en-tête rouge `--header-brand-bg`, sans bordure externe.
   * `standalone` : Sur fond blanc/gris clair avec bordure contour et `Title_base` optionnel.
-* **`showTitle` (boolean, défaut `false`) :** Affiche ou masque l'instance `Title_base` au-dessus du champ.
 * **`value` & `placeholder` (string) :** Texte saisi et texte indicatif (ex. `"Rechercher une opération"`).
 
 ## Dimensions & Tokens appliqués
 * **Largeur :** Fluide (`100%` du conteneur parent, ex. `~326px` à côté d'un chevron `<` dans un viewport `390px`, ou `358px` en pleine largeur avec marges `16px`) `[À confirmer]`.
-* **Hauteur du champ pilule :** `44px` à `48px` `[À confirmer]`.
-* **Rayon de bordure (`border-radius`) :** `9999px` (`--searchbar-radius`).
-* **Padding interne :** `4px 4px 4px 16px` (permettant au bouton circulaire `Libapp_ButtonIcon` de `36px × 36px` de s'imbriquer harmonieusement à droite) `[À confirmer]`.
+* **Hauteur du champ pilule :** `48px` (`--searchbar-height`).
+* **Rayon de bordure (`border-radius`) :** pilule (`--searchbar-radius`).
+* **Boutons loupe et effacement :** `32 × 32px` (`--searchbar-action-size`), avec `8px` entre eux (`--searchbar-action-gap`) et `8px` de retrait à droite (`--searchbar-action-inset`) ; le centrage vertical laisse également `8px` au-dessus et au-dessous.
+* **Effacement :** cercle gris clair sans contour (`--searchbar-clear-bg`), croix foncée de `16 × 16px` (`--searchbar-clear-icon`, `--searchbar-clear-icon-size`), visible uniquement avec une saisie.
 * **Couleurs :**
   * Fond actif : `var(--searchbar-bg-default)` (`#FFFFFF`)
   * Bordure repos / focus / erreur : `var(--searchbar-border-default)` (`#545454`) / `var(--searchbar-border-active)` (`#000000`) / `var(--searchbar-border-error)` (`#DC0117`)
@@ -1370,7 +1370,7 @@ Source unique : `src/lib/component-status.ts`. **Actuel** = présent et dévelop
 * **Ombre des tuiles et bannières :** toutes les tuiles, cartes, bannières Revive et pastilles quick access portent l'ombre DCX `Elevated/Default` (`--shadow-elevated` = `0 2px 4px rgba(0,0,0,0.12)`).
 * **Raccourcis de l'accueil :** `Libapp_Quickaccess` avec pastille sur fond `#F1F1FA` (`--quickaccess-bg-default`) et ombre relevée `--quickaccess-shadow` (`--shadow-elevated`).
 * **Listes groupées (menu, services) :** `Libapp_GroupTile`, jamais des `Libapp_Tile` empilées.
-* **Sections de l'accueil (comptes courants, épargne, crédit, services, cashback, paiement mobile) :** `Libapp_Widget` (fiche `Libapp_Widget.md`). Les comptes courants affichent la ligne du compte puis les cartes rattachées dans la même carte.
+* **Sections de l'accueil (comptes courants, épargne, crédit, services, cashback, paiement mobile) :** `Libapp_Widget` (fiche `Libapp_Widget.md`). Les comptes courants affichent la ligne du compte puis les cartes rattachées dans la même carte. Débit différé : montant à droite ; débit immédiat : tag « Débit immédiat » et chevron à droite à la place du montant (`cards[].variant="immediate"`).
 * **Boutons et libellés d'action :** texte en SemiBold (600), jamais en Bold.
 * **Libellés de champ (`Libapp_Input`, `Libapp_Searchbar`) :** Regular (400) en `16px` (`--input-label-font-weight`, `--input-label-font-size`), jamais en SemiBold.
 * **Icônes :** utiliser les 70 pictogrammes officiels via `AppIcon` dès qu'un équivalent existe ; inventaire, tailles, accessibilité et exceptions dans `Icones_App.md`, galerie `/icones`.
@@ -1421,6 +1421,8 @@ Tous les champs de saisie (tous les styles de Libapp_Input), Libapp_Searchbar et
 
 ## Info-bulles des champs
 Utiliser `infoText` sur LibappInput et LibappSearchbar (hors header) pour ajouter une aide contextuelle près du libellé. Icône info officielle grise de 16 × 16 px centrée dans une zone cliquable de 24 × 24 px, ouverture au toucher ou au clavier, fermeture par Échap ou hors de la bulle, texte relié au champ et focus visible. Ne pas remplacer les erreurs par cette aide.
+
+Searchbar existe en deux versions : champ blanc sans contour sur header rouge, champ blanc avec contour gris sur fond blanc. Le titre est facultatif hors header et toujours absent du header. La pilule mesure 48 px de haut ; loupe et croix font 32 × 32 px, avec 8 px entre elles et 8 px de retrait intérieur. La croix foncée repose sur un cercle gris clair sans contour. Le catalogue présente ces deux versions côte à côte, vides et saisies. La règle du bouton pleine hauteur concerne uniquement les styles Search / Inputs Action de LibappInput.
 
 - Pictogrammes : 5 tailles seulement (16, 24, 32, 48, 64 px), marges intérieures 1 / 1,5 / 2 / 3 / 4 px, traits 1,2 / 1,5 / 1,8 / 2,1 / 2,4 px, dessin centré qui remplit la zone utile sur un axe. Voir `Icones_App.md`.
 - Code secret : grandes étoiles pleines dans des ronds de 32 px, remplissage animé, effacement chiffre par chiffre jamais désactivé, « Valider » toujours actif avec erreur rouge (saisie incomplète ou code incorrect). Voir `Libapp_Secretcode.md`.

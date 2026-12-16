@@ -9,7 +9,7 @@ Bloc de section de l'accueil : un titre `Libapp_Title` H2 (avec points `⋮` 16�
 | `type` | Titre de section (exemple) | Contenu de la carte |
 | --- | --- | --- |
 | `Epargne` | Mon épargne | Ligne compte : libellé, N° masqué, montant vert |
-| `Compte` | Mes comptes courants | Ligne compte + cartes bancaires rattachées en dessous (visuel CB, N°, `Tag` « Débit différé », montant), séparées par un filet |
+| `Compte` | Mes comptes courants | Ligne compte + cartes bancaires rattachées en dessous, séparées par un filet. Débit différé : tag et montant ; débit immédiat : tag « Débit immédiat » et chevron à droite sans montant |
 | `Credit` | Crédit | Ligne crédit : libellé, N°, chevron |
 | `Assurance` | Assurance | Tuile service : visuel 49×49, « Nos solutions », « Pour vous protéger au quotidien », chevron |
 | `Carbo` | Ecologie | « Mon empreinte Carbone » / « Connaître sa consommation » |
@@ -22,7 +22,9 @@ Bloc de section de l'accueil : un titre `Libapp_Title` H2 (avec points `⋮` 16�
 | `Wero` | Paiement mobile | Tuile service (logo Wero 48×15, « Accéder au service », chevron), filet, boutons icônes `Libapp_ButtonIcon` en variante avec libellé : Demander, QR code Wero, Envoyer (primaire rouge) |
 
 ## Props
-`type`, `title`, `onDotsClick`, `account { label, number, amount?, onClick? }`, `cards[] { label, number, amount, tag?, cardType?, visual? }`, `service { label, description?, visual?, onClick? }`, `cashback { logo?, amount, pending, ctaLabel?, onCta? }`, `actions[] { label, icon, primary?, onClick? }` (`label` = libellé affiché sous la pastille et nom accessible du bouton), `className`. `cardType` sélectionne l'une des sept illustrations officielles : voir [Cartes.md](./Cartes.md). Sans type, Visa ; `visual` reste prioritaire si fourni.
+`type`, `title`, `onDotsClick`, `account { label, number, amount?, onClick? }`, `cards[] { label, number, amount?, variant?, tag?, cardType?, visual?, onClick? }`, `service { label, description?, visual?, onClick? }`, `cashback { logo?, amount, pending, ctaLabel?, onCta? }`, `actions[] { label, icon, primary?, onClick? }` (`label` = libellé affiché sous la pastille et nom accessible du bouton), `className`. `cardType` sélectionne l'une des sept illustrations officielles : voir [Cartes.md](./Cartes.md). Sans type, Visa ; `visual` reste prioritaire si fourni.
+
+Pour une carte rattachée, `variant="deferred"` est la valeur par défaut : fournir `amount` et généralement `tag="Débit différé"`. Avec `variant="immediate"`, ne pas fournir `amount` : le composant affiche automatiquement le tag « Débit immédiat » (surchargeable par `tag`) et un chevron de 16 px à droite. `onClick` rend alors la ligne navigable et accessible au clavier.
 
 ## Mesures
 * Section : 358–390 px de large ; titre 24 px de haut ; ligne de tuile ~81 px ; visuel 49×49 ; chevron 16×16.
@@ -47,6 +49,13 @@ Bloc de section de l'accueil : un titre `Libapp_Title` H2 (avec points `⋮` 16�
 <LibappWidget type="Compte" title="Mes comptes courants" onDotsClick={openMenu}
   account={{ label: "Nom du compte", number: "N° ****5643", amount: "xxx,xx €" }}
   cards={[{ label: "CB Visa Premier", cardType: "Visa Premier", number: "N° ****9843", amount: "- xxx,xx €", tag: "Débit différé" }]} />
+```
+
+Carte à débit immédiat :
+```tsx
+<LibappWidget type="Compte" title="Mes comptes courants"
+  account={{ label: "Compte Commun", number: "N° ****5643", amount: "1 895,98 €" }}
+  cards={[{ label: "CB Visa", cardType: "Visa", number: "N° ****9843", variant: "immediate", onClick: openCard }]} />
 ```
 
 ## Points non documentés dans la fiche (choix par défaut, à confirmer)

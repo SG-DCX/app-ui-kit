@@ -324,8 +324,14 @@
   --searchbar-action-bg-default: var(--color-bg-brand-default);
   --searchbar-action-bg-disabled: var(--color-bg-brand-disabled);
   --searchbar-action-icon: var(--color-icon-inverse);
-  --searchbar-clear-icon: var(--color-icon-secondary);
+  --searchbar-action-size: 32px;
+  --searchbar-action-gap: var(--primitive-dimension-8);
+  --searchbar-action-inset: var(--primitive-dimension-8);
+  --searchbar-clear-bg: var(--primitive-color-grey-100);
+  --searchbar-clear-icon: var(--color-icon-primary);
+  --searchbar-clear-icon-size: 16px;
   --searchbar-radius: var(--primitive-dimension-pill);
+  --searchbar-height: 48px;
 
   /* LibApp_Drawer */
   --drawer-overlay-bg: var(--primitive-color-black-alpha-40);

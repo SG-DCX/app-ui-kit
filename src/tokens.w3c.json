@@ -1174,9 +1174,29 @@
         "$type": "color",
         "$value": "{color.icon.inverse}"
       },
+      "actionSize": {
+        "$type": "dimension",
+        "$value": "32px"
+      },
+      "actionGap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.8}"
+      },
+      "actionInset": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.8}"
+      },
+      "clearBg": {
+        "$type": "color",
+        "$value": "{primitive.color.grey.100}"
+      },
       "clearIcon": {
         "$type": "color",
-        "$value": "{color.icon.secondary}"
+        "$value": "{color.icon.primary}"
+      },
+      "clearIconSize": {
+        "$type": "dimension",
+        "$value": "16px"
       },
       "radius": {
         "$type": "dimension",
@@ -1184,7 +1204,7 @@
       },
       "height": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.44}"
+        "$value": "48px"
       }
     },
     "drawer": {

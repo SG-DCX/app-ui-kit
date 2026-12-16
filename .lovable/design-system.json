@@ -50,16 +50,25 @@
     },
     {
       "name": "LibappSearchbar",
-      "usage": "Recherche autonome avec aide optionnelle ; ne pas ajouter de libellé dans un header.",
+      "usage": "Recherche sur fond blanc ou dans un header rouge, avec titre facultatif hors header. Les actions circulaires de 32 px sont espacées de 8 px ; la croix d’effacement est gris clair et sans contour.",
       "examples": [
         {
-          "label": "Aide contextuelle",
+          "label": "Sur fond blanc, sans titre",
+          "code": "<LibappSearchbar value={query} onChange={setQuery} placeholder=\"Rechercher une opération\" />"
+        },
+        {
+          "label": "Dans un header rouge",
+          "code": "<LibappSearchbar context=\"header\" label=\"Recherche\" value={query} onChange={setQuery} />"
+        },
+        {
+          "label": "Titre et aide facultatifs",
           "code": "<LibappSearchbar label=\"Recherche\" value={query} onChange={setQuery} infoText=\"Recherche par bénéficiaire ou montant.\" />"
         }
       ],
       "antipatterns": [
-        "Ne pas remplacer le libellé ou une erreur par l’info-bulle.",
-        "Ne pas afficher une icône info décorative sans aide accessible."
+        "Ne pas afficher de titre ou d’aide dans un header.",
+        "Ne pas ajouter de contour à la croix ni utiliser une autre dimension que 32 × 32 px pour les actions.",
+        "Ne pas appliquer la règle du bouton pleine hauteur des champs Input à Searchbar."
       ]
     },
     {

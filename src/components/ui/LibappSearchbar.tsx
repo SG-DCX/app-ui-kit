@@ -86,7 +86,7 @@ export const LibappSearchbar = React.forwardRef<HTMLDivElement, LibappSearchbarP
 
       <form
         onSubmit={handleFormSubmit}
-        className={`flex items-center w-full h-[44px] pl-4 pr-1 rounded-[9999px] border transition-colors ${
+        className={`flex h-[var(--searchbar-height)] w-full items-center gap-[var(--searchbar-action-gap)] rounded-[var(--searchbar-radius)] border pl-4 pr-[var(--searchbar-action-inset)] transition-colors ${
           isDisabled
             ? 'bg-[var(--searchbar-bg-disabled)]'
             : 'bg-[var(--searchbar-bg-default)]'
@@ -111,9 +111,9 @@ export const LibappSearchbar = React.forwardRef<HTMLDivElement, LibappSearchbarP
             type="button"
             onClick={handleClear}
             aria-label="Effacer la recherche"
-            className="flex items-center justify-center w-6 h-6 mr-1.5 rounded-full border border-[var(--color-border-tertiary)] bg-transparent text-[var(--searchbar-clear-icon)] cursor-pointer shrink-0 hover:bg-[var(--color-bg-default)]"
+            className="flex h-[var(--searchbar-action-size)] w-[var(--searchbar-action-size)] shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-[var(--searchbar-clear-bg)] text-[var(--searchbar-clear-icon)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] focus-visible:ring-offset-2"
           >
-            <X className="w-3.5 h-3.5" strokeWidth={2} />
+            <X className="h-[var(--searchbar-clear-icon-size)] w-[var(--searchbar-clear-icon-size)]" strokeWidth={2} />
           </button>
         )}
 
@@ -121,13 +121,13 @@ export const LibappSearchbar = React.forwardRef<HTMLDivElement, LibappSearchbarP
           type="submit"
           disabled={isDisabled}
           aria-label="Lancer la recherche"
-          className={`flex items-center justify-center w-9 h-9 rounded-full border-0 shrink-0 transition-opacity ${
+          className={`flex h-[var(--searchbar-action-size)] w-[var(--searchbar-action-size)] shrink-0 items-center justify-center rounded-full border-0 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] focus-visible:ring-offset-2 ${
             isDisabled
               ? 'bg-[var(--searchbar-action-bg-disabled)] cursor-not-allowed'
               : 'bg-[var(--searchbar-action-bg-default)] cursor-pointer hover:opacity-90'
           }`}
         >
-          <AppIcon name="search" className="w-4 h-4 text-[var(--searchbar-action-icon)]" />
+          <AppIcon name="search" className="h-[var(--searchbar-clear-icon-size)] w-[var(--searchbar-clear-icon-size)] text-[var(--searchbar-action-icon)]" />
         </button>
       </form>
 

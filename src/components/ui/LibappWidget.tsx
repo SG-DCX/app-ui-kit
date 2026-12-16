@@ -11,7 +11,19 @@ export type WidgetType =
   | 'Synoe' | 'Mandats' | 'Patrimoine' | 'Cashback' | 'Wero';
 
 export interface WidgetAccount { label: string; number: string; amount?: string; onClick?: () => void }
-export interface WidgetCard { label: string; number: string; amount: string; tag?: string; cardType?: CardType; visual?: React.ReactNode }
+export type WidgetCardVariant = 'deferred' | 'immediate';
+export interface WidgetCard {
+  label: string;
+  number: string;
+  /** Montant de la carte à débit différé ; absent pour une carte à débit immédiat. */
+  amount?: string;
+  /** deferred (défaut) : montant ; immediate : tag Débit immédiat et chevron. */
+  variant?: WidgetCardVariant;
+  tag?: string;
+  cardType?: CardType;
+  visual?: React.ReactNode;
+  onClick?: () => void;
+}
 export interface WidgetService { label: string; description?: string; visual?: React.ReactNode; onClick?: () => void }
 export interface WidgetAction { label: string; icon: React.ReactNode; primary?: boolean; onClick?: () => void }
 
@@ -72,19 +84,24 @@ export const LibappWidget: React.FC<LibappWidgetProps> = ({
           </Row>
         )}
 
-        {type === 'Compte' && cards.map((c) => (
-          <React.Fragment key={c.number}>
-            <Divider />
-            <Row cols="grid-cols-[auto_minmax(0,1fr)_auto]">
-              {c.visual ?? <img src={getCardIllustration(c.cardType ?? 'Visa').url} alt={`Carte ${c.cardType ?? 'Visa'}`} width={40} height={26} className="h-[26px] w-[40px] shrink-0 rounded-[4px] object-contain" />}
-              <span className="flex min-w-0 flex-col gap-0.5">
-                <Label>{c.label}</Label>
-                <span className="flex flex-wrap items-center gap-2"><Sub>{c.number}</Sub>{c.tag && <Tag label={c.tag} />}</span>
-              </span>
-              <Amount value={c.amount} positive={false} />
-            </Row>
-          </React.Fragment>
-        ))}
+        {type === 'Compte' && cards.map((c) => {
+          const isImmediate = c.variant === 'immediate';
+          return (
+            <React.Fragment key={c.number}>
+              <Divider />
+              <Row onClick={c.onClick} cols="grid-cols-[auto_minmax(0,1fr)_auto]">
+                {c.visual ?? <img src={getCardIllustration(c.cardType ?? 'Visa').url} alt={`Carte ${c.cardType ?? 'Visa'}`} width={40} height={26} className="h-[26px] w-[40px] shrink-0 rounded-[4px] object-contain" />}
+                <span className="flex min-w-0 flex-col gap-0.5">
+                  <Label>{c.label}</Label>
+                  <span className="flex flex-wrap items-center gap-2"><Sub>{c.number}</Sub>{(c.tag || isImmediate) && <Tag label={c.tag ?? 'Débit immédiat'} />}</span>
+                </span>
+                {isImmediate
+                  ? <AppIcon name="chevron-down" aria-hidden className="h-4 w-4 -rotate-90 text-[var(--widget-chevron)]" />
+                  : c.amount ? <Amount value={c.amount} positive={false} /> : null}
+              </Row>
+            </React.Fragment>
+          );
+        })}
 
         {service && (
           <Row onClick={service.onClick} cols="grid-cols-[auto_minmax(0,1fr)_auto]">

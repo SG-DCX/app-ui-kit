@@ -9,3 +9,5 @@
 - [x] Tooltips : numéro d'étape en gras (1 gras, /3 regular), corriger tous les exemples
 - [x] Jauge : étoiles du solde masqué centrées en hauteur avec le €
 - [x] Jauge : animation d'arrivée de l'arc + transition au clic sur l'œil (afficher/masquer le montant)
+- [x] Searchbar : deux versions côte à côte, titre facultatif, actions 32 × 32 px et croix grise sans contour
+- [x] Widget : variante de carte à débit immédiat, sans montant et avec chevron à droite
