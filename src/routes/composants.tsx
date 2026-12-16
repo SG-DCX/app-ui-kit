@@ -157,7 +157,6 @@ function ComposantsPage() {
     { style: "Quantity", state: "Default", value: "2", label: "Quantité" },
     { style: "Inputs price", state: "Default", value: "150", label: "Montant", extra: { currency: "€", showCurrency: true } },
     { style: "Inputs transfert", state: "Default", value: "250", label: "Montant de virement", extra: { currency: "€", showCurrency: true } },
-    { style: "Inputs Action", state: "Default", value: "", label: "Champ avec action" },
   ];
   const tiles: TileType[] = ["CompteDetail", "CompteDetail Disabled", "Tile Avatar", "SoBot"];
   const cardTypes: CardType[] = ["Visa", "Visa Evolution", "Visa Premier", "Visa Infinite", "Mastercard", "Gold Mastercard", "Service Eclair CIRRUS"];
@@ -261,7 +260,7 @@ function ComposantsPage() {
               <LibappInput label="Libellé" value={i.value} onChange={noop} placeholder="Texte d'exemple" inputStyle={i.style} state={i.state} {...i.extra} />
             </Case>
           ))}
-          {(["Search", "Quantity", "Password", "Inputs transfert", "Inputs price", "Inputs Action"] as const).map((style) => (
+          {(["Quantity", "Password", "Inputs transfert", "Inputs price"] as const).map((style) => (
             <Case key={`error-${style}`} label={`${style} / bulle d’erreur`}>
               <LibappInput label="Libellé" value="" onChange={noop} inputStyle={style} state="Error" errorMessage="Merci de vérifier votre saisie" />
             </Case>
