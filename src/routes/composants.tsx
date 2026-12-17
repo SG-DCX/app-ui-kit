@@ -206,7 +206,7 @@ function ComposantsPage() {
   ];
   const tiles: TileType[] = ["CompteDetail", "CompteDetail Disabled", "Tile Avatar", "SoBot"];
   const cardTypes: CardType[] = ["Visa", "Visa Evolution", "Visa Premier", "Visa Infinite", "Mastercard", "Gold Mastercard", "Service Eclair CIRRUS"];
-  const toasts: ToasterStatus[] = ["neutral", "info", "success", "warning", "danger"];
+  const toasts: ToasterStatus[] = ["info", "success", "danger"];
   const positions: TooltipPosition[] = ["Top", "Bottom", "Left", "Right"];
   const headers: HeaderVariant[] = ["home-tabs", "search-actions", "logout-only", "overlap", "preconnection"];
   const tabIds: TabId[] = ["accueil", "virements", "cartes", "sobot", "menu"];
