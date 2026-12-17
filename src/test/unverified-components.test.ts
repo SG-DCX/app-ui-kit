@@ -12,6 +12,10 @@ describe("composants à vérifier", () => {
 
 import { statusOf, sectionStatuses } from "@/lib/component-status";
 describe("statuts des composants", () => {
+  it("Secretcode est un nouveau composant prochain, pas encore développé", () => {
+    expect(statusOf("Secretcode")).toBe("next");
+    expect(sectionStatuses("Secretcode")).toEqual(["next"]);
+  });
   it("ProgressBar est actuel et confirmé en production", () => {
     expect(statusOf("ProgressBar")).toBe("current");
     expect(sectionStatuses("ProgressBar")).toEqual(["current"]);

@@ -2,6 +2,9 @@
 
 ## Source et périmètre
 
+### Logo Wero officiel
+Le fichier `LogoWero_-_Maj_4_Juillet.svg` est conservé intact sous `src/assets/logos/`. `AppIcon name="wero"` le propose aux cinq tailles du kit, avec proportions, couleurs et dégradés de marque préservés. Ce logo plein ne reçoit pas de modification de graisse. Régénération ciblée : `python3 scripts/generate-app-icons.py --only wero`. La bibliothèque compte désormais 73 entrées, dont les 70 pictogrammes d’origine et les ajouts.
+
 ### Ajout fourni le 16 décembre 2026 : arbre Carbo
 `carbo-tree` provient du fichier utilisateur `App_Wero.svg` (le dessin est un arbre, pas le logo Wero). L’original est conservé sans modification dans `src/assets/icons/App_Wero.svg`. Les deux tracés de l’arbre sont isolés de la pastille et de son filtre, fournis par le composant Quickaccess. Le générateur ajuste leur graisse depuis le trait source de 2 px vers les traits DCX 1,2 / 1,5 / 1,8 / 2,1 / 2,4 px et centre le dessin dans les cinq zones utiles. Régénération ciblée : `python3 scripts/generate-app-icons.py --only carbo-tree`. Le logo `carbo` n’est pas remplacé.
 
@@ -120,6 +123,7 @@ import { AppIcon } from "@/components/icons/AppIcon";
 | `piggy-bank-coin` | Alimentation de l’épargne |
 | `carbo` | Logo Carbo |
 | `banxup` | Logo Banxup |
+| `wero` | Logo officiel Wero |
 
 ## Écarts assumés dans les maquettes actuelles
 

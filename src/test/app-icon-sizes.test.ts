@@ -24,7 +24,7 @@ describe("pictogrammes : 5 tailles officielles", () => {
     it(`${size} px : chaque pictogramme reste dans sa marge et remplit la zone sur un axe`, () => {
       const pad = APP_ICON_SPEC[size].padding;
       const files = readdirSync(`${dir}/${size}`).filter((f) => f.endsWith(".svg"));
-      expect(files).toHaveLength(72);
+      expect(files).toHaveLength(73);
       for (const f of files) {
         const svg = readFileSync(`${dir}/${size}/${f}`, "utf8");
         if (!svg.includes('fill-rule="evenodd" d=')) continue; // logos de marque : recadrés par transformation

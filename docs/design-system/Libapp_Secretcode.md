@@ -1,5 +1,7 @@
 # Composant : Libapp_Secretcode
 
+**Statut : Prochain — bientôt développé.** Nouveau composant, pas encore développé en production ; ses exemples et usages en maquettes portent ce statut.
+
 ## Rôle & Contexte d'usage
 Indicateur visuel de saisie du code secret à 6 chiffres (authentification forte, validation d'opération sensible, Pass Sécurité) couplé à une touche d'effacement arrière (`Delete`).
 

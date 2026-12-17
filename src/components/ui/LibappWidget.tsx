@@ -105,7 +105,7 @@ export const LibappWidget = React.forwardRef<HTMLElement, LibappWidgetProps>(fun
 
         {service && (
           <Row onClick={service.onClick} cols="grid-cols-[auto_minmax(0,1fr)_auto]" wero={type === 'Wero'}>
-            <span aria-hidden className={`flex shrink-0 items-center justify-center text-[var(--widget-label-text)] ${type === 'Wero' ? 'h-[var(--widget-wero-visual-size)] w-[var(--widget-wero-visual-size)] rounded-[var(--widget-wero-radius)] bg-[var(--widget-wero-visual-bg)]' : 'h-[49px] w-[49px] rounded-[8px] bg-[var(--widget-visual-bg)]'}`}>{service.visual}</span>
+            <span aria-hidden className={`flex shrink-0 items-center justify-center text-[var(--widget-label-text)] ${type === 'Wero' ? 'h-[var(--widget-wero-visual-size)] w-[var(--widget-wero-visual-size)] rounded-[var(--widget-wero-radius)] bg-[var(--widget-wero-visual-bg)]' : 'h-[49px] w-[49px] rounded-[8px] bg-[var(--widget-visual-bg)]'}`}>{service.visual ?? (type === 'Wero' ? <AppIcon name="wero" size={48} /> : null)}</span>
             <span className="flex min-w-0 flex-col gap-0.5"><Label>{service.label}</Label>{service.description && <Sub>{service.description}</Sub>}</span>
             <AppIcon name="chevron-down" size={16} aria-hidden className={`-rotate-90 ${type === 'Wero' ? 'text-[var(--widget-wero-chevron)]' : 'text-[var(--widget-chevron)]'}`} />
           </Row>

@@ -27,7 +27,7 @@ function Page() {
           <Missing name="Tuile carrée">
             <div className="grid grid-cols-3 gap-3" role="group" aria-label="Types de virements">
               <TransferMenuTile icon={<AppIcon name="arrows-left-right" size={32} />} onClick={() => void navigate({ to: "/maquettes/compte" })}>Virements</TransferMenuTile>
-              <TransferMenuTile onClick={() => notify('Paiement mobile')}>Paiement mobile</TransferMenuTile>
+              <TransferMenuTile icon={<AppIcon name="wero" size={32} />} onClick={() => notify('Paiement mobile')}>Paiement mobile</TransferMenuTile>
               <TransferMenuTile onClick={() => notify('Virement International')}>Virement International</TransferMenuTile>
               <TransferMenuTile onClick={() => notify('Virement PEL')}>Virement PEL</TransferMenuTile>
             </div>

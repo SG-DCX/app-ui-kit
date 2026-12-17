@@ -302,7 +302,7 @@ function ComposantsPage() {
   const positions: TooltipPosition[] = ["Top", "Bottom", "Left", "Right"];
   const headers: HeaderVariant[] = ["home-tabs", "search-actions", "logout-only", "overlap", "preconnection"];
   const tabIds: TabId[] = ["accueil", "virements", "cartes", "sobot", "menu"];
-  const icon = <AppIcon name="send" size={24} />;
+  const icon = <AppIcon name="chevron-down" size={16} className="-rotate-90" />;
 
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const filtered = useMemo(() => GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => i.toLowerCase().includes(query.trim().toLowerCase()) && (statusFilter === "all" || sectionStatuses(i).includes(statusFilter))) })).filter((g) => g.items.length > 0), [query, statusFilter]);
@@ -341,15 +341,15 @@ function ComposantsPage() {
             <Case key={`${v}-${t}`} label={`${v} — ${t === "default" ? (v === "primary" ? "rouge" : "gris foncé") : "blanc"} — 248×48 / 120×36`}>
               <div className={`flex flex-col items-start gap-2 rounded-lg p-3 ${t === "inverse" ? "bg-[var(--color-bg-brand-default)]" : ""}`}>
                 {sizes.map((s) => <LibappButton key={s} variant={v} tone={t} size={s}>{s === "lg" ? "Continuer" : "Valider"}</LibappButton>)}
-                <LibappButton variant={v} tone={t} icon={icon}>Icône à gauche</LibappButton>
+                <LibappButton variant={v} tone={t} iconType="arrow" icon={icon}>Icône à gauche</LibappButton>
               </div>
             </Case>
           )))}
           {tones.map((t) => (
             <Case key={`tertiary-${t}`} label={`tertiary — ${t === "default" ? "rouge" : "blanc"} — pictogramme obligatoire`}>
               <div className={`flex flex-col items-start gap-2 rounded-lg p-3 ${t === "inverse" ? "bg-[var(--color-bg-brand-default)]" : ""}`}>
-                <LibappButton variant="tertiary" tone={t} icon={icon}>Icône à gauche</LibappButton>
-                <LibappButton variant="tertiary" tone={t} icon={icon} iconPosition="right">Icône à droite</LibappButton>
+                <LibappButton variant="tertiary" tone={t} iconType="arrow" icon={icon}>Icône à gauche</LibappButton>
+                <LibappButton variant="tertiary" tone={t} iconType="arrow" icon={icon} iconPosition="right">Icône à droite</LibappButton>
               </div>
             </Case>
           ))}
@@ -366,7 +366,7 @@ function ComposantsPage() {
           </Case>
           <Case label="Variante avec libellé (comme les quickaccess)">
             <div className="flex gap-6">
-              <LibappButtonIcon icon={<AppIcon name="send" size={32} />} variantStyle="Primary" label="Envoyer" />
+              <LibappButtonIcon icon={<AppIcon name="chevron-down" size={32} className="-rotate-90" />} variantStyle="Primary" label="Envoyer" />
               <LibappButtonIcon icon={<AppIcon name="hand-money-bag" size={32} />} variantStyle="Secondary" label="Demander" />
               <LibappButtonIcon icon={<AppIcon name="qr-code" size={32} />} variantStyle="Tertiary" label="QR code" />
             </div>
@@ -374,8 +374,8 @@ function ComposantsPage() {
         </Section>
 
         <Section name="ButtonLink">
-          <Case label="Libellé court"><LibappButtonLink label="Voir le détail" statusIcon="Right" icon={icon} /></Case>
-          <Case label="Flèche (4 px) vs pictogramme (8 px)"><div className="flex flex-col items-start gap-2"><LibappButtonLink label="Flèche à gauche" statusIcon="Left" iconType="arrow" icon={<AppIcon name="chevron-down" size={16} className="rotate-90" />} /><LibappButtonLink label="Pictogramme à droite" statusIcon="Right" icon={icon} /><LibappButton variant="tertiary" iconType="arrow" iconPosition="right" icon={<AppIcon name="chevron-down" size={16} className="-rotate-90" />}>Tertiaire flèche</LibappButton></div></Case>
+          <Case label="Libellé court"><LibappButtonLink label="Voir le détail" statusIcon="Right" iconType="arrow" icon={icon} /></Case>
+          <Case label="Chevrons à gauche et à droite (4 px)"><div className="flex flex-col items-start gap-2"><LibappButtonLink label="Chevron à gauche" statusIcon="Left" iconType="arrow" icon={<AppIcon name="chevron-down" size={16} className="rotate-90" />} /><LibappButtonLink label="Chevron à droite" statusIcon="Right" iconType="arrow" icon={icon} /><LibappButton variant="tertiary" iconType="arrow" iconPosition="right" icon={<AppIcon name="chevron-down" size={16} className="-rotate-90" />}>Tertiaire chevron</LibappButton></div></Case>
           <Case label="Chevron à droite (remplace ChevronButton)"><LibappButtonLink label="Informations légales" statusIcon="Right" iconType="arrow" icon={<AppIcon name="chevron-down" size={16} className="-rotate-90" />} /></Case>
           {(["Default", "Dark"] as const).map((t) => (
             <Case key={t} label={`Thème ${t}`} dark={t === "Dark"}>
@@ -440,10 +440,10 @@ function ComposantsPage() {
         </Section>
 
         <Section name="Secretcode">
-          {[0, 3, 6].map((n) => <Case key={n} label={`${n} chiffre(s) saisi(s)`}><LibappSecretcode filledCount={n} onDelete={noop} /></Case>)}
-          <Case label="Erreur — saisie incomplète"><LibappSecretcode filledCount={3} onDelete={noop} state="error" errorMessage="Saisissez les 6 chiffres de votre code secret." /></Case>
-          <Case label="Erreur — code incorrect"><LibappSecretcode filledCount={6} onDelete={noop} state="error" errorMessage="Le code secret saisi est incorrect. Il vous reste 2 tentatives." /></Case>
-          <Case label="Démo interactive (code 123456)"><SecretcodeDemo /></Case>
+          {[0, 3, 6].map((n) => <Case key={n} status="next" label={`${n} chiffre(s) saisi(s)`}><LibappSecretcode filledCount={n} onDelete={noop} /></Case>)}
+          <Case status="next" label="Erreur — saisie incomplète"><LibappSecretcode filledCount={3} onDelete={noop} state="error" errorMessage="Saisissez les 6 chiffres de votre code secret." /></Case>
+          <Case status="next" label="Erreur — code incorrect"><LibappSecretcode filledCount={6} onDelete={noop} state="error" errorMessage="Le code secret saisi est incorrect. Il vous reste 2 tentatives." /></Case>
+          <Case status="next" label="Démo interactive (code 123456)"><SecretcodeDemo /></Case>
         </Section>
 
         <Section name="Tabs">
@@ -504,7 +504,7 @@ function ComposantsPage() {
             <Case key={t} label={t}><LibappWidget type={t} title={t} service={{ label: t, description: "Description du service", visual: <AppIcon name="shield" />, onClick: noop }} /></Case>
           ))}
           <Case label="Cashback"><LibappWidget type="Cashback" title="Cashback" cashback={{ amount: "12,40 €", pending: "3,10 € en attente", ctaLabel: "Mes offres", onCta: noop }} /></Case>
-          <Case label="Wero"><Missing name="Wero : logo et flèches"><LibappWidget type="Wero" title="Paiement mobile" onDotsClick={noop} service={{ label: "Accéder au service", onClick: noop }} actions={[{ label: "Demander", icon: null, onClick: noop }, { label: "QR code", icon: <AppIcon name="qr-code-scan" size={32} />, onClick: noop }, { label: "Envoyer", icon: null, primary: true, onClick: noop }]} /></Missing></Case>
+          <Case label="Wero"><Missing name="Wero : flèches"><LibappWidget type="Wero" title="Paiement mobile" onDotsClick={noop} service={{ label: "Accéder au service", onClick: noop }} actions={[{ label: "Demander", icon: null, onClick: noop }, { label: "QR code", icon: <AppIcon name="qr-code-scan" size={32} />, onClick: noop }, { label: "Envoyer", icon: null, primary: true, onClick: noop }]} /></Missing></Case>
         </Section>
 
         <Section name="CBDetail">

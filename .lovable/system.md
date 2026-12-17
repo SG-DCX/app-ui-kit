@@ -22,3 +22,7 @@ La jauge avant connexion utilise LibappHeader avec variant="preconnection" : en-
 - Widget Compte : une carte à débit différé affiche son montant ; `cards[].variant="immediate"` affiche le tag « Débit immédiat » et un chevron à droite à la place du montant.
 - Widget Wero : carte blanche sans contour, carré jaune pour le logo officiel, chevron gris, filet intérieur et trois actions avec libellés. Cercles 56 px et pictogrammes 32 px, blancs pour Demander et QR code, rouge pour Envoyer. Le QR utilise `qr-code-scan` ; ne pas remplacer les flèches simples par un avion ou un téléchargement avec bac. Les dessins officiels manquants restent signalés dans les aperçus.
 - Raccourci Carbo : utiliser `AppIcon name="carbo-tree"`, arbre fourni et décliné aux cinq tailles DCX, sans sa pastille d’origine ; le Quickaccess porte déjà le fond et l’ombre. Garder `carbo` pour le logo de marque.
+
+- Logo Wero : utiliser `AppIcon name="wero"`, disponible aux cinq tailles officielles. Préserver proportions, couleurs et dégradés du SVG fourni, sans épaissir ses lettres. Le Widget Wero le fournit par défaut ; `service.visual` reste prioritaire.
+
+- Code secret : nouveau composant classé Prochain — bientôt développé. Ses usages en maquettes doivent afficher ce statut, sans changer la logique de démonstration.

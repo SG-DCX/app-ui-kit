@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { LibappSecretcode } from "@/components/ui/LibappSecretcode";
 import { LibappButton } from "@/components/ui/LibappButton";
-import { Missing } from "@/components/screens/Gaps";
+import { Missing, StatusFrame } from "@/components/screens/Gaps";
+import { statusOf } from "@/lib/component-status";
 
 const KEYS = ["0", "3", "1", "7", "5", "4", "9", "2", "8", "6"];
 /** Code de démonstration considéré comme correct. */
@@ -12,6 +13,7 @@ export function SecretcodeDemo({ wrongMessage = "Le code secret saisi est incorr
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
+  const status = statusOf("Secretcode");
   const type = (k: string) => { setError(null); setOk(false); setCode((c) => (c.length < 6 ? c + k : c)); };
   const del = () => { setError(null); setOk(false); setCode((c) => c.slice(0, -1)); };
   const validate = () => {
@@ -21,7 +23,13 @@ export function SecretcodeDemo({ wrongMessage = "Le code secret saisi est incorr
   };
   return (
     <div className="flex flex-col items-center gap-6">
-      <LibappSecretcode filledCount={code.length} onDelete={del} state={error ? "error" : "default"} {...(error ? { errorMessage: error } : {})} className="w-full" />
+      {status === "current" ? (
+        <LibappSecretcode filledCount={code.length} onDelete={del} state={error ? "error" : "default"} {...(error ? { errorMessage: error } : {})} className="w-full" />
+      ) : (
+        <StatusFrame status={status} name="Code secret">
+          <LibappSecretcode filledCount={code.length} onDelete={del} state={error ? "error" : "default"} {...(error ? { errorMessage: error } : {})} className="w-full" />
+        </StatusFrame>
+      )}
       {ok && <p role="status" className="m-0 text-[16px]" style={{ color: "var(--color-text-status-success)" }}>Code validé</p>}
       <LibappButton onClick={validate}>Valider</LibappButton>
       <Missing name="Pavé numérique code secret">

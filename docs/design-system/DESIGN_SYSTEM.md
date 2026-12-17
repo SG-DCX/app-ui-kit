@@ -125,7 +125,7 @@ Input, OptionCard et AmountTile ne sont peut-être pas présents dans le Storybo
 
 ## Statuts des composants : Actuel, À vérifier, Prochain
 
-Source unique : `src/lib/component-status.ts`. **Actuel** = présent et développé, notamment ProgressBar confirmé en production. **À vérifier** = présence dans le Storybook non confirmée (Input, OptionCard, AmountTile). **Prochain** = bientôt développé (modèle unique ReviveHome d’alerting, Tooltips et TooltipsSpotlight). Le catalogue `/composants` propose les onglets Tous · Actuels · À vérifier · Prochains. Dans les maquettes, encadrer un usage À vérifier ou Prochain avec `StatusFrame` (`Gaps.tsx`) et le signaler dans la réponse.
+Source unique : `src/lib/component-status.ts`. **Actuel** = présent et développé, notamment ProgressBar confirmé en production. **À vérifier** = présence dans le Storybook non confirmée (Input, OptionCard, AmountTile). **Prochain** = bientôt développé (modèle unique ReviveHome d’alerting, Tooltips, TooltipsSpotlight et Secretcode). Le catalogue `/composants` propose les onglets Tous · Actuels · À vérifier · Prochains. Dans les maquettes, encadrer un usage À vérifier ou Prochain avec `StatusFrame` (`Gaps.tsx`) et le signaler dans la réponse.
 
 ## Règles DCX en vigueur (mises à jour designers)
 
@@ -209,3 +209,6 @@ Les pages de ressources `/notice` et `/icones` utilisent un gabarit web large, c
 
 Dans `/composants`, Toaster, Modal, AppTour et Drawer sont affichés ouverts dans un cadre mobile (jamais par-dessus toute la page), avec un bouton « Rejouer » sous le cadre pour rejouer leur apparition. Tout nouveau composant superposé suit le même principe.
 La navigation distingue les grandes catégories par un bandeau marqué et indente leurs composants. Les filtres de statut sont quatre boutons `aria-pressed` répartis sur deux colonnes ; le mode « Comparer » est retiré. Sur petit écran, les planches trop larges défilent dans leur propre cadre sans créer de défilement horizontal de page.
+
+### Logo Wero fourni
+Le logo officiel est conservé intact sous `src/assets/logos/LogoWero_-_Maj_4_Juillet.svg`. Utiliser `AppIcon name="wero"` aux cinq tailles du kit, sans recoloration ni modification des tracés. Le Widget Wero le fournit par défaut dans son carré jaune ; la galerie Icônes et la tuile Paiement mobile le présentent également. Les flèches simples restent en attente.

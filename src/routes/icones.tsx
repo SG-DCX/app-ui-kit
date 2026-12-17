@@ -7,9 +7,9 @@ export const Route = createFileRoute("/icones")({
   head: () => ({
     meta: [
       { title: "Bibliothèque d’icônes App | App-UI-kit" },
-      { name: "description", content: "Les 70 pictogrammes officiels en 5 tailles (16 à 64 px), avec marges intérieures et épaisseurs de trait." },
+      { name: "description", content: "Les pictogrammes officiels et le logo Wero en 5 tailles (16 à 64 px), avec marges intérieures et épaisseurs de trait." },
       { property: "og:title", content: "Bibliothèque d’icônes App | App-UI-kit" },
-      { property: "og:description", content: "Les 70 pictogrammes officiels en 5 tailles (16 à 64 px), avec marges intérieures et épaisseurs de trait." },
+      { property: "og:description", content: "Les pictogrammes officiels et le logo Wero en 5 tailles (16 à 64 px), avec marges intérieures et épaisseurs de trait." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

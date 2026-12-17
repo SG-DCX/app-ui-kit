@@ -130,11 +130,11 @@
     },
     {
       "name": "LibappWidget",
-      "usage": "Regroupe un univers de l’accueil. Wero conserve sa carte blanche sans contour, son carré jaune et trois actions avec libellés.",
+      "usage": "Regroupe un univers de l’accueil. Wero conserve sa carte blanche sans contour, son carré jaune et trois actions avec libellés. Le logo officiel Wero est intégré par défaut, avec service.visual prioritaire.",
       "examples": [
         {
           "label": "Paiement mobile",
-          "code": "<LibappWidget type=\"Wero\" title=\"Paiement mobile\" service={{label: \"Accéder au service\", visual: weroLogo, onClick: openWero}} actions={weroActions} />"
+          "code": "<LibappWidget type=\"Wero\" title=\"Paiement mobile\" service={{label: \"Accéder au service\", onClick: openWero}} actions={weroActions} />"
         }
       ],
       "antipatterns": [
@@ -173,6 +173,20 @@
         "Ne pas simuler la découpe avec une surface opaque posée sur la cible.",
         "Ne pas laisser les autres contrôles de l’écran interagir pendant l’étape.",
         "Ne pas remplacer les barres système claires du kit par des dessins ad hoc."
+      ]
+    },
+    {
+      "name": "AppIcon",
+      "usage": "Pictogrammes officiels et logos du kit aux cinq tailles DCX. Le logo Wero conserve ses proportions et ses couleurs de marque.",
+      "examples": [
+        {
+          "label": "Logo Wero",
+          "code": "<AppIcon name=\"wero\" size={48} label=\"Wero\" />"
+        }
+      ],
+      "antipatterns": [
+        "Ne pas recolorer ni épaissir les lettres des logos de marque.",
+        "Ne pas utiliser de taille hors 16, 24, 32, 48 et 64."
       ]
     }
   ]

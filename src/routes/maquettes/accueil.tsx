@@ -205,7 +205,7 @@ function Page() {
           </div>
         </section>
         <div className="mt-6 px-4">
-          <Missing name="Wero : logo et flèches">
+          <Missing name="Wero : flèches">
           <LibappWidget type="Wero" title="Paiement mobile" onDotsClick={() => {}}
             service={{ label: "Accéder au service", onClick: () => {} }}
             actions={[{ label: "Demander", icon: null }, { label: "QR code", icon: <AppIcon name="qr-code-scan" size={32} /> }, { label: "Envoyer", icon: null, primary: true }]} />

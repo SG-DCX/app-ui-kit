@@ -31,7 +31,7 @@ Pour une carte rattachée, `variant="deferred"` est la valeur par défaut : four
 * Hauteurs de référence : Épargne 108 px, Paiement mobile (sans actions) 113 px, Crédit 113–170 px, Compte avec carte 261 px.
 * Cashback : bouton primaire `size="lg"` (248 × 48) centré, pictogramme 16 px fourni par la prop `icon` avec `iconPosition="right"` — le libellé et l'icône sont toujours sur la même ligne, jamais l'icône dans le libellé.
 * Wero : rangée de boutons icônes `Libapp_ButtonIcon` en variante `label` (pastille 56 × 56, pictogramme 32 × 32, libellé SemiBold 16 px à 8 px sous la pastille), répartis en trois colonnes égales. Demander et QR code : cercle blanc ombré ; Envoyer : cercle rouge, pictogramme blanc. Carte radius 8 px sans contour ; ligne de service avec 8 px de retrait vertical, 16 px horizontal et 24 px entre visuel et texte.
-* Dessins attendus : flèche simple descendante, QR avec repères de scan (`qr-code-scan`), flèche simple montante. Ne pas remplacer les flèches par un téléchargement avec bac ou un avion. Le logo officiel et les deux flèches simples restent en attente de fichiers fournis par le designer ; les aperçus signalent « Manquant » et réservent leurs emplacements, sans redessiner la marque.
+* Dessins attendus : flèche simple descendante, QR avec repères de scan (`qr-code-scan`), flèche simple montante. Ne pas remplacer les flèches par un téléchargement avec bac ou un avion. Le logo officiel Wero est fourni par défaut via `AppIcon name="wero" size={48}` ; `service.visual` permet une surcharge explicite. Les deux flèches simples restent en attente de fichiers fournis par le designer ; seules ces flèches sont signalées « Manquant ».
 
 ## Typographie
 * Libellé : Montserrat Bold 14 px, `--widget-label-text` (#000000).

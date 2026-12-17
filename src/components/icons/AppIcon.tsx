@@ -1,4 +1,4 @@
-import type { SVGProps } from "react";
+import { forwardRef, useId, type SVGProps } from "react";
 
 /** 5 tailles officielles DCX : marge intérieure et épaisseur de trait par taille. */
 export const APP_ICON_SIZES = [16, 24, 32, 48, 64] as const;
@@ -16,7 +16,10 @@ const sources: Record<number, Record<string, string>> = {};
 for (const [path, svg] of Object.entries(raw)) {
   const m = path.match(/\/(\d+)\/([^/]+)\.svg$/);
   if (!m) continue;
-  (sources[Number(m[1])] ??= {})[m[2]!] = svg.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+  const size = m[1];
+  const name = m[2];
+  if (!size || !name) continue;
+  (sources[Number(size)] ??= {})[name] = svg.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
 }
 
 export const appIconNames = [
@@ -92,6 +95,7 @@ export const appIconNames = [
   "users",
   "wallet",
   "wallet-add",
+  "wero",
 ] as const;
 export type AppIconName = (typeof appIconNames)[number];
 
@@ -102,9 +106,14 @@ export interface AppIconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
 }
 
 /** Pictogramme officiel de la planche « icones_app.pdf ». */
-export function AppIcon({ name, size = 24, label, className, ...props }: AppIconProps) {
+export const AppIcon = forwardRef<SVGSVGElement, AppIconProps>(function AppIcon({ name, size = 24, label, className, ...props }, ref) {
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const artwork = (sources[size]?.[name] ?? "")
+    .replace(/id="([^"]+)"/g, (_, sourceId: string) => `id="${id}-${sourceId}"`)
+    .replace(/url\(#([^)]+)\)/g, (_, sourceId: string) => `url(#${id}-${sourceId})`);
   return (
     <svg
+      ref={ref}
       width={size}
       height={size}
       viewBox={`0 0 ${size} ${size}`}
@@ -114,8 +123,8 @@ export function AppIcon({ name, size = 24, label, className, ...props }: AppIcon
       aria-hidden={label ? undefined : true}
       role={label ? "img" : undefined}
       aria-label={label}
-      dangerouslySetInnerHTML={{ __html: sources[size]?.[name] ?? "" }}
+      dangerouslySetInnerHTML={{ __html: artwork }}
       {...props}
     />
   );
-}
+});

@@ -20,10 +20,10 @@
 - [x] Accueil : zone des raccourcis blanche, Relevés et Banxup selon les pictogrammes disponibles de la capture.
 - [x] Carbo : intégrer l’arbre du fichier App_Wero.svg et générer les cinq tailles avec les graisses DCX.
 - [x] Paiement mobile : composition Wero selon PJ dans le kit, l’accueil et le catalogue.
-- [ ] Paiement mobile : logo Wero officiel et flèches simples haut/bas — attend les fichiers du designer, emplacements signalés Manquant.
+- [ ] Paiement mobile : flèches simples haut/bas — attend les fichiers du designer, emplacements signalés Manquant.
 
 - [x] Virements : reprendre la page selon la nouvelle capture avec les composants du kit et signaler la tuile carrée manquante.
-- [ ] Virements : logo Wero, pictogrammes international, PEL, suivi et plafonds — attend les SVG officiels ; zones réservées sans dessins substitués.
+- [ ] Virements : pictogrammes international, PEL, suivi et plafonds — attend les SVG officiels ; zones réservées sans dessins substitués.
 - [x] Catalogue : Toaster, Modal, AppTour et Drawer affichés dans un cadre avec bouton « Rejouer ».
 - [x] Accueil : deux entrées Proto de l’app et Kit UI App, sommaire Notice / Icônes / Composants et retours cohérents.
 
@@ -33,3 +33,7 @@
 - [x] Catalogue : distinguer visuellement les grandes catégories et leurs composants dans la navigation.
 - [x] Catalogue : supprimer le mode et l’onglet « Comparer ».
 - [x] Catalogue : remplacer les filtres de statut compressés par quatre boutons accessibles sur deux colonnes.
+
+- [x] Logo Wero : original conservé, cinq tailles AppIcon, Widget et maquettes mis à jour, galerie et documentation synchronisées.
+- [x] Secretcode : classer le composant et ses exemples dans Prochains — bientôt développé.
+- [x] Catalogue : remplacer les flèches des exemples sélectionnés par des chevrons.
