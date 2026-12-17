@@ -726,6 +726,18 @@
         "$type": "dimension",
         "$value": "{primitive.dimension.16}",
         "$description": "Marge entre un pictogramme et le bord de l'écran"
+      },
+      "actionsHeight": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.44}"
+      },
+      "collapseDuration": {
+        "$type": "duration",
+        "$value": "250ms"
+      },
+      "collapseEasing": {
+        "$type": "cubicBezier",
+        "$value": [0.22, 1, 0.36, 1]
       }
     },
     "tabbar": {

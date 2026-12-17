@@ -24,7 +24,7 @@
 ## 2. Règles d'Assemblage des Écrans Types
 
 ### A. Accueil Connecté (`HomePage` — `HP`)
-1. **En-tête (`Libapp_Header` `variant="home-tabs"`) :** Bandeau rouge marque (`#E9041E`) avec Status Bar iOS, actions rapides (`Contact`, `Notification`, `Logout`) et instance `Libapp_Tabs` (`Comptes`, `Emprunter`, `Epargner`, `Assurer`).
+1. **En-tête (`Libapp_Header` `variant="home-tabs"`) :** Bandeau rouge marque (`#E9041E`) avec Status Bar iOS, actions rapides (`Contact`, `Notification`, `Logout`) et instance `Libapp_Tabs` (`Comptes`, `Emprunter`, `Epargner`, `Assurer`). Sticky sur l’accueil : les actions se replient progressivement au scroll descendant et se redéploient à la remontée ; Status Bar et rubriques restent visibles.
 2. **Notifications (sans chevauchement) :** Carrousel partagé de notifications d’alerting `Libapp_ReviveHome` (modèle unique) et de bannières `LibappRevive`, placé à `16px` sous le bas du header (aucune superposition, cf. `HomePage_Layout.md`). Les tuiles se balayent horizontalement, ne comportent pas de pastilles de pagination et se ferment individuellement.
 3. **Bannière avantages (`Libapp_ReviveHomeOffers`) :** Encart `"Les offres du moment / Découvrez vos avantages"` avec bouton `"J'en profite"`.
 4. **Sections de comptes (`Libapp_Widget`) :** Titres `"Mes comptes courants"`, `"Mon épargne"` suivis des tuiles de comptes et soldes.
@@ -208,3 +208,4 @@ Wero : carte blanche ombrée sans contour extérieur, carré jaune 49 px et chev
 Les pages de ressources `/notice` et `/icones` utilisent un gabarit web large, cohérent avec `/kit-ui-app`, sans cadre de téléphone. La règle du cadre de 390 px reste applicable aux aperçus de l’application et aux exemples mobiles. Les pictogrammes du sommaire Kit UI App utilisent le token noir `--color-icon-primary`, pas le rouge marque.
 
 Dans `/composants`, Toaster, Modal, AppTour et Drawer sont affichés ouverts dans un cadre mobile (jamais par-dessus toute la page), avec un bouton « Rejouer » sous le cadre pour rejouer leur apparition. Tout nouveau composant superposé suit le même principe.
+La navigation distingue les grandes catégories par un bandeau marqué et indente leurs composants. Les filtres de statut sont quatre boutons `aria-pressed` répartis sur deux colonnes ; le mode « Comparer » est retiré. Sur petit écran, les planches trop larges défilent dans leur propre cadre sans créer de défilement horizontal de page.

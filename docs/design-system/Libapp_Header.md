@@ -48,6 +48,7 @@ Selon les 4 configurations officielles de la section *Anatomy* :
   * `surface` *(extension écrans types)* : Fond blanc `--header-surface-bg` avec titre et icônes noirs.
 * **`title` (string) :** Libellé de la page (ex. `"Titre"`, `"Compte bancaire"`). Non affiché sur `home-tabs`.
 * **`tabs` & `activeTab` (pour `home-tabs`) :** Liste des onglets (`Comptes`, `Emprunter`, `Epargner`, `Assurer`) et onglet sélectionné.
+* **`collapsed` (pour `home-tabs`, défaut `false`) :** Replie la rangée d’actions à hauteur nulle. La barre de statut et les rubriques restent visibles ; les actions masquées sont `inert` et `aria-hidden`.
 * **`illustration` (ReactNode, pour `overlap`) :** Contenu visuel / animation Lottie du badge chevauchant.
 
 ## Dimensions & Tokens appliqués
@@ -85,6 +86,13 @@ Selon les 4 configurations officielles de la section *Anatomy* :
 * Pictogrammes d'action en 24 px dans des zones tactiles de 44 px : contact (`phone-mail`, téléphone + enveloppe), notifications, déconnexion.
 * Marges de 16 px à gauche et à droite sur toutes les variantes (bord du pictogramme ou du texte).
 * Rubriques : composant `LibappTabs` en `color="white"`, 16 px sous le trait.
+
+## Rétraction au scroll de l’accueil
+* Le header est `sticky` en haut de l’accueil et reste dans le flux normal. Les notifications conservent leurs 16 px initiaux sous le header.
+* Au scroll vers le bas, la rangée d’actions passe de `--header-actions-height` (44 px) à zéro avec un fondu synchronisé. Au scroll vers le haut, elle se redéploie.
+* La barre de statut et `LibappTabs` restent toujours visibles et cliquables. Les actions repliées ne sont ni focusables ni annoncées.
+* La transition utilise `--header-collapse-duration` et `--header-collapse-easing`, avec neutralisation via `motion-reduce`.
+* Le catalogue présente les états `home-tabs` déployé et rétracté ; les autres variantes ne se replient pas.
 
 ## Barre de statut (règle DCX)
 Tout header intègre `LibappStatusBar` (54 px, 9:41 en SemiBold 17 px), illustrative et masquée au lecteur d'écran. La variante `preconnection` la contient déjà dans son dessin officiel.

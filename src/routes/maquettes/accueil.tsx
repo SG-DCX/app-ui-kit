@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { MobileFrame } from "@/components/screens/MobileFrame";
 import { LibappHeader } from "@/components/ui/LibappHeader";
@@ -128,10 +128,61 @@ export function HomeNotifications() {
 function Page() {
   const { navigate, onTabChange } = useNativeNavigation();
   const [tab, setTab] = useState("Comptes");
+  const [headerCollapsed, setHeaderCollapsed] = useState(false);
+
+  useEffect(() => {
+    let previousY = window.scrollY;
+    let frame = 0;
+    let transitionTimer = 0;
+    let collapsed = false;
+    let transitioning = false;
+
+    const changeCollapsed = (next: boolean) => {
+      if (collapsed === next || transitioning) return;
+      collapsed = next;
+      transitioning = true;
+      setHeaderCollapsed(next);
+      transitionTimer = window.setTimeout(() => {
+        transitioning = false;
+        previousY = window.scrollY;
+      }, 300);
+    };
+
+    const updateHeader = () => {
+      frame = 0;
+      if (transitioning) return;
+      const currentY = window.scrollY;
+      const delta = currentY - previousY;
+
+      if (currentY <= 8) {
+        changeCollapsed(false);
+        previousY = currentY;
+        return;
+      }
+      if (Math.abs(delta) < 4) return;
+
+      if (delta > 0 && currentY > 24) changeCollapsed(true);
+      if (delta < 0) changeCollapsed(false);
+      previousY = currentY;
+    };
+
+    const onScroll = () => {
+      if (frame === 0) frame = window.requestAnimationFrame(updateHeader);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    updateHeader();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame !== 0) window.cancelAnimationFrame(frame);
+      if (transitionTimer !== 0) window.clearTimeout(transitionTimer);
+    };
+  }, []);
+
   return (
     <MobileFrame>
-      <div className="flex-1 pb-[92px]">
-        <LibappHeader variant="home-tabs" activeTab={tab} onTabChange={setTab} onLogout={() => void navigate({ to: "/maquettes/jauge" })} />
+      <div className="flex-1 pb-[92px] [overflow-anchor:none]">
+        <LibappHeader variant="home-tabs" activeTab={tab} collapsed={headerCollapsed} onTabChange={setTab} onLogout={() => void navigate({ to: "/maquettes/jauge" })} />
         <HomeNotifications />
         <div className="mt-4"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" /></div>
         <div className="mt-6 px-4">

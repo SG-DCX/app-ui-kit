@@ -175,6 +175,9 @@
   --header-icon-gap: var(--primitive-dimension-24);
   --header-side-width: calc(var(--header-icon-size) * 2 + var(--header-icon-gap));
   --header-icon-edge: var(--primitive-dimension-16);
+  --header-actions-height: var(--primitive-dimension-44);
+  --header-collapse-duration: 250ms;
+  --header-collapse-easing: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Libapp_Tabbar */
   --statusbar-height: 54px;

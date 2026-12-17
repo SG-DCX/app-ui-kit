@@ -28,3 +28,8 @@
 - [x] Accueil : deux entrées Proto de l’app et Kit UI App, sommaire Notice / Icônes / Composants et retours cohérents.
 
 - [x] Notice et Icônes : pages web grand écran sans cadre mobile ; pictogrammes noirs sur le sommaire Kit UI App.
+- [x] Accueil app : header rétractable au scroll vertical, rubriques et barre de statut persistantes, transition fluide.
+- [x] Accueil portail : pictogrammes monochromes noirs, accents rouges inchangés.
+- [x] Catalogue : distinguer visuellement les grandes catégories et leurs composants dans la navigation.
+- [x] Catalogue : supprimer le mode et l’onglet « Comparer ».
+- [x] Catalogue : remplacer les filtres de statut compressés par quatre boutons accessibles sur deux colonnes.

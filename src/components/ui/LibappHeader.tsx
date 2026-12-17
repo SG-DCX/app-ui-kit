@@ -11,6 +11,8 @@ export interface LibappHeaderProps extends React.HTMLAttributes<HTMLElement> {
   title?: string;
   tabs?: string[];
   activeTab?: string;
+  /** Replie les actions de la Home ; la barre de statut et les rubriques restent visibles. */
+  collapsed?: boolean;
   onTabChange?: (tab: string) => void;
   onBack?: () => void;
   onSearch?: () => void;
@@ -22,9 +24,9 @@ export interface LibappHeaderProps extends React.HTMLAttributes<HTMLElement> {
   className?: string;
 }
 
-/** Zone de pictogramme du header : 24 × 24, espacée de 8 px, à 16 px du bord. */
+/** Zone de pictogramme du header : 24 × 24, espacée de 24 px, à 16 px du bord. */
 const headerIconButtonClass =
-  'flex h-11 w-[var(--header-icon-size)] shrink-0 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer';
+  'flex h-[var(--header-actions-height)] w-[var(--header-icon-size)] shrink-0 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer';
 
 /** En-tête mobile ; preconnection conserve le dessin officiel de la jauge avant connexion. */
 export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
@@ -32,6 +34,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
   title = 'Titre',
   tabs = ['Comptes', 'Emprunter', 'Epargner', 'Assurer'],
   activeTab = 'Comptes',
+  collapsed = false,
   onTabChange,
   onBack,
   onSearch,
@@ -65,7 +68,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
     <header
       {...props}
       ref={ref}
-      className={`relative w-full max-w-[390px] bg-[var(--header-brand-bg)] text-[var(--header-brand-text-default)] ${
+      className={`${variant === 'home-tabs' ? 'sticky top-0 z-20' : 'relative'} w-full max-w-[390px] bg-[var(--header-brand-bg)] text-[var(--header-brand-text-default)] ${
         variant === 'overlap' ? 'pb-7' : ''
       } ${className}`}
     >
@@ -73,31 +76,40 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
 
       {variant === 'home-tabs' && (
         <div className="flex flex-col">
-          <div className="flex items-center justify-end gap-[var(--header-icon-gap)] px-[var(--header-icon-edge)] h-11">
-            <button
-              type="button"
-              onClick={onContact}
-              aria-label="Contact"
-              className={headerIconButtonClass}
-            >
-              <AppIcon name="phone-mail" size={24} />
-            </button>
-            <button
-              type="button"
-              onClick={onNotifications}
-              aria-label="Notifications"
-              className={headerIconButtonClass}
-            >
-              <AppIcon name="bell" size={24} />
-            </button>
-            <button
-              type="button"
-              onClick={onLogout}
-              aria-label="Déconnexion"
-              className={headerIconButtonClass}
-            >
-              <AppIcon name="logout" size={24} />
-            </button>
+          <div
+            data-part="home-actions"
+            aria-hidden={collapsed}
+            inert={collapsed}
+            className={`overflow-hidden transition-[height,opacity] duration-[var(--header-collapse-duration)] ease-[var(--header-collapse-easing)] motion-reduce:transition-none ${
+              collapsed ? 'pointer-events-none h-0 opacity-0' : 'h-[var(--header-actions-height)] opacity-100'
+            }`}
+          >
+            <div className="flex h-[var(--header-actions-height)] items-center justify-end gap-[var(--header-icon-gap)] px-[var(--header-icon-edge)]">
+              <button
+                type="button"
+                onClick={onContact}
+                aria-label="Contact"
+                className={headerIconButtonClass}
+              >
+                <AppIcon name="phone-mail" size={24} />
+              </button>
+              <button
+                type="button"
+                onClick={onNotifications}
+                aria-label="Notifications"
+                className={headerIconButtonClass}
+              >
+                <AppIcon name="bell" size={24} />
+              </button>
+              <button
+                type="button"
+                onClick={onLogout}
+                aria-label="Déconnexion"
+                className={headerIconButtonClass}
+              >
+                <AppIcon name="logout" size={24} />
+              </button>
+            </div>
           </div>
 
           <LibappTabs

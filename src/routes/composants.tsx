@@ -68,13 +68,42 @@ type SectionName = (typeof GROUPS)[number]["items"][number];
 
 /** Sections dont la largeur suit l'écran : comparées en 320 / 390 / 430 px. */
 const RESPONSIVE: SectionName[] = ["Header", "Tabs", "Tabbar", "Tile", "GroupTile", "Widget", "ReviveHomeOffers", "Revive", "MessageInfo", "Input", "Searchbar"];
-const WIDTHS = [320, 390, 430] as const;
-type ViewMode = "320" | "390" | "430" | "compare";
+type ViewMode = "320" | "390" | "430";
 
 const ViewCtx = createContext<ViewMode>("390");
-const SectionCtx = createContext(false);
 type StatusFilter = "all" | ComponentStatus;
 const FilterCtx = createContext<StatusFilter>("all");
+
+const STATUS_FILTERS: { id: StatusFilter; label: string }[] = [
+  { id: "all", label: "Tous" },
+  { id: "current", label: "Actuels" },
+  { id: "to-verify", label: "À vérifier" },
+  { id: "next", label: "Prochains" },
+];
+
+export function CatalogStatusFilter({ value, onChange }: { value: StatusFilter; onChange: (value: StatusFilter) => void }) {
+  return (
+    <div className="mb-5">
+      <span id="status-filter-label" className="mb-2 block text-[13px] font-bold text-[var(--color-text-primary)]">Filtrer par statut</span>
+      <div role="group" aria-labelledby="status-filter-label" className="grid grid-cols-2 gap-2">
+        {STATUS_FILTERS.map((filter) => {
+          const active = value === filter.id;
+          return (
+            <button
+              key={filter.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onChange(filter.id)}
+              className={`min-h-10 rounded-[8px] border px-3 py-2 text-[14px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-border-brand-default)] ${active ? "border-[var(--color-border-brand-default)] bg-[var(--color-bg-brand-default)] text-[var(--color-text-inverse)]" : "border-[var(--color-border-tertiary)] bg-[var(--color-bg-surface)] text-[var(--color-text-primary)]"}`}
+            >
+              {filter.label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
@@ -85,32 +114,29 @@ function Section({ name, children }: { name: SectionName; children: ReactNode })
   if (filter !== "all" && !statuses.includes(filter)) return null;
   const own = statusOf(name);
   return (
-    <SectionCtx.Provider value={responsive}>
-      <section id={slug(name)} className="flex scroll-mt-6 flex-col gap-4 border-t border-[var(--color-border-tertiary)] pt-8">
-        <div className="flex items-baseline gap-3">
-          <h2 className="m-0 text-[24px] font-bold text-[var(--color-text-primary)]">{name}</h2>
-          {responsive && <span className="text-[13px] text-[var(--color-text-secondary)]">largeur adaptée à l'écran</span>}
-          {own !== "current" && <StatusTag status={own} />}
-          {own === "current" && statuses.includes("next") && <StatusTag status="next" name="nouvelle version" />}
-        </div>
-        {own === "to-verify" && (
-          <p className="m-0 text-[14px] text-[var(--color-text-status-warning)]">Présence dans le Storybook non confirmée : vérifiez que ce composant existe vraiment avant de l'utiliser.</p>
-        )}
-        <div className="flex flex-wrap items-start gap-x-8 gap-y-6">{children}</div>
-      </section>
-    </SectionCtx.Provider>
+    <section id={slug(name)} className="flex min-w-0 max-w-full scroll-mt-6 flex-col gap-4 border-t border-[var(--color-border-tertiary)] pt-8">
+      <div className="flex items-baseline gap-3">
+        <h2 className="m-0 text-[24px] font-bold text-[var(--color-text-primary)]">{name}</h2>
+        {responsive && <span className="text-[13px] text-[var(--color-text-secondary)]">largeur adaptée à l'écran</span>}
+        {own !== "current" && <StatusTag status={own} />}
+        {own === "current" && statuses.includes("next") && <StatusTag status="next" name="nouvelle version" />}
+      </div>
+      {own === "to-verify" && (
+        <p className="m-0 text-[14px] text-[var(--color-text-status-warning)]">Présence dans le Storybook non confirmée : vérifiez que ce composant existe vraiment avant de l'utiliser.</p>
+      )}
+      <div className="flex min-w-0 max-w-full flex-wrap items-start gap-x-8 gap-y-6">{children}</div>
+    </section>
   );
 }
 
 /** Planche à l'échelle 1:1 : 390 px par défaut, sans marge ajoutée sauf les 16 px d'écran pour les composants non pleine largeur. */
 function Case({ label, children, dark = false, fullWidth = false, status }: { label: string; children: ReactNode; dark?: boolean; fullWidth?: boolean; status?: "next" }) {
   const mode = useContext(ViewCtx);
-  const responsive = useContext(SectionCtx);
-  const widths: number[] = mode === "compare" ? (responsive ? [...WIDTHS] : [390]) : [Number(mode)];
+  const widths: number[] = [Number(mode)];
   return (
-    <div className="flex flex-wrap items-start gap-4">
+    <div className="flex min-w-0 max-w-full flex-wrap items-start gap-4">
       {widths.map((w) => (
-        <figure key={w} className="m-0 flex shrink-0 flex-col gap-2" style={{ width: w }}>
+        <figure key={w} className="m-0 flex max-w-full shrink-0 flex-col gap-2 overflow-x-auto" style={{ width: w }}>
           <figcaption className="text-[13px] text-[var(--color-text-secondary)]">
             <span className="font-semibold text-[var(--color-text-primary)]">{label}</span> — {w} px{status && <> <StatusTag status={status} /></>}
           </figcaption>
@@ -287,26 +313,26 @@ function ComposantsPage() {
     <div className="min-h-screen bg-[var(--color-bg-default)] lg:grid lg:grid-cols-[260px_1fr]">
       <aside className="border-r border-[var(--color-border-tertiary)] bg-[var(--color-bg-surface)] p-4 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
         <Link to="/kit-ui-app" className="mb-4 block text-[14px] font-semibold text-[var(--color-text-secondary)]">← Kit UI App</Link>
-        <div className="mb-3">
-          <LibappTabs color="black" activeTab={statusFilter} onTabChange={(v) => setStatusFilter(v as StatusFilter)} tabs={[{ id: "all", label: "Tous" }, { id: "current", label: "Actuels" }, { id: "to-verify", label: "À vérifier" }, { id: "next", label: "Prochains" }]} />
-        </div>
+        <CatalogStatusFilter value={statusFilter} onChange={setStatusFilter} />
         <LibappSearchbar label="Rechercher un composant" value={query} onChange={setQuery} placeholder="Button, Header…" />
-        <nav aria-label="Composants" className="mt-4 flex flex-col gap-4">
+        <nav aria-label="Composants" className="mt-6 flex flex-col gap-5">
           {filtered.map((g) => (
-            <div key={g.name} className="flex flex-col gap-1">
-              <span className="text-[12px] font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">{g.name}</span>
-              {g.items.map((i) => <a key={i} href={`#${slug(i)}`} className="rounded-[4px] px-2 py-1 text-[15px] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-brand-light)]">{i}</a>)}
-            </div>
+            <section key={g.name} aria-labelledby={`groupe-${slug(g.name)}`} className="flex flex-col gap-2">
+              <h2 id={`groupe-${slug(g.name)}`} className="m-0 border-l-2 border-[var(--color-border-brand-default)] bg-[var(--color-bg-default)] px-3 py-2 text-[13px] font-bold uppercase tracking-[0.08em] text-[var(--color-text-primary)]">{g.name}</h2>
+              <div className="ml-2 flex flex-col gap-1 border-l border-[var(--color-border-tertiary)] pl-2">
+                {g.items.map((i) => <a key={i} href={`#${slug(i)}`} className="rounded-[4px] px-3 py-1.5 text-[14px] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-brand-light)] hover:text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--color-border-brand-default)]">{i}</a>)}
+              </div>
+            </section>
           ))}
           {filtered.length === 0 && <span className="text-[14px] text-[var(--color-text-secondary)]">Aucun composant</span>}
         </nav>
       </aside>
       <main className="flex min-w-0 flex-col gap-6 px-6 py-8 pb-[200px] lg:px-10">
         <LibappTitle title="Catalogue des composants" size="H1" />
-        <p className="m-0 max-w-[720px] text-[16px] text-[var(--color-text-secondary)]">Chaque composant est posé à l'échelle réelle sur une planche de la largeur d'un écran mobile (390 px de référence). Changez la largeur pour voir le rendu sur un petit (320 px) ou un grand téléphone (430 px), ou comparez les trois.</p>
+        <p className="m-0 max-w-[720px] text-[16px] text-[var(--color-text-secondary)]">Chaque composant est posé à l'échelle réelle sur une planche de la largeur d'un écran mobile (390 px de référence). Changez la largeur pour voir le rendu sur un petit (320 px) ou un grand téléphone (430 px).</p>
         <div className="sticky top-0 z-10 -mx-6 bg-[var(--color-bg-default)] px-6 py-2 lg:-mx-10 lg:px-10">
           <div className="w-[390px] max-w-full">
-            <LibappTabs color="black" activeTab={view} onTabChange={(v) => setView(v as ViewMode)} tabs={[{ id: "320", label: "320 px" }, { id: "390", label: "390 px" }, { id: "430", label: "430 px" }, { id: "compare", label: "Comparer" }]} />
+            <LibappTabs color="black" activeTab={view} onTabChange={(v) => setView(v as ViewMode)} tabs={[{ id: "320", label: "320 px" }, { id: "390", label: "390 px" }, { id: "430", label: "430 px" }]} />
           </div>
         </div>
 
@@ -441,6 +467,9 @@ function ComposantsPage() {
               <LibappHeader variant={h} title="Titre" activeTab="Comptes" onTabChange={noop} onBack={noop} onSearch={noop} onMore={noop} onContact={noop} onNotifications={noop} onLogout={noop} className="!static" />
             </Case>
           ))}
+          <Case label="home-tabs — rétracté" fullWidth>
+            <LibappHeader variant="home-tabs" collapsed activeTab="Comptes" onTabChange={noop} onContact={noop} onNotifications={noop} onLogout={noop} className="!static" />
+          </Case>
         </Section>
 
         <Section name="Title">

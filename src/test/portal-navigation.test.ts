@@ -16,6 +16,13 @@ describe("Navigation du portail App UI Kit", () => {
     expect(source).not.toContain('to="/composants"');
   });
 
+  it("utilise des pictogrammes noirs sur les deux entrées et les vignettes de l’accueil", () => {
+    const source = read("src/routes/index.tsx");
+
+    expect(source).not.toContain("--color-icon-brand-default");
+    expect(source.match(/--color-icon-primary/g)).toHaveLength(4);
+  });
+
   it("regroupe la notice, les icônes et les composants dans le Kit UI App", () => {
     const source = read("src/routes/kit-ui-app.tsx");
 

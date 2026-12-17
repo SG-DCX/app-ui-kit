@@ -6,6 +6,7 @@ Sur la Home Page (`HP`), utiliser `Libapp_Header` avec `variant="home-tabs"`. Le
 
 - **Espacement obligatoire : la première carte (et toute tuile de notification) commence à `16px` sous le bas du header** (`mt-4`). Aucune superposition avec le bandeau rouge.
 - Garder le header et les tuiles dans le flux normal de la page ; ne pas positionner les tuiles en `absolute` ou `fixed` par rapport au viewport.
+- Le header `home-tabs` est `sticky` : au scroll vers le bas, seule sa rangée d’actions se replie progressivement ; la barre de statut et les quatre rubriques restent visibles. Au scroll vers le haut, les actions se redéploient avec la même transition.
 - Ne pas appliquer de marge supérieure négative aux tuiles et ne pas les faire remonter dans le header.
 - Laisser le layout réserver l’espace occupé par le header. Se baser sur sa hauteur réellement rendue, plutôt que sur une hauteur fixe qui pourrait devenir incorrecte si le header ou ses onglets changent.
 - L’élévation (`z-index`) ne remplace pas l’espacement : elle ne doit pas servir à masquer un chevauchement de contenu.
@@ -30,4 +31,4 @@ Aucune carte, y compris la carte principale du compte, ne chevauche le header : 
 
 ## Vérification
 
-Vérifier la Home Page sur le viewport mobile de référence (`390px × 844px`) et sur des hauteurs d’écran différentes : aucune tuile de notification ne doit recouvrir les actions ou les onglets du header, y compris lorsque le contenu défile ou que la hauteur du header varie.
+Vérifier la Home Page sur le viewport mobile de référence (`390px × 844px`) et sur des hauteurs d’écran différentes : aucune tuile de notification ne doit recouvrir les actions ou les onglets du header, y compris lorsque le contenu défile ou que la hauteur du header varie. Faire défiler vers le bas puis vers le haut : la hauteur change sans saut, les rubriques restent utilisables et les actions repliées ne restent pas accessibles au clavier.

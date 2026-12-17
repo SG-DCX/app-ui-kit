@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Arrow() {
-  return <AppIcon name="chevron-down" size={16} className="-rotate-90 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />;
+  return <AppIcon name="chevron-down" size={16} className="-rotate-90 text-[var(--color-icon-primary)] transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />;
 }
 
 function Index() {
@@ -56,7 +56,7 @@ function Index() {
             <div className="p-7 sm:p-8">
               <div className="flex items-center justify-between gap-4">
                 <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-text-brand-default)]">01 · Application</span>
-                <AppIcon name="home" size={24} className="text-[var(--color-icon-brand-default)]" />
+                <AppIcon name="home" size={24} className="text-[var(--color-icon-primary)]" />
               </div>
               <h2 className="m-0 mt-5 font-[family-name:var(--font-heading)] text-[28px] font-bold tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-[32px]">Proto de l’app</h2>
               <p className="m-0 mt-3 max-w-[430px] text-[16px] leading-6 text-[var(--color-text-secondary)]">
@@ -93,7 +93,7 @@ function Index() {
             <div className="p-7 sm:p-8">
               <div className="flex items-center justify-between gap-4">
                 <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-text-brand-default)]">02 · Ressources</span>
-                <AppIcon name="selection-add" size={24} className="text-[var(--color-icon-brand-default)]" />
+                <AppIcon name="selection-add" size={24} className="text-[var(--color-icon-primary)]" />
               </div>
               <h2 className="m-0 mt-5 font-[family-name:var(--font-heading)] text-[28px] font-bold tracking-[-0.02em] text-[var(--color-text-primary)] sm:text-[32px]">Kit UI App</h2>
               <p className="m-0 mt-3 max-w-[430px] text-[16px] leading-6 text-[var(--color-text-secondary)]">
@@ -118,7 +118,7 @@ function Index() {
                   ["selection-add", "Composants"],
                 ] as const).map(([icon, label]) => (
                   <div key={label} className="flex min-w-0 flex-col items-center rounded-[16px] bg-[var(--color-bg-surface)] px-2 py-5 shadow-[var(--shadow-elevated)]">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-bg-brand-light)] text-[var(--color-icon-brand-default)]">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-bg-brand-light)] text-[var(--color-icon-primary)]">
                       <AppIcon name={icon} size={24} />
                     </span>
                     <span className="mt-3 text-[12px] font-semibold text-[var(--color-text-primary)] sm:text-[13px]">{label}</span>
