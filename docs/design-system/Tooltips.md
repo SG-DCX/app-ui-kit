@@ -1,5 +1,7 @@
 # Composant : Tooltips (App tour)
 
+**Statut : Prochain — bientôt développé.** Cette classification concerne la bulle `Tooltips` et sa version avec voile `TooltipsSpotlight`.
+
 ## Rôle & Contexte d'usage
 Bulle d'aide contextuelle ou d'étape de visite guidée (*App tour*) pointant vers un élément précis de l'interface grâce à une flèche directionnelle (`Arrow`), affichant un compteur d'étapes (`Libapp_Tag` ex. `"1/2"`), un titre, un texte explicatif et un bouton d'action (`Libapp_Button` ex. `"Suivant"`).
 

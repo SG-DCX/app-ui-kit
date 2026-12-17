@@ -485,8 +485,8 @@ function ComposantsPage() {
         </Section>
 
         <Section name="Tooltips">
-          {positions.map((p) => <Case key={p} label={`Flèche ${p}`}><div className="p-4"><Tooltips title="Le titre peut passer sur deux lignes" description="Un texte d’accompagnement qui peut passer sur deux lignes" step={1} totalSteps={3} ctaLabel="Suivant" position={p} onNext={noop} onClose={noop} className="!static" /></div></Case>)}
-          <Case label="Voile et cible interactive" fullWidth><TooltipSpotlightDemo /></Case>
+          {positions.map((p) => <Case key={p} label={`Flèche ${p}`} status="next"><div className="p-4"><Tooltips title="Le titre peut passer sur deux lignes" description="Un texte d’accompagnement qui peut passer sur deux lignes" step={1} totalSteps={3} ctaLabel="Suivant" position={p} onNext={noop} onClose={noop} className="!static" /></div></Case>)}
+          <Case label="Voile et cible interactive" status="next" fullWidth><TooltipSpotlightDemo /></Case>
         </Section>
 
         <Section name="Toaster">
