@@ -35,7 +35,8 @@ export { LibAppDrawer, type LibAppDrawerProps } from './components/ui/LibAppDraw
 export { Tag, type TagProps } from './components/ui/Tag';
 export { Tooltips, type TooltipsProps } from './components/ui/Tooltips';
 export { TooltipsSpotlight, type TooltipsSpotlightProps } from './components/ui/TooltipsSpotlight';
-export { AppIcon, appIconNames, APP_ICON_SIZES, APP_ICON_SPEC, type AppIconName, type AppIconSize, type AppIconProps } from './components/icons/AppIcon';
+export { AppIcon, appIconNames, APP_ICON_SIZES, APP_ICON_SPEC, isAppIconAvailable, type AppIconName, type AppIconSize, type AppIconProps } from './components/icons/AppIcon';
+export { iconSheetEntries, getSheetArtwork, type IconSheetEntry, type AppIconVariant } from './components/icons/icon-sheet';
 export { TabbarIcon, getTabbarIconVariant, type TabbarIconName } from './components/icons/TabbarIcon';
 export { LibappRevive, type LibappReviveProps } from './components/ui/LibappRevive';
 export { formatFrenchSpacing, validateRevive, capCarouselTiles, REVIVE_MAX_TILES, REVIVE_LIMITS, type RevivePlacement } from './lib/revive-rules';

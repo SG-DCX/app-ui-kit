@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><g transform="translate(-8438 -444)"><g clip-path="url(#clip91_3375_83)">
+<mask id="stroke5_3375_83" fill="white">
+<path d="M8454 461C8458.14 461 8461.5 457.642 8461.5 453.5C8461.5 449.358 8458.14 446 8454 446C8449.86 446 8446.5 449.358 8446.5 453.5C8446.5 457.642 8449.86 461 8454 461Z"/>
+</mask>
+<path d="M8454 461C8458.14 461 8461.5 457.642 8461.5 453.5C8461.5 449.358 8458.14 446 8454 446C8449.86 446 8446.5 449.358 8446.5 453.5C8446.5 457.642 8449.86 461 8454 461Z" stroke-width="3.5561" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" mask="url(#stroke5_3375_83)"/>
+<path d="M8441 473C8443.12 467.715 8448.14 464 8454 464C8459.86 464 8464.88 467.715 8467 473" stroke-width="1.77805" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+<defs><clipPath id="clip91_3375_83">
+<rect width="32" height="32" fill="white" transform="matrix(0 1 -1 0 8470 444)"/>
+</clipPath>
+</defs></g></svg>

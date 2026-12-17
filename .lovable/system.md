@@ -26,3 +26,5 @@ La jauge avant connexion utilise LibappHeader avec variant="preconnection" : en-
 - Logo Wero : utiliser `AppIcon name="wero"`, disponible aux cinq tailles officielles. Préserver proportions, couleurs et dégradés du SVG fourni, sans épaissir ses lettres. Le Widget Wero le fournit par défaut ; `service.visual` reste prioritaire.
 
 - Code secret : nouveau composant classé Prochain — bientôt développé. Ses usages en maquettes doivent afficher ce statut, sans changer la logique de démonstration.
+
+Les SVG de la nouvelle planche sont dans components/icons/sheet : utiliser AppIcon avec variant="outline" (défaut), "flattened", "compact" ou "compact-flattened" uniquement aux tailles disponibles. Les tracés et graisses source ne doivent pas être régénérés ; flattened n’est pas un état sélectionné. Les références source et les tailles sont dans icon-sheet.ts / sheet/inventory.json. Ne pas changer les logos ni TabbarIcon pour cette planche.

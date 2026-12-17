@@ -185,16 +185,26 @@
     },
     {
       "name": "AppIcon",
-      "usage": "Pictogrammes officiels et logos du kit aux cinq tailles DCX. Le logo Wero conserve ses proportions et ses couleurs de marque.",
+      "usage": "Pictogrammes officiels avec tracés source par taille et versions outline, flattened, compact, compact-flattened. La nouvelle planche est extraite en SVG individuels ; logos conservés.",
       "examples": [
         {
           "label": "Logo Wero",
           "code": "<AppIcon name=\"wero\" size={48} label=\"Wero\" />"
+        },
+        {
+          "label": "Pictogramme vectorisé",
+          "code": "<AppIcon name=\"bell\" variant=\"flattened\" size={32} />"
+        },
+        {
+          "label": "Chevron compact",
+          "code": "<AppIcon name=\"chevron-right\" variant=\"compact\" size={16} />"
         }
       ],
       "antipatterns": [
         "Ne pas recolorer ni épaissir les lettres des logos de marque.",
-        "Ne pas utiliser de taille hors 16, 24, 32, 48 et 64."
+        "Ne pas utiliser de taille hors 16, 24, 32, 48 et 64.",
+        "Ne pas redessiner les tracés de la planche ni synthétiser une taille absente.",
+        "Ne pas confondre flattened et un état sélectionné."
       ]
     },
     {

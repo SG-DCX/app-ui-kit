@@ -1459,3 +1459,6 @@ La navigation distingue les grandes catégories par un bandeau marqué et indent
 
 ### Logo Wero fourni
 Le logo officiel est conservé intact sous `src/assets/logos/LogoWero_-_Maj_4_Juillet.svg`. Utiliser `AppIcon name="wero"` aux cinq tailles du kit, sans recoloration ni modification des tracés. Le Widget Wero le fournit par défaut dans son carré jaune ; la galerie Icônes et la tuile Paiement mobile le présentent également. Les flèches simples restent en attente.
+
+## Icônes SVG individuelles
+La planche SVG du 17 décembre est extraite sans redessin : 731 groupes, 149 séries de tailles/versions. Utiliser AppIcon et ses variantes outline, flattened, compact, compact-flattened ; flattened n’est pas un état sélectionné. Choisir une taille fournie dans la galerie. Les logos et TabbarIcon restent inchangés ; voir Icones_App.md.

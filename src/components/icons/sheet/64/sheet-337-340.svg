@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><g transform="translate(-9289 -828)"><g clip-path="url(#clip340_3375_83)">
+<path d="M9327.23 860V880.213C9327.23 881.065 9327.06 881.908 9326.73 882.695C9326.41 883.481 9325.93 884.196 9325.33 884.798C9324.72 885.4 9324.01 885.878 9323.22 886.204C9322.44 886.529 9321.59 886.697 9320.74 886.696H9305.24C9304.38 886.697 9303.54 886.529 9302.75 886.204C9301.97 885.878 9301.25 885.4 9300.65 884.798C9300.05 884.196 9299.57 883.481 9299.24 882.695C9298.92 881.908 9298.75 881.065 9298.75 880.213V843.349C9298.75 841.629 9299.43 839.979 9300.65 838.763C9301.87 837.547 9303.52 836.863 9305.24 836.863H9314.77" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M9314.77 847.542L9321.89 854.661L9329.01 847.542" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M9321.89 854.661V833.304" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M9329.01 840.423L9336.12 833.304L9343.24 840.423" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M9336.13 833.304V854.661" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M9311.6 878.14H9314.36" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+<defs><clipPath id="clip340_3375_83">
+<rect width="64" height="64" fill="white" transform="translate(9289 828)"/>
+</clipPath>
+</defs></g></svg>

@@ -1,4 +1,5 @@
 import { forwardRef, useId, type SVGProps } from "react";
+import { getSheetArtwork, type AppIconVariant } from './icon-sheet';
 
 /** 5 tailles officielles DCX : marge intérieure et épaisseur de trait par taille. */
 export const APP_ICON_SIZES = [16, 24, 32, 48, 64] as const;
@@ -28,6 +29,7 @@ export const appIconNames = [
   "backspace",
   "banxup",
   "bell",
+  "bell-alternate",
   "calendar",
   "calendar-check",
   "car",
@@ -38,6 +40,10 @@ export const appIconNames = [
   "chat",
   "check-circle",
   "chevron-down",
+  "chevron-left",
+  "chevron-right",
+  "chevron-up",
+  "close",
   "coins-trend",
   "credit-card",
   "donut-chart",
@@ -93,22 +99,32 @@ export const appIconNames = [
   "user",
   "user-add",
   "users",
+  "users-add",
   "wallet",
   "wallet-add",
   "wero",
 ] as const;
 export type AppIconName = (typeof appIconNames)[number];
 
+export function isAppIconAvailable(name: AppIconName, size: AppIconSize, variant: AppIconVariant = 'outline') {
+  return Boolean(getSheetArtwork(name, variant, size) || (variant === 'outline' && sources[size]?.[name]));
+}
+
 export interface AppIconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
   name: AppIconName;
   size?: AppIconSize;
   label?: string;
+  /** Original filaire par défaut ; flattened conserve le tracé vectorisé fourni. */
+  variant?: AppIconVariant;
 }
 
 /** Pictogramme officiel de la planche « icones_app.pdf ». */
-export const AppIcon = forwardRef<SVGSVGElement, AppIconProps>(function AppIcon({ name, size = 24, label, className, ...props }, ref) {
+export const AppIcon = forwardRef<SVGSVGElement, AppIconProps>(function AppIcon({ name, size = 24, variant = 'outline', label, className, ...props }, ref) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const artwork = (sources[size]?.[name] ?? "")
+  const sheet = getSheetArtwork(name, variant, size);
+  const legacy = variant === 'outline' ? sources[size]?.[name] : undefined;
+  if (!sheet && !legacy) return null;
+  const artwork = (sheet?.body ?? legacy ?? "")
     .replace(/id="([^"]+)"/g, (_, sourceId: string) => `id="${id}-${sourceId}"`)
     .replace(/url\(#([^)]+)\)/g, (_, sourceId: string) => `url(#${id}-${sourceId})`);
   return (
@@ -116,7 +132,7 @@ export const AppIcon = forwardRef<SVGSVGElement, AppIconProps>(function AppIcon(
       ref={ref}
       width={size}
       height={size}
-      viewBox={`0 0 ${size} ${size}`}
+      viewBox={sheet?.viewBox ?? `0 0 ${size} ${size}`}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}

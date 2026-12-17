@@ -1,0 +1,598 @@
+{
+  "sheet-000": {
+    "name": "bell",
+    "variant": "outline"
+  },
+  "sheet-005": {
+    "name": "bell",
+    "variant": "flattened"
+  },
+  "sheet-010": {
+    "name": "bell-alternate",
+    "variant": "outline"
+  },
+  "sheet-015": {
+    "name": "bell-alternate",
+    "variant": "flattened"
+  },
+  "sheet-020": {
+    "name": "logout",
+    "variant": "outline"
+  },
+  "sheet-025": {
+    "name": "logout",
+    "variant": "flattened"
+  },
+  "sheet-030": {
+    "name": "donut-chart",
+    "variant": "outline"
+  },
+  "sheet-035": {
+    "name": "donut-chart",
+    "variant": "flattened"
+  },
+  "sheet-040": {
+    "name": "coins-trend",
+    "variant": "outline"
+  },
+  "sheet-045": {
+    "name": "coins-trend",
+    "variant": "flattened"
+  },
+  "sheet-050": {
+    "name": "send-double",
+    "variant": "outline"
+  },
+  "sheet-055": {
+    "name": "send-double",
+    "variant": "flattened"
+  },
+  "sheet-060": {
+    "name": "account-sync",
+    "variant": "outline"
+  },
+  "sheet-065": {
+    "name": "account-sync",
+    "variant": "flattened"
+  },
+  "sheet-070": {
+    "name": "home-eco",
+    "variant": "outline"
+  },
+  "sheet-075": {
+    "name": "home-eco",
+    "variant": "flattened"
+  },
+  "sheet-080": {
+    "name": "rocket",
+    "variant": "outline"
+  },
+  "sheet-085": {
+    "name": "rocket",
+    "variant": "flattened"
+  },
+  "sheet-090": {
+    "name": "user",
+    "variant": "outline"
+  },
+  "sheet-095": {
+    "name": "user",
+    "variant": "flattened"
+  },
+  "sheet-100": {
+    "name": "home",
+    "variant": "outline"
+  },
+  "sheet-105": {
+    "name": "home",
+    "variant": "flattened"
+  },
+  "sheet-110": {
+    "name": "chevron-down",
+    "variant": "outline"
+  },
+  "sheet-115": {
+    "name": "chevron-down",
+    "variant": "flattened"
+  },
+  "sheet-120": {
+    "name": "chevron-up",
+    "variant": "outline"
+  },
+  "sheet-125": {
+    "name": "chevron-up",
+    "variant": "flattened"
+  },
+  "sheet-137": {
+    "name": "chat",
+    "variant": "outline"
+  },
+  "sheet-142": {
+    "name": "chat",
+    "variant": "flattened"
+  },
+  "sheet-147": {
+    "name": "more-circle",
+    "variant": "outline"
+  },
+  "sheet-152": {
+    "name": "more-circle",
+    "variant": "flattened"
+  },
+  "sheet-157": {
+    "name": "arrows-left-right",
+    "variant": "outline"
+  },
+  "sheet-162": {
+    "name": "arrows-left-right",
+    "variant": "flattened"
+  },
+  "sheet-167": {
+    "name": "edit",
+    "variant": "outline"
+  },
+  "sheet-172": {
+    "name": "edit",
+    "variant": "flattened"
+  },
+  "sheet-177": {
+    "name": "external-link",
+    "variant": "outline"
+  },
+  "sheet-182": {
+    "name": "external-link",
+    "variant": "flattened"
+  },
+  "sheet-187": {
+    "name": "settings",
+    "variant": "outline"
+  },
+  "sheet-192": {
+    "name": "settings",
+    "variant": "flattened"
+  },
+  "sheet-197": {
+    "name": "close",
+    "variant": "outline"
+  },
+  "sheet-202": {
+    "name": "close",
+    "variant": "flattened"
+  },
+  "sheet-207": {
+    "name": "send",
+    "variant": "outline"
+  },
+  "sheet-212": {
+    "name": "send",
+    "variant": "flattened"
+  },
+  "sheet-217": {
+    "name": "info",
+    "variant": "outline"
+  },
+  "sheet-222": {
+    "name": "info",
+    "variant": "flattened"
+  },
+  "sheet-227": {
+    "name": "search",
+    "variant": "outline"
+  },
+  "sheet-232": {
+    "name": "search",
+    "variant": "flattened"
+  },
+  "sheet-237": {
+    "name": "more-vertical",
+    "variant": "outline"
+  },
+  "sheet-242": {
+    "name": "more-vertical",
+    "variant": "flattened"
+  },
+  "sheet-247": {
+    "name": "file",
+    "variant": "outline"
+  },
+  "sheet-252": {
+    "name": "file",
+    "variant": "flattened"
+  },
+  "sheet-257": {
+    "name": "download",
+    "variant": "outline"
+  },
+  "sheet-262": {
+    "name": "download",
+    "variant": "flattened"
+  },
+  "sheet-267": {
+    "name": "hands-euro",
+    "variant": "outline"
+  },
+  "sheet-272": {
+    "name": "hands-euro",
+    "variant": "flattened"
+  },
+  "sheet-277": {
+    "name": "credit-card",
+    "variant": "outline"
+  },
+  "sheet-282": {
+    "name": "credit-card",
+    "variant": "flattened"
+  },
+  "sheet-287": {
+    "name": "transfer-euro",
+    "variant": "outline"
+  },
+  "sheet-292": {
+    "name": "transfer-euro",
+    "variant": "flattened"
+  },
+  "sheet-297": {
+    "name": "signature",
+    "variant": "outline"
+  },
+  "sheet-302": {
+    "name": "signature",
+    "variant": "flattened"
+  },
+  "sheet-307": {
+    "name": "users",
+    "variant": "outline"
+  },
+  "sheet-312": {
+    "name": "users",
+    "variant": "flattened"
+  },
+  "sheet-317": {
+    "name": "hand-money-bag",
+    "variant": "outline"
+  },
+  "sheet-322": {
+    "name": "hand-money-bag",
+    "variant": "flattened"
+  },
+  "sheet-327": {
+    "name": "money-bag-euro",
+    "variant": "outline"
+  },
+  "sheet-332": {
+    "name": "money-bag-euro",
+    "variant": "flattened"
+  },
+  "sheet-337": {
+    "name": "phone-export",
+    "variant": "outline"
+  },
+  "sheet-342": {
+    "name": "phone-export",
+    "variant": "flattened"
+  },
+  "sheet-347": {
+    "name": "shopping-cart",
+    "variant": "outline"
+  },
+  "sheet-352": {
+    "name": "shopping-cart",
+    "variant": "flattened"
+  },
+  "sheet-357": {
+    "name": "piggy-bank-coin",
+    "variant": "outline"
+  },
+  "sheet-362": {
+    "name": "piggy-bank-coin",
+    "variant": "flattened"
+  },
+  "sheet-367": {
+    "name": "wallet",
+    "variant": "outline"
+  },
+  "sheet-372": {
+    "name": "wallet",
+    "variant": "flattened"
+  },
+  "sheet-377": {
+    "name": "eye",
+    "variant": "outline"
+  },
+  "sheet-382": {
+    "name": "eye",
+    "variant": "flattened"
+  },
+  "sheet-387": {
+    "name": "eye-off",
+    "variant": "outline"
+  },
+  "sheet-392": {
+    "name": "eye-off",
+    "variant": "flattened"
+  },
+  "sheet-397": {
+    "name": "money-bag-pel",
+    "variant": "outline"
+  },
+  "sheet-402": {
+    "name": "money-bag-pel",
+    "variant": "flattened"
+  },
+  "sheet-407": {
+    "name": "globe-cursor",
+    "variant": "outline"
+  },
+  "sheet-412": {
+    "name": "globe-cursor",
+    "variant": "flattened"
+  },
+  "sheet-417": {
+    "name": "phone",
+    "variant": "outline"
+  },
+  "sheet-422": {
+    "name": "phone",
+    "variant": "flattened"
+  },
+  "sheet-427": {
+    "name": "user-add",
+    "variant": "outline"
+  },
+  "sheet-432": {
+    "name": "user-add",
+    "variant": "flattened"
+  },
+  "sheet-437": {
+    "name": "payment-schedule",
+    "variant": "outline"
+  },
+  "sheet-442": {
+    "name": "payment-schedule",
+    "variant": "flattened"
+  },
+  "sheet-447": {
+    "name": "backspace",
+    "variant": "outline"
+  },
+  "sheet-452": {
+    "name": "backspace",
+    "variant": "flattened"
+  },
+  "sheet-457": {
+    "name": "folder",
+    "variant": "outline"
+  },
+  "sheet-462": {
+    "name": "folder",
+    "variant": "flattened"
+  },
+  "sheet-467": {
+    "name": "shield",
+    "variant": "outline"
+  },
+  "sheet-472": {
+    "name": "shield",
+    "variant": "flattened"
+  },
+  "sheet-477": {
+    "name": "euro-circle",
+    "variant": "outline"
+  },
+  "sheet-482": {
+    "name": "euro-circle",
+    "variant": "flattened"
+  },
+  "sheet-487": {
+    "name": "piggy-bank",
+    "variant": "outline"
+  },
+  "sheet-492": {
+    "name": "piggy-bank",
+    "variant": "flattened"
+  },
+  "sheet-497": {
+    "name": "cash-stack-euro",
+    "variant": "outline"
+  },
+  "sheet-502": {
+    "name": "cash-stack-euro",
+    "variant": "flattened"
+  },
+  "sheet-507": {
+    "name": "check-circle",
+    "variant": "outline"
+  },
+  "sheet-512": {
+    "name": "check-circle",
+    "variant": "flattened"
+  },
+  "sheet-517": {
+    "name": "fingerprint",
+    "variant": "outline"
+  },
+  "sheet-522": {
+    "name": "fingerprint",
+    "variant": "flattened"
+  },
+  "sheet-527": {
+    "name": "calendar-check",
+    "variant": "outline"
+  },
+  "sheet-532": {
+    "name": "calendar-check",
+    "variant": "flattened"
+  },
+  "sheet-537": {
+    "name": "calendar",
+    "variant": "outline"
+  },
+  "sheet-542": {
+    "name": "calendar",
+    "variant": "flattened"
+  },
+  "sheet-547": {
+    "name": "selection-add",
+    "variant": "outline"
+  },
+  "sheet-552": {
+    "name": "selection-add",
+    "variant": "flattened"
+  },
+  "sheet-557": {
+    "name": "file-euro",
+    "variant": "outline"
+  },
+  "sheet-562": {
+    "name": "file-euro",
+    "variant": "flattened"
+  },
+  "sheet-567": {
+    "name": "home-settings",
+    "variant": "outline"
+  },
+  "sheet-572": {
+    "name": "home-settings",
+    "variant": "flattened"
+  },
+  "sheet-577": {
+    "name": "wallet-add",
+    "variant": "outline"
+  },
+  "sheet-582": {
+    "name": "wallet-add",
+    "variant": "flattened"
+  },
+  "sheet-587": {
+    "name": "edit-note",
+    "variant": "outline"
+  },
+  "sheet-592": {
+    "name": "edit-note",
+    "variant": "flattened"
+  },
+  "sheet-597": {
+    "name": "sync",
+    "variant": "outline"
+  },
+  "sheet-602": {
+    "name": "sync",
+    "variant": "flattened"
+  },
+  "sheet-607": {
+    "name": "car",
+    "variant": "outline"
+  },
+  "sheet-612": {
+    "name": "car",
+    "variant": "flattened"
+  },
+  "sheet-617": {
+    "name": "file-euro-text",
+    "variant": "outline"
+  },
+  "sheet-622": {
+    "name": "file-euro-text",
+    "variant": "flattened"
+  },
+  "sheet-627": {
+    "name": "roadblock",
+    "variant": "outline"
+  },
+  "sheet-632": {
+    "name": "roadblock",
+    "variant": "flattened"
+  },
+  "sheet-637": {
+    "name": "hand-check",
+    "variant": "outline"
+  },
+  "sheet-642": {
+    "name": "hand-check",
+    "variant": "flattened"
+  },
+  "sheet-647": {
+    "name": "car-electric",
+    "variant": "outline"
+  },
+  "sheet-652": {
+    "name": "car-electric",
+    "variant": "flattened"
+  },
+  "sheet-657": {
+    "name": "plus",
+    "variant": "outline"
+  },
+  "sheet-662": {
+    "name": "plus",
+    "variant": "flattened"
+  },
+  "sheet-667": {
+    "name": "home-euro",
+    "variant": "outline"
+  },
+  "sheet-672": {
+    "name": "home-euro",
+    "variant": "flattened"
+  },
+  "sheet-677": {
+    "name": "qr-code",
+    "variant": "outline"
+  },
+  "sheet-682": {
+    "name": "qr-code",
+    "variant": "flattened"
+  },
+  "sheet-687": {
+    "name": "qr-code-scan",
+    "variant": "outline"
+  },
+  "sheet-692": {
+    "name": "qr-code-scan",
+    "variant": "flattened"
+  },
+  "sheet-697": {
+    "name": "file-rib",
+    "variant": "outline"
+  },
+  "sheet-702": {
+    "name": "file-rib",
+    "variant": "flattened"
+  },
+  "sheet-707": {
+    "name": "hand-wave",
+    "variant": "outline"
+  },
+  "sheet-712": {
+    "name": "hand-wave",
+    "variant": "flattened"
+  },
+  "sheet-130": {
+    "name": "chevron-left",
+    "variant": "compact"
+  },
+  "sheet-132": {
+    "name": "chevron-left",
+    "variant": "outline"
+  },
+  "sheet-717": {
+    "name": "eye-off",
+    "variant": "compact"
+  },
+  "sheet-722": {
+    "name": "users-add",
+    "variant": "compact"
+  },
+  "sheet-723": {
+    "name": "users-add",
+    "variant": "compact-flattened"
+  },
+  "sheet-724": {
+    "name": "chevron-right",
+    "variant": "compact"
+  },
+  "sheet-726": {
+    "name": "chevron-right",
+    "variant": "outline"
+  }
+}

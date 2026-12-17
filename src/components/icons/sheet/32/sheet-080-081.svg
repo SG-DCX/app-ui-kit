@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><g transform="translate(-873 -2361)"><g clip-path="url(#clip81_3375_83)">
+<path d="M886.412 2371.62C882.557 2369 878.962 2371 875.951 2374.08L882.617 2378.08" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M894.403 2379.58C897.033 2383.42 895.025 2387 891.933 2390L887.917 2383.36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M882.617 2378.06L887.938 2383.36C892.195 2380.82 897.034 2378.36 899.242 2376.08C904.021 2371.32 901.25 2364.8 901.25 2364.8C901.25 2364.8 894.705 2362.04 889.926 2366.8C887.637 2369 885.147 2373.84 882.617 2378.06Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M885.548 2373.04L892.977 2380.44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<mask id="stroke1_3375_83" maskUnits="userSpaceOnUse" x="893.025" y="2367" width="6" height="6" fill="currentColor">
+<rect fill="white" x="893.025" y="2367" width="6" height="6"/>
+<path d="M896.029 2371C896.584 2371 897.033 2370.55 897.033 2370C897.033 2369.44 896.584 2369 896.029 2369C895.475 2369 895.025 2369.44 895.025 2370C895.025 2370.55 895.475 2371 896.029 2371Z"/>
+</mask>
+<path d="M896.029 2371C896.584 2371 897.033 2370.55 897.033 2370C897.033 2369.44 896.584 2369 896.029 2369C895.475 2369 895.025 2369.44 895.025 2370C895.025 2370.55 895.475 2371 896.029 2371Z" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" mask="url(#stroke1_3375_83)"/>
+<path d="M882.336 2387.88C881.171 2389 875.951 2390 875.951 2390C875.951 2390 876.955 2384.8 878.079 2383.64C878.355 2383.34 878.687 2383.11 879.057 2382.94C879.426 2382.78 879.825 2382.69 880.229 2382.68C880.634 2382.68 881.035 2382.75 881.41 2382.9C881.785 2383.05 882.126 2383.28 882.412 2383.56C882.698 2383.85 882.924 2384.19 883.075 2384.56C883.227 2384.93 883.301 2385.33 883.294 2385.74C883.287 2386.14 883.198 2386.54 883.034 2386.91C882.869 2387.27 882.632 2387.61 882.336 2387.88Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+<defs><clipPath id="clip81_3375_83">
+<rect width="32" height="32" fill="white" transform="matrix(0 1 -1 0 905 2361)"/>
+</clipPath>
+</defs></g></svg>

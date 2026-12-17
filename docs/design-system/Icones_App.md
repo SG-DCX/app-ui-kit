@@ -25,12 +25,12 @@ import { AppIcon } from "@/components/icons/AppIcon";
 ```
 
 * `name` est strictement limité aux noms recensés ci-dessous.
-* `size` vaut `24` par défaut. Les tailles courantes sont `16`, `18`, `20`, `24`, `32`, `34` et `48` selon le composant hôte.
-* Le `viewBox` est normalisé à `64 × 64` ; les tracés ne doivent pas être modifiés.
+* `size` vaut `24` par défaut. Les cinq tailles admises sont `16`, `24`, `32`, `48`, `64` ; choisir une taille réellement fournie pour la variante.
+* Le `viewBox` conserve la zone du dessin à sa taille source ; les tracés ne doivent pas être modifiés.
 * Les pictogrammes monochromes utilisent `currentColor` et héritent des tokens de couleur du composant hôte.
 * Les logos `carbo` et `banxup` conservent leurs couleurs de marque d’origine.
 * Sans `label`, l’icône est décorative et masquée aux technologies d’assistance. Avec `label`, elle expose ce nom accessible.
-* Le seul chevron fourni est `chevron-down`. Les rotations CSS `90deg`, `-90deg` et `180deg` sont autorisées pour les directions gauche, droite et haut.
+* La nouvelle planche fournit les quatre chevrons : `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`. Les rotations existantes restent compatibles.
 
 ## Inventaire des 70 noms
 
@@ -156,3 +156,20 @@ La planche ne fournit pas tous les pictogrammes nécessaires. Les composants con
 - Chaque taille a son propre fichier (`src/components/icons/svg/<taille>/`) avec l'épaisseur de trait de sa taille ; le dessin n'est jamais simplement mis à l'échelle.
 - Sources : `src/components/icons/source/` ; régénération : `python scripts/generate-app-icons.py`.
 - Tokens : `--icon-size-*`, `--icon-padding-*`, `--icon-stroke-*`.
+
+## Planche SVG du 17 décembre 2026
+
+L’original `src/assets/icons/Icons.svg` est conservé intact. `scripts/extract-app-icon-sheet.py` extrait les **731 groupes** en SVG individuels sous `src/components/icons/sheet/{taille}/`. `inventory.json` relie chaque fichier à son ID source, ses coordonnées, son nom et sa version. `scripts/icon-sheet-map.json` porte les noms identifiés visuellement.
+
+Les **149 séries** comprennent les cinq tailles d’un dessin et plusieurs versions. `outline` conserve les tracés avec contours ; `flattened` conserve les mêmes dessins vectorisés en formes pleines, ce n’est pas un état sélectionné. `compact` et `compact-flattened` désignent les séries supplémentaires de la planche. Les chevrons gauche et droit compacts ne sont fournis qu’en 16 et 24 px, `users-add` compact uniquement en 16 px. La galerie indique une taille absente au lieu d’inventer un dessin.
+
+```tsx
+<AppIcon name="bell" size={24} />
+<AppIcon name="bell" variant="flattened" size={32} />
+<AppIcon name="chevron-right" variant="compact" size={16} />
+<AppIcon name="users-add" variant="compact" size={16} />
+```
+
+Les formes, masques et découpes sont conservés, ainsi que les proportions et graisses déjà dessinées aux cinq tailles. Seul le noir des pictogrammes est relié à `currentColor`. Les logos Wero, Carbo et Banxup et les variantes de TabbarIcon ne sont pas remplacés par cette extraction. Le générateur historique reste réservé aux anciens fichiers ; ne pas l’utiliser pour redessiner cette planche.
+
+La galerie `/icones` affiche les noms, les références de séries, les tailles disponibles et quatre choix de version. La recherche filtre les noms ; les références stables permettent de retrouver un dessin dans l’original.

@@ -1,4 +1,5 @@
 # Roadmap
+- [x] SVG Icons : extraire les 731 groupes, identifier et regrouper les tailles/versions, intégrer au catalogue, tester et documenter.
 - [x] Toaster : utiliser par défaut Info comme au catalogue, plutôt que Neutral supprimé des exemples.
 - [x] Menu : même couleur de séparateur pour la carte profil et les tuiles groupées.
 - [x] Profil : ouvrir depuis le Menu, reprendre les trois rubriques avec le kit, documenter et vérifier le parcours.

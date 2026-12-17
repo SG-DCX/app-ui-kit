@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><g transform="translate(-743 -1977)"><g clip-path="url(#clip33_3375_83)">
+<path d="M748.3 2009C748.3 2016.08 751.113 2022.87 756.12 2027.88C761.128 2032.89 767.919 2035.7 775 2035.7C782.081 2035.7 788.872 2032.89 793.879 2027.88C798.886 2022.87 801.699 2016.08 801.699 2009C801.699 2001.92 798.886 1995.13 793.879 1990.12C788.872 1985.11 782.081 1982.3 775 1982.3C767.919 1982.3 761.128 1985.11 756.12 1990.12C751.113 1995.13 748.3 2001.92 748.3 2009Z" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M762.677 2009C762.677 2012.27 763.975 2015.4 766.286 2017.71C768.597 2020.02 771.731 2021.32 775 2021.32C778.268 2021.32 781.402 2020.02 783.713 2017.71C786.024 2015.4 787.322 2012.27 787.322 2009C787.322 2005.73 786.024 2002.6 783.713 2000.29C781.402 1997.98 778.268 1996.68 775 1996.68C771.731 1996.68 768.597 1997.98 766.286 2000.29C763.975 2002.6 762.677 2005.73 762.677 2009Z" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M775 1982.3V1996.68" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M800.789 2002.09L786.905 2005.81" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+<defs><clipPath id="clip33_3375_83">
+<rect width="64" height="64" fill="white" transform="translate(743 1977)"/>
+</clipPath>
+</defs></g></svg>
