@@ -48,7 +48,7 @@ export const LibappGroupTile = React.forwardRef<HTMLUListElement, LibappGroupTil
             className="w-full min-h-[var(--grouptile-visual-size)] py-[var(--grouptile-padding)] flex items-center gap-[var(--grouptile-gap)] text-left rounded-[var(--grouptile-radius)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--grouptile-focus-ring)]"
           >
             {showVisual && (
-              <span className={cn('shrink-0 text-[var(--grouptile-visual-icon)] flex items-center justify-center [&>svg]:w-[var(--icon-size-32)] [&>svg]:h-[var(--icon-size-32)]', visualVariant === 'plain' ? 'size-[var(--icon-size-32)]' : 'size-[var(--grouptile-visual-size)] rounded-[var(--grouptile-radius)] bg-[var(--grouptile-visual-bg)]')}>
+              <span className={cn('shrink-0 text-[var(--grouptile-visual-icon)] flex items-center justify-center', visualVariant === 'plain' ? 'size-[var(--icon-size-24)] [&>svg]:w-[var(--icon-size-24)] [&>svg]:h-[var(--icon-size-24)]' : 'size-[var(--grouptile-visual-size)] [&>svg]:w-[var(--icon-size-32)] [&>svg]:h-[var(--icon-size-32)] rounded-[var(--grouptile-radius)] bg-[var(--grouptile-visual-bg)]')}>
                 {item.visual}
               </span>
             )}

@@ -487,9 +487,9 @@ function ComposantsPage() {
         <Section name="GroupTile">
           <Case label="Profil — pictogrammes sans fond">
             <LibappGroupTile aria-label="Profil" visualVariant="plain" showText={false} items={[
-              { title: "Coordonnées", visual: <AppIcon name="home" size={32} />, onClick: noop },
-              { title: "Identité", visual: <AppIcon name="user" size={32} />, onClick: noop },
-              { title: "Résidence fiscale", visual: <AppIcon name="home-euro" size={32} />, onClick: noop },
+              { title: "Coordonnées", visual: <AppIcon name="home" size={24} />, onClick: noop },
+              { title: "Identité", visual: <AppIcon name="user" size={24} />, onClick: noop },
+              { title: "Résidence fiscale", visual: <AppIcon name="home-euro" size={24} />, onClick: noop },
             ]} />
           </Case>
           {[{ v: true, t: true, l: "Visuel + texte" }, { v: false, t: true, l: "Sans visuel" }, { v: true, t: false, l: "Sans sous-titre" }].map((c) => (

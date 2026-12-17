@@ -30,9 +30,9 @@ function Page() {
         <LibappHeader variant="back-only" title="Profil" onBack={() => void navigate({ to: '/maquettes/menu' })} />
         <div className="px-4 pt-4">
           <LibappGroupTile aria-label="Profil" visualVariant="plain" showText={false} items={[
-            { title: 'Coordonnées', visual: <AppIcon name="home" size={32} />, onClick: () => notify('Coordonnées') },
-            { title: 'Identité', visual: <AppIcon name="user" size={32} />, onClick: () => notify('Identité') },
-            { title: 'Résidence fiscale', visual: <AppIcon name="home-euro" size={32} />, onClick: () => notify('Résidence fiscale') },
+            { title: 'Coordonnées', visual: <AppIcon name="home" size={24} />, onClick: () => notify('Coordonnées') },
+            { title: 'Identité', visual: <AppIcon name="user" size={24} />, onClick: () => notify('Identité') },
+            { title: 'Résidence fiscale', visual: <AppIcon name="home-euro" size={24} />, onClick: () => notify('Résidence fiscale') },
           ]} />
         </div>
       </div>

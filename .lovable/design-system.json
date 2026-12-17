@@ -219,7 +219,7 @@
     },
     {
       "name": "LibappGroupTile",
-      "usage": "Liste de 2 à 7 entrées dans une carte avec séparateurs et chevrons officiels de 16 px. visualVariant=\"plain\" affiche les pictogrammes sans fond pour le Profil.",
+      "usage": "Liste de 2 à 7 entrées dans une carte avec séparateurs et chevrons officiels de 16 px. visualVariant=\"plain\" affiche les pictogrammes source de 24 × 24 px sans fond pour le Profil ; surface conserve les pictogrammes de 32 px.",
       "examples": [
         {
           "label": "Profil",
