@@ -23,6 +23,19 @@ const kitFiles = readdirSync(uiDir).filter(
 const tokensCss = read("src/tokens.css");
 
 describe("Composants du kit et tokens", () => {
+  it("charge les fichiers locaux pour la famille principale du token de corps", () => {
+    const family = tokensCss.match(/--primitive-font-source-sans:\s*'([^']+)'/)?.[1];
+    expect(family).toBe("Source Sans Pro");
+    const faces = [...read("src/theme.css").matchAll(/@font-face\s*\{([^}]+)\}/g)]
+      .map((match) => match[1] ?? "")
+      .filter((face) => face.includes(`font-family: "${family}"`));
+    expect(faces).toHaveLength(2);
+    for (const weight of [400, 600]) {
+      const face = faces.find((entry) => entry.includes(`font-weight: ${weight};`));
+      expect(face).toContain(`./assets/fonts/source-sans-3-${weight}.ttf`);
+      expect(existsSync(path.join(root, `src/assets/fonts/source-sans-3-${weight}.ttf`))).toBe(true);
+    }
+  });
   it("contient les 32 composants du kit et leur aide de champ partagée", () => {
     expect(kitFiles.filter((file) => !['LibappFieldInfo.tsx','LibappStatusBar.tsx','LibappHomeIndicator.tsx'].includes(file))).toHaveLength(32);
     expect(kitFiles).toContain('LibappFieldInfo.tsx');

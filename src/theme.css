@@ -16,15 +16,16 @@
   font-display: swap;
   src: url("./assets/fonts/montserrat-700.ttf") format("truetype");
 }
+/* Register the bundled Source Sans files under the kit's canonical token name. */
 @font-face {
-  font-family: "Source Sans 3";
+  font-family: "Source Sans Pro";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
   src: url("./assets/fonts/source-sans-3-400.ttf") format("truetype");
 }
 @font-face {
-  font-family: "Source Sans 3";
+  font-family: "Source Sans Pro";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
