@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Menu : harmoniser les textes du profil avec Documents et son sous-titre, puis vérifier l’avatar gris foncé.
 - [x] MessageInfo : intégrer titre et liens dans l’encart selon la capture, actualiser Menu, catalogue et instructions, tester et vérifier.
 - [x] SVG Icons : extraire les 731 groupes, identifier et regrouper les tailles/versions, intégrer au catalogue, tester et documenter.
 - [x] Toaster : utiliser par défaut Info comme au catalogue, plutôt que Neutral supprimé des exemples.

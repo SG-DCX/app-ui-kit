@@ -132,8 +132,8 @@ export const MenuProfileCard = forwardRef<HTMLButtonElement, MenuProfileCardProp
   return (
     <div className={`rounded-[var(--tile-radius)] bg-[var(--color-bg-surface)] p-4 shadow-[var(--tile-shadow)] ${className}`}>
       <button ref={ref} type="button" className="flex w-full items-center gap-4 rounded border-0 bg-transparent p-0 text-left text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--color-border-brand-default)]" {...props}>
-        <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[var(--color-icon-primary)] text-[var(--color-text-inverse)]"><AppIcon name="user" size={32} /></span>
-        <span className="min-w-0 flex-1"><span className="block font-[family-name:var(--font-heading)] text-[14px] font-bold">{name}</span><span className="mt-1 block text-[14px]">{subtitle}</span></span>
+        <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[var(--color-icon-secondary)] text-[var(--color-text-inverse)]"><AppIcon name="user" size={32} /></span>
+        <span className="min-w-0 flex-1"><span className="block font-[family-name:var(--font-heading)] font-bold text-[var(--grouptile-font-size)] text-[var(--grouptile-title-text)]">{name}</span><span className="block font-[family-name:var(--font-body)] text-[var(--grouptile-font-size)] text-[var(--grouptile-subtitle-text)]">{subtitle}</span></span>
         <AppIcon name="chevron-right" variant="compact" size={16} className="shrink-0 text-[var(--color-icon-secondary)]" />
       </button>
       <p className="mb-0 mt-2 border-t border-[var(--grouptile-divider-color)] pt-3 text-[14px] text-[var(--color-text-primary)]"><strong className="font-semibold">Dernière connexion :</strong> {lastConnection}</p>
