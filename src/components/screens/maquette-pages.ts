@@ -10,6 +10,7 @@ export const MAQUETTE_GROUPS = [
       ["/maquettes/connexion", "Connexion — code secret"],
       ["/maquettes/virements", "Virements — accès aux bénéficiaires"],
       ["/maquettes/menu", "Menu"],
+      ["/maquettes/profil", "Profil — Coordonnées, Identité, Résidence fiscale"],
       ["/maquettes/compte", "Compte bancaire — Objectif à terme"],
       ["/maquettes/code-secret", "Changement code secret — saisie et erreurs"],
     ],

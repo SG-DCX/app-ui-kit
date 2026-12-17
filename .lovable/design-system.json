@@ -26,6 +26,10 @@
         {
           "label": "Détail avec recherche",
           "code": "<LibappHeader variant=\"search-actions\" title=\"Mes comptes\" onBack={goBack} onSearch={openSearch} onMore={openMenu} />"
+        },
+        {
+          "label": "Profil avec retour seul",
+          "code": "<LibappHeader variant=\"back-only\" title=\"Profil\" onBack={openMenu} />"
         }
       ],
       "antipatterns": [
@@ -144,7 +148,7 @@
     },
     {
       "name": "LibappTile",
-      "usage": "Tuile de compte ou d’opération sans pictogramme ni espace réservé à gauche. SoBot utilise le pictogramme officiel chat ; Tile Avatar conserve ses initiales.",
+      "usage": "Tuile de compte ou d’opération sans pictogramme ni espace réservé à gauche. SoBot utilise le pictogramme officiel chat ; Tile Avatar conserve ses initiales. Simple est la tuile navigable de 54 px, sans avatar ni montant, par exemple Informations légales.",
       "examples": [
         {
           "label": "Opération bancaire",
@@ -153,6 +157,10 @@
         {
           "label": "Assistance",
           "code": "<LibappTile type=\"SoBot\" title=\"Posez-moi une question\" onClick={openAssistant} />"
+        },
+        {
+          "label": "Informations légales",
+          "code": "<LibappTile type=\"Simple\" title=\"Informations légales\" onClick={openLegal} />"
         }
       ],
       "antipatterns": [
@@ -187,6 +195,34 @@
       "antipatterns": [
         "Ne pas recolorer ni épaissir les lettres des logos de marque.",
         "Ne pas utiliser de taille hors 16, 24, 32, 48 et 64."
+      ]
+    },
+    {
+      "name": "LibappGroupTile",
+      "usage": "Liste de 2 à 7 entrées dans une carte avec séparateurs et chevrons officiels de 16 px. visualVariant=\"plain\" affiche les pictogrammes sans fond pour le Profil.",
+      "examples": [
+        {
+          "label": "Profil",
+          "code": "<LibappGroupTile visualVariant=\"plain\" showText={false} items={profileItems} aria-label=\"Profil\" />"
+        }
+      ],
+      "antipatterns": [
+        "Ne pas réduire par CSS le dessin de chevron de 24 px : utiliser size={16}.",
+        "Ne pas supprimer le fond des visuels des autres usages : surface reste la valeur par défaut."
+      ]
+    },
+    {
+      "name": "LibappToaster",
+      "usage": "Notification temporaire avec fermeture. Info est le statut par défaut, identique à l’exemple Info du catalogue.",
+      "examples": [
+        {
+          "label": "Information",
+          "code": "<LibappToaster open={visible} message=\"Documents : écran non fourni.\" onClose={close} />"
+        }
+      ],
+      "antipatterns": [
+        "Ne pas utiliser Neutral par défaut à la place d’Info.",
+        "Ne pas recouvrir la navigation basse."
       ]
     }
   ]

@@ -1,9 +1,10 @@
 import React from 'react';
 import { AppIcon } from '@/components/icons/AppIcon';
+import { cn } from '@/lib/utils';
 
-export type TileType = 'CompteDetail' | 'CompteDetail Disabled' | 'Tile Avatar' | 'SoBot';
+export type TileType = 'Simple' | 'CompteDetail' | 'CompteDetail Disabled' | 'Tile Avatar' | 'SoBot';
 
-export interface LibappTileProps {
+export interface LibappTileProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onClick'> {
   type?: TileType;
   title: string;
   subtitle?: string;
@@ -14,7 +15,7 @@ export interface LibappTileProps {
   className?: string;
 }
 
-export const LibappTile: React.FC<LibappTileProps> = ({
+export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(function LibappTile({
   type = 'CompteDetail',
   title,
   subtitle,
@@ -23,30 +24,28 @@ export const LibappTile: React.FC<LibappTileProps> = ({
   leadingIcon,
   onClick,
   className = '',
-}) => {
+  ...props
+}, ref) {
   const isDisabled = type === 'CompteDetail Disabled';
   const isAvatar = type === 'Tile Avatar';
   const isSoBot = type === 'SoBot';
 
-  const heightClass = isAvatar ? 'min-h-[96px]' : isSoBot ? 'min-h-[80px]' : 'min-h-[76px]';
+  const heightClass = type === 'Simple' ? 'h-[var(--tile-simple-height)]' : isAvatar ? 'min-h-[var(--tile-avatar-height)]' : isSoBot ? 'min-h-[var(--tile-assistant-height)]' : 'min-h-[var(--tile-account-height)]';
 
   return (
     <div
-      role={onClick ? 'button' : undefined}
-      tabIndex={onClick ? 0 : undefined}
-      onClick={onClick}
-      onKeyDown={(e) => {
-        if (onClick && (e.key === 'Enter' || e.key === ' ')) {
-          e.preventDefault();
-          onClick();
-        }
-      }}
-      className={`w-full max-w-[358px] ${heightClass} p-[16px] rounded-[var(--tile-radius)] flex items-center justify-between gap-3 transition-colors ${
+      {...props}
+      ref={ref}
+      className={cn(`w-full max-w-[var(--tile-width)] ${heightClass} rounded-[var(--tile-radius)] flex transition-colors ${
         isDisabled
           ? 'bg-transparent border border-dashed border-[var(--color-border-tertiary)] opacity-75'
           : 'bg-[var(--color-bg-surface)] shadow-[var(--tile-shadow)]'
-      } ${onClick ? 'cursor-pointer hover:bg-[var(--color-bg-status-neutral)]' : ''} ${className}`}
+      }`, className)}
     >
+      {React.createElement(onClick ? 'button' : 'div', {
+        ...(onClick ? { type: 'button', onClick } : {}),
+        className: 'flex w-full flex-1 items-center justify-between gap-[var(--tile-gap)] rounded-[var(--tile-radius)] border-0 bg-transparent p-[var(--tile-padding)] text-left focus-visible:outline-2 focus-visible:outline-[var(--color-border-brand-default)]',
+      }, <>
       {/* Leading slot */}
       <div className="flex items-center gap-3 min-w-0">
         {isAvatar ? (
@@ -62,14 +61,14 @@ export const LibappTile: React.FC<LibappTileProps> = ({
         <div className="min-w-0 flex flex-col gap-0.5">
           <span
             style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
-            className="text-[14px] font-bold text-[var(--color-text-primary)] truncate"
+            className="text-[var(--tile-font-size)] font-bold text-[var(--color-text-primary)]"
           >
             {title}
           </span>
           {subtitle && (
             <span
               style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-              className="text-[14px] text-[var(--color-text-secondary)] truncate"
+              className="text-[var(--tile-font-size)] text-[var(--color-text-secondary)]"
             >
               {subtitle}
             </span>
@@ -87,9 +86,10 @@ export const LibappTile: React.FC<LibappTileProps> = ({
             {amount}
           </span>
         ) : (
-          <AppIcon name="chevron-down" className="w-[16px] h-[16px] -rotate-90 text-[var(--color-icon-secondary)]" />
+          <AppIcon name="chevron-down" size={16} className="-rotate-90 text-[var(--color-icon-secondary)]" />
         )}
       </div>
+      </>)}
     </div>
   );
-};
+});

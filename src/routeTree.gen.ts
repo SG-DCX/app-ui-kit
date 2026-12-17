@@ -22,6 +22,7 @@ import { Route as MaquettesCompteRouteImport } from './routes/maquettes/compte'
 import { Route as MaquettesConnexionRouteImport } from './routes/maquettes/connexion'
 import { Route as MaquettesJaugeRouteImport } from './routes/maquettes/jauge'
 import { Route as MaquettesMenuRouteImport } from './routes/maquettes/menu'
+import { Route as MaquettesProfilRouteImport } from './routes/maquettes/profil'
 import { Route as MaquettesPropositionRouteImport } from './routes/maquettes/proposition'
 import { Route as MaquettesSimulateurChargesRouteImport } from './routes/maquettes/simulateur-charges'
 import { Route as MaquettesSimulateurProjetRouteImport } from './routes/maquettes/simulateur-projet'
@@ -92,6 +93,11 @@ const MaquettesMenuRoute = MaquettesMenuRouteImport.update({
   path: '/maquettes/menu',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MaquettesProfilRoute = MaquettesProfilRouteImport.update({
+  id: '/maquettes/profil',
+  path: '/maquettes/profil',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MaquettesPropositionRoute = MaquettesPropositionRouteImport.update({
   id: '/maquettes/proposition',
   path: '/maquettes/proposition',
@@ -128,6 +134,7 @@ export interface FileRoutesByFullPath {
   '/maquettes/connexion': typeof MaquettesConnexionRoute
   '/maquettes/jauge': typeof MaquettesJaugeRoute
   '/maquettes/menu': typeof MaquettesMenuRoute
+  '/maquettes/profil': typeof MaquettesProfilRoute
   '/maquettes/proposition': typeof MaquettesPropositionRoute
   '/maquettes/simulateur-charges': typeof MaquettesSimulateurChargesRoute
   '/maquettes/simulateur-projet': typeof MaquettesSimulateurProjetRoute
@@ -147,6 +154,7 @@ export interface FileRoutesByTo {
   '/maquettes/connexion': typeof MaquettesConnexionRoute
   '/maquettes/jauge': typeof MaquettesJaugeRoute
   '/maquettes/menu': typeof MaquettesMenuRoute
+  '/maquettes/profil': typeof MaquettesProfilRoute
   '/maquettes/proposition': typeof MaquettesPropositionRoute
   '/maquettes/simulateur-charges': typeof MaquettesSimulateurChargesRoute
   '/maquettes/simulateur-projet': typeof MaquettesSimulateurProjetRoute
@@ -167,6 +175,7 @@ export interface FileRoutesById {
   '/maquettes/connexion': typeof MaquettesConnexionRoute
   '/maquettes/jauge': typeof MaquettesJaugeRoute
   '/maquettes/menu': typeof MaquettesMenuRoute
+  '/maquettes/profil': typeof MaquettesProfilRoute
   '/maquettes/proposition': typeof MaquettesPropositionRoute
   '/maquettes/simulateur-charges': typeof MaquettesSimulateurChargesRoute
   '/maquettes/simulateur-projet': typeof MaquettesSimulateurProjetRoute
@@ -188,6 +197,7 @@ export interface FileRouteTypes {
     | '/maquettes/connexion'
     | '/maquettes/jauge'
     | '/maquettes/menu'
+    | '/maquettes/profil'
     | '/maquettes/proposition'
     | '/maquettes/simulateur-charges'
     | '/maquettes/simulateur-projet'
@@ -207,6 +217,7 @@ export interface FileRouteTypes {
     | '/maquettes/connexion'
     | '/maquettes/jauge'
     | '/maquettes/menu'
+    | '/maquettes/profil'
     | '/maquettes/proposition'
     | '/maquettes/simulateur-charges'
     | '/maquettes/simulateur-projet'
@@ -226,6 +237,7 @@ export interface FileRouteTypes {
     | '/maquettes/connexion'
     | '/maquettes/jauge'
     | '/maquettes/menu'
+    | '/maquettes/profil'
     | '/maquettes/proposition'
     | '/maquettes/simulateur-charges'
     | '/maquettes/simulateur-projet'
@@ -246,6 +258,7 @@ export interface RootRouteChildren {
   MaquettesConnexionRoute: typeof MaquettesConnexionRoute
   MaquettesJaugeRoute: typeof MaquettesJaugeRoute
   MaquettesMenuRoute: typeof MaquettesMenuRoute
+  MaquettesProfilRoute: typeof MaquettesProfilRoute
   MaquettesPropositionRoute: typeof MaquettesPropositionRoute
   MaquettesSimulateurChargesRoute: typeof MaquettesSimulateurChargesRoute
   MaquettesSimulateurProjetRoute: typeof MaquettesSimulateurProjetRoute
@@ -346,6 +359,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MaquettesMenuRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/maquettes/profil': {
+      id: '/maquettes/profil'
+      path: '/maquettes/profil'
+      fullPath: '/maquettes/profil'
+      preLoaderRoute: typeof MaquettesProfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/maquettes/proposition': {
       id: '/maquettes/proposition'
       path: '/maquettes/proposition'
@@ -390,6 +410,7 @@ const rootRouteChildren: RootRouteChildren = {
   MaquettesConnexionRoute: MaquettesConnexionRoute,
   MaquettesJaugeRoute: MaquettesJaugeRoute,
   MaquettesMenuRoute: MaquettesMenuRoute,
+  MaquettesProfilRoute: MaquettesProfilRoute,
   MaquettesPropositionRoute: MaquettesPropositionRoute,
   MaquettesSimulateurChargesRoute: MaquettesSimulateurChargesRoute,
   MaquettesSimulateurProjetRoute: MaquettesSimulateurProjetRoute,

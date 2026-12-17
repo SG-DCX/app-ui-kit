@@ -300,7 +300,7 @@ function ComposantsPage() {
   const cardTypes: CardType[] = ["Visa", "Visa Evolution", "Visa Premier", "Visa Infinite", "Mastercard", "Gold Mastercard", "Service Eclair CIRRUS"];
   const toasts: ToasterStatus[] = ["info", "success", "danger"];
   const positions: TooltipPosition[] = ["Top", "Bottom", "Left", "Right"];
-  const headers: HeaderVariant[] = ["home-tabs", "search-actions", "logout-only", "overlap", "preconnection"];
+  const headers: HeaderVariant[] = ["home-tabs", "search-actions", "logout-only", "back-only", "overlap", "preconnection"];
   const tabIds: TabId[] = ["accueil", "virements", "cartes", "sobot", "menu"];
   const icon = <AppIcon name="chevron-down" size={16} className="-rotate-90" />;
 
@@ -478,12 +478,20 @@ function ComposantsPage() {
         </Section>
 
         <Section name="Tile">
+          <Case label="Simple — 54 px"><LibappTile type="Simple" title="Informations légales" onClick={noop} /></Case>
           {tiles.filter((t) => t !== "CompteDetail").map((t) => (
             <Case key={t} label={t}><LibappTile type={t} title="Compte courant" subtitle="N° 0123456789" amount="1 250,00 €" avatarInitials="JD" onClick={noop} /></Case>
           ))}
         </Section>
 
         <Section name="GroupTile">
+          <Case label="Profil — pictogrammes sans fond">
+            <LibappGroupTile aria-label="Profil" visualVariant="plain" showText={false} items={[
+              { title: "Coordonnées", visual: <AppIcon name="home" size={32} />, onClick: noop },
+              { title: "Identité", visual: <AppIcon name="user" size={32} />, onClick: noop },
+              { title: "Résidence fiscale", visual: <AppIcon name="home-euro" size={32} />, onClick: noop },
+            ]} />
+          </Case>
           {[{ v: true, t: true, l: "Visuel + texte" }, { v: false, t: true, l: "Sans visuel" }, { v: true, t: false, l: "Sans sous-titre" }].map((c) => (
             <Case key={c.l} label={c.l}>
               <LibappGroupTile aria-label={c.l} showVisual={c.v} showText={c.t} items={[

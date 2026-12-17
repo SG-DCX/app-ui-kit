@@ -7,7 +7,7 @@ const CheckCircle2 = ({ className }: { className?: string }) => <AppIcon name="c
 
 export type ToasterStatus = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
 
-export interface LibappToasterProps {
+export interface LibappToasterProps extends React.HTMLAttributes<HTMLDivElement> {
   open: boolean;
   message: string;
   status?: ToasterStatus;
@@ -16,14 +16,15 @@ export interface LibappToasterProps {
   className?: string;
 }
 
-export const LibappToaster: React.FC<LibappToasterProps> = ({
+export const LibappToaster = React.forwardRef<HTMLDivElement, LibappToasterProps>(function LibappToaster({
   open,
   message,
-  status = 'neutral',
+  status = 'info',
   duration = 5000,
   onClose,
   className = '',
-}) => {
+  ...props
+}, ref) {
   useEffect(() => {
     if (!open || duration <= 0) return;
     const timer = setTimeout(onClose, duration);
@@ -47,6 +48,8 @@ export const LibappToaster: React.FC<LibappToasterProps> = ({
 
   return (
     <div
+      {...props}
+      ref={ref}
       role={status === 'danger' ? 'alert' : 'status'}
       aria-live={status === 'danger' ? 'assertive' : 'polite'}
       className={`fixed bottom-[92px] left-1/2 -translate-x-1/2 z-50 w-full max-w-[358px] min-h-[48px] px-4 py-3 rounded-[10px] shadow-lg flex items-center justify-between gap-3 text-[var(--toaster-text-inverse)] ${bg} ${className}`}
@@ -71,4 +74,4 @@ export const LibappToaster: React.FC<LibappToasterProps> = ({
       </button>
     </div>
   );
-};
+});

@@ -8,6 +8,8 @@ La référence du 17 décembre 2026 est assemblée dans `/maquettes/menu` avec l
 - `LibappTile` pour Informations légales, sans pictogramme ni sous-titre.
 - Encart « Rubriques déplacées », fermable et avec trois liens `LibappButtonLink`. Il reste **Manquant : MessageInfo avec titre et liens** : `MenuRelocatedInfo` utilise les tokens `--messageinfo-*` sans changer le contrat officiel de MessageInfo (pas de titre ni de liens).
 - Les actions sans écran fourni affichent `LibappToaster`, sans inventer de destination.
+- Le profil ouvre `/maquettes/profil`. Son séparateur reprend `--grouptile-divider-color` comme les tuiles groupées.
+- Informations légales utilise `LibappTile type="Simple"` en 54 px. Les notifications utilisent le statut Info du catalogue par défaut.
 - Version puis navigation fixe avec Menu actif ; conserver SG IA, le libellé officiel actuel, plutôt que l'ancien SoBot de la capture.
 
 Les deux adaptations restent dans `Gaps.tsx`, hors barrel public et réservées aux maquettes. Le fond général conserve `--color-bg-default`, les surfaces blanches leur rayon et ombre de tuile. Les liens longs se replient sans troncature.

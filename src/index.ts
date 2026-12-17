@@ -10,7 +10,7 @@ export { LibappCarousseldot, type LibappCarousseldotProps } from './components/u
 export { LibappCheckbox, type LibappCheckboxProps } from './components/ui/LibappCheckbox';
 export { LibappFieldInfo, type LibappFieldInfoProps } from './components/ui/LibappFieldInfo';
 export { LibappJauge, type LibappJaugeProps } from './components/ui/LibappJauge';
-export { LibappGroupTile, type LibappGroupTileProps } from './components/ui/LibappGroupTile';
+export { LibappGroupTile, type LibappGroupTileProps, type LibappGroupTileItem } from './components/ui/LibappGroupTile';
 export { LibappHeader, type LibappHeaderProps, type HeaderVariant } from './components/ui/LibappHeader';
 export { LibappInput, type LibappInputProps } from './components/ui/LibappInput';
 export { LibappMessageInfo, type LibappMessageInfoProps } from './components/ui/LibappMessageInfo';
@@ -27,7 +27,7 @@ export { LibappStatusBar, type LibappStatusBarProps } from './components/ui/Liba
 export { LibappHomeIndicator, type LibappHomeIndicatorProps } from './components/ui/LibappHomeIndicator';
 export { LibappTabbar, type LibappTabbarProps } from './components/ui/LibappTabbar';
 export { LibappTabs, type LibappTabsProps } from './components/ui/LibappTabs';
-export { LibappTile, type LibappTileProps } from './components/ui/LibappTile';
+export { LibappTile, type LibappTileProps, type TileType } from './components/ui/LibappTile';
 export { LibappTitle, type LibappTitleProps } from './components/ui/LibappTitle';
 export { LibappToaster, type LibappToasterProps } from './components/ui/LibappToaster';
 export { LibappWidget, type LibappWidgetProps } from './components/ui/LibappWidget';

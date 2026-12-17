@@ -14,7 +14,7 @@ Notification temporaire flottante (*Toast / Snackbar*) affichée en superpositio
 
 ## Propriétés & Variantes officielles
 * **`open` (boolean) :** Contrôle la visibilité du toaster.
-* **`status` :** `info` | `success` | `warning` | `danger` | `neutral`
+* **`status` :** `info` par défaut, comme le catalogue ; `success` et `danger` sont les deux autres exemples actuels. Les anciens statuts explicites restent compatibles, sans être utilisés par défaut.
 * **`message` (string) :** Texte de la notification.
 * **`duration` (number, défaut `5000` ms, `0` pour persistant) :** Délai d'auto-fermeture (désactivable pour conformité accessibilité).
 * **`onClose` (callback) :** Fermeture manuelle ou automatique.

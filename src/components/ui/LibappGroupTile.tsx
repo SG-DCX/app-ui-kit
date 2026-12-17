@@ -1,5 +1,6 @@
 import React from 'react';
 import { AppIcon } from '@/components/icons/AppIcon';
+import { cn } from '@/lib/utils';
 
 export interface LibappGroupTileItem {
   title: string;
@@ -8,55 +9,61 @@ export interface LibappGroupTileItem {
   onClick?: () => void;
 }
 
-export interface LibappGroupTileProps {
+export interface LibappGroupTileProps extends React.HTMLAttributes<HTMLUListElement> {
   /** 2 à 7 tuiles (Number Tile: 02 → 07). */
   items: LibappGroupTileItem[];
   /** Affiche le visuel 49×49 à gauche (Show visuel). */
   showVisual?: boolean;
   /** Affiche le texte descriptif (Show text). */
   showText?: boolean;
+  /** Surface du visuel : carré bleu clair par défaut ou pictogramme seul pour Profil. */
+  visualVariant?: 'surface' | 'plain';
   className?: string;
   'aria-label'?: string;
 }
 
 /** Libapp_GroupTile : carte unique regroupant 2 à 7 tuiles navigables séparées par un filet. */
-export const LibappGroupTile: React.FC<LibappGroupTileProps> = ({
+export const LibappGroupTile = React.forwardRef<HTMLUListElement, LibappGroupTileProps>(function LibappGroupTile({
   items,
   showVisual = true,
   showText = true,
+  visualVariant = 'surface',
   className = '',
   'aria-label': ariaLabel,
-}) => {
+  ...props
+}, ref) {
   const list = items.slice(0, 7);
   return (
     <ul
+      {...props}
+      ref={ref}
       aria-label={ariaLabel}
-      className={`w-full max-w-[var(--grouptile-width)] px-[var(--grouptile-padding)] rounded-[var(--grouptile-radius)] bg-[var(--grouptile-bg)] shadow-[var(--grouptile-shadow)] ${className}`}
+      className={cn('w-full max-w-[var(--grouptile-width)] px-[var(--grouptile-padding)] rounded-[var(--grouptile-radius)] bg-[var(--grouptile-bg)] shadow-[var(--grouptile-shadow)]', className)}
     >
       {list.map((item, i) => (
         <li key={`${item.title}-${i}`} className={i > 0 ? 'border-t border-[var(--grouptile-divider-color)]' : ''}>
           <button
             type="button"
             onClick={item.onClick}
-            className="w-full min-h-[49px] py-[var(--grouptile-padding)] flex items-center gap-3 text-left rounded-[8px] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--grouptile-focus-ring)]"
+            className="w-full min-h-[var(--grouptile-visual-size)] py-[var(--grouptile-padding)] flex items-center gap-[var(--grouptile-gap)] text-left rounded-[var(--grouptile-radius)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--grouptile-focus-ring)]"
           >
             {showVisual && (
-              <span className="w-[49px] h-[49px] shrink-0 rounded-[8px] bg-[var(--grouptile-visual-bg)] text-[var(--grouptile-visual-icon)] flex items-center justify-center [&>svg]:w-8 [&>svg]:h-8">
+              <span className={cn('shrink-0 text-[var(--grouptile-visual-icon)] flex items-center justify-center [&>svg]:w-[var(--icon-size-32)] [&>svg]:h-[var(--icon-size-32)]', visualVariant === 'plain' ? 'size-[var(--icon-size-32)]' : 'size-[var(--grouptile-visual-size)] rounded-[var(--grouptile-radius)] bg-[var(--grouptile-visual-bg)]')}>
                 {item.visual}
               </span>
             )}
             <span className="flex-1 min-w-0">
-              <span className="block truncate font-[family-name:var(--font-heading)] font-bold text-[14px] text-[var(--grouptile-title-text)]">{item.title}</span>
+              <span className="block font-[family-name:var(--font-heading)] font-bold text-[var(--grouptile-font-size)] text-[var(--grouptile-title-text)]">{item.title}</span>
               {showText && item.subtitle && (
-                <span className="block font-[family-name:var(--font-body)] text-[14px] text-[var(--grouptile-subtitle-text)]">{item.subtitle}</span>
+                <span className="block font-[family-name:var(--font-body)] text-[var(--grouptile-font-size)] text-[var(--grouptile-subtitle-text)]">{item.subtitle}</span>
               )}
             </span>
-            <AppIcon name="chevron-down" aria-hidden className="w-4 h-4 -rotate-90 shrink-0 text-[var(--grouptile-chevron-color)]" />
+            <AppIcon name="chevron-down" size={16} aria-hidden className="-rotate-90 shrink-0 text-[var(--grouptile-chevron-color)]" />
           </button>
         </li>
       ))}
     </ul>
   );
-};
+});
 
 export default LibappGroupTile;

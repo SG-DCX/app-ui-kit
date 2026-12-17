@@ -737,7 +737,12 @@
       },
       "collapseEasing": {
         "$type": "cubicBezier",
-        "$value": [0.22, 1, 0.36, 1]
+        "$value": [
+          0.22,
+          1,
+          0.36,
+          1
+        ]
       }
     },
     "tabbar": {
@@ -1834,6 +1839,34 @@
       "shadow": {
         "$type": "shadow",
         "$value": "{shadow.elevated}"
+      },
+      "simpleHeight": {
+        "$type": "dimension",
+        "$value": "54px"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "fontSize": {
+        "$type": "dimension",
+        "$value": "14px"
+      },
+      "accountHeight": {
+        "$type": "dimension",
+        "$value": "76px"
+      },
+      "assistantHeight": {
+        "$type": "dimension",
+        "$value": "80px"
+      },
+      "avatarHeight": {
+        "$type": "dimension",
+        "$value": "96px"
       }
     },
     "title": {
@@ -2029,6 +2062,18 @@
         "$type": "shadow",
         "$value": "{shadow.elevated}",
         "$description": "Ombre portée du GroupTile, jamais de contour"
+      },
+      "visualSize": {
+        "$type": "dimension",
+        "$value": "49px"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "fontSize": {
+        "$type": "dimension",
+        "$value": "14px"
       }
     },
     "widget": {

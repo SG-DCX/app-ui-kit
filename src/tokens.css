@@ -432,6 +432,17 @@
   --grouptile-radius: 8px;
   --grouptile-bg: var(--color-bg-surface);
   --grouptile-shadow: var(--shadow-elevated);
+  --grouptile-visual-size: 49px;
+  --grouptile-gap: 12px;
+  --grouptile-font-size: 14px;
+  --tile-simple-height: 54px;
+  --tile-padding: var(--primitive-dimension-16);
+  --tile-gap: 12px;
+  --tile-font-size: 14px;
+  --tile-width: 358px;
+  --tile-account-height: 76px;
+  --tile-assistant-height: 80px;
+  --tile-avatar-height: 96px;
   --tile-radius: 8px;
   --revivehome-width: 316px;
   --revivehome-height: 136px;

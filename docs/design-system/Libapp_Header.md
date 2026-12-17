@@ -40,6 +40,7 @@ Selon les 4 configurations officielles de la section *Anatomy* :
 
 ## Propriétés & Variantes officielles
 * **`variant` :**
+  * `back-only` : fond rouge, barre de statut, retour à gauche et titre centré ; aucune action à droite (Profil).
   * `preconnection` : Composition officielle blanche de la jauge, sans actions ; ignore les paramètres de titre, d’onglets et d’actions.
   * `home-tabs` : Barre d'actions (`Contact`, `Notification`, `Logout`) + `Libapp_Tabs` intégré en bas.
   * `search-actions` : Retour `Chevron` + `Titre page` + actions `Search` et `Dots`.

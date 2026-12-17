@@ -21,6 +21,7 @@ Tuile de liste polyvalente de l'application mobile (`358px` de large), utilisée
 
 ## Propriétés & Variantes officielles
 * **`Type` :**
+  * `Simple` (`358 × 54 px`) : entrée navigable sur une ligne, sans pictogramme ni montant, chevron officiel de 16 px. Utilisée pour Informations légales.
   * `CompteDetail` / `CompteDetail Disabled` (`358px × 76px`) : Opération bancaire avec montant à droite (bordure pointillée / opacité réduite si opération à venir/disabled).
   * `Tile Avatar` (`358px × 96px`) : Tuile contact/bénéficiaire avec avatar `64px × 64px` et chevron.
   * `SoBot` (`358px × 80px`) : Tuile d'aide conversationnelle avec le pictogramme officiel `chat` dans un visuel `48px × 48px` et chevron. Aucun dessin générique de remplacement.

@@ -131,7 +131,7 @@ export const MenuProfileCard = forwardRef<HTMLButtonElement, MenuProfileCardProp
         <span className="min-w-0 flex-1"><span className="block font-[family-name:var(--font-heading)] text-[14px] font-bold">{name}</span><span className="mt-1 block text-[14px]">{subtitle}</span></span>
         <AppIcon name="chevron-down" size={16} className="shrink-0 -rotate-90 text-[var(--color-icon-secondary)]" />
       </button>
-      <p className="mb-0 mt-2 border-t border-[var(--color-border-tertiary)] pt-3 text-[14px] text-[var(--color-text-primary)]"><strong className="font-semibold">Dernière connexion :</strong> {lastConnection}</p>
+      <p className="mb-0 mt-2 border-t border-[var(--grouptile-divider-color)] pt-3 text-[14px] text-[var(--color-text-primary)]"><strong className="font-semibold">Dernière connexion :</strong> {lastConnection}</p>
     </div>
   );
 });

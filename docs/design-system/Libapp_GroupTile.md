@@ -14,6 +14,8 @@ Carte blanche unique (`350px` de large) qui regroupe **2 à 7 tuiles navigables*
 * **`Number Tile`** : `02` à `07` → `items` (tableau de 2 à 7 `{ title, subtitle?, visual?, onClick? }`, au-delà de 7 tronqué).
 * **`Show visuel`** : `true` / `false` → `showVisual` (défaut `true`).
 * **`Show text`** : `true` / `false` → `showText` (défaut `true`).
+* **`visualVariant`** : `surface` (défaut, carré bleu clair de 49 px) ou `plain` (pictogramme de 32 px sans fond, page Profil). Le visuel du Menu conserve son fond.
+* Les chevrons sont rendus avec `AppIcon size={16}`, dessin et graisse de 16 px, et non un dessin de 24 px réduit par CSS.
 
 ## Mesures
 | Number Tile | Hauteur | Filets |

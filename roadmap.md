@@ -1,4 +1,10 @@
 # Roadmap
+- [x] Toaster : utiliser par défaut Info comme au catalogue, plutôt que Neutral supprimé des exemples.
+- [x] Menu : même couleur de séparateur pour la carte profil et les tuiles groupées.
+- [x] Profil : ouvrir depuis le Menu, reprendre les trois rubriques avec le kit, documenter et vérifier le parcours.
+- [x] GroupTile : utiliser le chevron officiel de 16 px, sans redimensionner le dessin de 24 px.
+- [x] Menu : vérifier si MessageInfo couvre l’encart Rubriques déplacées et communiquer le résultat.
+- [x] Tile : hauteur de 54 px pour l’entrée simple Informations légales, sans modifier les tuiles de compte.
 - [x] Menu : reprendre la capture avec profil, GroupTile, tuile légale et encart fermable ; vérifier les interactions et documenter les manquants.
 - [x] Tooltips : voile #010035 à 60 %, découpe cliquable autour de la cible, barres système blanches et exemple interactif au catalogue.
 - [x] Tile : retirer le pictogramme des comptes, supprimer l’exemple Compte courant sélectionné, remplacer le dessin SoBot par le pictogramme officiel chat et vérifier les maquettes.

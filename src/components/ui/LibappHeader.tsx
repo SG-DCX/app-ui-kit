@@ -4,7 +4,7 @@ import { AppIcon } from '@/components/icons/AppIcon';
 import { LibappTabs } from './LibappTabs';
 import preconnectionHeader from '@/assets/logos/header-preconnection.svg';
 
-export type HeaderVariant = 'home-tabs' | 'search-actions' | 'logout-only' | 'overlap' | 'preconnection';
+export type HeaderVariant = 'home-tabs' | 'search-actions' | 'logout-only' | 'back-only' | 'overlap' | 'preconnection';
 
 export interface LibappHeaderProps extends React.HTMLAttributes<HTMLElement> {
   variant?: HeaderVariant;
@@ -26,7 +26,7 @@ export interface LibappHeaderProps extends React.HTMLAttributes<HTMLElement> {
 
 /** Zone de pictogramme du header : 24 × 24, espacée de 24 px, à 16 px du bord. */
 const headerIconButtonClass =
-  'flex h-[var(--header-actions-height)] w-[var(--header-icon-size)] shrink-0 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer';
+  'flex h-[var(--header-actions-height)] w-[var(--header-icon-size)] shrink-0 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-current';
 
 /** En-tête mobile ; preconnection conserve le dessin officiel de la jauge avant connexion. */
 export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
