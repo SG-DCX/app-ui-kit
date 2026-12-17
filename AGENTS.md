@@ -44,6 +44,7 @@ use the editor.
 - Keep the preview's mockup inventory in `src/components/screens/maquette-pages.ts`, grouped by confirmed design-system universe; unknown journeys stay separate. Why: avoid presenting webviews as native kit references.
 - Native mockup navigation uses `src/components/screens/native-navigation.ts` for kit control callbacks; connection validates only the existing demo code and never creates a real session. Why: keep preview journeys coherent without introducing authentication.
 - Grouped navigation uses `LibappGroupTile`; Profil uses its plain visual and Header back-only; single menu entries use Tile Simple. Render chevrons with AppIcon size=16. Why: reuse kit variants and size-specific artwork.
+- Tile, GroupTile and Widget use the supplied `chevron-right` compact artwork at size 16, without CSS resizing or rotation. Why: tile navigation must retain the small source-sized drawing and stroke.
 - Current DCX visual rules (background #FBFBFB, Revive banners #F1F1FA no border, Quickaccess #F1F1FA, LibappWidget, SemiBold buttons) are listed in the "Règles DCX en vigueur" section of `DESIGN_SYSTEM.md` and `LOVABLE_KNOWLEDGE.md`. Why: single place for designer updates.
 - Home sections (accounts, savings, credit, services, cashback, Wero) use `LibappWidget` (doc `docs/design-system/Libapp_Widget.md`, tokens `--widget-*`); current accounts show linked bank cards below in the same card. Deferred cards show their amount; immediate cards show the « Débit immédiat » tag and a right chevron instead. Why: official DCX Libapp_Widget.
 - Wero widget actions are `LibappButtonIcon` in its `label` variant (56×56 circle with drop shadow and no border, 32px pictogram, SemiBold 16px caption 8px below, like quickaccess); the visible caption is the accessible name. Why: DCX shows the action name under the icon without using a quickaccess tile.
@@ -85,6 +86,7 @@ use the editor.
 - Scope Wero composition to the existing Widget type and its dedicated tokens; keep Missing artwork callouts in previews only. Why: match the payment reference without changing other Widget types or shipping preview dependencies.
 - Extract supplied multi-icon sheets with the source clip bounds and preserve source-sized paths; use the targeted generator only for legacy icons. Why: supplied size-specific artwork must not be redrawn.
 - Keep square transfer-menu tiles in preview Gaps under Missing, not in the public barrel. Why: no official square tile variant has been supplied.
+- Menu stretches GroupTile within its content column and uses preview-only `Missing layout="outline"`. Why: diagnostic frames must not change card alignment or width.
 
 - Keep individually supplied Wero arrows at their original 17×20 geometry, centered in the 32px AppIcon slot; expose no synthetic sizes. Why: preserve designer artwork in consumers and Wero actions.
 

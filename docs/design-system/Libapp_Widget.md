@@ -28,6 +28,7 @@ Pour une carte rattachée, `variant="deferred"` est la valeur par défaut : four
 
 ## Mesures
 * Section : 358–390 px de large ; titre 24 px de haut ; ligne de tuile ~81 px ; visuel 49×49 ; chevron 16×16.
+* Toutes les lignes avec chevron utilisent le dessin droit fourni : `AppIcon name="chevron-right" variant="compact" size={16}`, sans rotation ni réduction CSS d’un dessin de 24 px ; comptes, crédits, cartes à débit immédiat et services, Wero inclus.
 * Hauteurs de référence : Épargne 108 px, Paiement mobile (sans actions) 113 px, Crédit 113–170 px, Compte avec carte 261 px.
 * Cashback : bouton primaire `size="lg"` (248 × 48) centré, pictogramme 16 px fourni par la prop `icon` avec `iconPosition="right"` — le libellé et l'icône sont toujours sur la même ligne, jamais l'icône dans le libellé.
 * Wero : rangée de boutons icônes `Libapp_ButtonIcon` en variante `label` (pastille 56 × 56, pictogramme 32 × 32, libellé SemiBold 16 px à 8 px sous la pastille), répartis en trois colonnes égales. Demander et QR code : cercle blanc ombré ; Envoyer : cercle rouge, pictogramme blanc. Carte radius 8 px sans contour ; ligne de service avec 8 px de retrait vertical, 16 px horizontal et 24 px entre visuel et texte.

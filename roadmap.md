@@ -45,3 +45,5 @@
 - [x] Logo Wero : original conservé, cinq tailles AppIcon, Widget et maquettes mis à jour, galerie et documentation synchronisées.
 - [x] Secretcode : classer le composant et ses exemples dans Prochains — bientôt développé.
 - [x] Catalogue : remplacer les flèches des exemples sélectionnés par des chevrons.
+- [x] Tuiles : petits chevrons droits officiels de 16 px dans Tile, GroupTile et Widget.
+- [x] Menu : marges latérales de 16 px et largeur uniforme des blocs.

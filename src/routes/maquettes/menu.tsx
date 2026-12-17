@@ -32,17 +32,18 @@ function Page() {
       <div className="flex-1 pb-[92px]">
         <LibappHeader variant="logout-only" title="Menu" onLogout={() => void navigate({ to: "/maquettes/jauge" })} />
         <div className="bg-[var(--color-bg-brand-light)] px-4 py-4">
-          <Missing name="Carte profil (avatar + dernière connexion)">
+          <Missing name="Carte profil (avatar + dernière connexion)" layout="outline">
             <MenuProfileCard name="Camille Rosaline" subtitle="Coordonnées • Identité • Résidence" lastConnection="12/10/2026 à 16h56" onClick={() => void navigate({ to: "/maquettes/profil" })} />
           </Missing>
         </div>
         <div className="flex flex-col gap-6 px-4 py-6">
           <LibappGroupTile
+            className="max-w-none"
             aria-label="Menu"
             items={ITEMS.map(([icon, title, sub]) => ({ title, subtitle: sub, visual: <AppIcon name={icon} size={32} />, onClick: () => { if (icon === "shield") void navigate({ to: "/maquettes/code-secret" }); else notify(title); } }))}
           />
           <LibappTile type="Simple" title="Informations légales" onClick={() => notify('Informations légales')} />
-          {!dismissed && <Missing name="MessageInfo avec titre et liens"><MenuRelocatedInfo onDismiss={() => setDismissed(true)} onAction={notify} /></Missing>}
+          {!dismissed && <Missing name="MessageInfo avec titre et liens" layout="outline"><MenuRelocatedInfo onDismiss={() => setDismissed(true)} onAction={notify} /></Missing>}
           <p className="m-0 text-center text-[12px] text-[var(--color-text-secondary)]">V.5.18.4 (51841742)</p>
         </div>
       </div>

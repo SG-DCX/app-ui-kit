@@ -58,7 +58,7 @@ export const LibappGroupTile = React.forwardRef<HTMLUListElement, LibappGroupTil
                 <span className="block font-[family-name:var(--font-body)] text-[var(--grouptile-font-size)] text-[var(--grouptile-subtitle-text)]">{item.subtitle}</span>
               )}
             </span>
-            <AppIcon name="chevron-down" size={16} aria-hidden className="-rotate-90 shrink-0 text-[var(--grouptile-chevron-color)]" />
+            <AppIcon name="chevron-right" variant="compact" size={16} aria-hidden className="shrink-0 text-[var(--grouptile-chevron-color)]" />
           </button>
         </li>
       ))}

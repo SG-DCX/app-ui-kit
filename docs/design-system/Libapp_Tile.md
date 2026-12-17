@@ -34,6 +34,7 @@ Tuile de liste polyvalente de l'application mobile (`358px` de large), utilisée
 * **Hauteurs officielles :** `76px` (`CompteDetail`), `80px` (`SoBot`), `96px` (`Tile Avatar`)
 * **Padding interne :** `16px 16px 16px 16px`
 * **Tailles visuels :** `48px × 48px` (SoBot), `64px × 64px` (Avatar), `16px × 16px` (`Chevron_right`)
+* **Chevron :** `AppIcon name="chevron-right" variant="compact" size={16}` pour toutes les tuiles concernées ; utiliser le dessin droit fourni, sans rotation ni réduction CSS d’un dessin plus grand.
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**

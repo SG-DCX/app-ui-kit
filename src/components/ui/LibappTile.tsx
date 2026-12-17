@@ -86,7 +86,7 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
             {amount}
           </span>
         ) : (
-          <AppIcon name="chevron-down" size={16} className="-rotate-90 text-[var(--color-icon-secondary)]" />
+          <AppIcon name="chevron-right" variant="compact" size={16} className="shrink-0 text-[var(--color-icon-secondary)]" />
         )}
       </div>
       </>)}

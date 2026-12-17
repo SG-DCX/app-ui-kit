@@ -3,6 +3,7 @@
 La référence du 17 décembre 2026 est assemblée dans `/maquettes/menu` avec le kit LibApp.
 
 - Header `logout-only`, titre Menu, déconnexion vers la Jauge.
+- Tous les blocs de contenu gardent 16 px à gauche et à droite, soit 358 px de large dans le cadre de 390 px : profil, groupe de tuiles, Informations légales et Rubriques déplacées. Le groupe s’étire dans la largeur disponible ; les annotations `Missing layout="outline"` n’ajoutent aucun retrait. Le bandeau de fond, le header et la navigation restent pleine largeur.
 - Bandeau de profil pleine largeur en `--color-bg-brand-light`. Carte blanche ombrée, avatar `user` blanc dans un cercle foncé, coordonnées et dernière connexion. Le profil reste **Manquant** : adaptation d'aperçu `MenuProfileCard` dans `Gaps.tsx`.
 - `LibappGroupTile` pour Documents (`file-euro`), Connexion & Sécurité (`shield`), Paramètres (`settings`), Produits & Services (`euro-circle`). Connexion & Sécurité ouvre le changement de code secret.
 - `LibappTile` pour Informations légales, sans pictogramme ni sous-titre.

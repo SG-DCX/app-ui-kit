@@ -6,15 +6,21 @@ import { AppIcon } from "@/components/icons/AppIcon";
 import { LibappButtonLink } from "@/components/ui/LibappButtonLink";
 import { detectSwitchPlatform, type SwitchPlatform } from './switch-platform';
 
+export interface MissingProps extends ComponentPropsWithoutRef<'div'> {
+  name: string;
+  /** outline annote sans ajouter de retrait au contenu de la maquette. */
+  layout?: 'inset' | 'outline';
+}
+
 /** Encadre un élément construit hors kit, faute de composant LibApp correspondant. */
-export function Missing({ name, children }: { name: string; children: ReactNode }) {
+export const Missing = forwardRef<HTMLDivElement, MissingProps>(function Missing({ name, children, layout = 'inset', className = '', ...props }, ref) {
   return (
-    <div className="relative rounded-lg border-2 border-dashed p-1" style={{ borderColor: "var(--color-border-status-warning)" }} title={`Composant manquant dans le kit : ${name}`}>
+    <div {...props} ref={ref} className={`relative rounded-lg ${layout === 'outline' ? 'outline-2 outline-dashed outline-[var(--color-border-status-warning)]' : 'border-2 border-dashed border-[var(--color-border-status-warning)] p-1'} ${className}`} title={`Composant manquant dans le kit : ${name}`}>
       <div className="absolute -top-3 right-2 z-10"><span className="inline-flex items-center rounded-[4px] px-2 py-[2px] text-[13px] font-semibold" style={{ background: "var(--color-bg-brand-default)", color: "var(--color-text-inverse)" }}>{`Manquant : ${name}`}</span></div>
       {children}
     </div>
   );
-}
+});
 
 /** Pastille de statut : orange « À vérifier », bleu « Prochain ». */
 export function StatusTag({ status, name }: { status: "to-verify" | "next"; name?: string }) {
@@ -129,7 +135,7 @@ export const MenuProfileCard = forwardRef<HTMLButtonElement, MenuProfileCardProp
       <button ref={ref} type="button" className="flex w-full items-center gap-4 rounded border-0 bg-transparent p-0 text-left text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--color-border-brand-default)]" {...props}>
         <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[var(--color-icon-primary)] text-[var(--color-text-inverse)]"><AppIcon name="user" size={32} /></span>
         <span className="min-w-0 flex-1"><span className="block font-[family-name:var(--font-heading)] text-[14px] font-bold">{name}</span><span className="mt-1 block text-[14px]">{subtitle}</span></span>
-        <AppIcon name="chevron-down" size={16} className="shrink-0 -rotate-90 text-[var(--color-icon-secondary)]" />
+        <AppIcon name="chevron-right" variant="compact" size={16} className="shrink-0 text-[var(--color-icon-secondary)]" />
       </button>
       <p className="mb-0 mt-2 border-t border-[var(--grouptile-divider-color)] pt-3 text-[14px] text-[var(--color-text-primary)]"><strong className="font-semibold">Dernière connexion :</strong> {lastConnection}</p>
     </div>

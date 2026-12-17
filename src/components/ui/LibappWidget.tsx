@@ -79,7 +79,7 @@ export const LibappWidget = React.forwardRef<HTMLElement, LibappWidgetProps>(fun
           <Row onClick={account.onClick} cols="grid-cols-[minmax(0,1fr)_auto]">
             <span className="flex min-w-0 flex-col gap-0.5"><Label>{account.label}</Label><Sub>{account.number}</Sub></span>
             {type === 'Credit' || !account.amount
-              ? <AppIcon name="chevron-down" aria-hidden className="h-4 w-4 -rotate-90 text-[var(--widget-chevron)]" />
+              ? <AppIcon name="chevron-right" variant="compact" size={16} aria-hidden className="shrink-0 text-[var(--widget-chevron)]" />
               : <Amount value={account.amount} />}
           </Row>
         )}
@@ -96,7 +96,7 @@ export const LibappWidget = React.forwardRef<HTMLElement, LibappWidgetProps>(fun
                   <span className="flex flex-wrap items-center gap-2"><Sub>{c.number}</Sub>{(c.tag || isImmediate) && <Tag label={c.tag ?? 'Débit immédiat'} />}</span>
                 </span>
                 {isImmediate
-                  ? <AppIcon name="chevron-down" aria-hidden className="h-4 w-4 -rotate-90 text-[var(--widget-chevron)]" />
+                  ? <AppIcon name="chevron-right" variant="compact" size={16} aria-hidden className="shrink-0 text-[var(--widget-chevron)]" />
                   : c.amount ? <Amount value={c.amount} positive={false} /> : null}
               </Row>
             </React.Fragment>
@@ -107,7 +107,7 @@ export const LibappWidget = React.forwardRef<HTMLElement, LibappWidgetProps>(fun
           <Row onClick={service.onClick} cols="grid-cols-[auto_minmax(0,1fr)_auto]" wero={type === 'Wero'}>
             <span aria-hidden className={`flex shrink-0 items-center justify-center text-[var(--widget-label-text)] ${type === 'Wero' ? 'h-[var(--widget-wero-visual-size)] w-[var(--widget-wero-visual-size)] rounded-[var(--widget-wero-radius)] bg-[var(--widget-wero-visual-bg)]' : 'h-[49px] w-[49px] rounded-[8px] bg-[var(--widget-visual-bg)]'}`}>{service.visual ?? (type === 'Wero' ? <AppIcon name="wero" size={48} /> : null)}</span>
             <span className="flex min-w-0 flex-col gap-0.5"><Label>{service.label}</Label>{service.description && <Sub>{service.description}</Sub>}</span>
-            <AppIcon name="chevron-down" size={16} aria-hidden className={`-rotate-90 ${type === 'Wero' ? 'text-[var(--widget-wero-chevron)]' : 'text-[var(--widget-chevron)]'}`} />
+            <AppIcon name="chevron-right" variant="compact" size={16} aria-hidden className={`shrink-0 ${type === 'Wero' ? 'text-[var(--widget-wero-chevron)]' : 'text-[var(--widget-chevron)]'}`} />
           </Row>
         )}
 
