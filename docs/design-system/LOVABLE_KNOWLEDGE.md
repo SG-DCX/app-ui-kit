@@ -661,9 +661,9 @@ Encart d'information contextuelle. **Une seule version : Info.** Il n'existe ni 
 
 ## Anatomie
 * Icône info officielle (`AppIcon name="info"`, 24 px, `--messageinfo-icon`), alignée en haut à gauche.
-* Titre facultatif Montserrat Bold 16/22 px et liens facultatifs ButtonLink gris SemiBold soulignés, dans la même colonne à droite de l’icône et à l’intérieur de l’encart.
+* Titre facultatif Montserrat Bold 16/22 px et liens facultatifs ButtonLink gris SemiBold soulignés en 14 pt (14 px dans l’aperçu mobile), dans la même colonne à droite de l’icône et à l’intérieur de l’encart.
 * Texte Source Sans Pro Regular 16/22 px, couleur `--messageinfo-text` (texte secondaire).
-* Les liens longs se replient sans troncature ; la fermeture optionnelle masque tout le contenu.
+* Croix officielle de 16 px dans une cible 24 px, réservée à la première rangée pour libérer la largeur des contenus dessous. Les trois liens du Menu tiennent chacun sur une ligne à 390 px ; sur écran plus étroit ou texte agrandi, ils se replient sans troncature. La fermeture optionnelle masque tout le contenu.
 
 ## Tokens
 `--messageinfo-bg` (bleu très clair), `--messageinfo-border` (contour bleu 1 px), `--messageinfo-radius` (12 px), `--messageinfo-padding` (16 px), `--messageinfo-gap` (16 px entre icône et texte).

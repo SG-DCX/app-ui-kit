@@ -262,7 +262,7 @@
     },
     {
       "name": "LibappMessageInfo",
-      "usage": "Information contextuelle en version Info unique. Le titre, les liens et la fermeture sont facultatifs ; tous les contenus restent dans le même encart bleu, alignés à droite de l’icône.",
+      "usage": "Information contextuelle en version Info unique. Le titre, les liens et la fermeture sont facultatifs ; tous les contenus restent dans le même encart bleu, alignés à droite de l’icône. Liens en 14 px, croix officielle de 16 px dans une cible de 24 px limitée à la première rangée pour préserver la largeur dessous.",
       "examples": [
         {
           "label": "Rubriques déplacées avec lien",

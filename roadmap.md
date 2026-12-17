@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Profil du Menu : avatar 64 px, écart avatar–texte 16 px, réduire l’écart texte–chevron pour garder le sous-titre sur une ligne à 390 px.
+- [x] MessageInfo : croix officielle 16 px dans une cible 24 px, liens 14 pt et largeur libérée sous la fermeture ; vérifier Menu et catalogue.
 - [x] Menu : harmoniser les textes du profil avec Documents et son sous-titre, puis vérifier l’avatar gris foncé.
 - [x] MessageInfo : intégrer titre et liens dans l’encart selon la capture, actualiser Menu, catalogue et instructions, tester et vérifier.
 - [x] SVG Icons : extraire les 731 groupes, identifier et regrouper les tailles/versions, intégrer au catalogue, tester et documenter.

@@ -2271,6 +2271,18 @@
       }
     },
     "messageInfo": {
+      "closeArtworkSize": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}"
+      },
+      "linkFontSize": {
+        "$type": "dimension",
+        "$value": "14px"
+      },
+      "linkLineHeight": {
+        "$type": "dimension",
+        "$value": "20px"
+      },
       "titleText": {
         "$type": "color",
         "$value": "{color.text.primary}"

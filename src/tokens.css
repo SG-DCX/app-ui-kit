@@ -536,6 +536,9 @@
   --messageinfo-padding: var(--primitive-dimension-16);
   --messageinfo-gap: var(--primitive-dimension-16);
   --messageinfo-close-size: 24px;
+  --messageinfo-close-artwork-size: var(--primitive-dimension-16);
+  --messageinfo-link-font-size: 14px;
+  --messageinfo-link-line-height: 20px;
   --messageinfo-close-icon: var(--color-icon-primary);
 
   /* Libapp_Toaster */
