@@ -105,7 +105,7 @@
     },
     {
       "name": "LibappReviveHome",
-      "usage": "Notification d’alerting uniquement, dans le carrousel partagé avec les bannières LibappRevive. Date, compte et fermeture obligatoires ; modèle unique signalé Prochain.",
+      "usage": "Notification d’alerting uniquement, dans le carrousel partagé avec les bannières LibappRevive. Date, compte et fermeture obligatoires ; modèle unique signalé Prochain. Format fixe 316 × 136 px, hauteur identique aux bannières Revive.",
       "examples": [
         {
           "label": "Virement instantané",
@@ -115,7 +115,8 @@
       "antipatterns": [
         "Ne pas créer de variantes compacte ou éditoriale, avec image, sans date, avec tag ou sans croix.",
         "Ne pas ajouter de pastilles ni dépasser cinq tuiles dans le carrousel partagé.",
-        "Ne pas couper les ombres des tuiles."
+        "Ne pas couper les ombres des tuiles.",
+        "Ne pas agrandir la carte ou réserver un retrait intérieur au cadre de statut du carrousel."
       ]
     },
     {
@@ -273,6 +274,25 @@
         "Ne pas ajouter de statuts succès, avertissement, danger ou neutre.",
         "Ne pas placer les liens à l’extérieur du fond bleu ni tronquer leurs libellés.",
         "Ne pas créer un composant parallèle pour la version avec titre et liens."
+      ]
+    },
+    {
+      "name": "LibappRevive",
+      "usage": "Bannière publicitaire ciblée, variantes A/B/C. Hauteur fixe 136 px dans tous les usages ; largeur 316 px à l’accueil et pleine largeur sur Connexion ou Carte bancaire.",
+      "examples": [
+        {
+          "label": "Offre à l’accueil",
+          "code": "<LibappRevive title=\"Protégez votre famille\" tag=\"Assurance\" legal=\"Offre soumise à conditions.\" onDismiss={dismissOffer} />"
+        },
+        {
+          "label": "Connexion",
+          "code": "<LibappRevive placement=\"connexion\" visualSrc={visualUrl} title=\"Payez avec votre mobile\" subtitle=\"Activez Apple Pay\" cta=\"Activer\" onAction={activate} />"
+        }
+      ],
+      "antipatterns": [
+        "Ne pas remplacer la hauteur fixe par une hauteur minimale extensible.",
+        "Ne pas afficher de bouton avec un tag ou une mention légale.",
+        "Ne pas confondre cette bannière avec Les offres du moment, dont la hauteur dédiée reste 76 px."
       ]
     }
   ]

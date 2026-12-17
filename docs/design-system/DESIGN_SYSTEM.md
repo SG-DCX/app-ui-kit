@@ -195,7 +195,7 @@ Source unique : `src/lib/component-status.ts`. **Actuel** = présent et dévelop
 - **Pictogrammes** : noirs (`--color-icon-primary`) par défaut, jamais rouges. Exceptions : logos de marque (Carbo, Banxup…) en couleurs, icônes de statut (succès, alerte, erreur), accents des icônes sélectionnées de la tab bar.
 
 ### Bannières Revive et « Les offres du moment »
-- `LibappRevive` : bannière publicitaire ciblée, 3 variantes A/B/C, 316 × 136 à l'accueil, pleine largeur sur Connexion et Carte bancaire (fiche `Libapp_Revive.md`).
+- `LibappRevive` : bannière publicitaire ciblée, 3 variantes A/B/C, hauteur fixe 136 px dans tous les usages, largeur 316 px à l'accueil et pleine largeur sur Connexion et Carte bancaire (fiche `Libapp_Revive.md`).
 - Carrousel d'accueil : notifications + Revive, 5 tuiles maximum.
 - `LibappReviveHomeOffers` (« Les offres du moment ») : 76 px, bord à bord sur #F1F1FA, **sans ombre portée, sans pictogramme**, bouton rouge arrondi, croix facultative (`onDismiss`) ; sous-titre retiré sous 340 px.
 - Carousseldot : actif = disque rouge plein cerclé de rouge, inactifs = anneaux gris ; posé sur fond blanc, un point par élément.

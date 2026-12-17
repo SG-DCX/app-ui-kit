@@ -34,16 +34,23 @@ export function StatusTag({ status, name }: { status: "to-verify" | "next"; name
 }
 export const ToVerifyTag = ({ name }: { name?: string }) => <StatusTag status="to-verify" {...(name ? { name } : {})} />;
 
+export interface StatusFrameProps extends ComponentPropsWithoutRef<'div'> {
+  status: 'to-verify' | 'next';
+  name: string;
+  /** outline conserve les dimensions du composant annoté. */
+  layout?: 'inset' | 'outline';
+}
+
 /** Encadre l'usage d'un composant non confirmé (orange) ou à venir (bleu) dans une maquette. */
-export function StatusFrame({ status, name, children }: { status: "to-verify" | "next"; name: string; children: ReactNode }) {
+export const StatusFrame = forwardRef<HTMLDivElement, StatusFrameProps>(function StatusFrame({ status, name, children, layout = 'inset', className = '', style, ...props }, ref) {
   const color = status === "next" ? "var(--color-border-status-info)" : "var(--color-border-status-warning)";
   return (
-    <div className="relative rounded-lg border-2 border-dashed p-1" style={{ borderColor: color }} title={status === "next" ? `${name} sera développé prochainement` : `Vérifier que ${name} existe dans le Storybook`}>
+    <div ref={ref} {...props} className={`relative rounded-lg ${layout === 'outline' ? 'outline-2 outline-dashed' : 'border-2 border-dashed p-1'} ${className}`} style={{ borderColor: color, outlineColor: color, ...style }} title={status === "next" ? `${name} sera développé prochainement` : `Vérifier que ${name} existe dans le Storybook`}>
       <div className="absolute -top-3 right-2 z-10"><StatusTag status={status} name={name} /></div>
       {children}
     </div>
   );
-}
+});
 export const ToVerify = ({ name, children }: { name: string; children: ReactNode }) => <StatusFrame status="to-verify" name={name}>{children}</StatusFrame>;
 
 const txt = { color: "var(--color-text-primary)" };

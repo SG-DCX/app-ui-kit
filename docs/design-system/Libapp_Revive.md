@@ -13,8 +13,8 @@ Titre obligatoire ; une partie (`highlight`) peut être en rouge en reprenant de
 
 ## Formats (`placement`)
 - `accueil` : 316 × 136 px fixes, dans le carrousel ; visuel 87 px de large (fichier 261 × 414, sans texte) ; croix.
-- `connexion` : pleine largeur entre 16 px de marge, hauteur min. 136 px qui grandit, sans croix, sous « Bienvenue ».
-- `carte` : idem, avec croix, sous la carte, avant le bloc d'activation.
+- `connexion` : pleine largeur entre 16 px de marge, hauteur fixe 136 px, sans croix, sous « Bienvenue ».
+- `carte` : pleine largeur et hauteur fixe 136 px, avec croix, sous la carte, avant le bloc d'activation.
 
 ## Typographie
 Tag Source Sans Pro SemiBold 14/20 · Titre Montserrat Bold 14/22 · Sous-titre et mention Regular 14/22 · Bouton (lien rouge + chevron 16 px) SemiBold 16/24. Marges 16 px, croix 24 × 24 (dessin 9,5 px), ombre `--shadow-elevated`.

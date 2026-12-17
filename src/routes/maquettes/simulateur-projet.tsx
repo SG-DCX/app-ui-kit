@@ -10,7 +10,7 @@ import { LibappButton } from "@/components/ui/LibappButton";
 import { LibappTabbar, type TabId } from "@/components/ui/LibappTabbar";
 
 export const Route = createFileRoute("/maquettes/simulateur-projet")({
-  head: () => ({ meta: [{ title: "Maquette — Simulateur étape 1 | App-UI-kit" }, { name: "description", content: "Simulateur de financement, étape Projet." }] }),
+  head: () => ({ meta: [{ title: "Maquette — Simulateur étape 1 | App-UI-kit" }, { name: "description", content: "Simulateur de financement, étape Projet." }, { property: "og:title", content: "Maquette — Simulateur étape 1 | App-UI-kit" }, { property: "og:description", content: "Simulateur de financement, étape Projet." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

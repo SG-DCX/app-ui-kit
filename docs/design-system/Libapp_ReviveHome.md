@@ -6,7 +6,7 @@ Notification d’alerting uniquement. Un seul modèle, conforme à la capture du
 ## Anatomie
 - Première ligne : date grise à gauche, croix noire à droite (zone cliquable 24 px).
 - Contenu : pictogramme officiel `AppIcon` de 32 px dans un carré de 48 px sur fond `--revivehome-visual-bg` ; à droite, ligne de compte grise puis titre Montserrat Bold 14/22.
-- Carte blanche, radius 8 px, ombre Elevated, sans contour. Format de référence 316 × 136 px ; hauteur minimale extensible si le contenu l’exige, sans troncature. Padding gauche 16 px, droit 28 px, écart 16 px.
+- Carte blanche, radius 8 px, ombre Elevated, sans contour. Format fixe 316 × 136 px, de même hauteur que les bannières Revive ; prévoir un contenu adapté sans troncature. Padding gauche 16 px, droit 28 px, écart 16 px.
 
 ## API
 `title`, `info`, `date` et `onDismiss` sont obligatoires. `icon` personnalise le pictogramme officiel (portefeuille par défaut). `dismissLabel` nomme la fermeture. `onClick` rend le contenu activable au clavier, indépendamment de la croix. `className`, ref et attributs HTML sont transmis.

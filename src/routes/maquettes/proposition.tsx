@@ -11,7 +11,7 @@ import { LibappButtonLink } from "@/components/ui/LibappButtonLink";
 import { LibappTabbar, type TabId } from "@/components/ui/LibappTabbar";
 
 export const Route = createFileRoute("/maquettes/proposition")({
-  head: () => ({ meta: [{ title: "Maquette — Proposition de financement | App-UI-kit" }, { name: "description", content: "Résultat de la simulation de financement." }] }),
+  head: () => ({ meta: [{ title: "Maquette — Proposition de financement | App-UI-kit" }, { name: "description", content: "Résultat de la simulation de financement." }, { property: "og:title", content: "Maquette — Proposition de financement | App-UI-kit" }, { property: "og:description", content: "Résultat de la simulation de financement." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

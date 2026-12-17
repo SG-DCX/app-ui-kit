@@ -12,7 +12,7 @@ import { Tag } from "@/components/ui/Tag";
 import { LibappTabbar, type TabId } from "@/components/ui/LibappTabbar";
 
 export const Route = createFileRoute("/maquettes/simulateur-charges")({
-  head: () => ({ meta: [{ title: "Maquette — Simulateur charges | App-UI-kit" }, { name: "description", content: "Simulateur, charges du co-emprunteur." }] }),
+  head: () => ({ meta: [{ title: "Maquette — Simulateur charges | App-UI-kit" }, { name: "description", content: "Simulateur, charges du co-emprunteur." }, { property: "og:title", content: "Maquette — Simulateur charges | App-UI-kit" }, { property: "og:description", content: "Simulateur, charges du co-emprunteur." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

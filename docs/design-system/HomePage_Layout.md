@@ -17,7 +17,7 @@ Les notifications situées en haut de l'accueil sont des `Libapp_ReviveHome`, pa
 
 - Chaque notification utilise le modèle unique d’alerting de `Libapp_ReviveHome`, avec son contenu textuel et son pictogramme, conformément à la fiche du composant.
 - Plusieurs notifications sont présentées dans un même carrousel horizontal avec `scroll-snap` : chaque tuile mesure `316px` de large, ce qui laisse apparaître un extrait de la suivante, et peut être atteinte par balayage (*swipe*).
-- Mélanger les alertings et les bannières `LibappRevive` dans cette même zone (5 tuiles maximum), sans pastilles de pagination.
+- Mélanger les alertings et les bannières `LibappRevive` dans cette même zone (5 tuiles maximum), sans pastilles de pagination. Toutes les cartes mesurent exactement 136 px de haut. Le cadre Prochain des alertings utilise `StatusFrame layout="outline"` sans retrait ni bordure dans le flux : largeur et hauteur restent 316 × 136 px.
 - Chaque notification possède son bouton de fermeture avec un nom accessible explicite. Fermer une tuile la retire du carrousel sans supprimer les autres.
 - Lorsque toutes les tuiles sont fermées, retirer le carrousel ; le contenu suivant remonte alors à `16px` sous le header.
 
