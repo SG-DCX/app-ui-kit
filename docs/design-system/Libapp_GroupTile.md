@@ -45,3 +45,6 @@ Le visuel de tuile utilise `--grouptile-visual-bg` = `{primitive.color.blue.50}`
   { title: "Paramètres", subtitle: "Notifications • Jauge • Accueil", visual: <Settings /> },
 ]} />
 ```
+
+## Chevron droit fourni
+Le fichier `src/assets/icons/Chevron_right.svg` est la référence des tuiles : tracé plein inchangé, zone 16 × 16 px, gris du token `--color-icon-secondary`. `AppIcon name="chevron-right" size={16}` et les appels existants `variant="compact"` affichent ce même SVG. Les dessins historiques des autres tailles sont conservés, sans agrandir le nouveau tracé.

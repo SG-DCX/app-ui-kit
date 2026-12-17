@@ -18,6 +18,8 @@ Encart d'information contextuelle. **Une seule version : Info.** Il n'existe ni 
 ```
 Largeur adaptée à l'écran, posé dans le contenu avec 16 px de marge latérale. `role="note"`.
 
+Le Menu réutilise ce composant pour « Rubriques déplacées », avec `onDismiss` et un nom de fermeture explicite. Les liens du Menu sont composés séparément sous le message avec `LibappButtonLink` ; ne pas signaler ce MessageInfo comme manquant ni lui ajouter un titre.
+
 ## À éviter
 * Réintroduire des statuts colorés ou un titre.
 * Utiliser MessageInfo pour une erreur de champ (voir bulles d'erreur) ou une confirmation (voir Toaster).

@@ -47,3 +47,6 @@
 - [x] Catalogue : remplacer les flèches des exemples sélectionnés par des chevrons.
 - [x] Tuiles : petits chevrons droits officiels de 16 px dans Tile, GroupTile et Widget.
 - [x] Menu : marges latérales de 16 px et largeur uniforme des blocs.
+
+- [x] Chevron fourni : original intact, priorité dans AppIcon et la galerie, gris tokenisé, vérification des tuiles et documentation.
+- [x] Menu : utiliser le MessageInfo existant pour Rubriques déplacées, sans mention de composant manquant.

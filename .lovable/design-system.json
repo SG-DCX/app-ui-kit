@@ -189,7 +189,7 @@
     },
     {
       "name": "AppIcon",
-      "usage": "Pictogrammes officiels avec tracés source par taille et versions outline, flattened, compact, compact-flattened. La nouvelle planche est extraite en SVG individuels ; logos conservés.",
+      "usage": "Pictogrammes officiels avec tracés source par taille et versions outline, flattened, compact, compact-flattened. Le chevron droit de 16 px utilise le SVG Chevron_right fourni, prioritaire sur la planche pour outline et compact ; logos conservés.",
       "examples": [
         {
           "label": "Logo Wero",
@@ -200,7 +200,7 @@
           "code": "<AppIcon name=\"bell\" variant=\"flattened\" size={32} />"
         },
         {
-          "label": "Chevron compact",
+          "label": "Chevron des tuiles fourni",
           "code": "<AppIcon name=\"chevron-right\" variant=\"compact\" size={16} />"
         },
         {
@@ -213,6 +213,7 @@
         "Ne pas utiliser de taille hors 16, 24, 32, 48 et 64.",
         "Ne pas redessiner les tracés de la planche ni synthétiser une taille absente.",
         "Ne pas confondre flattened et un état sélectionné.",
+        "Ne pas reconstruire ni agrandir Chevron_right.svg : son tracé fourni est utilisé uniquement à 16 px.",
         "Les flèches Wero arrow-down/arrow-up sont fournies uniquement en zone 32 px : ne pas agrandir ni régénérer leurs tracés 17 × 20 px."
       ]
     },

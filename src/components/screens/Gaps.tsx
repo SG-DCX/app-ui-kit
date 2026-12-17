@@ -1,9 +1,9 @@
 import type { ReactNode, ComponentPropsWithoutRef } from "react";
 import { forwardRef, useEffect, useId, useState } from "react";
 import * as SwitchPrimitives from "@radix-ui/react-switch";
-import { X } from "lucide-react";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { LibappButtonLink } from "@/components/ui/LibappButtonLink";
+import { LibappMessageInfo } from "@/components/ui/LibappMessageInfo";
 import { detectSwitchPlatform, type SwitchPlatform } from './switch-platform';
 
 export interface MissingProps extends ComponentPropsWithoutRef<'div'> {
@@ -147,19 +147,14 @@ export interface MenuRelocatedInfoProps extends ComponentPropsWithoutRef<'sectio
   onAction: (label: string) => void;
 }
 
-/** Preview only: MessageInfo does not expose a title or action slots. */
+/** Preview composition: native MessageInfo followed by the Menu's text actions. */
 export const MenuRelocatedInfo = forwardRef<HTMLElement, MenuRelocatedInfoProps>(function MenuRelocatedInfo({ onDismiss, onAction, className = '', ...props }, ref) {
   return (
-    <section ref={ref} aria-label="Rubriques déplacées" className={`flex items-start gap-[var(--messageinfo-gap)] rounded-[var(--messageinfo-radius)] border border-[var(--messageinfo-border)] bg-[var(--messageinfo-bg)] p-[var(--messageinfo-padding)] ${className}`} {...props}>
-      <AppIcon name="info" size={24} className="shrink-0 text-[var(--messageinfo-icon)]" />
-      <div className="min-w-0 flex-1">
-        <h2 className="m-0 font-[family-name:var(--font-heading)] text-[14px] font-bold text-[var(--color-text-primary)]">Rubriques déplacées</h2>
-        <p className="mb-4 mt-2 text-[14px] text-[var(--messageinfo-text)]">Découvrez où elles se trouvent désormais</p>
+    <section ref={ref} aria-label="Rubriques déplacées" className={`flex w-full min-w-0 flex-col gap-3 ${className}`} {...props}>
+      <LibappMessageInfo message="Rubriques déplacées : découvrez où elles se trouvent désormais." onDismiss={onDismiss} dismissLabel="Fermer Rubriques déplacées" />
         <div className="flex flex-col items-start gap-3">
           {['Retrouver Wero', 'Retrouver Prélèvements', 'Contestation, réclamation, résiliation'].map(label => <LibappButtonLink key={label} label={label} onClick={() => onAction(label)} className="whitespace-normal! text-left text-[14px]!" />)}
         </div>
-      </div>
-      <LibappButtonLink label="" aria-label="Fermer Rubriques déplacées" statusIcon="Left" icon={<X size={16} aria-hidden="true" />} onClick={onDismiss} className="size-[var(--messageinfo-close-size)] shrink-0 text-[var(--messageinfo-close-icon)]" />
     </section>
   );
 });

@@ -43,7 +43,7 @@ function Page() {
             items={ITEMS.map(([icon, title, sub]) => ({ title, subtitle: sub, visual: <AppIcon name={icon} size={32} />, onClick: () => { if (icon === "shield") void navigate({ to: "/maquettes/code-secret" }); else notify(title); } }))}
           />
           <LibappTile type="Simple" title="Informations légales" onClick={() => notify('Informations légales')} />
-          {!dismissed && <Missing name="MessageInfo avec titre et liens" layout="outline"><MenuRelocatedInfo onDismiss={() => setDismissed(true)} onAction={notify} /></Missing>}
+          {!dismissed && <MenuRelocatedInfo onDismiss={() => setDismissed(true)} onAction={notify} />}
           <p className="m-0 text-center text-[12px] text-[var(--color-text-secondary)]">V.5.18.4 (51841742)</p>
         </div>
       </div>

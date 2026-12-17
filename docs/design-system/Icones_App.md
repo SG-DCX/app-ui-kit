@@ -180,3 +180,6 @@ Les originaux sont conservés intacts dans `src/assets/icons/wero-arrow-down.svg
 
 ## Références Avenir — Virements
 Les dessins International, PEL, Suivi et Plafonds sont reconstitués d’après la capture du 17 décembre, sans SVG officiel fourni. Utiliser `AvenirIcon` (`international`, `pel`, `transfer-tracking`, `transfer-limit`), en 32 px uniquement. Ils sont séparés d’AppIcon et portent dans `/icones` la mention « DS Avenir — à revoir pour aligner avec les nouveaux pictos ». Le proto Virements affiche les dessins sans annotations ni encadrements de diagnostic ; cela ne confirme pas les tuiles carrées comme composant officiel. Ne pas remplacer les icônes App ou le logo Wero original par ces reconstitutions.
+
+## Chevron des tuiles — SVG fourni
+`Chevron_right.svg` est conservé intact sous `src/assets/icons/`. Son tracé exact remplace le chevron droit de 16 px dans `AppIcon` pour les versions `outline` et `compact`. La galerie indique « Référence tuiles · 16 px » et affiche le gris de `--color-icon-secondary`. Le fichier adapté dans `supplied/16` ne change que le remplissage en `currentColor` ; le chemin et le viewBox restent identiques. Les autres tailles et directions restent celles de la planche historique.

@@ -108,8 +108,17 @@ export const appIconNames = [
 ] as const;
 export type AppIconName = (typeof appIconNames)[number];
 
+/** Supplied tile chevron replaces the historical 16px outline/compact drawing only. */
+export function isSuppliedTileChevron(name: AppIconName, size: AppIconSize, variant: AppIconVariant = 'outline') {
+  return name === 'chevron-right' && size === 16 && (variant === 'outline' || variant === 'compact');
+}
+
+function getSuppliedTileChevron(name: AppIconName, size: AppIconSize, variant: AppIconVariant) {
+  return isSuppliedTileChevron(name, size, variant) ? sources[16]?.['chevron-right'] : undefined;
+}
+
 export function isAppIconAvailable(name: AppIconName, size: AppIconSize, variant: AppIconVariant = 'outline') {
-  return Boolean(getSheetArtwork(name, variant, size) || (variant === 'outline' && sources[size]?.[name]));
+  return Boolean(getSuppliedTileChevron(name, size, variant) || getSheetArtwork(name, variant, size) || (variant === 'outline' && sources[size]?.[name]));
 }
 
 export interface AppIconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
@@ -123,10 +132,11 @@ export interface AppIconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
 /** Pictogramme officiel de la planche « icones_app.pdf ». */
 export const AppIcon = forwardRef<SVGSVGElement, AppIconProps>(function AppIcon({ name, size = 24, variant = 'outline', label, className, ...props }, ref) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const supplied = getSuppliedTileChevron(name, size, variant);
   const sheet = getSheetArtwork(name, variant, size);
   const legacy = variant === 'outline' ? sources[size]?.[name] : undefined;
-  if (!sheet && !legacy) return null;
-  const artwork = (sheet?.body ?? legacy ?? "")
+  if (!supplied && !sheet && !legacy) return null;
+  const artwork = (supplied ?? sheet?.body ?? legacy ?? "")
     .replace(/id="([^"]+)"/g, (_, sourceId: string) => `id="${id}-${sourceId}"`)
     .replace(/url\(#([^)]+)\)/g, (_, sourceId: string) => `url(#${id}-${sourceId})`);
   return (
@@ -134,7 +144,7 @@ export const AppIcon = forwardRef<SVGSVGElement, AppIconProps>(function AppIcon(
       ref={ref}
       width={size}
       height={size}
-      viewBox={sheet?.viewBox ?? `0 0 ${size} ${size}`}
+      viewBox={supplied ? '0 0 16 16' : sheet?.viewBox ?? `0 0 ${size} ${size}`}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}

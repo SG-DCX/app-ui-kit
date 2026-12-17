@@ -2052,7 +2052,7 @@
       },
       "chevronColor": {
         "$type": "color",
-        "$value": "{color.icon.primary}"
+        "$value": "{color.icon.secondary}"
       },
       "focusRing": {
         "$type": "color",
@@ -2114,7 +2114,7 @@
         "$type": "color"
       },
       "chevron": {
-        "$value": "{color.icon.primary}",
+        "$value": "{color.icon.secondary}",
         "$type": "color"
       },
       "visualBg": {

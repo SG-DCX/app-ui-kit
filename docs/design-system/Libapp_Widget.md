@@ -62,3 +62,6 @@ Carte à débit immédiat :
 
 ## Points non documentés dans la fiche (choix par défaut, à confirmer)
 Couleur du filet (gris clair), fond du visuel de service (#F1F1FA). Le visuel CB est désormais issu de `Cartes_1.pdf`, sans dégradé de remplacement.
+
+## Chevron droit fourni
+Le fichier `src/assets/icons/Chevron_right.svg` est la référence des tuiles : tracé plein inchangé, zone 16 × 16 px, gris du token `--color-icon-secondary`. `AppIcon name="chevron-right" size={16}` et les appels existants `variant="compact"` affichent ce même SVG. Les dessins historiques des autres tailles sont conservés, sans agrandir le nouveau tracé.

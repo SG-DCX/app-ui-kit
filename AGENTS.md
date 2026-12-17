@@ -44,7 +44,7 @@ use the editor.
 - Keep the preview's mockup inventory in `src/components/screens/maquette-pages.ts`, grouped by confirmed design-system universe; unknown journeys stay separate. Why: avoid presenting webviews as native kit references.
 - Native mockup navigation uses `src/components/screens/native-navigation.ts` for kit control callbacks; connection validates only the existing demo code and never creates a real session. Why: keep preview journeys coherent without introducing authentication.
 - Grouped navigation uses `LibappGroupTile`; Profil uses its plain visual and Header back-only; single menu entries use Tile Simple. Render chevrons with AppIcon size=16. Why: reuse kit variants and size-specific artwork.
-- Tile, GroupTile and Widget use the supplied `chevron-right` compact artwork at size 16, without CSS resizing or rotation. Why: tile navigation must retain the small source-sized drawing and stroke.
+- Tile, GroupTile and Widget use the uploaded `Chevron_right.svg` through `chevron-right` at size 16, without CSS resizing or rotation; AppIcon prioritizes it for outline/compact 16 only. Why: retain the exact supplied tile artwork while preserving historical drawings at other sizes.
 - Current DCX visual rules (background #FBFBFB, Revive banners #F1F1FA no border, Quickaccess #F1F1FA, LibappWidget, SemiBold buttons) are listed in the "Règles DCX en vigueur" section of `DESIGN_SYSTEM.md` and `LOVABLE_KNOWLEDGE.md`. Why: single place for designer updates.
 - Home sections (accounts, savings, credit, services, cashback, Wero) use `LibappWidget` (doc `docs/design-system/Libapp_Widget.md`, tokens `--widget-*`); current accounts show linked bank cards below in the same card. Deferred cards show their amount; immediate cards show the « Débit immédiat » tag and a right chevron instead. Why: official DCX Libapp_Widget.
 - Wero widget actions are `LibappButtonIcon` in its `label` variant (56×56 circle with drop shadow and no border, 32px pictogram, SemiBold 16px caption 8px below, like quickaccess); the visible caption is the accessible name. Why: DCX shows the action name under the icon without using a quickaccess tile.
@@ -76,6 +76,7 @@ use the editor.
 - Every tile (LibappTile, LibappGroupTile) has an 8px radius and drop shadow via `--tile-*` / `--grouptile-*` tokens, never a border. Why: DCX tile rule.
 - Component and version statuses (current / to-verify / next) live only in `src/lib/component-status.ts`; wrap screen usages of non-current entries in `StatusFrame` and tell the user. Why: designers must see which elements are unconfirmed or upcoming.
 - LibappMessageInfo has a single info version (no status, title or icon toggle) with an optional `onDismiss` close button, styled via `--messageinfo-*`. Why: DCX ships only the info message.
+- Menu relocation information composes the existing MessageInfo with separate ButtonLink actions, without a Missing wrapper. Why: reuse the available kit component without extending its native API.
 - `Tag` has only the two native variants `highlight` and `neutral`; no stroke, colour or close options. Why: DCX native app tags.
 - Export kit components from src/index.ts. Why: stable imports for library consumers.
 - Headers include LibappStatusBar; tab bars and drawers include LibappHomeIndicator. Why: the fold line depends on iOS system bars.

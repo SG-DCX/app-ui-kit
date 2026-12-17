@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { AppIcon, appIconNames, APP_ICON_SIZES, APP_ICON_SPEC, isAppIconAvailable, type AppIconSize } from "@/components/icons/AppIcon";
+import { AppIcon, appIconNames, APP_ICON_SIZES, APP_ICON_SPEC, isAppIconAvailable, isSuppliedTileChevron, type AppIconSize } from "@/components/icons/AppIcon";
 import { AvenirIcon } from "@/components/icons/AvenirIcon";
 import { avenirIconEntries } from "@/components/icons/avenir-icons";
 import { LibappButton } from "@/components/ui/LibappButton";
@@ -59,14 +59,15 @@ function IconesPage() {
           {filteredNames.filter(name => variant === 'outline' || entries.some(entry => entry.name === name)).map((name) => {
             const entry = entries.find(item => item.name === name);
             const available = isAppIconAvailable(name, size, variant);
+            const suppliedChevron = isSuppliedTileChevron(name, size, variant);
             return (
             <li key={name} className="flex min-h-[140px] min-w-0 flex-col items-center justify-center gap-4 rounded-lg p-4 text-center" style={{ background: "var(--color-bg-surface)", color: "var(--color-icon-primary)" }}>
               <span className="relative inline-block" style={{ width: size, height: size }}>
-                {available && <AppIcon name={name} size={size} variant={variant} />}
+                {available && <AppIcon name={name} size={size} variant={variant} className={suppliedChevron ? 'text-[var(--color-icon-secondary)]' : undefined} />}
                 {zone && available && <span aria-hidden="true" className="pointer-events-none absolute" style={{ inset: pad, outline: "1px solid var(--color-border-brand-default)" }} />}
               </span>
               <code className="w-full break-words text-[12px] leading-5" style={{ color: "var(--color-text-secondary)" }}>{name}</code>
-              {entry && <span className="text-[12px] text-[var(--color-text-secondary)]">{entry.id} · {Object.keys(entry.sizes).sort((a,b) => Number(a)-Number(b)).join(' / ')} px</span>}
+              {suppliedChevron ? <span className="text-[12px] text-[var(--color-text-secondary)]">Chevron_right.svg · Référence tuiles · 16 px</span> : entry && <span className="text-[12px] text-[var(--color-text-secondary)]">{entry.id} · {Object.keys(entry.sizes).sort((a,b) => Number(a)-Number(b)).join(' / ')} px</span>}
               {!available && <span className="text-[12px] text-[var(--color-text-secondary)]">{size} px non fourni</span>}
             </li>
           );})}

@@ -466,7 +466,7 @@
   --grouptile-subtitle-text: var(--color-text-secondary);
   --grouptile-visual-bg: var(--primitive-color-blue-50);
   --grouptile-visual-icon: var(--color-icon-primary);
-  --grouptile-chevron-color: var(--color-icon-primary);
+  --grouptile-chevron-color: var(--color-icon-secondary);
   --grouptile-focus-ring: var(--color-border-status-info);
   /* Libapp_Widget */
   --widget-gap: 12px;
@@ -478,7 +478,7 @@
   --widget-label-text: var(--color-text-primary);
   --widget-number-text: var(--color-text-primary);
   --widget-amount-text: var(--color-text-status-success);
-  --widget-chevron: var(--color-icon-primary);
+  --widget-chevron: var(--color-icon-secondary);
   --widget-visual-bg: var(--color-bg-brand-light);
   --widget-card-visual-from: var(--primitive-color-yellow-800);
   --widget-card-visual-to: var(--primitive-color-orange-800);
