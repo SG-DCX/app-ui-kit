@@ -26,3 +26,5 @@
 - [ ] Virements : logo Wero, pictogrammes international, PEL, suivi et plafonds — attend les SVG officiels ; zones réservées sans dessins substitués.
 - [x] Catalogue : Toaster, Modal, AppTour et Drawer affichés dans un cadre avec bouton « Rejouer ».
 - [x] Accueil : deux entrées Proto de l’app et Kit UI App, sommaire Notice / Icônes / Composants et retours cohérents.
+
+- [x] Notice et Icônes : pages web grand écran sans cadre mobile ; pictogrammes noirs sur le sommaire Kit UI App.

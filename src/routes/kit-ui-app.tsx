@@ -84,7 +84,7 @@ function KitUiApp() {
               className="group flex min-h-[300px] flex-col rounded-[20px] bg-[var(--color-bg-surface)] p-6 no-underline shadow-[var(--shadow-elevated)] outline-none transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-border-brand-default)] motion-reduce:transition-none motion-reduce:hover:transform-none sm:p-7"
             >
               <div className="flex items-start justify-between gap-4">
-                <span className="flex h-14 w-14 items-center justify-center rounded-[16px] bg-[var(--color-bg-brand-light)] text-[var(--color-icon-brand-default)]">
+                <span className="flex h-14 w-14 items-center justify-center rounded-[16px] bg-[var(--color-bg-brand-light)] text-[var(--color-icon-primary)]">
                   <AppIcon name={resource.icon} size={32} />
                 </span>
                 <span className="font-[family-name:var(--font-heading)] text-[13px] font-semibold text-[var(--color-text-tertiary)]">0{index + 1}</span>

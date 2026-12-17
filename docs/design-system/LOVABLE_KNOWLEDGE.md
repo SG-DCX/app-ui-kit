@@ -6,6 +6,8 @@
 
 ## 1. Architecture Globale & Gabarit Mobile (`390px`)
 
+**Exception documentation :** `/notice` et `/icones` sont des pages web larges dans la continuité de `/kit-ui-app`, sans cadre mobile. Le cadre de 390 px reste réservé aux aperçus de l’application et aux exemples mobiles. Les pictogrammes du sommaire Kit UI App utilisent `--color-icon-primary` (noir).
+
 * **Viewport de référence :** `390px × 844px` (mobile iOS standard). Sur desktop, toujours centrer l'application dans un conteneur mobile de `max-w-[390px]` avec ombre portée externe.
 * **Fond de page global :** `var(--color-bg-default)` (`#FBFBFB`), sur lequel reposent les surfaces cartes `var(--color-bg-surface)` (`#FFFFFF`).
 * **Polices officielles :**
