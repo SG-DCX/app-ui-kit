@@ -1,6 +1,6 @@
 # Composant : Libapp_ProgressBar
 
-> ⚠️ **À vérifier :** la présence de ce composant dans le Storybook officiel n'est pas confirmée. Avant de l'utiliser, vérifier qu'il existe vraiment ; dans les maquettes, l'envelopper dans `<ToVerify name>`.
+> **Statut : Actuel — en production**, confirmé par le designer. Aucune mention « À vérifier » n'est nécessaire.
 
 
 ## Rôle & Contexte d'usage

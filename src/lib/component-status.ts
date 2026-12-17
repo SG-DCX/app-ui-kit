@@ -12,7 +12,6 @@ export const COMPONENT_STATUS: Record<string, Exclude<ComponentStatus, "current"
   Input: "to-verify",
   OptionCard: "to-verify",
   AmountTile: "to-verify",
-  ProgressBar: "to-verify",
   ReviveHome: "next",
   Tooltips: "next",
 };

@@ -1364,11 +1364,11 @@ Selon la planche officielle *Anatomy* :
 
 ## Composants à vérifier
 
-Input, OptionCard, AmountTile et ProgressBar ne sont peut-être pas présents dans le Storybook officiel (liste : `src/lib/unverified-components.ts`). Tout usage doit être signalé « À vérifier » (`ToVerify` dans les maquettes, tag dans `/composants`) et mentionné dans la réponse. Retirer un composant de la liste une fois son existence confirmée.
+Input, OptionCard et AmountTile ne sont peut-être pas présents dans le Storybook officiel (liste : `src/lib/unverified-components.ts`). Tout usage doit être signalé « À vérifier » (`ToVerify` dans les maquettes, tag dans `/composants`) et mentionné dans la réponse. ProgressBar est confirmé comme actuel en production et ne porte plus cette mention.
 
 ## Statuts des composants : Actuel, À vérifier, Prochain
 
-Source unique : `src/lib/component-status.ts`. **Actuel** = présent et développé. **À vérifier** = présence dans le Storybook non confirmée (Input, OptionCard, AmountTile, ProgressBar). **Prochain** = bientôt développé (modèle unique ReviveHome d’alerting, Tooltips et TooltipsSpotlight). Le catalogue `/composants` propose les onglets Tous · Actuels · À vérifier · Prochains. Dans les maquettes, encadrer un usage À vérifier ou Prochain avec `StatusFrame` (`Gaps.tsx`) et le signaler dans la réponse.
+Source unique : `src/lib/component-status.ts`. **Actuel** = présent et développé, notamment ProgressBar confirmé en production. **À vérifier** = présence dans le Storybook non confirmée (Input, OptionCard, AmountTile). **Prochain** = bientôt développé (modèle unique ReviveHome d’alerting, Tooltips et TooltipsSpotlight). Le catalogue `/composants` propose les onglets Tous · Actuels · À vérifier · Prochains. Dans les maquettes, encadrer un usage À vérifier ou Prochain avec `StatusFrame` (`Gaps.tsx`) et le signaler dans la réponse.
 
 ## Règles DCX en vigueur (mises à jour designers)
 

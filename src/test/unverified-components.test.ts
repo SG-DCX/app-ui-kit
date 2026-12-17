@@ -1,8 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { UNVERIFIED_COMPONENTS, isUnverified } from "@/lib/unverified-components";
 describe("composants à vérifier", () => {
-  it("liste exactement Input, OptionCard, AmountTile, ProgressBar", () => {
-    expect([...UNVERIFIED_COMPONENTS].sort()).toEqual(["AmountTile", "Input", "OptionCard", "ProgressBar"]);
+  it("liste exactement Input, OptionCard, AmountTile", () => {
+    expect([...UNVERIFIED_COMPONENTS].sort()).toEqual(["AmountTile", "Input", "OptionCard"]);
   });
   it("Button n'est pas à vérifier", () => {
     expect(isUnverified("Button")).toBe(false);
@@ -12,6 +12,11 @@ describe("composants à vérifier", () => {
 
 import { statusOf, sectionStatuses } from "@/lib/component-status";
 describe("statuts des composants", () => {
+  it("ProgressBar est actuel et confirmé en production", () => {
+    expect(statusOf("ProgressBar")).toBe("current");
+    expect(sectionStatuses("ProgressBar")).toEqual(["current"]);
+    expect(isUnverified("ProgressBar")).toBe(false);
+  });
   it("le modèle unique d’alerting reste Prochain", () => {
     expect(statusOf("ReviveHome")).toBe("next");
     expect(sectionStatuses("ReviveHome").sort()).toEqual(["next"]);
