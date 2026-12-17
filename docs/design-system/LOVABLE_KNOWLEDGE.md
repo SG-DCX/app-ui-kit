@@ -62,7 +62,7 @@
 2. **Modales & Visites guidées :**
    * `Libapp_Modal` : Fenêtre centrée (`max-w-[358px]`, rayon `16px`) pour confirmations et mises en avant de services (ex. `WERO`).
    * `LibApp_Drawer` : Panneau coulissant depuis le bas (*Bottom Sheet*) pour listes d'options et informations légales.
-   * `Libapp_AppTour` & `Tooltips` : Parcours de découverte fonctionnelle (plein écran `#010035` à 60% ou bulle fléchée `265×180px` avec tag `"1/2"`).
+   * `Libapp_AppTour` & `Tooltips` : Parcours de découverte fonctionnelle (plein écran `#010035` à 60% ou bulle fléchée `265×180px` avec tag `"1/2"`). `TooltipsSpotlight` ajoute à la bulle le voile #010035 à 60 %, une découpe réellement cliquable autour de la cible et les barres système blanches au-dessus du voile.
    * `Libapp_Toaster` : Notification flottante temporaire (`bottom-[92px]`, au-dessus de la `Libapp_Tabbar`).
 
 ---
@@ -1348,6 +1348,17 @@ Selon la planche officielle *Anatomy* :
   * Toujours permettre de quitter le tour guidé via la croix `Cross` (`24px × 24px`) en haut à droite.
 * **À éviter :**
   * Ne pas afficher plusieurs tooltips simultanément sur le même écran.
+
+### `TooltipsSpotlight` — voile et cible interactive
+* Compose `Tooltips` avec le voile `--tooltip-overlay-bg` (#010035 à 60 %) et une découpe SVG arrondie autour de `targetRef`.
+* Seule la cible reste visible et cliquable dans la découpe ; les autres interactions pointeur sont bloquées. Le contour utilise `--tooltip-spotlight-border`.
+* `LibappStatusBar` et `LibappHomeIndicator` sont rendus en variante claire au-dessus du voile et restent illustratifs.
+* `containerRef` limite le voile au cadre mobile ; sans cette référence, il couvre le viewport. La géométrie suit redimensionnement et défilement.
+* Échap ferme le tour, Tab parcourt uniquement la cible et les actions de la bulle, et la fermeture restitue le focus au déclencheur.
+
+```tsx
+<TooltipsSpotlight open={open} targetRef={targetRef} containerRef={mobileFrameRef} title="RIB sur votre accueil" description="Retrouvez votre RIB directement depuis vos raccourcis." step={1} totalSteps={2} position="Bottom" onNext={next} onClose={close} />
+```
 
 ## Composants à vérifier
 

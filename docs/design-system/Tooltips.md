@@ -30,3 +30,23 @@ Bulle d'aide contextuelle ou d'étape de visite guidée (*App tour*) pointant ve
 * **À éviter :**
   * Ne pas afficher plusieurs tooltips simultanément sur le même écran.
 
+## Visite guidée avec voile (`TooltipsSpotlight`)
+`TooltipsSpotlight` compose la bulle avec un voile `--tooltip-overlay-bg` (#010035 à 60 %) et une découpe arrondie autour de `targetRef`. La cible reste visible et cliquable ; les autres interactions pointeur sont bloquées. Le contour utilise `--tooltip-spotlight-border` et les barres système sont les composants `LibappStatusBar` / `LibappHomeIndicator` en variante claire, au-dessus du voile.
+
+```tsx
+<TooltipsSpotlight
+  open={open}
+  targetRef={targetRef}
+  containerRef={mobileFrameRef}
+  title="RIB sur votre accueil"
+  description="Retrouvez votre RIB directement depuis vos raccourcis."
+  step={1}
+  totalSteps={2}
+  position="Bottom"
+  onNext={next}
+  onClose={close}
+/>
+```
+
+`containerRef` limite le voile au cadre mobile ; sans cette référence, il couvre le viewport. La découpe suit les redimensionnements et le défilement. La bulle est nommée par son titre, Échap ferme le tour, Tab parcourt uniquement la cible et les actions de la bulle, puis le focus revient au déclencheur. Ne pas placer une seconde couche interactive au-dessus de la découpe.
+

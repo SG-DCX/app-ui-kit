@@ -34,6 +34,7 @@ export { LibappWidget, type LibappWidgetProps } from './components/ui/LibappWidg
 export { LibAppDrawer, type LibAppDrawerProps } from './components/ui/LibAppDrawer';
 export { Tag, type TagProps } from './components/ui/Tag';
 export { Tooltips, type TooltipsProps } from './components/ui/Tooltips';
+export { TooltipsSpotlight, type TooltipsSpotlightProps } from './components/ui/TooltipsSpotlight';
 export { AppIcon, type AppIconName } from './components/icons/AppIcon';
 export { TabbarIcon, getTabbarIconVariant, type TabbarIconName } from './components/icons/TabbarIcon';
 export { LibappRevive, type LibappReviveProps } from './components/ui/LibappRevive';

@@ -10,6 +10,8 @@ Utiliser les icônes officielles AppIcon et TabbarIcon. Les variantes filaires d
 
 ReviveHome possède uniquement le modèle d’alerting : date et croix en haut, pictogramme dans un carré gris clair, compte gris et titre gras. Date et fermeture obligatoires, aucun autre variant. Les alertings partagent le carrousel avec les bannières LibappRevive (316 × 136 px, 5 tuiles maximum), sans pastilles. Le modèle reste signalé Prochain. Préserver les gouttières de leur zone défilante pour ne pas couper les ombres.
 
+Pour une étape de visite guidée pointant un élément de l’écran, composer `TooltipsSpotlight` avec `targetRef`. Son voile #010035 à 60 % comporte une vraie découpe arrondie qui laisse uniquement la cible visible et cliquable ; les barres système sont blanches au-dessus du voile. Ne pas simuler cette découpe avec un fond opaque posé sur la cible.
+
 La documentation détaillée du kit est conservée dans `docs/design-system/LOVABLE_KNOWLEDGE.md` et les fiches associées. Les références sous `.lovable/rules/` sont produites lors de la publication ; ne pas les modifier à la main. Le catalogue `/composants` et les maquettes sont des surfaces de vérification, non des composants à réutiliser.
 
 La jauge avant connexion utilise LibappHeader avec variant="preconnection" : en-tête blanc et dessin officiel SG avec signature, sans titre ni actions. Le SVG de référence sous src/assets/logos conserve les tracés fournis et les proportions intrinsèques ; ne pas recréer le logo. La barre de statut du dessin est illustrative, jamais une lecture de l’état système. Voir Libapp_Header.md pour les usages.

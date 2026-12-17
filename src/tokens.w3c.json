@@ -1938,6 +1938,34 @@
       "footerGap": {
         "$type": "dimension",
         "$value": "16px"
+      },
+      "overlayBg": {
+        "$type": "color",
+        "$value": "{primitive.color.blue.950-alpha-60}"
+      },
+      "spotlightBorder": {
+        "$type": "color",
+        "$value": "{color.border.inverse}"
+      },
+      "spotlightBorderWidth": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "spotlightRadius": {
+        "$type": "dimension",
+        "$value": "{component.tooltip.radius}"
+      },
+      "spotlightPadding": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.8}"
+      },
+      "spotlightGap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}"
+      },
+      "viewportMargin": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}"
       }
     },
     "groupTile": {

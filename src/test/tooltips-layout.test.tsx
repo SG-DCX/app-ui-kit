@@ -4,6 +4,10 @@ import { Tooltips } from "@/components/ui/Tooltips";
 
 describe("Tooltips selon la capture DCX", () => {
   const ui = () => render(<Tooltips title="Le titre" description="Le texte" step={1} totalSteps={3} onNext={() => {}} onClose={() => {}} />);
+  it("nomme la bulle et associe son texte descriptif", () => {
+    ui();
+    expect(screen.getByRole("dialog", { name: "Le titre" })).toHaveAccessibleDescription("Le texte");
+  });
   it("met la croix dans la rangée du titre", () => {
     const { container } = ui();
     const header = container.querySelector('[data-part="header"]')!;

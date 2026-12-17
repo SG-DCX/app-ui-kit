@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { Missing, Switch, StatusTag } from "@/components/screens/Gaps";
@@ -37,6 +37,7 @@ import { LibappWidget } from "@/components/ui/LibappWidget";
 import { LibAppDrawer } from "@/components/ui/LibAppDrawer";
 import { Tag } from "@/components/ui/Tag";
 import { Tooltips, type TooltipPosition } from "@/components/ui/Tooltips";
+import { TooltipsSpotlight } from "@/components/ui/TooltipsSpotlight";
 import type { CardType } from "@/assets/cards/catalog";
 
 export const Route = createFileRoute("/composants")({
@@ -128,6 +129,51 @@ function Case({ label, children, dark = false, fullWidth = false, status }: { la
 
 function OpenButton({ label, onClick }: { label: string; onClick: () => void }) {
   return <LibappButton variant="secondary" size="lg" onClick={onClick}>{label}</LibappButton>;
+}
+
+function TooltipSpotlightDemo() {
+  const [open, setOpen] = useState(false);
+  const [step, setStep] = useState(1);
+  const [action, setAction] = useState("Aucune action déclenchée");
+  const targetRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div className="flex flex-col gap-3 pb-4">
+      <div className="flex items-center gap-4 px-4 pt-4">
+        <OpenButton label="Voir la visite ciblée" onClick={() => { setStep(1); setOpen(true); }} />
+        <p aria-live="polite" className="m-0 text-[13px] text-[var(--color-text-secondary)]">{action}</p>
+      </div>
+      <div ref={containerRef} className="relative h-[620px] overflow-hidden bg-[var(--color-bg-default)]">
+        <div className="flex h-full flex-col">
+          <LibappHeader variant="home-tabs" onTabChange={noop} onContact={noop} onNotifications={noop} onLogout={noop} />
+          <div className="flex-1 bg-[var(--color-bg-surface)] px-4 py-6">
+            <LibappTitle title="Mes raccourcis" size="H2" />
+            <div className="mt-6 grid grid-cols-3 items-start gap-4">
+              <div ref={targetRef} className="rounded-[var(--tooltip-spotlight-radius)]">
+                <LibappQuickaccess label="RIB" icon={<AppIcon name="file-rib" size={32} />} onClick={() => setAction("RIB activé par le clic")} />
+              </div>
+              <LibappQuickaccess label="Carbo" icon={<AppIcon name="carbo-tree" size={32} />} onClick={() => setAction("Carbo activé par le clic")} />
+              <LibappQuickaccess label="Banxup" icon={<AppIcon name="users" size={32} />} onClick={() => setAction("Banxup activé par le clic")} />
+            </div>
+          </div>
+          <LibappTabbar activeTab="accueil" onTabChange={noop} />
+        </div>
+        <TooltipsSpotlight
+          open={open}
+          targetRef={targetRef}
+          containerRef={containerRef}
+          title="RIB sur votre accueil"
+          description="Retrouvez votre RIB directement depuis vos raccourcis."
+          step={step}
+          totalSteps={3}
+          position="Bottom"
+          onNext={() => setStep((current) => (current % 3) + 1)}
+          onClose={() => setOpen(false)}
+        />
+      </div>
+    </div>
+  );
 }
 
 function ComposantsPage() {
@@ -440,6 +486,7 @@ function ComposantsPage() {
 
         <Section name="Tooltips">
           {positions.map((p) => <Case key={p} label={`Flèche ${p}`}><div className="p-4"><Tooltips title="Le titre peut passer sur deux lignes" description="Un texte d’accompagnement qui peut passer sur deux lignes" step={1} totalSteps={3} ctaLabel="Suivant" position={p} onNext={noop} onClose={noop} className="!static" /></div></Case>)}
+          <Case label="Voile et cible interactive" fullWidth><TooltipSpotlightDemo /></Case>
         </Section>
 
         <Section name="Toaster">

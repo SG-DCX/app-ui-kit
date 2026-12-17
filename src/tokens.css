@@ -543,6 +543,13 @@
   --tooltip-header-gap: var(--primitive-dimension-16);
   --tooltip-text-gap: var(--primitive-dimension-8);
   --tooltip-footer-gap: var(--primitive-dimension-16);
+  --tooltip-overlay-bg: var(--primitive-color-blue-950-alpha-60);
+  --tooltip-spotlight-border: var(--color-border-inverse);
+  --tooltip-spotlight-border-width: 2px;
+  --tooltip-spotlight-radius: var(--tooltip-radius);
+  --tooltip-spotlight-padding: var(--primitive-dimension-8);
+  --tooltip-spotlight-gap: var(--primitive-dimension-16);
+  --tooltip-viewport-margin: var(--primitive-dimension-16);
 
   /* Jauge (jauge avant connexion) */
   --jauge-width: 340px;

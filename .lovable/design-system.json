@@ -159,6 +159,21 @@
         "Ne pas ajouter de pictogramme aux variantes CompteDetail et CompteDetail Disabled.",
         "Ne pas remplacer le pictogramme officiel chat par un dessin générique."
       ]
+    },
+    {
+      "name": "TooltipsSpotlight",
+      "usage": "Étape de visite guidée pointant un élément réel de l’écran. Le voile #010035 à 60 % laisse uniquement la cible visible et cliquable dans une découpe arrondie ; les barres système sont blanches au-dessus du voile.",
+      "examples": [
+        {
+          "label": "Mise en avant d’un raccourci",
+          "code": "<TooltipsSpotlight open={open} targetRef={targetRef} containerRef={mobileFrameRef} title=\"RIB sur votre accueil\" description=\"Retrouvez votre RIB directement depuis vos raccourcis.\" step={1} totalSteps={2} position=\"Bottom\" onNext={next} onClose={close} />"
+        }
+      ],
+      "antipatterns": [
+        "Ne pas simuler la découpe avec une surface opaque posée sur la cible.",
+        "Ne pas laisser les autres contrôles de l’écran interagir pendant l’étape.",
+        "Ne pas remplacer les barres système claires du kit par des dessins ad hoc."
+      ]
     }
   ]
 }

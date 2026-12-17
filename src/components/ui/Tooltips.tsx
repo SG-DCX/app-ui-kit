@@ -32,11 +32,13 @@ const arrowPositionClasses: Record<TooltipPosition, string> = {
 export const Tooltips = React.forwardRef<HTMLDivElement, TooltipsProps>(
   ({ title, description, step = 1, totalSteps, ctaLabel = 'Suivant', position = 'Bottom', onNext, onClose, className = '', ...rest }, ref) => {
     const titleId = React.useId();
+    const descriptionId = React.useId();
     return (
       <div
         ref={ref}
         role="dialog"
         aria-labelledby={titleId}
+        aria-describedby={descriptionId}
         {...rest}
         className={`relative flex w-[var(--tooltip-width)] flex-col rounded-[var(--tooltip-radius)] bg-[var(--tooltip-bg-default)] p-[var(--tooltip-padding)] shadow-[var(--tooltip-shadow)] ${className}`}
       >
@@ -63,6 +65,7 @@ export const Tooltips = React.forwardRef<HTMLDivElement, TooltipsProps>(
         </div>
 
         <p
+          id={descriptionId}
           style={{ fontFamily: 'var(--font-body)' }}
           className="m-0 mt-[var(--tooltip-text-gap)] line-clamp-2 text-[length:var(--tooltip-body-font-size)] leading-[var(--tooltip-body-line-height)] text-[var(--tooltip-body-text)]"
         >
