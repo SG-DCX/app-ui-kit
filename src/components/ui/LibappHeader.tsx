@@ -124,7 +124,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
       )}
 
       {variant !== 'home-tabs' && (
-        <div className="relative flex items-center justify-between px-[var(--header-icon-edge)] h-12">
+        <div className={`relative flex items-center justify-between px-[var(--header-icon-edge)] ${variant === 'logout-only' ? 'h-[var(--header-actions-height)]' : 'h-12'}`}>
           <div className="w-[var(--header-side-width)] flex items-center justify-start">
             {variant !== 'logout-only' && (
               <button

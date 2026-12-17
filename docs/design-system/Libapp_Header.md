@@ -57,6 +57,7 @@ Selon les 4 configurations officielles de la section *Anatomy* :
 * **Source officielle :** `src/assets/logos/header-preconnection-source.pdf` (fichier reçu inchangé) ; rendu vectoriel `src/assets/logos/header-preconnection.svg`. Les couleurs du dessin de marque sont conservées telles que fournies : exception aux tokens pour les assets officiels, pas pour les styles du composant.
 * **Largeur :** `390px` (pleine largeur viewport).
 * **Zones de pictogrammes :** chaque action occupe une zone de `24px × 24px` (`--header-icon-size`), espacée de `24px` de sa voisine (`--header-icon-gap`) et placée à `16px` du bord de l'écran (`--header-icon-edge`). La rangée conserve `44px` de haut.
+* **Continuité Accueil → Virements / Menu :** la rangée `logout-only` utilise la même hauteur `--header-actions-height` que les actions de l’accueil déployé. La déconnexion conserve exactement sa position horizontale et verticale lors du changement de page ; la rétraction au scroll de l’accueil reste inchangée.
 * **Hauteur :**
   * Variantes standard (`search-actions`, `logout-only`, `overlap`) : `~96px` à `104px` (incluant `44px` de Status Bar iOS + `52px`–`60px` de barre de navigation) `[À confirmer sur page Measurements]`.
   * Variante `home-tabs` : `~136px` à `144px` (incluant la rangée `Libapp_Tabs` en bas) `[À confirmer]`.
