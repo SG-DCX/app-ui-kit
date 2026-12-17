@@ -1450,3 +1450,6 @@ Searchbar existe en deux versions : champ blanc sans contour sur header rouge, c
 
 ### Paiement mobile — référence du 16 décembre 2026
 Wero : carte blanche ombrée sans contour extérieur, carré jaune 49 px et chevron gris. Trois colonnes d’actions : cercles blancs Demander et QR code, cercle rouge Envoyer ; cercles 56 px, pictogrammes 32 px, libellés SemiBold 16 px à 8 px. QR : `qr-code-scan`. Logo officiel et flèches simples restent signalés Manquant tant que leurs fichiers ne sont pas fournis. Voir `Libapp_Widget.md`.
+
+## Catalogue : composants superposés
+Dans `/composants`, Toaster, Modal, AppTour et Drawer sont affichés ouverts dans un cadre mobile (jamais par-dessus toute la page), avec un bouton « Rejouer » sous le cadre pour rejouer leur apparition. Tout nouveau composant superposé suit le même principe.

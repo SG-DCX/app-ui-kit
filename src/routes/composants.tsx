@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { Missing, Switch, StatusTag } from "@/components/screens/Gaps";
@@ -176,15 +176,81 @@ function TooltipSpotlightDemo() {
   );
 }
 
+/** Cadre mobile du catalogue : le transform y confine les éléments en position fixe du kit. */
+function OverlayStage({ height, replayLabel, onReplay, children }: { height: number; replayLabel: string; onReplay: () => void; children: ReactNode }) {
+  return (
+    <div className="flex flex-col">
+      <div data-overlay-stage className="relative overflow-hidden bg-[var(--color-bg-default)] [transform:translateZ(0)]" style={{ height }}>
+        {children}
+      </div>
+      <div className="p-4">
+        <LibappButton variant="secondary" size="lg" aria-label={replayLabel} onClick={onReplay}>Rejouer</LibappButton>
+      </div>
+    </div>
+  );
+}
+
+/** Ferme puis rouvre l'exemple pour rejouer son apparition. */
+function useReplay() {
+  const [open, setOpen] = useState(true);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  const close = useCallback(() => setOpen(false), []);
+  const reopenAfter = useCallback((delay: number, before?: () => void) => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => { before?.(); setOpen(true); }, delay);
+  }, []);
+  return { open, close, reopenAfter };
+}
+
+function ToasterDemo({ status }: { status: ToasterStatus }) {
+  const { open, close, reopenAfter } = useReplay();
+  const [playing, setPlaying] = useState(false);
+  const onClose = useCallback(() => {
+    close();
+    if (playing) reopenAfter(800, () => setPlaying(false));
+  }, [close, playing, reopenAfter]);
+  return (
+    <OverlayStage height={120} replayLabel={`Rejouer le message ${status}`} onReplay={() => { close(); reopenAfter(300, () => setPlaying(true)); }}>
+      <LibappToaster open={open} message={`Message ${status}`} status={status} duration={playing ? 5000 : 0} onClose={onClose} className="bottom-4!" />
+    </OverlayStage>
+  );
+}
+
+function ModalDemo() {
+  const { open, close, reopenAfter } = useReplay();
+  return (
+    <OverlayStage height={620} replayLabel="Rejouer l'ouverture de la fenêtre" onReplay={() => { close(); reopenAfter(300); }}>
+      <LibappModal open={open} onClose={close} title="Titre de la fenêtre" description="Description de la fenêtre." primaryAction={{ label: "Valider", onClick: close }} secondaryAction={{ label: "Annuler", onClick: close }} />
+    </OverlayStage>
+  );
+}
+
+function AppTourDemo() {
+  const { open, close, reopenAfter } = useReplay();
+  return (
+    <OverlayStage height={620} replayLabel="Rejouer la visite guidée" onReplay={() => { close(); reopenAfter(300); }}>
+      <LibappAppTour open={open} title="Bienvenue" description="Découvrez votre nouvelle application." primaryLabel="Commencer" secondaryLabel="Plus tard" onPrimaryClick={close} onSecondaryClick={close} onClose={close} />
+    </OverlayStage>
+  );
+}
+
+function DrawerDemo() {
+  const { open, close, reopenAfter } = useReplay();
+  return (
+    <OverlayStage height={620} replayLabel="Rejouer l'ouverture du panneau bas" onReplay={() => { close(); reopenAfter(300); }}>
+      <LibAppDrawer open={open} onClose={close} title="Panneau bas" showHandle showCloseButton>
+        <p className="m-0 text-[16px]">Contenu du panneau.</p>
+      </LibAppDrawer>
+    </OverlayStage>
+  );
+}
+
 function ComposantsPage() {
   const [checked, setChecked] = useState(true);
   const [sw, setSw] = useState(true);
   const [tab, setTab] = useState("comptes");
   const [dot, setDot] = useState(1);
-  const [drawer, setDrawer] = useState(false);
-  const [modal, setModal] = useState(false);
-  const [tour, setTour] = useState(false);
-  const [toast, setToast] = useState<ToasterStatus | null>(null);
   const [view, setView] = useState<ViewMode>("390");
   const [query, setQuery] = useState("");
 
@@ -490,31 +556,23 @@ function ComposantsPage() {
         </Section>
 
         <Section name="Toaster">
-          <Case label="Ouvrir un message (en bas de l'écran)">
-            <div className="flex flex-wrap gap-2">{toasts.map((t) => <OpenButton key={t} label={t} onClick={() => setToast(t)} />)}</div>
-          </Case>
+          {toasts.map((t) => <Case key={t} label={t} fullWidth><ToasterDemo status={t} /></Case>)}
         </Section>
 
         <Section name="Modal">
-          <Case label="Ouvrir"><OpenButton label="Ouvrir la fenêtre" onClick={() => setModal(true)} /></Case>
+          <Case label="Fenêtre ouverte" fullWidth><ModalDemo /></Case>
         </Section>
 
         <Section name="AppTour">
-          <Case label="Ouvrir"><OpenButton label="Voir la visite guidée" onClick={() => setTour(true)} /></Case>
+          <Case label="Visite guidée ouverte" fullWidth><AppTourDemo /></Case>
         </Section>
 
         <Section name="Drawer">
-          <Case label="Ouvrir"><OpenButton label="Ouvrir le panneau bas" onClick={() => setDrawer(true)} /></Case>
+          <Case label="Panneau bas ouvert" fullWidth><DrawerDemo /></Case>
         </Section>
       </main>
     </div>
 
-      <LibappToaster open={toast !== null} message={`Message ${toast ?? ""}`} status={toast ?? "neutral"} onClose={() => setToast(null)} />
-      <LibappModal open={modal} onClose={() => setModal(false)} title="Titre de la fenêtre" description="Description de la fenêtre." primaryAction={{ label: "Valider", onClick: () => setModal(false) }} secondaryAction={{ label: "Annuler", onClick: () => setModal(false) }} />
-      <LibappAppTour open={tour} title="Bienvenue" description="Découvrez votre nouvelle application." primaryLabel="Commencer" secondaryLabel="Plus tard" onPrimaryClick={() => setTour(false)} onSecondaryClick={() => setTour(false)} onClose={() => setTour(false)} />
-      <LibAppDrawer open={drawer} onClose={() => setDrawer(false)} title="Panneau bas" showHandle showCloseButton>
-        <p className="m-0 text-[16px]">Contenu du panneau.</p>
-      </LibAppDrawer>
     </FilterCtx.Provider>
     </ViewCtx.Provider>
   );

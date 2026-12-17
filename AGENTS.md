@@ -55,6 +55,7 @@ use the editor.
 - System switches are an approved exception to the Libapp-only rule: use the shared Radix-based adapter in `Gaps.tsx`, detect the platform after hydration, and default desktop to iOS; document the web/native distinction in `Controles_Systeme.md`. Why: accessible web previews must not claim to embed OS-native widgets.
 - General mobile rules (4-column grid, 16px margins, no disabled buttons, stacked bottom full-width buttons, validation button above the keyboard, input contour ≥ 3:1, bottom toasters) and RAAM 1.1 accessibility criteria live in "Règles générales app mobile & accessibilité RAAM 1.1" of `DESIGN_SYSTEM.md` and `LOVABLE_KNOWLEDGE.md`. Why: DCX target guidelines and the French mobile accessibility standard.
 - The visual catalogue `/composants` (`src/routes/composants.tsx`) shows every kit component with all its variants and states; add any new component or variant there. Why: designers check visual conformity in one place.
+- Catalogue overlays render open in a framed mobile stage with a replay button. Why: visible without clicking.
 
 - LibappButton: 3 variants, sizes lg/sm, `tone` default/inverse, tertiary needs an icon, fixed sizes only (no width option), labels capped by BUTTON_MAX_CHARS, never truncated. Why: DCX spec; width never follows text.
 - Pass a button's pictogram through the `icon` prop (`iconPosition`, `iconType`), never as a child next to the label text. Why: an icon inside the label wraps onto a second line under the text.

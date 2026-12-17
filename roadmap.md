@@ -24,3 +24,4 @@
 
 - [x] Virements : reprendre la page selon la nouvelle capture avec les composants du kit et signaler la tuile carrée manquante.
 - [ ] Virements : logo Wero, pictogrammes international, PEL, suivi et plafonds — attend les SVG officiels ; zones réservées sans dessins substitués.
+- [x] Catalogue : Toaster, Modal, AppTour et Drawer affichés dans un cadre avec bouton « Rejouer ».
