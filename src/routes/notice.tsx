@@ -9,7 +9,7 @@ function Notice() {
   return (
     <div className="min-h-screen" style={{ background: "var(--color-bg-default)" }}>
       <main className="mx-auto flex min-h-screen max-w-[390px] flex-col gap-4 p-6 shadow-lg" style={{ background: "var(--color-bg-default)" }}>
-        <Link to="/" className="text-sm font-semibold" style={{ color: "var(--color-text-secondary)" }}>← Accueil du kit</Link>
+        <Link to="/kit-ui-app" className="text-sm font-semibold" style={{ color: "var(--color-text-secondary)" }}>← Kit UI App</Link>
         <h1 className="m-0 text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>Notice d’usage pour les product designers</h1>
         <section aria-label="Notice" className="flex flex-col gap-3 rounded-xl p-4" style={{ background: "var(--color-bg-surface)", fontFamily: "var(--font-body)" }}>
                     <h3 className="m-0 text-base font-semibold">Ce que contient le kit</h3>

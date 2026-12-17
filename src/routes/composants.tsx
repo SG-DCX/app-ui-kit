@@ -286,7 +286,7 @@ function ComposantsPage() {
     <FilterCtx.Provider value={statusFilter}>
     <div className="min-h-screen bg-[var(--color-bg-default)] lg:grid lg:grid-cols-[260px_1fr]">
       <aside className="border-r border-[var(--color-border-tertiary)] bg-[var(--color-bg-surface)] p-4 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
-        <Link to="/" className="mb-4 block text-[14px] font-semibold text-[var(--color-text-secondary)]">← Accueil du kit</Link>
+        <Link to="/kit-ui-app" className="mb-4 block text-[14px] font-semibold text-[var(--color-text-secondary)]">← Kit UI App</Link>
         <div className="mb-3">
           <LibappTabs color="black" activeTab={statusFilter} onTabChange={(v) => setStatusFilter(v as StatusFilter)} tabs={[{ id: "all", label: "Tous" }, { id: "current", label: "Actuels" }, { id: "to-verify", label: "À vérifier" }, { id: "next", label: "Prochains" }]} />
         </div>

@@ -27,7 +27,7 @@ function IconesPage() {
   return (
     <MobileFrame>
       <main className="flex-1 p-4">
-        <Link to="/" className="mb-3 block text-sm font-semibold" style={{ color: "var(--color-text-secondary)" }}>← Accueil du kit</Link>
+        <Link to="/kit-ui-app" className="mb-3 block text-sm font-semibold" style={{ color: "var(--color-text-secondary)" }}>← Kit UI App</Link>
         <LibappTitle title="Icônes App" size="H1" />
         <p className="mt-2 text-[14px]" style={{ color: "var(--color-text-secondary)", fontFamily: "var(--font-body)" }}>
           {names.length} pictogrammes vectoriels extraits de la planche officielle. Le nom affiché est celui de la propriété <code>name</code>.
@@ -50,7 +50,7 @@ function IconesPage() {
             </li>
           ))}
         </ul>
-        <Link to="/" className="mt-6 block text-center text-[14px] font-semibold" style={{ color: "var(--color-text-brand-default)" }}>Retour au kit</Link>
+        <Link to="/kit-ui-app" className="mt-6 block text-center text-[14px] font-semibold" style={{ color: "var(--color-text-brand-default)" }}>Retour au Kit UI App</Link>
       </main>
     </MobileFrame>
   );

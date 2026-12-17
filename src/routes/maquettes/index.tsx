@@ -5,10 +5,10 @@ import { MAQUETTE_GROUPS } from "@/components/screens/maquette-pages";
 
 export const Route = createFileRoute("/maquettes/")({
   head: () => ({ meta: [
-    { title: "Maquettes natives et webviews Avenir | App-UI-kit" },
-    { name: "description", content: "Maquettes recréées : écrans natifs LibApp et webviews relevant du design system Avenir web." },
-    { property: "og:title", content: "Maquettes natives et webviews Avenir | App-UI-kit" },
-    { property: "og:description", content: "Retrouvez les écrans natifs LibApp et les parcours webview Avenir web dans des rubriques distinctes." },
+    { title: "Proto de l’app — Écrans et parcours | App UI Kit" },
+    { name: "description", content: "Le prototype de référence : écrans natifs LibApp, parcours et webviews relevant du design system Avenir web." },
+    { property: "og:title", content: "Proto de l’app — Écrans et parcours | App UI Kit" },
+    { property: "og:description", content: "Explorez l’application de référence, ses écrans natifs et ses parcours webview Avenir web." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -19,9 +19,9 @@ function Maquettes() {
   return (
     <MobileFrame>
       <div className="p-4">
-        <Link to="/" className="mb-3 block text-sm font-semibold" style={{ color: "var(--color-text-secondary)" }}>← Accueil du kit</Link>
-        <LibappTitle title="Maquettes recréées" size="H1" />
-        <p className="mt-2 text-[14px]" style={{ color: "var(--color-text-secondary)" }}>Les zones en pointillés orange portent l'étiquette « Manquant » : aucun composant du kit ne correspond.</p>
+        <Link to="/" className="mb-3 block text-sm font-semibold" style={{ color: "var(--color-text-secondary)" }}>← Accueil</Link>
+        <LibappTitle title="Proto de l’app" size="H1" />
+        <p className="mt-2 text-[14px]" style={{ color: "var(--color-text-secondary)" }}>La référence de l’application, ses écrans et ses parcours. Les zones en pointillés orange portent l’étiquette « Manquant » : aucun composant du kit ne correspond.</p>
         <div className="mt-6 flex flex-col gap-8">
           {MAQUETTE_GROUPS.map((group) => (
             <section key={group.id} aria-label={group.title}>
