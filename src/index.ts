@@ -16,6 +16,7 @@ export { LibappInput, type LibappInputProps } from './components/ui/LibappInput'
 export { LibappMessageInfo, type LibappMessageInfoProps, type LibappMessageInfoLink } from './components/ui/LibappMessageInfo';
 export { LibappModal, type LibappModalProps } from './components/ui/LibappModal';
 export { LibappOptionCard, type LibappOptionCardProps } from './components/ui/LibappOptionCard';
+export { LibappProfileCard, type LibappProfileCardProps } from './components/ui/LibappProfileCard';
 export { LibappProgressBar, type LibappProgressBarProps } from './components/ui/LibappProgressBar';
 export { LibappProgressStep, type LibappProgressStepProps } from './components/ui/LibappProgressStep';
 export { LibappQuickaccess, type LibappQuickaccessProps } from './components/ui/LibappQuickaccess';

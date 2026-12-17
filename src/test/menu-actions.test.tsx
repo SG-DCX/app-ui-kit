@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { MenuProfileCard, MenuRelocatedInfo } from '@/components/screens/Gaps';
+import { MenuRelocatedInfo } from '@/components/screens/Gaps';
+import { LibappProfileCard } from '@/components/ui/LibappProfileCard';
 
 afterEach(cleanup);
 
@@ -24,7 +25,7 @@ describe('Actions du Menu', () => {
   });
   it('ouvre le profil par une action accessible', () => {
     const onClick = vi.fn();
-    render(<MenuProfileCard name="Camille Rosaline" subtitle="Coordonnées • Identité • Résidence" lastConnection="12/10/2026 à 16h56" onClick={onClick} />);
+    render(<LibappProfileCard name="Camille Rosaline" subtitle="Coordonnées • Identité • Résidence" lastConnection="12/10/2026 à 16h56" onClick={onClick} />);
     fireEvent.click(screen.getByRole('button', { name: /Camille Rosaline/ }));
     expect(onClick).toHaveBeenCalledOnce();
   });

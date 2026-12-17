@@ -128,31 +128,6 @@ export function Card({ children, className = "" }: { children: ReactNode; classN
   return <div className={`rounded-lg p-4 ${className}`} style={{ background: "var(--color-bg-surface)" }}>{children}</div>;
 }
 
-export interface MenuProfileCardProps extends ComponentPropsWithoutRef<'button'> {
-  name: string;
-  subtitle: string;
-  lastConnection: string;
-}
-
-/** Preview only: no official profile card is available in LibApp. */
-export const MenuProfileCard = forwardRef<HTMLButtonElement, MenuProfileCardProps>(function MenuProfileCard({ name, subtitle, lastConnection, className = '', ...props }, ref) {
-  return (
-    <div className={`rounded-[var(--tile-radius)] bg-[var(--color-bg-surface)] p-4 shadow-[var(--tile-shadow)] ${className}`}>
-      <button ref={ref} type="button" className="flex w-full items-center gap-4 rounded border-0 bg-transparent p-0 text-left text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--color-border-brand-default)]" {...props}>
-        <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[var(--color-icon-secondary)] text-[var(--color-text-inverse)]"><AppIcon name="user" size={32} /></span>
-        <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-[var(--primitive-dimension-4)]">
-            <span className="block min-w-0 flex-1 font-[family-name:var(--font-heading)] font-bold text-[var(--grouptile-font-size)] text-[var(--grouptile-title-text)]">{name}</span>
-            <AppIcon name="chevron-right" variant="compact" size={16} className="shrink-0 text-[var(--color-icon-secondary)]" />
-          </span>
-          <span className="block font-[family-name:var(--font-body)] text-[var(--grouptile-font-size)] text-[var(--grouptile-subtitle-text)]">{subtitle}</span>
-        </span>
-      </button>
-      <p className="mb-0 mt-2 border-t border-[var(--grouptile-divider-color)] pt-3 text-[14px] text-[var(--color-text-primary)]"><strong className="font-semibold">Dernière connexion :</strong> {lastConnection}</p>
-    </div>
-  );
-});
-
 export interface MenuRelocatedInfoProps extends ComponentPropsWithoutRef<'section'> {
   onDismiss: () => void;
   onAction: (label: string) => void;

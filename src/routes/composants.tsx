@@ -18,6 +18,7 @@ import { LibappInput, type InputState, type InputStyle } from "@/components/ui/L
 import { LibappMessageInfo } from "@/components/ui/LibappMessageInfo";
 import { LibappModal } from "@/components/ui/LibappModal";
 import { LibappOptionCard } from "@/components/ui/LibappOptionCard";
+import { LibappProfileCard } from "@/components/ui/LibappProfileCard";
 import { LibappProgressBar } from "@/components/ui/LibappProgressBar";
 import { LibappProgressStep } from "@/components/ui/LibappProgressStep";
 import { LibappQuickaccess } from "@/components/ui/LibappQuickaccess";
@@ -60,14 +61,14 @@ const GROUPS = [
   { name: "Actions", items: ["Button", "ButtonIcon", "ButtonLink"] },
   { name: "Saisie", items: ["Input", "Searchbar", "Checkbox", "Interrupteur système", "Secretcode"] },
   { name: "Navigation", items: ["Header", "Tabs", "Tabbar", "Carousseldot", "ProgressStep", "ProgressBar"] },
-  { name: "Contenus", items: ["Title", "Tile", "GroupTile", "Widget", "CBDetail", "AmountTile", "OptionCard", "Quickaccess", "Jauge"] },
+  { name: "Contenus", items: ["Title", "Tile", "GroupTile", "ProfileCard", "Widget", "CBDetail", "AmountTile", "OptionCard", "Quickaccess", "Jauge"] },
   { name: "Revive", items: ["ReviveHome", "ReviveHomeOffers", "Revive"] },
   { name: "Retours et superpositions", items: ["MessageInfo", "Tag", "Tooltips", "Toaster", "Modal", "AppTour", "Drawer"] },
 ] as const;
 type SectionName = (typeof GROUPS)[number]["items"][number];
 
 /** Sections dont la largeur suit l'écran : comparées en 320 / 390 / 430 px. */
-const RESPONSIVE: SectionName[] = ["Header", "Tabs", "Tabbar", "Tile", "GroupTile", "Widget", "ReviveHomeOffers", "Revive", "MessageInfo", "Input", "Searchbar"];
+const RESPONSIVE: SectionName[] = ["Header", "Tabs", "Tabbar", "Tile", "GroupTile", "ProfileCard", "Widget", "ReviveHomeOffers", "Revive", "MessageInfo", "Input", "Searchbar"];
 type ViewMode = "320" | "390" | "430";
 
 const ViewCtx = createContext<ViewMode>("390");
@@ -501,6 +502,12 @@ function ComposantsPage() {
               ]} />
             </Case>
           ))}
+        </Section>
+
+        <Section name="ProfileCard">
+          <Case label="Profil du Menu">
+            <LibappProfileCard name="Camille Rosaline" subtitle="Coordonnées • Identité • Résidence" lastConnection="12/10/2026 à 16h56" onClick={noop} />
+          </Case>
         </Section>
 
         <Section name="Widget">

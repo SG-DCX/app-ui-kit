@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { MobileFrame } from "@/components/screens/MobileFrame";
-import { Missing, MenuProfileCard, MenuRelocatedInfo } from "@/components/screens/Gaps";
+import { MenuRelocatedInfo } from "@/components/screens/Gaps";
+import { LibappProfileCard } from "@/components/ui/LibappProfileCard";
 import { LibappHeader } from "@/components/ui/LibappHeader";
 import { LibappGroupTile } from "@/components/ui/LibappGroupTile";
 import { LibappTile } from "@/components/ui/LibappTile";
@@ -32,9 +33,7 @@ function Page() {
       <div className="flex-1 pb-[92px]">
         <LibappHeader variant="logout-only" title="Menu" onLogout={() => void navigate({ to: "/maquettes/jauge" })} />
         <div className="bg-[var(--color-bg-brand-light)] px-4 py-4">
-          <Missing name="Carte profil (avatar + dernière connexion)" layout="outline">
-            <MenuProfileCard name="Camille Rosaline" subtitle="Coordonnées • Identité • Résidence" lastConnection="12/10/2026 à 16h56" onClick={() => void navigate({ to: "/maquettes/profil" })} />
-          </Missing>
+          <LibappProfileCard name="Camille Rosaline" subtitle="Coordonnées • Identité • Résidence" lastConnection="12/10/2026 à 16h56" onClick={() => void navigate({ to: "/maquettes/profil" })} />
         </div>
         <div className="flex flex-col gap-6 px-4 py-6">
           <LibappGroupTile

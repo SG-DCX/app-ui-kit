@@ -1,5 +1,7 @@
 # SG DS App / LibApp
 
+La carte d’identité du Menu est `LibappProfileCard`, réutilisable et exportée par le kit, sans mention Manquant. Elle intègre l’avatar officiel, le nom, le sous-titre et la dernière connexion. Voir `Libapp_ProfileCard.md` ; ne pas recréer cette composition dans les maquettes.
+
 Les drawers ouverts et repliés utilisent leur ombre dédiée `--drawer-shadow`, distincte de `--shadow-elevated` des tuiles et bannières. Ne pas masquer cette ombre avec un conteneur intermédiaire ; voir la fiche LibApp_Drawer.md.
 
 Utiliser les composants exportés par la bibliothèque plutôt que des copies. Le thème partagé est `src/theme.css`, importé par le barrel et par la feuille de l’aperçu : tokens, polices locales et correspondances Tailwind v4. Les consommateurs utilisent Tailwind v4 avec son plugin Vite et `@import "tailwindcss"` dans leur feuille principale ; importer également `@/design-system/{slug}/theme.css` dans cette feuille pour que Tailwind y lise la déclaration `@source` et compile les classes des composants copiés. Un import direct de composant doit aussi charger ce thème. Ne pas importer `src/styles.css`, qui contient les styles propres à l’aperçu. Les polices sont sous `src/assets/fonts/` avec leurs licences, sans chargement Google Fonts à ajouter. Ne jamais écrire de couleurs hexadécimales dans les composants ou les pages ; utiliser les tokens du kit. Les libellés de champs sont Regular, les actions SemiBold. Préserver les libellés accessibles complets même lorsque leur affichage est tronqué.

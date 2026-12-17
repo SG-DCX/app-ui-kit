@@ -1,6 +1,21 @@
 {
   "components": [
     {
+      "name": "LibappProfileCard",
+      "usage": "Carte réutilisable du profil dans le Menu : identité navigable, avatar officiel et dernière connexion sous un séparateur. Reprend les styles de texte GroupTile sans troncature.",
+      "examples": [
+        {
+          "label": "Profil du Menu",
+          "code": "<LibappProfileCard name=\"Camille Rosaline\" subtitle=\"Coordonnées • Identité • Résidence\" lastConnection=\"12/10/2026 à 16h56\" onClick={openProfile} />"
+        }
+      ],
+      "antipatterns": [
+        "Ne pas dupliquer la carte dans les adaptations de maquettes ni la signaler Manquant.",
+        "Ne pas tronquer le nom ou le sous-titre.",
+        "Ne pas agrandir le chevron officiel ni modifier les proportions de l’avatar."
+      ]
+    },
+    {
       "name": "LibAppDrawer",
       "usage": "Panneau bas pour une tâche ciblée ; collapsedContent fournit un aperçu persistant lorsqu’il est fermé. Les deux états utilisent l’ombre dédiée du drawer.",
       "examples": [

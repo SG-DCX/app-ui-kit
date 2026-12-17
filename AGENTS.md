@@ -81,6 +81,7 @@ use the editor.
 - Menu relocation information passes its title and links to MessageInfo, which composes ButtonLink inside its blue frame. Why: reuse the kit and keep all content together without a Missing wrapper.
 - `Tag` has only the two native variants `highlight` and `neutral`; no stroke, colour or close options. Why: DCX native app tags.
 - Export kit components from src/index.ts. Why: stable imports for library consumers.
+- Use LibappProfileCard for the Menu identity and last-connection card; keep preview Gaps free of duplicate profile implementations. Why: attached libraries must inherit the reusable card and its theme, not preview-only code.
 - Headers include LibappStatusBar; tab bars and drawers include LibappHomeIndicator. Why: the fold line depends on iOS system bars.
 - Monochrome pictograms use --color-icon-primary, never the brand red; only logos, status icons and selected tab art keep their colours. Why: DCX icon colour rule.
 
