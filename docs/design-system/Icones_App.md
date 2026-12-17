@@ -177,3 +177,6 @@ La galerie `/icones` affiche les noms, les références de séries, les tailles 
 ## Flèches Wero fournies le 17 décembre 2026
 
 Les originaux sont conservés intacts dans `src/assets/icons/wero-arrow-down.svg` et `wero-arrow-up.svg`. Utiliser `<AppIcon name="arrow-down" size={32} />` pour Demander et `<AppIcon name="arrow-up" size={32} />` pour Envoyer. Les dessins 17 × 20 px sont centrés dans une zone 32 × 32 sans redessin ni changement de graisse. Seul le remplissage est relié à `currentColor` : noir dans Demander, blanc dans Envoyer. Ces ajouts sont disponibles uniquement en 32 px / outline ; la galerie signale les autres tailles comme non fournies. Ne pas les passer au générateur historique.
+
+## Références Avenir — Virements
+Les dessins International, PEL, Suivi et Plafonds sont reconstitués d’après la capture du 17 décembre, sans SVG officiel fourni. Utiliser `AvenirIcon` (`international`, `pel`, `transfer-tracking`, `transfer-limit`), en 32 px uniquement. Ils sont séparés d’AppIcon et portent dans `/icones` la mention « DS Avenir — à revoir pour aligner avec les nouveaux pictos ». Le proto Virements affiche les dessins sans annotations ni encadrements de diagnostic ; cela ne confirme pas les tuiles carrées comme composant officiel. Ne pas remplacer les icônes App ou le logo Wero original par ces reconstitutions.

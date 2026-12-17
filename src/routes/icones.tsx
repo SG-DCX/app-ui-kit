@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { AppIcon, appIconNames, APP_ICON_SIZES, APP_ICON_SPEC, isAppIconAvailable, type AppIconSize } from "@/components/icons/AppIcon";
+import { AvenirIcon } from "@/components/icons/AvenirIcon";
+import { avenirIconEntries } from "@/components/icons/avenir-icons";
 import { LibappButton } from "@/components/ui/LibappButton";
 import { iconSheetEntries, type AppIconVariant } from '@/components/icons/icon-sheet';
 
@@ -69,6 +71,21 @@ function IconesPage() {
             </li>
           );})}
         </ul>
+        <section aria-labelledby="avenir-icons-heading" className="mt-12 border-t border-[var(--color-border-tertiary)] pt-8">
+          <h2 id="avenir-icons-heading" className="font-[family-name:var(--font-heading)] text-2xl font-bold">DS Avenir — à revoir</h2>
+          <p className="text-[var(--color-text-secondary)]">À revoir pour aligner avec les nouveaux pictos · Reconstitués d’après la capture Virements, non fournis comme SVG officiels · 32 px uniquement.</p>
+          <ul className="m-0 mt-6 grid list-none grid-cols-2 gap-4 p-0 md:grid-cols-4">
+            {avenirIconEntries.filter(entry => `${entry.name} ${entry.label} ${entry.usage}`.toLowerCase().includes(query.trim().toLowerCase())).map(entry => (
+              <li key={entry.name} className="flex min-w-0 flex-col items-center gap-3 rounded-lg bg-[var(--color-bg-surface)] p-4 text-center text-[var(--color-icon-primary)]">
+                <AvenirIcon name={entry.name} />
+                <span className="font-semibold">{entry.label}</span>
+                <code className="break-words text-xs text-[var(--color-text-secondary)]">{entry.name} · 32 px</code>
+                <span className="text-sm text-[var(--color-text-secondary)]">{entry.usage}</span>
+                <span className="text-sm font-semibold text-[var(--color-text-status-warning)]">Avenir — à revoir</span>
+              </li>
+            ))}
+          </ul>
+        </section>
         <Link to="/kit-ui-app" className="mt-6 block text-center text-[14px] font-semibold" style={{ color: "var(--color-text-brand-default)" }}>Retour au Kit UI App</Link>
       </main>
     </div>

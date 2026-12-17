@@ -31,7 +31,7 @@
 - [x] Paiement mobile : flèches SVG haut/bas fournies, originales conservées, ajoutées à AppIcon et affichées dans l’accueil et le catalogue.
 
 - [x] Virements : reprendre la page selon la nouvelle capture avec les composants du kit et signaler la tuile carrée manquante.
-- [ ] Virements : pictogrammes international, PEL, suivi et plafonds — attend les SVG officiels ; zones réservées sans dessins substitués.
+- [x] Virements : reconstituer International, PEL, Suivi et Plafonds selon la capture ; classer Avenir à revoir dans la galerie, sans annotations du proto.
 - [x] Catalogue : Toaster, Modal, AppTour et Drawer affichés dans un cadre avec bouton « Rejouer ».
 - [x] Accueil : deux entrées Proto de l’app et Kit UI App, sommaire Notice / Icônes / Composants et retours cohérents.
 

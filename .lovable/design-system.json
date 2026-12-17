@@ -243,6 +243,21 @@
         "Ne pas utiliser Neutral par défaut à la place d’Info.",
         "Ne pas recouvrir la navigation basse."
       ]
+    },
+    {
+      "name": "AvenirIcon",
+      "usage": "Dessins reconstitués pour International, PEL, Suivi et Plafonds de Virements ; références Avenir à revoir, distinctes des pictogrammes App officiels.",
+      "examples": [
+        {
+          "label": "Virement International",
+          "code": "<AvenirIcon name=\"international\" size={32} />"
+        }
+      ],
+      "antipatterns": [
+        "Ne pas présenter ces reconstitutions comme des SVG officiels fournis.",
+        "Ne pas afficher les mentions de révision dans le proto Virements : elles appartiennent à la galerie.",
+        "Ne pas inventer de tailles autres que 32 px."
+      ]
     }
   ]
 }

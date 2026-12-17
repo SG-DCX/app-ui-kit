@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import path from "node:path";
+import { appIconNames } from '@/components/icons/AppIcon';
 
 const root = path.resolve(__dirname, "../..");
 const read = (p: string) => readFileSync(path.join(root, p), "utf8");
@@ -107,7 +108,7 @@ describe("Bibliothèque officielle d'icônes App", () => {
   });
 
   it("ne référence aucun nom d'icône inconnu dans les maquettes", () => {
-    const available = new Set(iconFiles.map((file) => file.replace(/\.svg$/, "")));
+    const available = new Set<string>(appIconNames);
     for (const file of mockupFiles) {
       const source = readFileSync(path.join(mockupDir, file), "utf8");
       const used = [...source.matchAll(/<AppIcon name="([^"]+)"/g)].map((match) => match[1]);

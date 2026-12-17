@@ -40,3 +40,6 @@ export { iconSheetEntries, getSheetArtwork, type IconSheetEntry, type AppIconVar
 export { TabbarIcon, getTabbarIconVariant, type TabbarIconName } from './components/icons/TabbarIcon';
 export { LibappRevive, type LibappReviveProps } from './components/ui/LibappRevive';
 export { formatFrenchSpacing, validateRevive, capCarouselTiles, REVIVE_MAX_TILES, REVIVE_LIMITS, type RevivePlacement } from './lib/revive-rules';
+
+export { AvenirIcon, type AvenirIconProps } from './components/icons/AvenirIcon';
+export { avenirIconEntries, getAvenirArtwork, AVENIR_ICON_SOURCE, AVENIR_ICON_STATUS, AVENIR_ICON_SIZES, type AvenirIconName } from './components/icons/avenir-icons';

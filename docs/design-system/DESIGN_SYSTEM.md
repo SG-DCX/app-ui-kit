@@ -215,3 +215,6 @@ Le logo officiel est conservé intact sous `src/assets/logos/LogoWero_-_Maj_4_Ju
 
 ## Icônes SVG individuelles
 La planche SVG du 17 décembre est extraite sans redessin : 731 groupes, 149 séries de tailles/versions. Utiliser AppIcon et ses variantes outline, flattened, compact, compact-flattened ; flattened n’est pas un état sélectionné. Choisir une taille fournie dans la galerie. Les logos et TabbarIcon restent inchangés ; voir Icones_App.md.
+
+## Références Avenir — Virements
+Les dessins International, PEL, Suivi et Plafonds sont reconstitués d’après la capture du 17 décembre, sans SVG officiel fourni. Utiliser `AvenirIcon` (`international`, `pel`, `transfer-tracking`, `transfer-limit`), en 32 px uniquement. Ils sont séparés d’AppIcon et portent dans `/icones` la mention « DS Avenir — à revoir pour aligner avec les nouveaux pictos ». Le proto Virements affiche les dessins sans annotations ni encadrements de diagnostic ; cela ne confirme pas les tuiles carrées comme composant officiel. Ne pas remplacer les icônes App ou le logo Wero original par ces reconstitutions.

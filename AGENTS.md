@@ -86,3 +86,5 @@ use the editor.
 - Keep square transfer-menu tiles in preview Gaps under Missing, not in the public barrel. Why: no official square tile variant has been supplied.
 
 - Keep individually supplied Wero arrows at their original 17×20 geometry, centered in the 32px AppIcon slot; expose no synthetic sizes. Why: preserve designer artwork in consumers and Wero actions.
+
+- Keep reconstructed Avenir icon artwork and provenance in the separate AvenirIcon module, shared by the icon gallery and Virements; only the gallery displays review annotations. Why: consumers must not mistake reconstructions for official App artwork.

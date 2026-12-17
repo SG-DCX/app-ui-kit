@@ -28,3 +28,6 @@ La jauge avant connexion utilise LibappHeader avec variant="preconnection" : en-
 - Code secret : nouveau composant classé Prochain — bientôt développé. Ses usages en maquettes doivent afficher ce statut, sans changer la logique de démonstration.
 
 Les SVG de la nouvelle planche sont dans components/icons/sheet : utiliser AppIcon avec variant="outline" (défaut), "flattened", "compact" ou "compact-flattened" uniquement aux tailles disponibles. Les tracés et graisses source ne doivent pas être régénérés ; flattened n’est pas un état sélectionné. Les références source et les tailles sont dans icon-sheet.ts / sheet/inventory.json. Ne pas changer les logos ni TabbarIcon pour cette planche.
+
+## Références Avenir — Virements
+Les dessins International, PEL, Suivi et Plafonds sont reconstitués d’après la capture du 17 décembre, sans SVG officiel fourni. Utiliser `AvenirIcon` (`international`, `pel`, `transfer-tracking`, `transfer-limit`), en 32 px uniquement. Ils sont séparés d’AppIcon et portent dans `/icones` la mention « DS Avenir — à revoir pour aligner avec les nouveaux pictos ». Le proto Virements affiche les dessins sans annotations ni encadrements de diagnostic ; cela ne confirme pas les tuiles carrées comme composant officiel. Ne pas remplacer les icônes App ou le logo Wero original par ces reconstitutions.

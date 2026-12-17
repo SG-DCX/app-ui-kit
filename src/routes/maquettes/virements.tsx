@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { AvenirIcon } from "@/components/icons/AvenirIcon";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { MobileFrame } from "@/components/screens/MobileFrame";
 import { useNativeNavigation } from "@/components/screens/native-navigation";
@@ -7,7 +8,7 @@ import { LibappHeader } from "@/components/ui/LibappHeader";
 import { LibappTitle } from "@/components/ui/LibappTitle";
 import { LibappTabbar } from "@/components/ui/LibappTabbar";
 import { LibappToaster } from "@/components/ui/LibappToaster";
-import { Missing, TransferMenuTile } from "@/components/screens/Gaps";
+import { TransferMenuTile } from "@/components/screens/Gaps";
 
 const TITLE = "Maquette — Virements | App-UI-kit";
 const DESCRIPTION = "Menu natif des virements : paiement mobile, international, PEL, suivi, bénéficiaires et plafonds.";
@@ -24,32 +25,26 @@ function Page() {
       <div className="flex-1 pb-[92px]">
         <LibappHeader variant="logout-only" title="VIREMENTS" onLogout={() => void navigate({ to: "/maquettes/jauge" })} />
         <div className="flex flex-col gap-6 px-4 pt-4 pb-6">
-          <Missing name="Tuile carrée">
             <div className="grid grid-cols-3 gap-3" role="group" aria-label="Types de virements">
               <TransferMenuTile icon={<AppIcon name="arrows-left-right" size={32} />} onClick={() => void navigate({ to: "/maquettes/compte" })}>Virements</TransferMenuTile>
               <TransferMenuTile icon={<AppIcon name="wero" size={32} />} onClick={() => notify('Paiement mobile')}>Paiement mobile</TransferMenuTile>
-              <TransferMenuTile onClick={() => notify('Virement International')}>Virement International</TransferMenuTile>
-              <TransferMenuTile onClick={() => notify('Virement PEL')}>Virement PEL</TransferMenuTile>
+              <TransferMenuTile icon={<AvenirIcon name="international" />} onClick={() => notify('Virement International')}>Virement International</TransferMenuTile>
+              <TransferMenuTile icon={<AvenirIcon name="pel" />} onClick={() => notify('Virement PEL')}>Virement PEL</TransferMenuTile>
             </div>
-          </Missing>
           <section aria-label="Suivi et bénéficiaires" className="flex flex-col gap-4">
             <LibappTitle title="Suivi et bénéficiaires" size="H2" />
-            <Missing name="Tuile carrée">
-              <div className="grid grid-cols-3 gap-3">
-                <TransferMenuTile onClick={() => notify('Suivi virements')}>Suivi virements</TransferMenuTile>
+                <div className="grid grid-cols-3 gap-3">
+                <TransferMenuTile icon={<AvenirIcon name="transfer-tracking" />} onClick={() => notify('Suivi virements')}>Suivi virements</TransferMenuTile>
                 <TransferMenuTile icon={<AppIcon name="user" size={32} />} onClick={() => void navigate({ to: "/maquettes/beneficiaire" })}>Gestion bénéficiaires</TransferMenuTile>
               </div>
-            </Missing>
-          </section>
+            </section>
           <section aria-label="Gestion des plafonds" className="flex flex-col gap-4">
             <LibappTitle title="Gestion des plafonds" size="H2" />
-            <Missing name="Tuile carrée">
-              <div className="grid grid-cols-3 gap-3">
-                <TransferMenuTile onClick={() => notify('Plafond virements')}>Plafond virements</TransferMenuTile>
-                <TransferMenuTile onClick={() => notify('Plafond Wero')}>Plafond Wero</TransferMenuTile>
+                <div className="grid grid-cols-3 gap-3">
+                <TransferMenuTile icon={<AvenirIcon name="transfer-limit" />} onClick={() => notify('Plafond virements')}>Plafond virements</TransferMenuTile>
+                <TransferMenuTile icon={<AvenirIcon name="transfer-limit" />} onClick={() => notify('Plafond Wero')}>Plafond Wero</TransferMenuTile>
               </div>
-            </Missing>
-          </section>
+            </section>
         </div>
       </div>
       <div className="fixed bottom-0 left-1/2 w-full max-w-[390px] -translate-x-1/2"><LibappTabbar activeTab="virements" onTabChange={onTabChange} /></div>
