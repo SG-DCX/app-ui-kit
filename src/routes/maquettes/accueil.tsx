@@ -187,11 +187,11 @@ function Page() {
         <div className="mt-4"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" /></div>
         <div className="mt-6 px-4">
           <LibappWidget type="Compte" title="Mes comptes courants" onDotsClick={() => {}}
-            account={{ label: "Nom du compte", number: "N° ****5643", amount: "xxx,xx €", onClick: () => void navigate({ to: "/maquettes/compte" }) }}
-            cards={[{ label: "CB Visa Premier", cardType: "Visa Premier", number: "N° ****9843", amount: "- xxx,xx €", tag: "Débit différé" }]} />
+            account={{ label: "Compte principal", number: "N° ****5643", amount: "2 458,73 €", onClick: () => void navigate({ to: "/maquettes/compte" }) }}
+            cards={[{ label: "CB Visa Premier", cardType: "Visa Premier", number: "N° ****9843", amount: "− 386,42 €", tag: "Débit différé" }]} />
         </div>
         <div className="mt-6 px-4">
-          <LibappWidget type="Epargne" title="Mon épargne" onDotsClick={() => {}} account={{ label: "Livret A", number: "N° ****6145", amount: "xxx,xx €" }} />
+          <LibappWidget type="Epargne" title="Mon épargne" onDotsClick={() => {}} account={{ label: "Livret A", number: "N° ****6145", amount: "8 750,00 €" }} />
         </div>
         <section aria-label="Mes raccourcis" className="mt-6 bg-[var(--color-bg-surface)] px-4 py-6">
           <LibappTitle title="Mes raccourcis" size="H2" />
