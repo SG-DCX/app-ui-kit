@@ -202,7 +202,7 @@ Source unique : `src/lib/component-status.ts`. **Actuel** = présent et dévelop
 - `LibappReviveCategory` est retiré du kit.
 
 ### Paiement mobile — référence du 16 décembre 2026
-Wero : carte blanche ombrée sans contour extérieur, carré jaune 49 px et chevron gris. Trois colonnes d’actions : cercles blancs Demander et QR code, cercle rouge Envoyer ; cercles 56 px, pictogrammes 32 px, libellés SemiBold 16 px à 8 px. QR : `qr-code-scan`. Logo officiel et flèches simples restent signalés Manquant tant que leurs fichiers ne sont pas fournis. Voir `Libapp_Widget.md`.
+Wero : carte blanche ombrée sans contour extérieur, carré jaune 49 px et chevron gris. Trois colonnes d’actions : cercles blancs Demander et QR code, cercle rouge Envoyer ; cercles 56 px, pictogrammes 32 px, libellés SemiBold 16 px à 8 px. QR : `qr-code-scan`. Logo officiel et flèches simples fournis : `wero`, `arrow-down` (Demander) et `arrow-up` (Envoyer). Les flèches sont disponibles dans la zone 32 px. Voir `Libapp_Widget.md`.
 
 ## Catalogue : composants superposés
 Les pages de ressources `/notice` et `/icones` utilisent un gabarit web large, cohérent avec `/kit-ui-app`, sans cadre de téléphone. La règle du cadre de 390 px reste applicable aux aperçus de l’application et aux exemples mobiles. Les pictogrammes du sommaire Kit UI App utilisent le token noir `--color-icon-primary`, pas le rouge marque.
@@ -211,7 +211,7 @@ Dans `/composants`, Toaster, Modal, AppTour et Drawer sont affichés ouverts dan
 La navigation distingue les grandes catégories par un bandeau marqué et indente leurs composants. Les filtres de statut sont quatre boutons `aria-pressed` répartis sur deux colonnes ; le mode « Comparer » est retiré. Sur petit écran, les planches trop larges défilent dans leur propre cadre sans créer de défilement horizontal de page.
 
 ### Logo Wero fourni
-Le logo officiel est conservé intact sous `src/assets/logos/LogoWero_-_Maj_4_Juillet.svg`. Utiliser `AppIcon name="wero"` aux cinq tailles du kit, sans recoloration ni modification des tracés. Le Widget Wero le fournit par défaut dans son carré jaune ; la galerie Icônes et la tuile Paiement mobile le présentent également. Les flèches simples restent en attente.
+Le logo officiel est conservé intact sous `src/assets/logos/LogoWero_-_Maj_4_Juillet.svg`. Utiliser `AppIcon name="wero"` aux cinq tailles du kit, sans recoloration ni modification des tracés. Le Widget Wero le fournit par défaut dans son carré jaune ; la galerie Icônes et la tuile Paiement mobile le présentent également. Les flèches simples `arrow-down` et `arrow-up` sont intégrées depuis les SVG fournis, dans une zone 32 px sans modifier les tracés 17 × 20 px.
 
 ## Icônes SVG individuelles
 La planche SVG du 17 décembre est extraite sans redessin : 731 groupes, 149 séries de tailles/versions. Utiliser AppIcon et ses variantes outline, flattened, compact, compact-flattened ; flattened n’est pas un état sélectionné. Choisir une taille fournie dans la galerie. Les logos et TabbarIcon restent inchangés ; voir Icones_App.md.

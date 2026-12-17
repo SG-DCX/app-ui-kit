@@ -12,7 +12,7 @@ import { LibappTitle } from "@/components/ui/LibappTitle";
 import { LibappWidget } from "@/components/ui/LibappWidget";
 import { LibappQuickaccess } from "@/components/ui/LibappQuickaccess";
 import { LibappTabbar } from "@/components/ui/LibappTabbar";
-import { Missing, StatusFrame } from "@/components/screens/Gaps";
+import { StatusFrame } from "@/components/screens/Gaps";
 import { useNativeNavigation } from "@/components/screens/native-navigation";
 
 export const Route = createFileRoute("/maquettes/accueil")({
@@ -205,11 +205,9 @@ function Page() {
           </div>
         </section>
         <div className="mt-6 px-4">
-          <Missing name="Wero : flèches">
           <LibappWidget type="Wero" title="Paiement mobile" onDotsClick={() => {}}
             service={{ label: "Accéder au service", onClick: () => {} }}
-            actions={[{ label: "Demander", icon: null }, { label: "QR code", icon: <AppIcon name="qr-code-scan" size={32} /> }, { label: "Envoyer", icon: null, primary: true }]} />
-          </Missing>
+            actions={[{ label: "Demander", icon: <AppIcon name="arrow-down" size={32} /> }, { label: "QR code", icon: <AppIcon name="qr-code-scan" size={32} /> }, { label: "Envoyer", icon: <AppIcon name="arrow-up" size={32} />, primary: true }]} />
         </div>
       </div>
       <div className="fixed bottom-0 left-1/2 w-full max-w-[390px] -translate-x-1/2"><LibappTabbar variant="authenticated" activeTab="accueil" onTabChange={onTabChange} /></div>

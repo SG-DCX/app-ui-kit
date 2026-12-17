@@ -84,3 +84,5 @@ use the editor.
 - Scope Wero composition to the existing Widget type and its dedicated tokens; keep Missing artwork callouts in previews only. Why: match the payment reference without changing other Widget types or shipping preview dependencies.
 - Extract supplied multi-icon sheets with the source clip bounds and preserve source-sized paths; use the targeted generator only for legacy icons. Why: supplied size-specific artwork must not be redrawn.
 - Keep square transfer-menu tiles in preview Gaps under Missing, not in the public barrel. Why: no official square tile variant has been supplied.
+
+- Keep individually supplied Wero arrows at their original 17×20 geometry, centered in the 32px AppIcon slot; expose no synthetic sizes. Why: preserve designer artwork in consumers and Wero actions.

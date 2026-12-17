@@ -3,7 +3,7 @@
 ## Source et périmètre
 
 ### Logo Wero officiel
-Le fichier `LogoWero_-_Maj_4_Juillet.svg` est conservé intact sous `src/assets/logos/`. `AppIcon name="wero"` le propose aux cinq tailles du kit, avec proportions, couleurs et dégradés de marque préservés. Ce logo plein ne reçoit pas de modification de graisse. Régénération ciblée : `python3 scripts/generate-app-icons.py --only wero`. La bibliothèque compte désormais 73 entrées, dont les 70 pictogrammes d’origine et les ajouts.
+Le fichier `LogoWero_-_Maj_4_Juillet.svg` est conservé intact sous `src/assets/logos/`. `AppIcon name="wero"` le propose aux cinq tailles du kit, avec proportions, couleurs et dégradés de marque préservés. Ce logo plein ne reçoit pas de modification de graisse. Régénération ciblée : `python3 scripts/generate-app-icons.py --only wero`. Ce jeu historique comprend 73 entrées ; les ajouts de la planche SVG et les deux flèches portent la galerie à 81 noms.
 
 ### Ajout fourni le 16 décembre 2026 : arbre Carbo
 `carbo-tree` provient du fichier utilisateur `App_Wero.svg` (le dessin est un arbre, pas le logo Wero). L’original est conservé sans modification dans `src/assets/icons/App_Wero.svg`. Les deux tracés de l’arbre sont isolés de la pastille et de son filtre, fournis par le composant Quickaccess. Le générateur ajuste leur graisse depuis le trait source de 2 px vers les traits DCX 1,2 / 1,5 / 1,8 / 2,1 / 2,4 px et centre le dessin dans les cinq zones utiles. Régénération ciblée : `python3 scripts/generate-app-icons.py --only carbo-tree`. Le logo `carbo` n’est pas remplacé.
@@ -173,3 +173,7 @@ Les **149 séries** comprennent les cinq tailles d’un dessin et plusieurs vers
 Les formes, masques et découpes sont conservés, ainsi que les proportions et graisses déjà dessinées aux cinq tailles. Seul le noir des pictogrammes est relié à `currentColor`. Les logos Wero, Carbo et Banxup et les variantes de TabbarIcon ne sont pas remplacés par cette extraction. Le générateur historique reste réservé aux anciens fichiers ; ne pas l’utiliser pour redessiner cette planche.
 
 La galerie `/icones` affiche les noms, les références de séries, les tailles disponibles et quatre choix de version. La recherche filtre les noms ; les références stables permettent de retrouver un dessin dans l’original.
+
+## Flèches Wero fournies le 17 décembre 2026
+
+Les originaux sont conservés intacts dans `src/assets/icons/wero-arrow-down.svg` et `wero-arrow-up.svg`. Utiliser `<AppIcon name="arrow-down" size={32} />` pour Demander et `<AppIcon name="arrow-up" size={32} />` pour Envoyer. Les dessins 17 × 20 px sont centrés dans une zone 32 × 32 sans redessin ni changement de graisse. Seul le remplissage est relié à `currentColor` : noir dans Demander, blanc dans Envoyer. Ces ajouts sont disponibles uniquement en 32 px / outline ; la galerie signale les autres tailles comme non fournies. Ne pas les passer au générateur historique.

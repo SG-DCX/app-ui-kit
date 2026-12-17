@@ -12,7 +12,7 @@ export const APP_ICON_SPEC: Record<AppIconSize, { padding: number; stroke: numbe
   64: { padding: 4, stroke: 2.4 },
 };
 
-const raw = import.meta.glob("./svg/{16,24,32,48,64}/*.svg", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const raw = import.meta.glob("./{svg,supplied}/{16,24,32,48,64}/*.svg", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 const sources: Record<number, Record<string, string>> = {};
 for (const [path, svg] of Object.entries(raw)) {
   const m = path.match(/\/(\d+)\/([^/]+)\.svg$/);
@@ -26,6 +26,8 @@ for (const [path, svg] of Object.entries(raw)) {
 export const appIconNames = [
   "account-sync",
   "arrows-left-right",
+  "arrow-down",
+  "arrow-up",
   "backspace",
   "banxup",
   "bell",

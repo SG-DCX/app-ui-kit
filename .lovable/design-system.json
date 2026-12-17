@@ -139,6 +139,10 @@
         {
           "label": "Paiement mobile",
           "code": "<LibappWidget type=\"Wero\" title=\"Paiement mobile\" service={{label: \"Accéder au service\", onClick: openWero}} actions={weroActions} />"
+        },
+        {
+          "label": "Flèches Wero fournies",
+          "code": "<LibappWidget type=\"Wero\" title=\"Paiement mobile\" service={{ label: \"Accéder au service\" }} actions={[{ label: \"Demander\", icon: <AppIcon name=\"arrow-down\" size={32} /> }, { label: \"QR code\", icon: <AppIcon name=\"qr-code-scan\" size={32} /> }, { label: \"Envoyer\", icon: <AppIcon name=\"arrow-up\" size={32} />, primary: true }]} />"
         }
       ],
       "antipatterns": [
@@ -198,13 +202,18 @@
         {
           "label": "Chevron compact",
           "code": "<AppIcon name=\"chevron-right\" variant=\"compact\" size={16} />"
+        },
+        {
+          "label": "Flèche Wero",
+          "code": "<AppIcon name=\"arrow-down\" size={32} />"
         }
       ],
       "antipatterns": [
         "Ne pas recolorer ni épaissir les lettres des logos de marque.",
         "Ne pas utiliser de taille hors 16, 24, 32, 48 et 64.",
         "Ne pas redessiner les tracés de la planche ni synthétiser une taille absente.",
-        "Ne pas confondre flattened et un état sélectionné."
+        "Ne pas confondre flattened et un état sélectionné.",
+        "Les flèches Wero arrow-down/arrow-up sont fournies uniquement en zone 32 px : ne pas agrandir ni régénérer leurs tracés 17 × 20 px."
       ]
     },
     {

@@ -28,7 +28,7 @@
 - [x] Accueil : zone des raccourcis blanche, Relevés et Banxup selon les pictogrammes disponibles de la capture.
 - [x] Carbo : intégrer l’arbre du fichier App_Wero.svg et générer les cinq tailles avec les graisses DCX.
 - [x] Paiement mobile : composition Wero selon PJ dans le kit, l’accueil et le catalogue.
-- [ ] Paiement mobile : flèches simples haut/bas — attend les fichiers du designer, emplacements signalés Manquant.
+- [x] Paiement mobile : flèches SVG haut/bas fournies, originales conservées, ajoutées à AppIcon et affichées dans l’accueil et le catalogue.
 
 - [x] Virements : reprendre la page selon la nouvelle capture avec les composants du kit et signaler la tuile carrée manquante.
 - [ ] Virements : pictogrammes international, PEL, suivi et plafonds — attend les SVG officiels ; zones réservées sans dessins substitués.
