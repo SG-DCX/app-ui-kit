@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { MobileFrame } from "@/components/screens/MobileFrame";
-import { Missing, Card } from "@/components/screens/Gaps";
+import { Missing, MenuProfileCard, MenuRelocatedInfo } from "@/components/screens/Gaps";
 import { LibappHeader } from "@/components/ui/LibappHeader";
 import { LibappGroupTile } from "@/components/ui/LibappGroupTile";
-import { LibappButtonLink } from "@/components/ui/LibappButtonLink";
+import { LibappTile } from "@/components/ui/LibappTile";
+import { LibappToaster } from "@/components/ui/LibappToaster";
 import { LibappTabbar } from "@/components/ui/LibappTabbar";
 import { useNativeNavigation } from "@/components/screens/native-navigation";
 
@@ -14,7 +16,7 @@ export const Route = createFileRoute("/maquettes/menu")({
 });
 
 const ITEMS = [
-  ["file", "Documents", "RIB • Relevés • Documents à signer"],
+  ["file-euro", "Documents", "RIB • Relevés • Documents à signer"],
   ["shield", "Connexion & Sécurité", "Pass sécurité • Code secret • Biométrie"],
   ["settings", "Paramètres", "Notifications • Jauge • Accueil"],
   ["euro-circle", "Produits & Services", "Jeune • Voyage • Retraite • Famille"],
@@ -22,30 +24,30 @@ const ITEMS = [
 
 function Page() {
   const { navigate, onTabChange } = useNativeNavigation();
-  const t = { color: "var(--color-text-primary)" }, s = { color: "var(--color-text-secondary)" };
+  const [dismissed, setDismissed] = useState(false);
+  const [unavailable, setUnavailable] = useState('');
+  const notify = (name: string) => setUnavailable(`${name} : écran non fourni.`);
   return (
     <MobileFrame>
       <div className="flex-1 pb-[92px]">
         <LibappHeader variant="logout-only" title="Menu" onLogout={() => void navigate({ to: "/maquettes/jauge" })} />
-        <div className="mt-4 flex flex-col gap-4 px-4">
+        <div className="bg-[var(--color-bg-brand-light)] px-4 py-4">
           <Missing name="Carte profil (avatar + dernière connexion)">
-            <Card>
-              <button type="button" className="flex w-full items-center gap-3 text-left">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full" style={{ background: "var(--color-bg-default)" }}><AppIcon name="user" /></span>
-                <span className="flex-1"><b style={t}>Camille Rosaline</b><br /><span className="text-[13px]" style={s}>Coordonnées • Identité • Résidence</span></span><AppIcon name="chevron-down" size={16} className="-rotate-90" />
-              </button>
-              <p className="mt-3 border-t pt-2 text-[12px]" style={{ ...s, borderColor: "var(--primitive-color-grey-300)" }}>Dernière connexion : <u>12/10/2026 à 16h56</u></p>
-            </Card>
+            <MenuProfileCard name="Camille Rosaline" subtitle="Coordonnées • Identité • Résidence" lastConnection="12/10/2026 à 16h56" onClick={() => notify('Profil')} />
           </Missing>
+        </div>
+        <div className="flex flex-col gap-6 px-4 py-6">
           <LibappGroupTile
             aria-label="Menu"
-            items={ITEMS.map(([icon, title, sub]) => ({ title, subtitle: sub, visual: <AppIcon name={icon} />, onClick: () => { if (icon === "shield") void navigate({ to: "/maquettes/code-secret" }); } }))}
+            items={ITEMS.map(([icon, title, sub]) => ({ title, subtitle: sub, visual: <AppIcon name={icon} size={32} />, onClick: () => { if (icon === "shield") void navigate({ to: "/maquettes/code-secret" }); else notify(title); } }))}
           />
-          <LibappButtonLink statusIcon="Right" iconType="arrow" icon={<AppIcon name="chevron-down" size={16} className="-rotate-90" />} label="Informations légales" />
-          <p className="text-center text-[12px]" style={s}>V.5.18.4 (51841742)</p>
+          <LibappTile title="Informations légales" onClick={() => notify('Informations légales')} />
+          {!dismissed && <Missing name="MessageInfo avec titre et liens"><MenuRelocatedInfo onDismiss={() => setDismissed(true)} onAction={notify} /></Missing>}
+          <p className="m-0 text-center text-[12px] text-[var(--color-text-secondary)]">V.5.18.4 (51841742)</p>
         </div>
       </div>
       <div className="fixed bottom-0 left-1/2 w-full max-w-[390px] -translate-x-1/2"><LibappTabbar variant="authenticated" activeTab="menu" onTabChange={onTabChange} /></div>
+      <LibappToaster open={Boolean(unavailable)} message={unavailable} onClose={() => setUnavailable('')} />
     </MobileFrame>
   );
 }

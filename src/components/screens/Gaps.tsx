@@ -1,7 +1,9 @@
 import type { ReactNode, ComponentPropsWithoutRef } from "react";
 import { forwardRef, useEffect, useId, useState } from "react";
 import * as SwitchPrimitives from "@radix-ui/react-switch";
+import { X } from "lucide-react";
 import { AppIcon } from "@/components/icons/AppIcon";
+import { LibappButtonLink } from "@/components/ui/LibappButtonLink";
 import { detectSwitchPlatform, type SwitchPlatform } from './switch-platform';
 
 /** Encadre un élément construit hors kit, faute de composant LibApp correspondant. */
@@ -113,6 +115,48 @@ export function Accordion({ title, children }: { title: string; children: ReactN
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`rounded-lg p-4 ${className}`} style={{ background: "var(--color-bg-surface)" }}>{children}</div>;
 }
+
+export interface MenuProfileCardProps extends ComponentPropsWithoutRef<'button'> {
+  name: string;
+  subtitle: string;
+  lastConnection: string;
+}
+
+/** Preview only: no official profile card is available in LibApp. */
+export const MenuProfileCard = forwardRef<HTMLButtonElement, MenuProfileCardProps>(function MenuProfileCard({ name, subtitle, lastConnection, className = '', ...props }, ref) {
+  return (
+    <div className={`rounded-[var(--tile-radius)] bg-[var(--color-bg-surface)] p-4 shadow-[var(--tile-shadow)] ${className}`}>
+      <button ref={ref} type="button" className="flex w-full items-center gap-4 rounded border-0 bg-transparent p-0 text-left text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--color-border-brand-default)]" {...props}>
+        <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[var(--color-icon-primary)] text-[var(--color-text-inverse)]"><AppIcon name="user" size={32} /></span>
+        <span className="min-w-0 flex-1"><span className="block font-[family-name:var(--font-heading)] text-[14px] font-bold">{name}</span><span className="mt-1 block text-[14px]">{subtitle}</span></span>
+        <AppIcon name="chevron-down" size={16} className="shrink-0 -rotate-90 text-[var(--color-icon-secondary)]" />
+      </button>
+      <p className="mb-0 mt-2 border-t border-[var(--color-border-tertiary)] pt-3 text-[14px] text-[var(--color-text-primary)]"><strong className="font-semibold">Dernière connexion :</strong> {lastConnection}</p>
+    </div>
+  );
+});
+
+export interface MenuRelocatedInfoProps extends ComponentPropsWithoutRef<'section'> {
+  onDismiss: () => void;
+  onAction: (label: string) => void;
+}
+
+/** Preview only: MessageInfo does not expose a title or action slots. */
+export const MenuRelocatedInfo = forwardRef<HTMLElement, MenuRelocatedInfoProps>(function MenuRelocatedInfo({ onDismiss, onAction, className = '', ...props }, ref) {
+  return (
+    <section ref={ref} aria-label="Rubriques déplacées" className={`flex items-start gap-[var(--messageinfo-gap)] rounded-[var(--messageinfo-radius)] border border-[var(--messageinfo-border)] bg-[var(--messageinfo-bg)] p-[var(--messageinfo-padding)] ${className}`} {...props}>
+      <AppIcon name="info" size={24} className="shrink-0 text-[var(--messageinfo-icon)]" />
+      <div className="min-w-0 flex-1">
+        <h2 className="m-0 font-[family-name:var(--font-heading)] text-[14px] font-bold text-[var(--color-text-primary)]">Rubriques déplacées</h2>
+        <p className="mb-4 mt-2 text-[14px] text-[var(--messageinfo-text)]">Découvrez où elles se trouvent désormais</p>
+        <div className="flex flex-col items-start gap-3">
+          {['Retrouver Wero', 'Retrouver Prélèvements', 'Contestation, réclamation, résiliation'].map(label => <LibappButtonLink key={label} label={label} onClick={() => onAction(label)} className="whitespace-normal! text-left text-[14px]!" />)}
+        </div>
+      </div>
+      <LibappButtonLink label="" aria-label="Fermer Rubriques déplacées" statusIcon="Left" icon={<X size={16} aria-hidden="true" />} onClick={onDismiss} className="size-[var(--messageinfo-close-size)] shrink-0 text-[var(--messageinfo-close-icon)]" />
+    </section>
+  );
+});
 
 export interface TransferMenuTileProps extends ComponentPropsWithoutRef<'button'> {
   icon?: ReactNode;

@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Menu : reprendre la capture avec profil, GroupTile, tuile légale et encart fermable ; vérifier les interactions et documenter les manquants.
 - [x] Tooltips : voile #010035 à 60 %, découpe cliquable autour de la cible, barres système blanches et exemple interactif au catalogue.
 - [x] Tile : retirer le pictogramme des comptes, supprimer l’exemple Compte courant sélectionné, remplacer le dessin SoBot par le pictogramme officiel chat et vérifier les maquettes.
 - [x] Revive carrousel accueil (composant, règles, catalogue, maquette, docs)
