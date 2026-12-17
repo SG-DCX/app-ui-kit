@@ -27,7 +27,7 @@ function Page() {
         <div className="flex flex-col gap-6 px-4 pt-4 pb-6">
             <div className="grid grid-cols-3 gap-3" role="group" aria-label="Types de virements">
               <TransferMenuTile icon={<AppIcon name="arrows-left-right" size={32} />} onClick={() => void navigate({ to: "/maquettes/compte" })}>Virements</TransferMenuTile>
-              <TransferMenuTile icon={<AppIcon name="wero" size={32} />} onClick={() => notify('Paiement mobile')}>Paiement mobile</TransferMenuTile>
+              <TransferMenuTile icon={<AppIcon name="wero" size={64} className="shrink-0" />} onClick={() => notify('Paiement mobile')}>Paiement mobile</TransferMenuTile>
               <TransferMenuTile icon={<AvenirIcon name="international" />} onClick={() => notify('Virement International')}>Virement International</TransferMenuTile>
               <TransferMenuTile icon={<AvenirIcon name="pel" />} onClick={() => notify('Virement PEL')}>Virement PEL</TransferMenuTile>
             </div>
