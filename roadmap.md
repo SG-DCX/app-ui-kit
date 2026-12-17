@@ -1,4 +1,5 @@
 # Roadmap
+- [x] MessageInfo : intégrer titre et liens dans l’encart selon la capture, actualiser Menu, catalogue et instructions, tester et vérifier.
 - [x] SVG Icons : extraire les 731 groupes, identifier et regrouper les tailles/versions, intégrer au catalogue, tester et documenter.
 - [x] Toaster : utiliser par défaut Info comme au catalogue, plutôt que Neutral supprimé des exemples.
 - [x] Menu : même couleur de séparateur pour la carte profil et les tuiles groupées.

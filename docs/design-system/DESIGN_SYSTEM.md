@@ -95,7 +95,7 @@
 | **Feedback & Progression** | `Libapp_Jauge` | `LibappJauge.tsx` | `Libapp_Jauge.md` | Jauge de seuil en arc à extrémités arrondies pour la pré-connexion |
 | **Feedback & Progression** | `Libapp_ProgressBar` | `LibappProgressBar.tsx` | `Libapp_ProgressBar.md` | Barre de progression linéaire (`288×56px`) avec `%` en `Montserrat Bold 14px` et piste verte `#29873D` |
 | **Feedback & Progression** | `Libapp_Carousseldot` | `LibappCarousseldot.tsx` | `Libapp_Carousseldot.md` | Pagination interactive accessible (`212×33px`, boutons tactiles `32×32px`) |
-| **Feedback & Progression** | `Libapp_MessageInfo` | `LibappMessageInfo.tsx` | `Libapp_MessageInfo.md` | Encart d'information contextuelle, version Info unique (fond bleu clair, contour bleu, sans titre) |
+| **Feedback & Progression** | `Libapp_MessageInfo` | `LibappMessageInfo.tsx` | `Libapp_MessageInfo.md` | Encart d'information contextuelle, version Info unique (fond bleu clair, contour bleu, titre et liens facultatifs) |
 | **Feedback & Progression** | `Libapp_Toaster` | `LibappToaster.tsx` | `Libapp_Toaster.md` | Notification flottante temporaire (`358px`, `bottom: 92px`, bouton fermeture RGAA `24×24px`) |
 | **Feedback & Progression** | `Tag` (`WIP_Tag`) | `Tag.tsx` | `Tag.md` | Badge/étiquette compacte (`Filled` / `Stroke`, couleurs `Red`, `Grey`, `Default`, `Light`) |
 | **Modales & Onboarding** | `Libapp_Modal` | `LibappModal.tsx` | `Libapp_Modal.md` | Modale centrée (`max-w-[358px]`, rayon `16px`, overlay `rgba(0,0,0,0.4)`) |
@@ -218,3 +218,6 @@ La planche SVG du 17 décembre est extraite sans redessin : 731 groupes, 149 sé
 
 ## Références Avenir — Virements
 Les dessins International, PEL, Suivi et Plafonds sont reconstitués d’après la capture du 17 décembre, sans SVG officiel fourni. Utiliser `AvenirIcon` (`international`, `pel`, `transfer-tracking`, `transfer-limit`), en 32 px uniquement. Ils sont séparés d’AppIcon et portent dans `/icones` la mention « DS Avenir — à revoir pour aligner avec les nouveaux pictos ». Le proto Virements affiche les dessins sans annotations ni encadrements de diagnostic ; cela ne confirme pas les tuiles carrées comme composant officiel. Ne pas remplacer les icônes App ou le logo Wero original par ces reconstitutions.
+
+### MessageInfo — référence du 17 décembre 2026
+Une seule version Info : le titre facultatif, le texte et les liens facultatifs sont intégrés dans le même fond bleu, alignés à droite de l’icône. Composer les actions avec ButtonLink gris et souligné, sans troncature ; la fermeture facultative masque tout l’encart. Dans le Menu, reprendre « Rubriques déplacées » et les trois liens de la capture. Voir Libapp_MessageInfo.md.

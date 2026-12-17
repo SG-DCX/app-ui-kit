@@ -259,6 +259,21 @@
         "Ne pas afficher les mentions de révision dans le proto Virements : elles appartiennent à la galerie.",
         "Ne pas inventer de tailles autres que 32 px."
       ]
+    },
+    {
+      "name": "LibappMessageInfo",
+      "usage": "Information contextuelle en version Info unique. Le titre, les liens et la fermeture sont facultatifs ; tous les contenus restent dans le même encart bleu, alignés à droite de l’icône.",
+      "examples": [
+        {
+          "label": "Rubriques déplacées avec lien",
+          "code": "<LibappMessageInfo title=\"Rubriques déplacées\" message=\"Découvrez où elles se trouvent désormais\" links={[{ label: \"Retrouver Wero\", onClick: openWero }]} onDismiss={dismissInfo} />"
+        }
+      ],
+      "antipatterns": [
+        "Ne pas ajouter de statuts succès, avertissement, danger ou neutre.",
+        "Ne pas placer les liens à l’extérieur du fond bleu ni tronquer leurs libellés.",
+        "Ne pas créer un composant parallèle pour la version avec titre et liens."
+      ]
     }
   ]
 }

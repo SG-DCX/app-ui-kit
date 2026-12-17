@@ -76,8 +76,8 @@ use the editor.
 - Keep TabbarIcon outlines optically consistent; preserve filled art and IDs. Why: balanced navigation.
 - Every tile (LibappTile, LibappGroupTile) has an 8px radius and drop shadow via `--tile-*` / `--grouptile-*` tokens, never a border. Why: DCX tile rule.
 - Component and version statuses (current / to-verify / next) live only in `src/lib/component-status.ts`; wrap screen usages of non-current entries in `StatusFrame` and tell the user. Why: designers must see which elements are unconfirmed or upcoming.
-- LibappMessageInfo has a single info version (no status, title or icon toggle) with an optional `onDismiss` close button, styled via `--messageinfo-*`. Why: DCX ships only the info message.
-- Menu relocation information composes the existing MessageInfo with separate ButtonLink actions, without a Missing wrapper. Why: reuse the available kit component without extending its native API.
+- LibappMessageInfo has one Info version, optional title, typed links and onDismiss, styled via `--messageinfo-*`. Why: match the supplied reference without adding status variants.
+- Menu relocation information passes its title and links to MessageInfo, which composes ButtonLink inside its blue frame. Why: reuse the kit and keep all content together without a Missing wrapper.
 - `Tag` has only the two native variants `highlight` and `neutral`; no stroke, colour or close options. Why: DCX native app tags.
 - Export kit components from src/index.ts. Why: stable imports for library consumers.
 - Headers include LibappStatusBar; tab bars and drawers include LibappHomeIndicator. Why: the fold line depends on iOS system bars.

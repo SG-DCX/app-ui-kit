@@ -2271,6 +2271,26 @@
       }
     },
     "messageInfo": {
+      "titleText": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "fontSize": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}"
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": "22px"
+      },
+      "titleWeight": {
+        "$type": "fontWeight",
+        "$value": 700
+      },
+      "bodyWeight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
       "bg": {
         "$type": "color",
         "$value": "{color.background.status.info-light}"

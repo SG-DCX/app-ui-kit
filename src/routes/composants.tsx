@@ -580,6 +580,7 @@ function ComposantsPage() {
           <Case label="Info — texte long"><LibappMessageInfo message="Ce nom vous sera rappelé lors de la validation de vos prochaines opérations, nous vous conseillons d'opter pour un nom que vous pourrez identifier facilement." /></Case>
           <Case label="Info — texte court"><LibappMessageInfo message="Votre RIB a bien été enregistré." /></Case>
           <Case label="Info — fermable"><LibappMessageInfo message="Ce nom vous sera rappelé lors de la validation de vos prochaines opérations." onDismiss={noop} /></Case>
+          <Case label="Info — titre et liens intégrés"><LibappMessageInfo title="Rubriques déplacées" message="Découvrez où elles se trouvent désormais" onDismiss={noop} links={['Retrouver Wero', 'Retrouver Prélèvements', 'Contestation, réclamation, résiliation'].map(label => ({ label, onClick: noop }))} /></Case>
         </Section>
 
         <Section name="Tag">

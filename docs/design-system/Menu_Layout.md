@@ -7,10 +7,10 @@ La référence du 17 décembre 2026 est assemblée dans `/maquettes/menu` avec l
 - Bandeau de profil pleine largeur en `--color-bg-brand-light`. Carte blanche ombrée, avatar `user` blanc dans un cercle foncé, coordonnées et dernière connexion. Le profil reste **Manquant** : adaptation d'aperçu `MenuProfileCard` dans `Gaps.tsx`.
 - `LibappGroupTile` pour Documents (`file-euro`), Connexion & Sécurité (`shield`), Paramètres (`settings`), Produits & Services (`euro-circle`). Connexion & Sécurité ouvre le changement de code secret.
 - `LibappTile` pour Informations légales, sans pictogramme ni sous-titre.
-- « Rubriques déplacées » utilise le `LibappMessageInfo` existant, avec fermeture, sans mention Manquant. Les trois liens `LibappButtonLink` restent sous le message, dans une composition de page non encadrée ; aucun titre ni nouveau statut n’est ajouté au composant natif.
+- « Rubriques déplacées » utilise le `LibappMessageInfo` existant, avec fermeture, sans mention Manquant. Le titre, le texte et les trois liens soulignés sont intégrés dans son fond bleu, alignés à droite de l’icône, comme dans la capture. Aucun nouveau statut n’est ajouté.
 - Les actions sans écran fourni affichent `LibappToaster`, sans inventer de destination.
 - Le profil ouvre `/maquettes/profil`. Son séparateur reprend `--grouptile-divider-color` comme les tuiles groupées.
 - Informations légales utilise `LibappTile type="Simple"` en 54 px. Les notifications utilisent le statut Info du catalogue par défaut.
 - Version puis navigation fixe avec Menu actif ; conserver SG IA, le libellé officiel actuel, plutôt que l'ancien SoBot de la capture.
 
-La carte profil reste une adaptation manquante dans `Gaps.tsx`. `MenuRelocatedInfo` compose uniquement MessageInfo et ButtonLink existants, hors barrel public et réservé aux maquettes. Le fond général conserve `--color-bg-default`, les surfaces blanches leur rayon et ombre de tuile. Les liens longs se replient sans troncature.
+La carte profil reste une adaptation manquante dans `Gaps.tsx`. `MenuRelocatedInfo` fournit le titre, le message et les liens au MessageInfo existant, hors barrel public et réservé aux maquettes. Le fond général conserve `--color-bg-default`, les surfaces blanches leur rayon et ombre de tuile. Les liens longs se replient sans troncature.

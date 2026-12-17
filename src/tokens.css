@@ -527,6 +527,11 @@
   --messageinfo-border: var(--color-border-status-info);
   --messageinfo-icon: var(--color-icon-status-info);
   --messageinfo-text: var(--color-text-secondary);
+  --messageinfo-title-text: var(--color-text-primary);
+  --messageinfo-font-size: var(--primitive-dimension-16);
+  --messageinfo-line-height: 22px;
+  --messageinfo-title-weight: 700;
+  --messageinfo-body-weight: 400;
   --messageinfo-radius: 12px;
   --messageinfo-padding: var(--primitive-dimension-16);
   --messageinfo-gap: var(--primitive-dimension-16);

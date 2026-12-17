@@ -13,7 +13,7 @@ export { LibappJauge, type LibappJaugeProps } from './components/ui/LibappJauge'
 export { LibappGroupTile, type LibappGroupTileProps, type LibappGroupTileItem } from './components/ui/LibappGroupTile';
 export { LibappHeader, type LibappHeaderProps, type HeaderVariant } from './components/ui/LibappHeader';
 export { LibappInput, type LibappInputProps } from './components/ui/LibappInput';
-export { LibappMessageInfo, type LibappMessageInfoProps } from './components/ui/LibappMessageInfo';
+export { LibappMessageInfo, type LibappMessageInfoProps, type LibappMessageInfoLink } from './components/ui/LibappMessageInfo';
 export { LibappModal, type LibappModalProps } from './components/ui/LibappModal';
 export { LibappOptionCard, type LibappOptionCardProps } from './components/ui/LibappOptionCard';
 export { LibappProgressBar, type LibappProgressBarProps } from './components/ui/LibappProgressBar';

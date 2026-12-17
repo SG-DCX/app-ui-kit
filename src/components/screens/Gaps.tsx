@@ -2,7 +2,6 @@ import type { ReactNode, ComponentPropsWithoutRef } from "react";
 import { forwardRef, useEffect, useId, useState } from "react";
 import * as SwitchPrimitives from "@radix-ui/react-switch";
 import { AppIcon } from "@/components/icons/AppIcon";
-import { LibappButtonLink } from "@/components/ui/LibappButtonLink";
 import { LibappMessageInfo } from "@/components/ui/LibappMessageInfo";
 import { detectSwitchPlatform, type SwitchPlatform } from './switch-platform';
 
@@ -147,14 +146,11 @@ export interface MenuRelocatedInfoProps extends ComponentPropsWithoutRef<'sectio
   onAction: (label: string) => void;
 }
 
-/** Preview composition: native MessageInfo followed by the Menu's text actions. */
+/** Preview content: the native MessageInfo contains the title, text and Menu actions. */
 export const MenuRelocatedInfo = forwardRef<HTMLElement, MenuRelocatedInfoProps>(function MenuRelocatedInfo({ onDismiss, onAction, className = '', ...props }, ref) {
   return (
     <section ref={ref} aria-label="Rubriques déplacées" className={`flex w-full min-w-0 flex-col gap-3 ${className}`} {...props}>
-      <LibappMessageInfo message="Rubriques déplacées : découvrez où elles se trouvent désormais." onDismiss={onDismiss} dismissLabel="Fermer Rubriques déplacées" />
-        <div className="flex flex-col items-start gap-3">
-          {['Retrouver Wero', 'Retrouver Prélèvements', 'Contestation, réclamation, résiliation'].map(label => <LibappButtonLink key={label} label={label} onClick={() => onAction(label)} className="whitespace-normal! text-left text-[14px]!" />)}
-        </div>
+      <LibappMessageInfo title="Rubriques déplacées" message="Découvrez où elles se trouvent désormais" onDismiss={onDismiss} dismissLabel="Fermer Rubriques déplacées" links={['Retrouver Wero', 'Retrouver Prélèvements', 'Contestation, réclamation, résiliation'].map(label => ({ label, onClick: () => onAction(label) }))} />
     </section>
   );
 });

@@ -97,7 +97,7 @@
 | **Feedback & Progression** | `Libapp_Jauge` | `LibappJauge.tsx` | `Libapp_Jauge.md` | Jauge de seuil en arc à extrémités arrondies pour la pré-connexion |
 | **Feedback & Progression** | `Libapp_ProgressBar` | `LibappProgressBar.tsx` | `Libapp_ProgressBar.md` | Barre de progression linéaire (`288×56px`) avec `%` en `Montserrat Bold 14px` et piste verte `#29873D` |
 | **Feedback & Progression** | `Libapp_Carousseldot` | `LibappCarousseldot.tsx` | `Libapp_Carousseldot.md` | Pagination interactive accessible (`212×33px`, boutons tactiles `32×32px`) |
-| **Feedback & Progression** | `Libapp_MessageInfo` | `LibappMessageInfo.tsx` | `Libapp_MessageInfo.md` | Encart d'information contextuelle, version Info unique (fond bleu clair, contour bleu, sans titre) |
+| **Feedback & Progression** | `Libapp_MessageInfo` | `LibappMessageInfo.tsx` | `Libapp_MessageInfo.md` | Encart d'information contextuelle, version Info unique (fond bleu clair, contour bleu, titre et liens facultatifs) |
 | **Feedback & Progression** | `Libapp_Toaster` | `LibappToaster.tsx` | `Libapp_Toaster.md` | Notification flottante temporaire (`358px`, `bottom: 92px`, bouton fermeture RGAA `24×24px`) |
 | **Feedback & Progression** | `Tag` (`WIP_Tag`) | `Tag.tsx` | `Tag.md` | Badge/étiquette compacte (`Filled` / `Stroke`, couleurs `Red`, `Grey`, `Default`, `Light`) |
 | **Modales & Onboarding** | `Libapp_Modal` | `LibappModal.tsx` | `Libapp_Modal.md` | Modale centrée (`max-w-[358px]`, rayon `16px`, overlay `rgba(0,0,0,0.4)`) |
@@ -657,11 +657,13 @@ Pour Search et Inputs Action, le bouton Rechercher occupe toute la hauteur inté
 # Composant : Libapp_MessageInfo
 
 ## Rôle
-Encart d'information contextuelle. **Une seule version : Info.** Il n'existe ni succès, ni avertissement, ni danger, ni neutre, ni titre, ni variante sans icône.
+Encart d'information contextuelle. **Une seule version : Info.** Il n'existe ni succès, ni avertissement, ni danger, ni neutre, ni variante sans icône. Le titre, les liens et la fermeture sont facultatifs.
 
 ## Anatomie
 * Icône info officielle (`AppIcon name="info"`, 24 px, `--messageinfo-icon`), alignée en haut à gauche.
+* Titre facultatif Montserrat Bold 16/22 px et liens facultatifs ButtonLink gris SemiBold soulignés, dans la même colonne à droite de l’icône et à l’intérieur de l’encart.
 * Texte Source Sans Pro Regular 16/22 px, couleur `--messageinfo-text` (texte secondaire).
+* Les liens longs se replient sans troncature ; la fermeture optionnelle masque tout le contenu.
 
 ## Tokens
 `--messageinfo-bg` (bleu très clair), `--messageinfo-border` (contour bleu 1 px), `--messageinfo-radius` (12 px), `--messageinfo-padding` (16 px), `--messageinfo-gap` (16 px entre icône et texte).
@@ -673,7 +675,7 @@ Encart d'information contextuelle. **Une seule version : Info.** Il n'existe ni 
 Largeur adaptée à l'écran, posé dans le contenu avec 16 px de marge latérale. `role="note"`.
 
 ## À éviter
-* Réintroduire des statuts colorés ou un titre.
+* Réintroduire des statuts colorés ou placer les liens hors de l’encart.
 * Utiliser MessageInfo pour une erreur de champ (voir bulles d'erreur) ou une confirmation (voir Toaster).
 
 

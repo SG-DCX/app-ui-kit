@@ -31,3 +31,6 @@ Les SVG de la nouvelle planche sont dans components/icons/sheet : utiliser AppIc
 
 ## Références Avenir — Virements
 Les dessins International, PEL, Suivi et Plafonds sont reconstitués d’après la capture du 17 décembre, sans SVG officiel fourni. Utiliser `AvenirIcon` (`international`, `pel`, `transfer-tracking`, `transfer-limit`), en 32 px uniquement. Ils sont séparés d’AppIcon et portent dans `/icones` la mention « DS Avenir — à revoir pour aligner avec les nouveaux pictos ». Le proto Virements affiche les dessins sans annotations ni encadrements de diagnostic ; cela ne confirme pas les tuiles carrées comme composant officiel. Ne pas remplacer les icônes App ou le logo Wero original par ces reconstitutions.
+
+## MessageInfo
+Utiliser le MessageInfo unique en version Info, avec titre, liens et fermeture facultatifs. Fournir les actions par `links` (libellé et callback) : le composant compose ButtonLink dans son fond bleu et son contour, jamais à l’extérieur. Le titre, le texte et les liens s’alignent à droite de l’icône ; les liens gris soulignés restent SemiBold et se replient sans troncature. Sans titre ni liens, conserver le message simple. Voir Libapp_MessageInfo.md.
