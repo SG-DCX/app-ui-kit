@@ -61,24 +61,24 @@ export const LibappJauge = React.forwardRef<HTMLDivElement, LibappJaugeProps>(({
         )}
       </svg>
       <div
-        className={`absolute inset-x-6 top-[34%] flex flex-col items-center text-center text-[var(--color-text-primary)] transition-[opacity,translate] duration-[var(--jauge-enter-duration)] ease-[var(--jauge-easing)] motion-reduce:transition-none ${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}
+        className={`absolute inset-x-6 top-[40%] flex flex-col items-center text-center text-[var(--color-text-primary)] transition-[opacity,translate] duration-[var(--jauge-enter-duration)] ease-[var(--jauge-easing)] motion-reduce:transition-none ${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}
       >
         <p className="m-0 font-[family-name:var(--font-heading)] text-[length:var(--jauge-title-size)] font-bold leading-[32px]">{title}</p>
-        <div className="mt-2 flex items-center gap-4">
+        <div className="mt-3 flex items-center justify-center gap-4">
           <p className="m-0 whitespace-nowrap font-[family-name:var(--font-heading)] text-[length:var(--jauge-amount-size)] font-bold leading-[40px]">
             {hidden && <span className="sr-only">Solde masqué</span>}
             {/* Montant et étoiles superposés : fondu croisé au clic sur l'œil. */}
-            <span aria-hidden={hidden} className="inline-grid items-center justify-items-center">
+            <span aria-hidden={hidden} className="relative inline-grid items-center justify-items-center align-middle">
               <span
                 data-part="amount"
-                className={`col-start-1 row-start-1 transition-[opacity,filter] duration-[var(--jauge-toggle-duration)] ease-[var(--jauge-easing)] motion-reduce:transition-none ${hidden ? 'opacity-0 blur-[4px]' : 'opacity-100 blur-0'}`}
+                className={`col-start-1 row-start-1 transition-[opacity,filter] duration-[var(--jauge-toggle-duration)] ease-[var(--jauge-easing)] motion-reduce:transition-none ${hidden ? 'absolute opacity-0 blur-[4px]' : 'opacity-100 blur-0'}`}
               >
                 {amount}
               </span>
               <span
                 aria-hidden="true"
                 data-part="mask"
-                className={`col-start-1 row-start-1 inline-flex items-center gap-[0.25em] transition-[opacity,filter] duration-[var(--jauge-toggle-duration)] ease-[var(--jauge-easing)] motion-reduce:transition-none ${hidden ? 'opacity-100 blur-0' : 'opacity-0 blur-[4px]'}`}
+                className={`col-start-1 row-start-1 inline-flex items-center gap-[0.25em] transition-[opacity,filter] duration-[var(--jauge-toggle-duration)] ease-[var(--jauge-easing)] motion-reduce:transition-none ${hidden ? 'opacity-100 blur-0' : 'absolute opacity-0 blur-[4px]'}`}
               >
                 <span data-part="mask-stars" className="inline-block translate-y-[var(--jauge-mask-offset)]">****</span>
                 <span>€</span>
@@ -97,7 +97,7 @@ export const LibappJauge = React.forwardRef<HTMLDivElement, LibappJaugeProps>(({
             </button>
           )}
         </div>
-        <p className="m-0 mt-2 font-[family-name:var(--font-body)] text-[14px] leading-[22px] text-[var(--color-text-secondary)]">{text}</p>
+         <p className="m-0 mt-3 font-[family-name:var(--font-body)] text-[14px] leading-[22px] text-[var(--color-text-secondary)]">{text}</p>
       </div>
     </div>
   );
