@@ -2,14 +2,14 @@
 
 ## Rôle & Contexte d'usage
 Tuile de liste polyvalente de l'application mobile (`358px` de large), utilisée pour afficher :
-1. Une **opération bancaire** (`CompteDetail` / `Autres_depenses`) avec icône catégorie (`32px × 32px`), libellé, sous-texte/date et montant aligné à droite (`- 46,65 €`).
+1. Une **opération bancaire** (`CompteDetail` / `Autres_depenses`) sans pictogramme ni emplacement réservé à gauche, avec libellé, sous-texte/date et montant aligné à droite (`- 46,65 €`).
 2. Un **bénéficiaire ou contact** (`Tile Avatar`) avec avatar circulaire à initiales (`64px × 64px`, ex. `"AZ"`), titre, sous-titre et chevron droit (`16px × 16px`).
-3. Une **entrée d'assistance / SoBot** (`SoBot`) avec visuel carré (`48px × 48px`), titre (`"Besoin d'aide ?"`), sous-titre (`"Posez-moi une question"`) et chevron droit (`16px × 16px`).
+3. Une **entrée d'assistance / SoBot** (`SoBot`) avec le pictogramme officiel `AppIcon name="chat"` dans un visuel carré (`48px × 48px`), titre (`"Besoin d'aide ?"`), sous-titre (`"Posez-moi une question"`) et chevron droit (`16px × 16px`).
 
 ## Anatomie
 1. **Conteneur tuile (`TileContainer`, `358px` de large) :** Fond blanc (`#FFFFFF`), coins arrondis (`8px`, `--tile-radius`), ombre portée (`--tile-shadow`), sans contour, `padding: 16px`.
 2. **Slot gauche (`LeadingSlot`) :**
-   * `Operation_a_venir_intraday` / `Autres_depenses` : `32px × 32px`
+   * `CompteDetail` / `CompteDetail Disabled` : aucun pictogramme ni espace réservé.
    * `Avatar` (pour `Type: Tile Avatar`) : `64px × 64px`
    * `Visual tile` (pour `Type: SoBot`) : `48px × 48px`
 3. **Slot central (`TextStack`) :**
@@ -23,7 +23,7 @@ Tuile de liste polyvalente de l'application mobile (`358px` de large), utilisée
 * **`Type` :**
   * `CompteDetail` / `CompteDetail Disabled` (`358px × 76px`) : Opération bancaire avec montant à droite (bordure pointillée / opacité réduite si opération à venir/disabled).
   * `Tile Avatar` (`358px × 96px`) : Tuile contact/bénéficiaire avec avatar `64px × 64px` et chevron.
-  * `SoBot` (`358px × 80px`) : Tuile d'aide conversationnelle avec visuel `48px × 48px` et chevron.
+  * `SoBot` (`358px × 80px`) : Tuile d'aide conversationnelle avec le pictogramme officiel `chat` dans un visuel `48px × 48px` et chevron. Aucun dessin générique de remplacement.
 * **`title`, `subtitle` (string) :** Textes principaux et secondaires.
 * **`amount` (string, optionnel) :** Montant formaté (pour `CompteDetail`).
 * **`avatarInitials` (string, optionnel) :** Initiales affichées dans l'avatar circulaire (pour `Tile Avatar`).
@@ -32,7 +32,7 @@ Tuile de liste polyvalente de l'application mobile (`358px` de large), utilisée
 * **Largeur :** `358px` (viewport `390px` avec marges latérales de `16px`)
 * **Hauteurs officielles :** `76px` (`CompteDetail`), `80px` (`SoBot`), `96px` (`Tile Avatar`)
 * **Padding interne :** `16px 16px 16px 16px`
-* **Tailles visuels :** `32px × 32px` (opération), `48px × 48px` (SoBot), `64px × 64px` (Avatar), `16px × 16px` (`Chevron_right`)
+* **Tailles visuels :** `48px × 48px` (SoBot), `64px × 64px` (Avatar), `16px × 16px` (`Chevron_right`)
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**

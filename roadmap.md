@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Tile : retirer le pictogramme des comptes, supprimer l’exemple Compte courant sélectionné, remplacer le dessin SoBot par le pictogramme officiel chat et vérifier les maquettes.
 - [x] Revive carrousel accueil (composant, règles, catalogue, maquette, docs)
 - [x] Offres du moment : sans ombre, sans picto gauche, croix facultative (spec Revive Banner)
 - [x] Supprimer ReviveCategory

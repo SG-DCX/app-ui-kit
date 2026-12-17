@@ -337,7 +337,7 @@ function ComposantsPage() {
         </Section>
 
         <Section name="Tile">
-          {tiles.map((t) => (
+          {tiles.filter((t) => t !== "CompteDetail").map((t) => (
             <Case key={t} label={t}><LibappTile type={t} title="Compte courant" subtitle="N° 0123456789" amount="1 250,00 €" avatarInitials="JD" onClick={noop} /></Case>
           ))}
         </Section>

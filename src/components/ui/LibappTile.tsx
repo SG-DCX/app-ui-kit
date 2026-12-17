@@ -1,5 +1,4 @@
 import React from 'react';
-import { MessageCircleQuestion } from 'lucide-react';
 import { AppIcon } from '@/components/icons/AppIcon';
 
 export type TileType = 'CompteDetail' | 'CompteDetail Disabled' | 'Tile Avatar' | 'SoBot';
@@ -56,13 +55,9 @@ export const LibappTile: React.FC<LibappTileProps> = ({
           </div>
         ) : isSoBot ? (
           <div className="w-[48px] h-[48px] rounded-[10px] bg-[var(--color-bg-brand-light)] text-[var(--color-icon-primary)] flex items-center justify-center shrink-0">
-            {leadingIcon ?? <MessageCircleQuestion className="w-6 h-6" />}
+            {leadingIcon ?? <AppIcon name="chat" size={24} />}
           </div>
-        ) : (
-          <div className="w-[32px] h-[32px] rounded-full bg-[var(--color-bg-brand-light)] text-[var(--color-icon-primary)] flex items-center justify-center shrink-0">
-            {leadingIcon ?? <AppIcon name="credit-card" className="w-4 h-4" />}
-          </div>
-        )}
+        ) : null}
 
         <div className="min-w-0 flex flex-col gap-0.5">
           <span

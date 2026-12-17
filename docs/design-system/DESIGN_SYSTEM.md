@@ -37,7 +37,7 @@
 3. **Actions rapides (`Libapp_Quickaccess` `size={48}`) :** `RIB`, `Relevés`, `Budget`, `Prélèv.`.
 4. **Historique des opérations (`Libapp_Tile`) :**
    * Opérations à venir / en cours : `type="CompteDetail Disabled"` (bordure pointillée).
-   * Opérations comptabilisées : `type="CompteDetail"` (fond blanc `#FFFFFF`, icône `32×32px`, libellé en `Montserrat Bold 14px`, montant à droite).
+   * Opérations comptabilisées : `type="CompteDetail"` (fond blanc `#FFFFFF`, sans pictogramme ni espace réservé à gauche, libellé en `Montserrat Bold 14px`, montant à droite).
 5. **Navigation inférieure fixe (`Libapp_Tabbar`)**.
 
 ### C. Parcours Multi-Étapes / Tunnels (`Simulateur de financement`, `Ouverture de compte`)

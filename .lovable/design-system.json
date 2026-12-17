@@ -141,6 +141,24 @@
         "Ne pas remplacer le logo Wero par du texte ni les flèches simples par un avion ou un téléchargement avec bac.",
         "Ne pas modifier les autres variantes pour corriger Wero."
       ]
+    },
+    {
+      "name": "LibappTile",
+      "usage": "Tuile de compte ou d’opération sans pictogramme ni espace réservé à gauche. SoBot utilise le pictogramme officiel chat ; Tile Avatar conserve ses initiales.",
+      "examples": [
+        {
+          "label": "Opération bancaire",
+          "code": "<LibappTile type=\"CompteDetail\" title=\"Cotisation annuelle\" subtitle=\"Visa Premier\" amount=\"-46,65 €\" />"
+        },
+        {
+          "label": "Assistance",
+          "code": "<LibappTile type=\"SoBot\" title=\"Posez-moi une question\" onClick={openAssistant} />"
+        }
+      ],
+      "antipatterns": [
+        "Ne pas ajouter de pictogramme aux variantes CompteDetail et CompteDetail Disabled.",
+        "Ne pas remplacer le pictogramme officiel chat par un dessin générique."
+      ]
     }
   ]
 }
