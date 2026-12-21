@@ -8,6 +8,9 @@ import { LibappButton } from '@/components/ui/LibappButton';
 import { LibappButtonLink } from '@/components/ui/LibappButtonLink';
 import { LibappHomeIndicator } from '@/components/ui/LibappHomeIndicator';
 import { StatusFrame, Switch } from './Gaps';
+import { z } from 'zod';
+
+const identifierSchema = z.string().regex(/^[0-9]{8}$/);
 
 const KEYS = [['1', ''], ['2', 'ABC'], ['3', 'DEF'], ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'], ['7', 'PQRS'], ['8', 'TUV'], ['9', 'WXYZ'], ['0', '']];
 
@@ -21,9 +24,10 @@ export const ConnectionScreen = forwardRef<HTMLDivElement, ConnectionScreenProps
   const [remember, setRemember] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState(false);
-  const update = (value: string) => { setIdentifier(value.replace(/\D/g, '')); setError(''); };
+  const isValid = identifierSchema.safeParse(identifier).success;
+  const update = (value: string) => { setIdentifier(value.replace(/\D/g, '').slice(0, 8)); setError(''); };
   const validate = () => {
-    if (!identifier) { setError('Saisissez votre identifiant.'); return; }
+    if (!identifierSchema.safeParse(identifier).success) { setError('Votre identifiant doit comporter exactement 8 chiffres.'); return; }
     onSuccess();
   };
   return (
@@ -33,7 +37,7 @@ export const ConnectionScreen = forwardRef<HTMLDivElement, ConnectionScreenProps
         <form className="connection-form" onSubmit={(event) => { event.preventDefault(); validate(); }}>
           <LibappTitle title="Quel est votre identifiant ?" size="H1" className="connection-heading" />
           <StatusFrame status="to-verify" name="Input" layout="outline">
-            <LibappInput label="Quel est votre identifiant ?" labelPresentation="hidden" inputMode="numeric" autoComplete="off" value={identifier} onChange={update} placeholder="" state={error ? 'Error' : 'Default'} {...(error ? { errorMessage: error } : {})} />
+            <LibappInput label="Quel est votre identifiant ?" labelPresentation="hidden" inputMode="numeric" autoComplete="off" maxLength={8} value={identifier} onChange={update} placeholder="" state={error ? 'Error' : isValid ? 'Valid' : 'Default'} {...(error ? { errorMessage: error } : {})} />
           </StatusFrame>
           <div className="connection-remember">
             <Switch label="Se souvenir de moi" checked={remember} onChange={setRemember} platform="ios" />

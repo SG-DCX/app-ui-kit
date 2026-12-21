@@ -55,7 +55,7 @@
     },
     {
       "name": "LibappInput",
-      "usage": "Champ de saisie ; fournir infoText pour une aide optionnelle à côté du libellé. labelPresentation=\"hidden\" conserve le libellé accessible quand un titre visible pose déjà la question ; inputMode configure le clavier du navigateur.",
+      "usage": "Champ de saisie ; fournir infoText pour une aide optionnelle à côté du libellé. labelPresentation=\"hidden\" conserve le libellé accessible quand un titre visible pose déjà la question ; inputMode configure le clavier du navigateur. L’état Valid affiche une coche verte cerclée ; le parent fournit cet état après validation métier.",
       "examples": [
         {
           "label": "Aide contextuelle",
@@ -64,12 +64,17 @@
         {
           "label": "Identifiant numérique",
           "code": "<LibappInput label=\"Quel est votre identifiant ?\" labelPresentation=\"hidden\" inputMode=\"numeric\" value={identifier} onChange={setIdentifier} placeholder=\"\" />"
+        },
+        {
+          "label": "Saisie validée",
+          "code": "<LibappInput label=\"Identifiant\" value=\"12345678\" onChange={setIdentifier} state=\"Valid\" maxLength={8} inputMode=\"numeric\" />"
         }
       ],
       "antipatterns": [
         "Ne pas remplacer le libellé ou une erreur par l’info-bulle.",
         "Ne pas afficher une icône info décorative sans aide accessible.",
-        "Ne pas masquer le libellé sans fournir sa question visible dans l’écran."
+        "Ne pas masquer le libellé sans fournir sa question visible dans l’écran.",
+        "Ne pas afficher Valid avant la validation métier du parent ; ne pas imposer huit chiffres à tous les champs."
       ]
     },
     {

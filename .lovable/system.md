@@ -42,3 +42,5 @@ Input peut utiliser `labelPresentation="hidden"` si un titre visible fournit dé
 ## Pictogrammes Contact — SVG fourni
 Six dessins sont extraits de `src/assets/icons/Reco.svg`, sans redessin : `contact-assistant`, `contact-message`, `contact-location`, `contact-adviser`, `contact-help`, `contact-complaint`. Le manifeste `src/components/icons/avenir/contact-extraction.json` indique les chemins et origines ; seule la couleur monochrome est reliée à currentColor. Utiliser AvenirIcon en 32 px. Le calendrier réutilise AppIcon calendar ; chat, user et edit-note ne reproduisent pas les silhouettes spécifiques de cette référence.
 Les entrées Contact ont la provenance extracted-from-supplied-svg ; les quatre entrées Virements gardent reconstructed-from-reference. La galerie affiche « DS Avenir — à revoir pour aligner avec les nouveaux pictos », jamais le proto Contact.
+
+Input affiche une coche officielle verte cerclée et une confirmation accessible avec `state="Valid"`, en conservant le contour neutre. Le parent décide de la validité : ne pas appliquer la limite de huit chiffres de la Connexion à tous les champs.

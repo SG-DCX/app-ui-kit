@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Identifiant : exactement 8 chiffres, état Valid avec coche officielle, documentation, tests et parcours vérifiés à 390 et 320 px.
 - [x] Proto : entrée directe sur Accueil, parcours principal conservé, pages secondaires en accès discret, retours desktop, tests et vérifications.
 - [x] Carte profil : composant réutilisable exporté, Menu sans mention Manquant, catalogue, documentation et vérifications.
 - [x] Revive et alertings : hauteur fixe 136 px dans tous les usages, cadre Prochain sans retrait, documentation et vérifications.

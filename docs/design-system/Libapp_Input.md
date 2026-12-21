@@ -61,3 +61,6 @@ Le message d’erreur est présenté sous le champ dans une bulle rose clair san
 
 ## Présentation du libellé et saisie numérique
 `labelPresentation="hidden"` conserve le libellé relié au champ pour les lecteurs d’écran lorsque le titre de l’écran fournit déjà son texte visible. La valeur par défaut est `visible`. `inputMode="numeric"` demande le clavier numérique au navigateur ; `autoComplete` configure l’autocomplétion. `maxLength` s’applique aussi au champ simple. Ces options ne changent pas les variantes ni le statut À vérifier.
+
+## État Valid
+`state="Valid"` affiche le pictogramme officiel `check-circle` de 24 px à droite, en `--color-icon-status-success`, et une confirmation accessible « Saisie valide ». Le contour reste neutre, y compris pendant la saisie. Le composant ne décide pas des règles métier : le parent valide sa valeur avant de fournir cet état. Connexion exige exactement huit chiffres ; cette contrainte ne s’applique pas aux autres champs.

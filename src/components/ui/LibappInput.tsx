@@ -120,7 +120,9 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
         } ${
           isError
             ? 'border-[var(--input-border-error)] border-[1.5px]'
-            : 'border-[var(--input-border-default)] focus-within:border-[var(--color-border-brand-default)]'
+            : state === 'Valid'
+              ? 'border-[var(--input-border-default)]'
+              : 'border-[var(--input-border-default)] focus-within:border-[var(--color-border-brand-default)]'
         }`}
       >
         {prefix && (
@@ -178,6 +180,13 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
                 : 'text-[var(--input-text-filled)] placeholder:text-[var(--input-text-placeholder)]'
             }`}
           />
+        )}
+
+        {state === 'Valid' && (
+          <span role="status" className="ml-[var(--primitive-dimension-8)] flex h-[var(--icon-size-24)] w-[var(--icon-size-24)] shrink-0 items-center justify-center text-[var(--color-icon-status-success)]">
+            <AppIcon name="check-circle" size={24} />
+            <span className="sr-only">Saisie valide</span>
+          </span>
         )}
 
         {(showCurrency || isPrice || isTransfer || isQuantity) && (
