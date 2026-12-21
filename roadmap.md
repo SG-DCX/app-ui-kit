@@ -58,3 +58,6 @@
 - [x] Chevron fourni : original intact, priorité dans AppIcon et la galerie, gris tokenisé, vérification des tuiles et documentation.
 - [x] Menu : utiliser le MessageInfo existant pour Rubriques déplacées, sans mention de composant manquant.
 - [x] Profil : pictogrammes des tuiles groupées en 24 × 24 px, sans agrandir les chevrons ni modifier les visuels du Menu.
+
+- [x] Connexion : saisie identifiant selon capture, mention extérieure, clavier et parcours de démonstration, 114 tests et vérifications mobile/desktop.
+- [ ] Connexion : logo SG « Parlons argent » — attend le SVG officiel fourni par le designer.

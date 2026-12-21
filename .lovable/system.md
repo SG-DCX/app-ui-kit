@@ -36,3 +36,5 @@ Les dessins International, PEL, Suivi et Plafonds sont reconstitués d’après 
 
 ## MessageInfo
 Utiliser le MessageInfo unique en version Info, avec titre, liens et fermeture facultatifs. Fournir les actions par `links` (libellé et callback) : le composant compose ButtonLink dans son fond bleu et son contour, jamais à l’extérieur. Le titre, le texte et les liens s’alignent à droite de l’icône ; les liens gris soulignés sont SemiBold en 14 px (convention native 14 pt). Utiliser la croix officielle de 16 px dans une cible de 24 px sur la première ligne uniquement : le texte et les liens utilisent toute la colonne dessous. Les liens du Menu restent sur une ligne à 390 px ; autoriser le repli sans troncature sur petit écran ou texte agrandi. Sans titre ni liens, conserver le message simple. Voir Libapp_MessageInfo.md.
+
+Input peut utiliser `labelPresentation="hidden"` si un titre visible fournit déjà la question ; conserver toujours le libellé associé, et utiliser `inputMode="numeric"` pour une saisie numérique. Voir Libapp_Input.md.

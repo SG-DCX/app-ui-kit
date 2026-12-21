@@ -390,6 +390,10 @@ function ComposantsPage() {
         </Section>
 
         <Section name="Input">
+          <Case label="Identifiant — libellé accessible sans répétition">
+            <LibappTitle title="Quel est votre identifiant ?" size="H1" className="mb-6" />
+            <LibappInput label="Quel est votre identifiant ?" labelPresentation="hidden" inputMode="numeric" value="" onChange={noop} placeholder="" />
+          </Case>
           <Case label="Avec info-bulle (toucher ou clavier)">
             <LibappInput label="Montant du projet" value="" onChange={noop} infoText="Indiquez le coût total du projet, hors frais de notaire." />
           </Case>

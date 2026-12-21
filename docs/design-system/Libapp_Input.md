@@ -58,3 +58,6 @@ Le message d’erreur est présenté sous le champ dans une bulle rose clair san
 `infoText` ajoute l’icône officielle info grise cerclée de 16 × 16 px, centrée dans une zone cliquable de 24 × 24 px, à côté du libellé Regular 16 px. Un toucher ou Entrée/Espace ouvre une bulle avec pointe, sans déplacer le champ. Échap, un toucher hors de la bulle ou un second toucher sur l’icône la ferme. Le focus revient sur le déclencheur ; le texte d’aide est également relié au champ pour le lecteur d’écran, sans remplacer une éventuelle erreur. Les tokens `--field-info-*` et l’ombre `--shadow-elevated` pilotent le rendu. L’option est absente si `infoText` n’est pas fourni.
 
 `onInfoClick` reste disponible pour les usages existants (ouverture d’un panneau d’aide). Avec `infoText`, il est appelé en complément de l’info-bulle intégrée.
+
+## Présentation du libellé et saisie numérique
+`labelPresentation="hidden"` conserve le libellé relié au champ pour les lecteurs d’écran lorsque le titre de l’écran fournit déjà son texte visible. La valeur par défaut est `visible`. `inputMode="numeric"` demande le clavier numérique au navigateur ; `autoComplete` configure l’autocomplétion. `maxLength` s’applique aussi au champ simple. Ces options ne changent pas les variantes ni le statut À vérifier.

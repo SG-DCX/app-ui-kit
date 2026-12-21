@@ -55,16 +55,21 @@
     },
     {
       "name": "LibappInput",
-      "usage": "Champ de saisie ; fournir infoText pour une aide optionnelle à côté du libellé.",
+      "usage": "Champ de saisie ; fournir infoText pour une aide optionnelle à côté du libellé. labelPresentation=\"hidden\" conserve le libellé accessible quand un titre visible pose déjà la question ; inputMode configure le clavier du navigateur.",
       "examples": [
         {
           "label": "Aide contextuelle",
           "code": "<LibappInput label=\"Montant\" value=\"\" onChange={setValue} infoText=\"Montant hors frais de notaire.\" />"
+        },
+        {
+          "label": "Identifiant numérique",
+          "code": "<LibappInput label=\"Quel est votre identifiant ?\" labelPresentation=\"hidden\" inputMode=\"numeric\" value={identifier} onChange={setIdentifier} placeholder=\"\" />"
         }
       ],
       "antipatterns": [
         "Ne pas remplacer le libellé ou une erreur par l’info-bulle.",
-        "Ne pas afficher une icône info décorative sans aide accessible."
+        "Ne pas afficher une icône info décorative sans aide accessible.",
+        "Ne pas masquer le libellé sans fournir sa question visible dans l’écran."
       ]
     },
     {

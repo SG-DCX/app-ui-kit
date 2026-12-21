@@ -212,3 +212,26 @@
 @media (prefers-reduced-motion: reduce) {
   .system-switch::before, .system-switch-thumb { transition: none; }
 }
+
+/* Connection preview only: system-keyboard geometry is not a LibApp component. */
+.connection-screen {
+  display: flex; flex: 1; flex-direction: column; min-height: 844px;
+  color: var(--color-text-primary); background: var(--color-bg-default);
+}
+.connection-form { margin-top: var(--primitive-dimension-112); padding: 0 var(--primitive-dimension-16); }
+.connection-heading { margin-bottom: var(--primitive-dimension-24); }
+.connection-remember { position: relative; margin-top: var(--primitive-dimension-24); padding: var(--primitive-dimension-4) 0; border-block: 1px solid var(--grouptile-divider-color); }
+.connection-remember > div:first-child { font-size: var(--input-label-font-size); color: var(--color-text-secondary); font-weight: 600; }
+.connection-info { position: absolute; left: 148px; top: 50%; transform: translateY(-50%); }
+.connection-actions { display: flex; flex-direction: column; align-items: center; gap: var(--primitive-dimension-24); margin-top: var(--primitive-dimension-48); margin-bottom: var(--primitive-dimension-40); }
+.connection-notice { margin: 0; font-size: var(--field-error-font-size); color: var(--color-text-secondary); text-align: center; }
+.connection-keyboard { margin-top: auto; padding-top: var(--primitive-dimension-8); background: var(--primitive-color-grey-200); min-height: 288px; display: flex; flex-direction: column; }
+.connection-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--primitive-dimension-8); padding-inline: var(--primitive-dimension-4); }
+.connection-key, .connection-delete { height: var(--primitive-dimension-48); border: 0; border-radius: var(--primitive-dimension-4); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--color-text-primary); cursor: pointer; }
+.connection-key { background: var(--color-bg-surface); box-shadow: 0 1px 0 var(--color-icon-tertiary); font-size: var(--primitive-dimension-24); line-height: 1; }
+.connection-key small { font-family: var(--font-heading); font-size: 10px; font-weight: 600; margin-top: var(--primitive-dimension-4); letter-spacing: 0; }
+.connection-zero { grid-column: 2; }
+.connection-delete { grid-column: 3; background: transparent; color: var(--color-icon-secondary); }
+.connection-key:focus-visible, .connection-delete:focus-visible { outline: 2px solid var(--color-border-brand-default); outline-offset: 2px; }
+.connection-keyboard > [data-system] { margin-top: auto; }
+.connection-secret { flex: 1; padding: var(--primitive-dimension-40) var(--primitive-dimension-16); display: flex; flex-direction: column; align-items: center; gap: var(--primitive-dimension-24); }

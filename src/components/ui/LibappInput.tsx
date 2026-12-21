@@ -27,6 +27,10 @@ export type InputState =
 
 export interface LibappInputProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
   label: string;
+  /** Keep the associated label accessible when the screen already displays a heading. */
+  labelPresentation?: 'visible' | 'hidden';
+  inputMode?: React.HTMLAttributes<HTMLInputElement>['inputMode'];
+  autoComplete?: string;
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
@@ -46,6 +50,9 @@ export interface LibappInputProps extends Omit<React.HTMLAttributes<HTMLDivEleme
 
 export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({ 
   label,
+  labelPresentation = 'visible',
+  inputMode,
+  autoComplete,
   value,
   onChange,
   placeholder = 'Placeholder',
@@ -85,7 +92,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
   return (
     <div {...props} ref={ref} className={`flex flex-col gap-2 w-full ${className}`}>
       {/* Atoms/Label */}
-      <div className="flex items-center gap-1.5">
+      <div className={labelPresentation === 'hidden' ? 'sr-only' : 'flex items-center gap-1.5'}>
         <label
           htmlFor={fieldId}
           className="text-[var(--input-label-text)]"
@@ -150,6 +157,9 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
         ) : (
           <input
             id={fieldId}
+            inputMode={inputMode}
+            autoComplete={autoComplete}
+            maxLength={maxLength}
             aria-describedby={describedBy}
             type={isPassword && !passwordVisible ? 'password' : 'text'}
             value={value}
