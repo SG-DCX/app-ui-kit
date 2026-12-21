@@ -216,7 +216,7 @@
 /* Connection preview only: system-keyboard geometry is not a LibApp component. */
 .connection-screen {
   display: flex; flex: 1; flex-direction: column; min-height: 844px;
-  color: var(--color-text-primary); background: var(--color-bg-default);
+  color: var(--color-text-primary); background: var(--color-bg-surface);
 }
 .connection-form { margin-top: var(--primitive-dimension-112); padding: 0 var(--primitive-dimension-16); }
 .connection-heading { margin-bottom: var(--primitive-dimension-24); }

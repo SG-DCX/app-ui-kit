@@ -66,3 +66,4 @@
 
 - [x] Jauge : header blanc avec logo régional fourni, info et cloche notifiée, panneau « Poser une question à SG IA » avec pictogramme fourni, espacements de la capture.
 - [x] Jauge : fond d’écran blanc.
+- [x] Connexion : fond d’écran blanc.
