@@ -1,6 +1,11 @@
 ---
 name: "ctx-app-mobile"
 description: "À utiliser pour tout écran, parcours ou prototype de l’application mobile bancaire pour les particuliers, ou quand le designer appelle /ctx-app-mobile. Donne le contexte produit, la navigation, les parcours clés et les règles mobiles. Ne pas utiliser pour le site web ni l’outil des conseillers."
+metadata:
+  lovable-added-by: "Designer DCX"
+  lovable-added-at: "2026-12-08"
+  lovable-updated-by: "Melissa Azria"
+  lovable-updated-at: "2026-12-21"
 ---
 
 # Règles de design — app mobile bancaire
