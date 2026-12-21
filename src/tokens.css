@@ -176,6 +176,11 @@
   --header-side-width: calc(var(--header-icon-size) * 2 + var(--header-icon-gap));
   --header-icon-edge: var(--primitive-dimension-16);
   --header-actions-height: var(--primitive-dimension-44);
+  --header-preconnection-row-height: calc(var(--header-actions-height) + var(--primitive-dimension-24));
+  --header-badge-size: var(--primitive-dimension-16);
+  --header-badge-font-size: 11px;
+  --header-badge-bg: var(--color-bg-brand-default);
+  --header-badge-text: var(--color-text-inverse);
   --header-collapse-duration: 250ms;
   --header-collapse-easing: cubic-bezier(0.22, 1, 0.36, 1);
 

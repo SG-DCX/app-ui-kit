@@ -13,6 +13,8 @@ export interface LibappTileProps extends Omit<React.HTMLAttributes<HTMLDivElemen
   leadingIcon?: React.ReactNode;
   /** SoBot: source-sized pictogram without its colored square in plain presentation. */
   visualVariant?: 'surface' | 'plain';
+  /** Remplace le chevron droit, par exemple par un chevron haut sur un volet replié. */
+  trailingIcon?: React.ReactNode;
   onClick?: () => void;
   className?: string;
 }
@@ -25,6 +27,7 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
   avatarInitials = 'AZ',
   leadingIcon,
   visualVariant = 'surface',
+  trailingIcon,
   onClick,
   className = '',
   ...props
@@ -88,6 +91,8 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
           >
             {amount}
           </span>
+        ) : trailingIcon ? (
+          <span data-part="trailing-icon" className="flex shrink-0 text-[var(--color-icon-primary)]">{trailingIcon}</span>
         ) : (
           <AppIcon name="chevron-right" variant="compact" size={16} className="shrink-0 text-[var(--color-icon-secondary)]" />
         )}

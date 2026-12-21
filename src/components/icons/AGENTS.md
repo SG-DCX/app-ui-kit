@@ -6,3 +6,5 @@
 - Keep individually supplied arrow originals in src/assets/icons and render their paths unchanged in the supplied 32px slot. Why: source geometry must not be regenerated or enlarged.
 
 - Keep per-entry provenance for Avenir drawings and preserve extracted Contact paths with their source-origin manifest. Why: supplied artwork must not be mislabeled as reconstructed or official App artwork.
+
+- Keep the individually supplied SG IA drawing unchanged in the supplied 32px slot, separate from TabbarIcon artwork. Why: the drawer pictogram must match the designer file without altering navigation variants.

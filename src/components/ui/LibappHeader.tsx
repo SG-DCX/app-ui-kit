@@ -4,7 +4,7 @@ import { AppIcon } from '@/components/icons/AppIcon';
 import { LibappTabs } from './LibappTabs';
 import preconnectionHeader from '@/assets/logos/header-preconnection.svg';
 
-export type HeaderVariant = 'home-tabs' | 'search-actions' | 'logout-only' | 'back-only' | 'overlap' | 'preconnection';
+export type HeaderVariant = 'home-tabs' | 'search-actions' | 'logout-only' | 'back-only' | 'overlap' | 'preconnection' | 'preconnection-actions';
 
 export interface LibappHeaderProps extends React.HTMLAttributes<HTMLElement> {
   variant?: HeaderVariant;
@@ -21,12 +21,20 @@ export interface LibappHeaderProps extends React.HTMLAttributes<HTMLElement> {
   onNotifications?: () => void;
   onLogout?: () => void;
   illustration?: React.ReactNode;
+  /** preconnection-actions : logo de marque fourni, placé à gauche sans être redessiné. */
+  logo?: React.ReactNode;
+  /** preconnection-actions : ouvre les informations depuis le pictogramme info. */
+  onInfo?: () => void;
+  /** preconnection-actions : nombre de notifications non lues affiché sur la cloche. */
+  notificationCount?: number;
   className?: string;
 }
 
 /** Zone de pictogramme du header : 24 × 24, espacée de 24 px, à 16 px du bord. */
 const headerIconButtonClass =
   'flex h-[var(--header-actions-height)] w-[var(--header-icon-size)] shrink-0 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-current';
+
+const surfaceIconButtonClass = headerIconButtonClass.replace('text-[var(--header-brand-icon)]', 'text-[var(--header-surface-icon)]');
 
 /** En-tête mobile ; preconnection conserve le dessin officiel de la jauge avant connexion. */
 export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
@@ -43,6 +51,9 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
   onNotifications,
   onLogout,
   illustration,
+  logo,
+  onInfo,
+  notificationCount = 0,
   className = '',
   ...props
 }, ref) => {
@@ -61,6 +72,42 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
           fetchPriority="high"
           className="block w-full h-auto"
         />
+      </header>
+    );
+  }
+  if (variant === 'preconnection-actions') {
+    return (
+      <header
+        {...props}
+        ref={ref}
+        className={`relative w-full max-w-[var(--header-width)] bg-[var(--header-surface-bg)] text-[var(--header-surface-text-default)] ${className}`}
+      >
+        <LibappStatusBar tone="dark" />
+        <div className="flex h-[var(--header-preconnection-row-height)] items-center justify-between gap-[var(--header-icon-gap)] px-[var(--header-icon-edge)]">
+          <div data-part="logo" className="flex min-w-0 items-center">{logo}</div>
+          <div className="flex shrink-0 items-center gap-[var(--header-icon-gap)]">
+            <button type="button" onClick={onInfo} aria-label="Informations" className={surfaceIconButtonClass}>
+              <AppIcon name="info" size={24} />
+            </button>
+            <button
+              type="button"
+              onClick={onNotifications}
+              aria-label={notificationCount > 0 ? `Notifications, ${notificationCount} non lues` : 'Notifications'}
+              className={`relative ${surfaceIconButtonClass}`}
+            >
+              <AppIcon name="bell" size={24} />
+              {notificationCount > 0 && (
+                <span
+                  aria-hidden="true"
+                  data-part="notification-badge"
+                  className="absolute left-1/2 top-1/2 flex h-[var(--header-badge-size)] min-w-[var(--header-badge-size)] -translate-y-[calc(100%-2px)] items-center justify-center rounded-full bg-[var(--header-badge-bg)] px-[3px] text-[length:var(--header-badge-font-size)] font-bold leading-none text-[var(--header-badge-text)]"
+                >
+                  {notificationCount}
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
       </header>
     );
   }

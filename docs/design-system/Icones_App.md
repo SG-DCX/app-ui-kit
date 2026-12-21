@@ -187,3 +187,8 @@ Les dessins International, PEL, Suivi et Plafonds sont reconstitués d’après 
 ## Pictogrammes Contact — SVG fourni
 Six dessins sont extraits de `src/assets/icons/Reco.svg`, sans redessin : `contact-assistant`, `contact-message`, `contact-location`, `contact-adviser`, `contact-help`, `contact-complaint`. Le manifeste `src/components/icons/avenir/contact-extraction.json` indique les chemins et origines ; seule la couleur monochrome est reliée à currentColor. Utiliser AvenirIcon en 32 px. Le calendrier réutilise AppIcon calendar ; chat, user et edit-note ne reproduisent pas les silhouettes spécifiques de cette référence.
 Les entrées Contact ont la provenance extracted-from-supplied-svg ; les quatre entrées Virements gardent reconstructed-from-reference. La galerie affiche « DS Avenir — à revoir pour aligner avec les nouveaux pictos », jamais le proto Contact.
+
+
+## Pictogramme SG IA fourni
+
+L’original `IA_-_Nouvelle_nav_24x24.svg` (dessin 32 × 32 malgré son nom) est conservé intact sous `src/assets/icons/`. Utiliser `<AppIcon name="sg-ia" size={32} />` : tracés et graisse d’origine, seule la couleur est reliée à `currentColor`. Disponible uniquement en 32 px / outline ; ne pas le passer au générateur historique ni remplacer les dessins de `TabbarIcon`.

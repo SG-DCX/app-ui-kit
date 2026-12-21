@@ -63,3 +63,6 @@
 - [ ] Connexion : logo SG « Parlons argent » — attend le SVG officiel fourni par le designer.
 
 - [x] Contact : page accessible depuis l’accueil, six pictogrammes SVG dans Avenir, catalogue et documentation ; 129 tests verts, parcours et rendus vérifiés en 390/320 px et desktop.
+
+- [x] Jauge : header blanc avec logo régional fourni, info et cloche notifiée, panneau « Poser une question à SG IA » avec pictogramme fourni, espacements de la capture.
+- [x] Jauge : fond d’écran blanc.

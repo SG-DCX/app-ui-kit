@@ -93,6 +93,7 @@ export const appIconNames = [
   "send",
   "send-double",
   "settings",
+  "sg-ia",
   "shield",
   "shopping-cart",
   "signature",

@@ -70,7 +70,8 @@ Selon les 4 configurations officielles de la section *Anatomy* :
   * Fond médaillon : `var(--header-brand-overlap-bg)` (`#FFFFFF`)
 
 ## Règles d'usage (À faire / À éviter)
-* Pour la jauge pré-connexion, utiliser `<LibappHeader variant="preconnection" />`. Ne pas ajouter de logo régional ou d’actions à cette variante. Placer l’accès aux informations légales hors du header pour conserver la composition fournie.
+* Pour la jauge pré-connexion (référence du 21 décembre), utiliser `<LibappHeader variant="preconnection-actions" />` : fond blanc, barre de statut foncée, logo de marque passé par `logo` à 16 px du bord gauche (SVG officiel uniquement, jamais redessiné), puis à droite le pictogramme info (`onInfo`, informations légales) et la cloche (`onNotifications`) avec sa pastille rouge `notificationCount`. Zones 24 × 24 espacées de 24 px, rangée de 68 px (`--header-preconnection-row-height`), pastille `--header-badge-*`. Le nom accessible de la cloche annonce le nombre de notifications non lues.
+* `preconnection` (dessin officiel « L’avenir c’est vous », sans action) reste disponible ; ne pas y ajouter de logo régional ni d’actions.
 * Le logo a un texte alternatif « SG — L’avenir c’est vous » ; la barre de statut illustrative n’est pas annoncée séparément. Le composant accepte les attributs HTML, `className` et une ref sur l’en-tête.
 * **À faire :**
   * Conserver systématiquement la zone supérieure dédiée à la `Status Bar` iOS (`09:41`, icônes blanches sur fond rouge).
@@ -98,3 +99,5 @@ Selon les 4 configurations officielles de la section *Anatomy* :
 
 ## Barre de statut (règle DCX)
 Tout header intègre `LibappStatusBar` (54 px, 9:41 en SemiBold 17 px), illustrative et masquée au lecteur d'écran. La variante `preconnection` la contient déjà dans son dessin officiel.
+
+* **Logo régional :** `src/assets/logos/Libapp_Logo_SG.svg` (143 × 28, fichier reçu inchangé) est passé à `logo` sur l’écran jauge, à sa taille intrinsèque et avec un texte alternatif.

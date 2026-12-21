@@ -48,3 +48,8 @@ Le fichier `src/assets/icons/Chevron_right.svg` est la référence des tuiles : 
 
 ## SoBot : présentation plain
 `visualVariant="surface"` reste le défaut, avec carré coloré. `visualVariant="plain"` conserve le pictogramme source à 32 px sans fond ni carré, dans une tuile de 64 px (32 px + deux retraits de 16 px), comme sur Contact. Fournir le dessin via leadingIcon ; les autres types ne changent pas. Ne pas utiliser cette option pour ajouter un pictogramme aux comptes.
+
+
+## Pictogramme de fin (`trailingIcon`)
+
+`trailingIcon` remplace le chevron droit par un pictogramme officiel, par exemple `<AppIcon name="chevron-up" size={24} />` sur le volet replié « Poser une question à SG IA » de la jauge. Sans cette prop, le chevron fourni de 16 px reste affiché.
