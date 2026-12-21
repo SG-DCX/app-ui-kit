@@ -183,3 +183,7 @@ Les dessins International, PEL, Suivi et Plafonds sont reconstitués d’après 
 
 ## Chevron des tuiles — SVG fourni
 `Chevron_right.svg` est conservé intact sous `src/assets/icons/`. Son tracé exact remplace le chevron droit de 16 px dans `AppIcon` pour les versions `outline` et `compact`. La galerie indique « Référence tuiles · 16 px » et affiche le gris de `--color-icon-secondary`. Le fichier adapté dans `supplied/16` ne change que le remplissage en `currentColor` ; le chemin et le viewBox restent identiques. Les autres tailles et directions restent celles de la planche historique.
+
+## Pictogrammes Contact — SVG fourni
+Six dessins sont extraits de `src/assets/icons/Reco.svg`, sans redessin : `contact-assistant`, `contact-message`, `contact-location`, `contact-adviser`, `contact-help`, `contact-complaint`. Le manifeste `src/components/icons/avenir/contact-extraction.json` indique les chemins et origines ; seule la couleur monochrome est reliée à currentColor. Utiliser AvenirIcon en 32 px. Le calendrier réutilise AppIcon calendar ; chat, user et edit-note ne reproduisent pas les silhouettes spécifiques de cette référence.
+Les entrées Contact ont la provenance extracted-from-supplied-svg ; les quatre entrées Virements gardent reconstructed-from-reference. La galerie affiche « DS Avenir — à revoir pour aligner avec les nouveaux pictos », jamais le proto Contact.

@@ -74,12 +74,13 @@ function IconesPage() {
         </ul>
         <section aria-labelledby="avenir-icons-heading" className="mt-12 border-t border-[var(--color-border-tertiary)] pt-8">
           <h2 id="avenir-icons-heading" className="font-[family-name:var(--font-heading)] text-2xl font-bold">DS Avenir — à revoir</h2>
-          <p className="text-[var(--color-text-secondary)]">À revoir pour aligner avec les nouveaux pictos · Reconstitués d’après la capture Virements, non fournis comme SVG officiels · 32 px uniquement.</p>
+          <p className="text-[var(--color-text-secondary)]">À revoir pour aligner avec les nouveaux pictos · Références Virements reconstituées et pictogrammes Contact extraits du SVG fourni · 32 px uniquement.</p>
           <ul className="m-0 mt-6 grid list-none grid-cols-2 gap-4 p-0 md:grid-cols-4">
             {avenirIconEntries.filter(entry => `${entry.name} ${entry.label} ${entry.usage}`.toLowerCase().includes(query.trim().toLowerCase())).map(entry => (
               <li key={entry.name} className="flex min-w-0 flex-col items-center gap-3 rounded-lg bg-[var(--color-bg-surface)] p-4 text-center text-[var(--color-icon-primary)]">
                 <AvenirIcon name={entry.name} />
                 <span className="font-semibold">{entry.label}</span>
+                <span className="text-xs text-[var(--color-text-secondary)]">{entry.source === "extracted-from-supplied-svg" ? "Extrait de Reco.svg fourni" : "Reconstitué depuis la capture Virements"}</span>
                 <code className="break-words text-xs text-[var(--color-text-secondary)]">{entry.name} · 32 px</code>
                 <span className="text-sm text-[var(--color-text-secondary)]">{entry.usage}</span>
                 <span className="text-sm font-semibold text-[var(--color-text-status-warning)]">Avenir — à revoir</span>

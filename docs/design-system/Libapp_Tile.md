@@ -45,3 +45,6 @@ Tuile de liste polyvalente de l'application mobile (`358px` de large), utilisée
 
 ## Chevron droit fourni
 Le fichier `src/assets/icons/Chevron_right.svg` est la référence des tuiles : tracé plein inchangé, zone 16 × 16 px, gris du token `--color-icon-secondary`. `AppIcon name="chevron-right" size={16}` et les appels existants `variant="compact"` affichent ce même SVG. Les dessins historiques des autres tailles sont conservés, sans agrandir le nouveau tracé.
+
+## SoBot : présentation plain
+`visualVariant="surface"` reste le défaut, avec carré coloré. `visualVariant="plain"` conserve le pictogramme source à 32 px sans fond ni carré, dans une tuile de 64 px (32 px + deux retraits de 16 px), comme sur Contact. Fournir le dessin via leadingIcon ; les autres types ne changent pas. Ne pas utiliser cette option pour ajouter un pictogramme aux comptes.

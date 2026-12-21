@@ -4,7 +4,7 @@ import { avenirIconEntries, AVENIR_ICON_SOURCE, AVENIR_ICON_STATUS, AVENIR_ICON_
 
 describe('Références Avenir reconstituées', () => {
   it('classe les quatre reconstitutions comme Avenir à revoir, jamais comme App officiel', () => {
-    expect(avenirIconEntries.map(entry => entry.name)).toEqual(['international', 'pel', 'transfer-tracking', 'transfer-limit']);
+    expect(avenirIconEntries.filter(entry => entry.source === 'reconstructed-from-reference').map(entry => entry.name)).toEqual(['international', 'pel', 'transfer-tracking', 'transfer-limit']);
     expect(AVENIR_ICON_SOURCE).toBe('reconstructed-from-reference');
     expect(AVENIR_ICON_STATUS).toBe('to-review');
     for (const entry of avenirIconEntries) expect(appIconNames).not.toContain(entry.name);

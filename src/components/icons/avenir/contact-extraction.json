@@ -1,0 +1,93 @@
+[
+  {
+    "name": "contact-assistant",
+    "source": "src/assets/icons/Reco.svg",
+    "sourceGroup": 9,
+    "children": [
+      1,
+      2,
+      3
+    ],
+    "origin": [
+      32,
+      134
+    ],
+    "size": 32,
+    "provenance": "extracted-from-supplied-svg"
+  },
+  {
+    "name": "contact-message",
+    "source": "src/assets/icons/Reco.svg",
+    "sourceGroup": 10,
+    "children": [
+      2,
+      3
+    ],
+    "origin": [
+      40.5,
+      230.5
+    ],
+    "size": 32,
+    "provenance": "extracted-from-supplied-svg"
+  },
+  {
+    "name": "contact-location",
+    "source": "src/assets/icons/Reco.svg",
+    "sourceGroup": 10,
+    "children": [
+      15,
+      16
+    ],
+    "origin": [
+      40.5,
+      392.5
+    ],
+    "size": 32,
+    "provenance": "extracted-from-supplied-svg"
+  },
+  {
+    "name": "contact-adviser",
+    "source": "src/assets/icons/Reco.svg",
+    "sourceGroup": 10,
+    "children": [
+      22,
+      23
+    ],
+    "origin": [
+      40.5,
+      473.5
+    ],
+    "size": 32,
+    "provenance": "extracted-from-supplied-svg"
+  },
+  {
+    "name": "contact-help",
+    "source": "src/assets/icons/Reco.svg",
+    "sourceGroup": 10,
+    "children": [
+      29,
+      30
+    ],
+    "origin": [
+      40.5,
+      554.5
+    ],
+    "size": 32,
+    "provenance": "extracted-from-supplied-svg"
+  },
+  {
+    "name": "contact-complaint",
+    "source": "src/assets/icons/Reco.svg",
+    "sourceGroup": 10,
+    "children": [
+      36,
+      37
+    ],
+    "origin": [
+      40.5,
+      635.5
+    ],
+    "size": 32,
+    "provenance": "extracted-from-supplied-svg"
+  }
+]

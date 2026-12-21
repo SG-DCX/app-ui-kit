@@ -61,3 +61,5 @@
 
 - [x] Connexion : saisie identifiant selon capture, mention extérieure, clavier et parcours de démonstration, 114 tests et vérifications mobile/desktop.
 - [ ] Connexion : logo SG « Parlons argent » — attend le SVG officiel fourni par le designer.
+
+- [x] Contact : page accessible depuis l’accueil, six pictogrammes SVG dans Avenir, catalogue et documentation ; 129 tests verts, parcours et rendus vérifiés en 390/320 px et desktop.

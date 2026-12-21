@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { AvenirIcon } from "@/components/icons/AvenirIcon";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { Switch, StatusTag } from "@/components/screens/Gaps";
 import { sectionStatuses, statusOf, type ComponentStatus } from "@/lib/component-status";
@@ -483,6 +484,7 @@ function ComposantsPage() {
         </Section>
 
         <Section name="Tile">
+          <Case label="SoBot — pictogramme sans fond (Contact)"><LibappTile type="SoBot" visualVariant="plain" title="Posez-moi une question" leadingIcon={<AvenirIcon name="contact-assistant" />} onClick={noop} /></Case>
           <Case label="Simple — 54 px"><LibappTile type="Simple" title="Informations légales" onClick={noop} /></Case>
           {tiles.filter((t) => t !== "CompteDetail").map((t) => (
             <Case key={t} label={t}><LibappTile type={t} title="Compte courant" subtitle="N° 0123456789" amount="1 250,00 €" avatarInitials="JD" onClick={noop} /></Case>

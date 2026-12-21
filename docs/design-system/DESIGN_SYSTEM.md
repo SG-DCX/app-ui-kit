@@ -222,3 +222,7 @@ Les dessins International, PEL, Suivi et Plafonds sont reconstitués d’après 
 
 ### MessageInfo — référence du 17 décembre 2026
 Une seule version Info : le titre facultatif, le texte et les liens facultatifs sont intégrés dans le même fond bleu, alignés à droite de l’icône. Composer les actions avec ButtonLink gris et souligné, sans troncature ; la fermeture facultative masque tout l’encart. Dans le Menu, reprendre « Rubriques déplacées » et les trois liens de la capture. Voir Libapp_MessageInfo.md.
+
+## Pictogrammes Contact — SVG fourni
+Six dessins sont extraits de `src/assets/icons/Reco.svg`, sans redessin : `contact-assistant`, `contact-message`, `contact-location`, `contact-adviser`, `contact-help`, `contact-complaint`. Le manifeste `src/components/icons/avenir/contact-extraction.json` indique les chemins et origines ; seule la couleur monochrome est reliée à currentColor. Utiliser AvenirIcon en 32 px. Le calendrier réutilise AppIcon calendar ; chat, user et edit-note ne reproduisent pas les silhouettes spécifiques de cette référence.
+Les entrées Contact ont la provenance extracted-from-supplied-svg ; les quatre entrées Virements gardent reconstructed-from-reference. La galerie affiche « DS Avenir — à revoir pour aligner avec les nouveaux pictos », jamais le proto Contact.

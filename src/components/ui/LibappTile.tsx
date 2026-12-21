@@ -11,6 +11,8 @@ export interface LibappTileProps extends Omit<React.HTMLAttributes<HTMLDivElemen
   amount?: string;
   avatarInitials?: string;
   leadingIcon?: React.ReactNode;
+  /** SoBot: source-sized pictogram without its colored square in plain presentation. */
+  visualVariant?: 'surface' | 'plain';
   onClick?: () => void;
   className?: string;
 }
@@ -22,6 +24,7 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
   amount,
   avatarInitials = 'AZ',
   leadingIcon,
+  visualVariant = 'surface',
   onClick,
   className = '',
   ...props
@@ -30,7 +33,7 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
   const isAvatar = type === 'Tile Avatar';
   const isSoBot = type === 'SoBot';
 
-  const heightClass = type === 'Simple' ? 'h-[var(--tile-simple-height)]' : isAvatar ? 'min-h-[var(--tile-avatar-height)]' : isSoBot ? 'min-h-[var(--tile-assistant-height)]' : 'min-h-[var(--tile-account-height)]';
+  const heightClass = type === 'Simple' ? 'h-[var(--tile-simple-height)]' : isAvatar ? 'min-h-[var(--tile-avatar-height)]' : isSoBot ? visualVariant === 'plain' ? 'min-h-[calc(var(--icon-size-32)+var(--tile-padding)*2)]' : 'min-h-[var(--tile-assistant-height)]' : 'min-h-[var(--tile-account-height)]';
 
   return (
     <div
@@ -53,7 +56,7 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
             {avatarInitials}
           </div>
         ) : isSoBot ? (
-          <div className="w-[48px] h-[48px] rounded-[10px] bg-[var(--color-bg-brand-light)] text-[var(--color-icon-primary)] flex items-center justify-center shrink-0">
+          <div className={cn("text-[var(--color-icon-primary)] flex items-center justify-center shrink-0", visualVariant === 'plain' ? "size-[var(--icon-size-32)]" : "size-[var(--icon-size-48)] rounded-[var(--tile-radius)] bg-[var(--color-bg-brand-light)]")}>
             {leadingIcon ?? <AppIcon name="chat" size={24} />}
           </div>
         ) : null}

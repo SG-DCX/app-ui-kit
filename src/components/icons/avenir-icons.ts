@@ -1,8 +1,14 @@
 export const avenirIconEntries = [
-  { name: 'international', label: 'Virement International', usage: 'Virement International' },
-  { name: 'pel', label: 'Virement PEL', usage: 'Virement PEL' },
-  { name: 'transfer-tracking', label: 'Suivi virements', usage: 'Suivi virements' },
-  { name: 'transfer-limit', label: 'Plafonds', usage: 'Plafond virements · Plafond Wero' },
+  { name: 'international', label: 'Virement International', usage: 'Virement International', source: 'reconstructed-from-reference' },
+  { name: 'pel', label: 'Virement PEL', usage: 'Virement PEL', source: 'reconstructed-from-reference' },
+  { name: 'transfer-tracking', label: 'Suivi virements', usage: 'Suivi virements', source: 'reconstructed-from-reference' },
+  { name: 'transfer-limit', label: 'Plafonds', usage: 'Plafond virements · Plafond Wero', source: 'reconstructed-from-reference' },
+  { name: 'contact-assistant', label: 'Assistant Contact', usage: 'Contact · Assistant Contact', source: 'extracted-from-supplied-svg' },
+  { name: 'contact-message', label: 'Messagerie', usage: 'Contact · Messagerie', source: 'extracted-from-supplied-svg' },
+  { name: 'contact-location', label: 'Agences & distributeurs', usage: 'Contact · Agences & distributeurs', source: 'extracted-from-supplied-svg' },
+  { name: 'contact-adviser', label: 'Mes autres contacts', usage: 'Contact · Mes autres contacts', source: 'extracted-from-supplied-svg' },
+  { name: 'contact-help', label: 'Aide', usage: 'Contact · Aide', source: 'extracted-from-supplied-svg' },
+  { name: 'contact-complaint', label: 'Contestation ou réclamation', usage: 'Contact · Contestation ou réclamation', source: 'extracted-from-supplied-svg' },
 ] as const;
 
 export type AvenirIconName = (typeof avenirIconEntries)[number]['name'];

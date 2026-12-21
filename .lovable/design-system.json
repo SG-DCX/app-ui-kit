@@ -173,7 +173,7 @@
     },
     {
       "name": "LibappTile",
-      "usage": "Tuile de compte ou d’opération sans pictogramme ni espace réservé à gauche. SoBot utilise le pictogramme officiel chat ; Tile Avatar conserve ses initiales. Simple est la tuile navigable de 54 px, sans avatar ni montant, par exemple Informations légales.",
+      "usage": "Tuile de compte ou d’opération sans pictogramme ni espace réservé à gauche. SoBot utilise le pictogramme officiel chat ; Tile Avatar conserve ses initiales. Simple est la tuile navigable de 54 px, sans avatar ni montant, par exemple Informations légales. SoBot accepte visualVariant=\"plain\" pour un pictogramme de 32 px sans fond, comme sur Contact.",
       "examples": [
         {
           "label": "Opération bancaire",
@@ -186,6 +186,10 @@
         {
           "label": "Informations légales",
           "code": "<LibappTile type=\"Simple\" title=\"Informations légales\" onClick={openLegal} />"
+        },
+        {
+          "label": "Assistant Contact",
+          "code": "<LibappTile type=\"SoBot\" visualVariant=\"plain\" title=\"Posez-moi une question\" leadingIcon={<AvenirIcon name=\"contact-assistant\" />} onClick={openAssistant} />"
         }
       ],
       "antipatterns": [
@@ -268,17 +272,22 @@
     },
     {
       "name": "AvenirIcon",
-      "usage": "Dessins reconstitués pour International, PEL, Suivi et Plafonds de Virements ; références Avenir à revoir, distinctes des pictogrammes App officiels.",
+      "usage": "Références Avenir à revoir : quatre dessins Virements reconstitués et six pictogrammes Contact extraits du SVG fourni, distincts des pictogrammes App officiels.",
       "examples": [
         {
           "label": "Virement International",
           "code": "<AvenirIcon name=\"international\" size={32} />"
+        },
+        {
+          "label": "Messagerie Contact",
+          "code": "<AvenirIcon name=\"contact-message\" size={32} />"
         }
       ],
       "antipatterns": [
         "Ne pas présenter ces reconstitutions comme des SVG officiels fournis.",
         "Ne pas afficher les mentions de révision dans le proto Virements : elles appartiennent à la galerie.",
-        "Ne pas inventer de tailles autres que 32 px."
+        "Ne pas inventer de tailles autres que 32 px.",
+        "Ne pas confondre les dessins Contact extraits du SVG avec les reconstitutions Virements."
       ]
     },
     {

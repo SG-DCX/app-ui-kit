@@ -182,7 +182,7 @@ function Page() {
   return (
     <MobileFrame>
       <div className="flex-1 pb-[92px] [overflow-anchor:none]">
-        <LibappHeader variant="home-tabs" activeTab={tab} collapsed={headerCollapsed} onTabChange={setTab} onLogout={() => void navigate({ to: "/maquettes/jauge" })} />
+        <LibappHeader variant="home-tabs" activeTab={tab} collapsed={headerCollapsed} onTabChange={setTab} onContact={() => void navigate({ to: "/maquettes/contact" })} onLogout={() => void navigate({ to: "/maquettes/jauge" })} />
         <HomeNotifications />
         <div className="mt-4"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" /></div>
         <div className="mt-6 px-4">

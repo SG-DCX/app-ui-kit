@@ -7,7 +7,7 @@ export interface AvenirIconProps extends Omit<SVGProps<SVGSVGElement>, 'name' | 
   label?: string;
 }
 
-/** Reference reconstruction, not official App artwork. Provenance belongs in the icon gallery. */
+/** Avenir reference artwork, extracted or reconstructed; never official App artwork. Provenance belongs in the icon gallery. */
 export const AvenirIcon = forwardRef<SVGSVGElement, AvenirIconProps>(function AvenirIcon({ name, size = 32, label, className, ...props }, ref) {
   const body = getAvenirArtwork(name);
   if (!body) return null;

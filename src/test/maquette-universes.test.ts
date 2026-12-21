@@ -12,7 +12,7 @@ describe("Maquette universes", () => {
   });
   it("classifies the native app screens and their navigation entry points as LibApp", () => {
     expect(MAQUETTE_GROUPS.find((group) => group.id === "native")?.pages.map(([path]) => path)).toEqual([
-      "/maquettes/accueil", "/maquettes/jauge", "/maquettes/connexion", "/maquettes/virements", "/maquettes/menu", "/maquettes/profil", "/maquettes/compte",
+      "/maquettes/accueil", "/maquettes/jauge", "/maquettes/connexion", "/maquettes/virements", "/maquettes/menu", "/maquettes/contact", "/maquettes/profil", "/maquettes/compte",
     ]);
   });
   it("classifies simulators and the financing proposal as Avenir webviews", () => {
