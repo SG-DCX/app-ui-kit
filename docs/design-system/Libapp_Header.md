@@ -86,7 +86,7 @@ Selon les 4 configurations officielles de la section *Anatomy* :
 
 
 ## Mise en page (variante `home-tabs`)
-* Pictogrammes d'action en 24 px dans des zones tactiles de 44 px : contact (`phone-mail`, téléphone + enveloppe), notifications, déconnexion.
+* Pictogrammes d'action en 24 px dans des zones tactiles de 24 × 24 px : contact (`phone-mail`, téléphone + enveloppe), notifications, déconnexion.
 * Marges de 16 px à gauche et à droite sur toutes les variantes (bord du pictogramme ou du texte).
 * Rubriques : composant `LibappTabs` en `color="white"`, 16 px sous le trait.
 

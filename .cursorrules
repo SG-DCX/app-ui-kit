@@ -13,4 +13,4 @@ Hard rules:
 
 - Current DCX visual rules (background, Revive banners, Quickaccess, GroupTile, LibappWidget, SemiBold button labels): see "Règles DCX en vigueur" in `docs/design-system/DESIGN_SYSTEM.md`.
 
-- No disabled buttons, validation button above the keyboard, 4-column grid with 16px margins, RAAM 1.1 accessibility: see "Règles générales app mobile & accessibilité RAAM 1.1" in `docs/design-system/DESIGN_SYSTEM.md`.
+- Cross-project mobile rules (no disabled buttons, validation button above the keyboard, toasters, empty/loading/error states, RAAM 1.1 accessibility) live in the workspace skill `ctx-app-mobile`; "Règles générales app mobile & accessibilité RAAM 1.1" in `docs/design-system/DESIGN_SYSTEM.md` keeps only their kit-specific application. Minimum touch target: 24 × 24 px everywhere.
