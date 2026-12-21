@@ -4,7 +4,7 @@ import { ConnectionScreen } from "@/components/screens/ConnectionScreen";
 import { useNativeNavigation } from "@/components/screens/native-navigation";
 
 const TITLE = "Maquette — Connexion | App-UI-kit";
-const DESCRIPTION = "Connexion de démonstration au parcours natif avec saisie du code secret.";
+const DESCRIPTION = "Connexion de démonstration au parcours natif avec saisie de l’identifiant.";
 export const Route = createFileRoute("/maquettes/connexion")({
   head: () => ({ meta: [{ title: TITLE }, { name: "description", content: DESCRIPTION }, { property: "og:title", content: TITLE }, { property: "og:description", content: DESCRIPTION }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,

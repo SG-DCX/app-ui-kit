@@ -234,4 +234,3 @@
 .connection-delete { grid-column: 3; background: transparent; color: var(--color-icon-secondary); }
 .connection-key:focus-visible, .connection-delete:focus-visible { outline: 2px solid var(--color-border-brand-default); outline-offset: 2px; }
 .connection-keyboard > [data-system] { margin-top: auto; }
-.connection-secret { flex: 1; padding: var(--primitive-dimension-40) var(--primitive-dimension-16); display: flex; flex-direction: column; align-items: center; gap: var(--primitive-dimension-24); }

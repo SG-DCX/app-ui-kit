@@ -7,3 +7,7 @@ La première étape demande l’identifiant : titre, LibappInput sans répétiti
 Le clavier numérique en trois colonnes est une adaptation web de démonstration, réservée à la maquette et non exportée. La saisie physique et les touches alimentent le même champ. L’effacement enlève un chiffre. Valider reste actif, y compris à vide : une erreur est alors annoncée. Un identifiant renseigné mène au code secret existant ; seul 123456 termine la démonstration. Aucun identifiant, choix de mémorisation ni session n’est enregistré.
 
 Le logo « SG — Parlons argent » de la capture attend son fichier officiel. En attendant, conserver le dessin officiel existant sans le redessiner ni inventer une signature.
+
+## Mise à jour du 21 décembre
+
+Fond d’écran blanc. L’étape « Saisissez votre code secret » est retirée du parcours : « Valider » avec un identifiant renseigné ouvre directement l’accueil de démonstration, sans session réelle. Toute mention antérieure du code secret ou du code 123456 sur cet écran est caduque.

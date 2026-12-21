@@ -8,7 +8,6 @@ import { LibappButton } from '@/components/ui/LibappButton';
 import { LibappButtonLink } from '@/components/ui/LibappButtonLink';
 import { LibappHomeIndicator } from '@/components/ui/LibappHomeIndicator';
 import { StatusFrame, Switch } from './Gaps';
-import { SecretcodeDemo } from './SecretcodeDemo';
 
 const KEYS = [['1', ''], ['2', 'ABC'], ['3', 'DEF'], ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'], ['7', 'PQRS'], ['8', 'TUV'], ['9', 'WXYZ'], ['0', '']];
 
@@ -16,22 +15,21 @@ export interface ConnectionScreenProps extends HTMLAttributes<HTMLDivElement> {
   onSuccess: () => void;
 }
 
-/** Preview-only identifier step; never creates or persists a real session. */
+/** Preview-only identifier step; validating a filled identifier opens the home mockup without any real session. */
 export const ConnectionScreen = forwardRef<HTMLDivElement, ConnectionScreenProps>(function ConnectionScreen({ onSuccess, className = '', ...props }, ref) {
   const [identifier, setIdentifier] = useState('');
   const [remember, setRemember] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState(false);
-  const [step, setStep] = useState<'identifier' | 'secret'>('identifier');
   const update = (value: string) => { setIdentifier(value.replace(/\D/g, '')); setError(''); };
   const validate = () => {
     if (!identifier) { setError('Saisissez votre identifiant.'); return; }
-    setStep('secret');
+    onSuccess();
   };
   return (
     <div ref={ref} {...props} className={`connection-screen ${className}`}>
       <LibappHeader variant="preconnection" />
-      {step === 'identifier' ? <>
+      <>
         <form className="connection-form" onSubmit={(event) => { event.preventDefault(); validate(); }}>
           <LibappTitle title="Quel est votre identifiant ?" size="H1" className="connection-heading" />
           <StatusFrame status="to-verify" name="Input" layout="outline">
@@ -54,15 +52,7 @@ export const ConnectionScreen = forwardRef<HTMLDivElement, ConnectionScreenProps
           </div>
           <LibappHomeIndicator />
         </div>
-      </> : <>
-        <div className="connection-secret">
-          <LibappTitle title="Saisissez votre code secret" size="H1" />
-          <SecretcodeDemo onSuccess={onSuccess} />
-          <LibappButtonLink label="Modifier l’identifiant" onClick={() => setStep('identifier')} />
-          <p className="connection-notice">Code de démonstration : 123456</p>
-        </div>
-        <LibappHomeIndicator />
-      </>}
+      </>
     </div>
   );
 });

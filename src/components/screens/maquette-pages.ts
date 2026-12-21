@@ -8,7 +8,7 @@ export const MAQUETTE_GROUPS = [
     pages: [
       ["/maquettes/accueil", "HP — Accès rapides, Wero activé"],
       ["/maquettes/jauge", "Jauge — solde masqué"],
-      ["/maquettes/connexion", "Connexion — code secret"],
+      ["/maquettes/connexion", "Connexion — identifiant"],
       ["/maquettes/virements", "Virements — accès aux bénéficiaires"],
       ["/maquettes/menu", "Menu"],
       ["/maquettes/contact", "Contact — Messagerie, rendez-vous et assistance"],
