@@ -35,7 +35,7 @@ function Page() {
             <LibappTitle title="Suivi et bénéficiaires" size="H2" />
                 <div className="grid grid-cols-3 gap-3">
                 <TransferMenuTile icon={<AvenirIcon name="transfer-tracking" />} onClick={() => notify('Suivi virements')}>Suivi virements</TransferMenuTile>
-                <TransferMenuTile icon={<AppIcon name="user" size={32} />} onClick={() => void navigate({ to: "/maquettes/beneficiaire" })}>Gestion bénéficiaires</TransferMenuTile>
+                <TransferMenuTile icon={<AppIcon name="user" size={32} />} onClick={() => notify("Gestion bénéficiaires")}>Gestion bénéficiaires</TransferMenuTile>
               </div>
             </section>
           <section aria-label="Gestion des plafonds" className="flex flex-col gap-4">

@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Proto : entrée directe sur Accueil, parcours principal conservé, pages secondaires en accès discret, retours desktop, tests et vérifications.
 - [x] Carte profil : composant réutilisable exporté, Menu sans mention Manquant, catalogue, documentation et vérifications.
 - [x] Revive et alertings : hauteur fixe 136 px dans tous les usages, cadre Prochain sans retrait, documentation et vérifications.
 - [x] Profil du Menu : avatar 64 px, écart avatar–texte 16 px, réduire l’écart texte–chevron pour garder le sous-titre sur une ligne à 390 px.

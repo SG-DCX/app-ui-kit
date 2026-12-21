@@ -1,4 +1,5 @@
-/** Preview-only inventory; unknown universes remain separate until confirmed. */
+/** Preview-only inventory: active prototype and retained pages, classified by universe. */
+export const PROTO_ENTRY = "/maquettes/accueil";
 export const MAQUETTE_GROUPS = [
   {
     id: "native",
@@ -12,8 +13,13 @@ export const MAQUETTE_GROUPS = [
       ["/maquettes/menu", "Menu"],
       ["/maquettes/profil", "Profil — Coordonnées, Identité, Résidence fiscale"],
       ["/maquettes/compte", "Compte bancaire — Objectif à terme"],
-      ["/maquettes/code-secret", "Changement code secret — saisie et erreurs"],
     ],
+  },
+  {
+    id: "native-retained",
+    title: "App native — pages conservées",
+    description: "Écrans conservés hors du parcours principal.",
+    pages: [["/maquettes/code-secret", "Changement code secret — saisie et erreurs"]],
   },
   {
     id: "webview",
@@ -34,3 +40,6 @@ export const MAQUETTE_GROUPS = [
     ],
   },
 ] as const;
+
+export const PROTO_PAGES = MAQUETTE_GROUPS[0].pages;
+export const HIDDEN_MAQUETTE_GROUPS = MAQUETTE_GROUPS.filter((group) => group.id !== "native");

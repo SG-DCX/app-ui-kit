@@ -8,4 +8,4 @@ Le kit ne possède pas de variante de tuile carrée correspondant à cette captu
 
 Les icônes App `arrows-left-right`, `user` et le logo Wero officiel sont réutilisés. International, PEL, Suivi et Plafonds sont reconstitués d’après la capture du 17 décembre via `AvenirIcon`, en 32 px. Le même dessin Plafonds sert aux deux entrées. Leur mention « DS Avenir — à revoir pour aligner avec les nouveaux pictos » apparaît uniquement dans la bibliothèque `/icones`, pas sur le proto. Ces dessins ne sont pas des SVG officiels du kit App.
 
-Les destinations de démonstration existantes restent accessibles : Virements mène au Compte, Gestion bénéficiaires au parcours Bénéficiaire, Accueil via la navigation basse. Les autres entrées signalent que leur écran n’a pas été fourni, sans simuler un service bancaire.
+Les destinations de démonstration existantes restent accessibles : Virements mène au Compte, Gestion bénéficiaires affiche « écran non fourni » (le parcours Bénéficiaire reste dans les pages masquées), Accueil via la navigation basse. Les autres entrées signalent que leur écran n’a pas été fourni, sans simuler un service bancaire.

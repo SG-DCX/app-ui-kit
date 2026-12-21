@@ -37,7 +37,7 @@ function Page() {
   return (
     <MobileFrame>
       <div className="flex-1 pb-[92px]">
-        <LibappHeader variant="search-actions" title="Ajouter un bénéficiaire" onBack={() => (step > 1 ? setStep(step - 1) : navigate({ to: "/maquettes/virements" }))} />
+        <LibappHeader variant="search-actions" title="Ajouter un bénéficiaire" onBack={() => (step > 1 ? setStep(step - 1) : navigate({ to: "/maquettes" }))} />
         {step < 3 && <div className="px-4 pt-4"><LibappProgressStep totalSteps={3} currentStep={step + 1} currentStepProgress={100} showTitleStep={false} /></div>}
         <div className="mt-4 flex flex-col gap-4 px-4">
           {step === 1 && (<>
@@ -65,7 +65,7 @@ function Page() {
         {step < 3 && (
           <div className="mx-auto mt-8 flex max-w-[248px] flex-col items-center gap-3">
             <LibappButton variant="primary" size="lg" onClick={() => setStep(step + 1)}>{step === 1 ? "Continuer" : "Ajouter bénéficiaire"}</LibappButton>
-            <LibappButton variant="secondary" size="lg" onClick={() => navigate({ to: "/maquettes/virements" })}>Abandonner</LibappButton>
+            <LibappButton variant="secondary" size="lg" onClick={() => navigate({ to: "/maquettes" })}>Abandonner</LibappButton>
           </div>
         )}
       </div>

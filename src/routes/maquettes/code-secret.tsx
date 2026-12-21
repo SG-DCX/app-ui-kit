@@ -21,7 +21,7 @@ function Page() {
   return (
     <MobileFrame>
       <div className="flex-1 pb-[92px]">
-        <LibappHeader variant="search-actions" title="Changement code secret" onBack={() => navigate({ to: "/maquettes/menu" })} />
+        <LibappHeader variant="search-actions" title="Changement code secret" onBack={() => navigate({ to: "/maquettes" })} />
         <div className="px-4 pt-4"><LibappProgressStep totalSteps={3} currentStep={1} currentStepProgress={50} stepTitle="Code actuel" /></div>
         <div className="flex flex-col items-center gap-6 px-4 pt-8 text-center">
           <LibappTitle title="Quel est votre code secret actuel ?" size="H1" />

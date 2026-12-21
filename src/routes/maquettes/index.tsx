@@ -1,14 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MobileFrame } from "@/components/screens/MobileFrame";
 import { LibappTitle } from "@/components/ui/LibappTitle";
-import { MAQUETTE_GROUPS } from "@/components/screens/maquette-pages";
+import { HIDDEN_MAQUETTE_GROUPS } from "@/components/screens/maquette-pages";
 
 export const Route = createFileRoute("/maquettes/")({
   head: () => ({ meta: [
-    { title: "Proto de l’app — Écrans et parcours | App UI Kit" },
-    { name: "description", content: "Le prototype de référence : écrans natifs LibApp, parcours et webviews relevant du design system Avenir web." },
-    { property: "og:title", content: "Proto de l’app — Écrans et parcours | App UI Kit" },
-    { property: "og:description", content: "Explorez l’application de référence, ses écrans natifs et ses parcours webview Avenir web." },
+    { title: "Pages masquées — Espace de conception | App UI Kit" },
+    { name: "description", content: "Écrans conservés hors du prototype principal, accessibles depuis l’espace de conception." },
+    { property: "og:title", content: "Pages masquées — Espace de conception | App UI Kit" },
+    { property: "og:description", content: "Pages de travail conservées : changement de code secret, bénéficiaire et simulations Avenir web." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -20,10 +20,10 @@ function Maquettes() {
     <MobileFrame>
       <div className="p-4">
         <Link to="/" className="mb-3 block text-sm font-semibold" style={{ color: "var(--color-text-secondary)" }}>← Accueil</Link>
-        <LibappTitle title="Proto de l’app" size="H1" />
-        <p className="mt-2 text-[14px]" style={{ color: "var(--color-text-secondary)" }}>La référence de l’application, ses écrans et ses parcours. Les zones en pointillés orange portent l’étiquette « Manquant » : aucun composant du kit ne correspond.</p>
+        <LibappTitle title="Pages masquées" size="H1" />
+        <p className="mt-2 text-[14px]" style={{ color: "var(--color-text-secondary)" }}>Écrans conservés hors du parcours principal.</p>
         <div className="mt-6 flex flex-col gap-8">
-          {MAQUETTE_GROUPS.map((group) => (
+          {HIDDEN_MAQUETTE_GROUPS.map((group) => (
             <section key={group.id} aria-label={group.title}>
               <LibappTitle title={group.title} size="H2" />
               <p className="mt-2 text-[14px] text-[var(--color-text-secondary)]">{group.description}</p>

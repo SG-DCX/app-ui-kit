@@ -39,7 +39,7 @@ function Page() {
           <LibappGroupTile
             className="max-w-none"
             aria-label="Menu"
-            items={ITEMS.map(([icon, title, sub]) => ({ title, subtitle: sub, visual: <AppIcon name={icon} size={32} />, onClick: () => { if (icon === "shield") void navigate({ to: "/maquettes/code-secret" }); else notify(title); } }))}
+            items={ITEMS.map(([icon, title, sub]) => ({ title, subtitle: sub, visual: <AppIcon name={icon} size={32} />, onClick: () => notify(title) }))}
           />
           <LibappTile type="Simple" title="Informations légales" onClick={() => notify('Informations légales')} />
           {!dismissed && <MenuRelocatedInfo onDismiss={() => setDismissed(true)} onAction={notify} />}

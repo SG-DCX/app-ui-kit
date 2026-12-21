@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import maquette from "@/assets/notice/maquette-accueil-kit.png.asset.json";
+import { PROTO_ENTRY } from "@/components/screens/maquette-pages";
 import { AppIcon } from "@/components/icons/AppIcon";
 
 export const Route = createFileRoute("/")({
@@ -31,9 +32,9 @@ function Index() {
             <p className="m-0 mt-0.5 text-[13px] text-[var(--color-text-secondary)]">Société Générale · DS App</p>
           </div>
         </div>
-        <span className="hidden rounded-full bg-[var(--color-bg-surface)] px-4 py-2 text-[13px] font-semibold text-[var(--color-text-secondary)] shadow-[var(--shadow-elevated)] sm:block">
+        <Link to="/maquettes" aria-label="Ouvrir les pages masquées" title="Pages masquées" className="rounded-full bg-[var(--color-bg-surface)] px-4 py-2 text-[13px] font-semibold text-[var(--color-text-secondary)] shadow-[var(--shadow-elevated)] focus-visible:outline-2 focus-visible:outline-offset-4">
           Espace de conception
-        </span>
+        </Link>
       </header>
 
       <main className="mx-auto w-full max-w-[1240px] px-6 pb-12 lg:px-12 lg:pb-16">
@@ -49,7 +50,7 @@ function Index() {
 
         <nav aria-label="Choisir un espace" className="grid gap-6 md:grid-cols-2">
           <Link
-            to="/maquettes"
+            to={PROTO_ENTRY}
             aria-label="Explorer le Proto de l’app"
             className="group flex min-h-[510px] flex-col overflow-hidden rounded-[24px] bg-[var(--color-bg-surface)] no-underline shadow-[var(--shadow-elevated)] outline-none transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-border-brand-default)] motion-reduce:transition-none motion-reduce:hover:transform-none"
           >
@@ -65,7 +66,7 @@ function Index() {
               <ul className="m-0 mt-5 flex list-none flex-col gap-2 p-0 text-[14px] text-[var(--color-text-secondary)]">
                 <li className="flex items-center gap-2"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--color-bg-brand-default)]" />Accueil, comptes et virements</li>
                 <li className="flex items-center gap-2"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--color-bg-brand-default)]" />Parcours et navigation</li>
-                <li className="flex items-center gap-2"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--color-bg-brand-default)]" />Webviews Avenir identifiées</li>
+                <li className="flex items-center gap-2"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--color-bg-brand-default)]" />Jauge, menu et profil</li>
               </ul>
               <span className="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-[var(--color-text-brand-default)]">
                 Explorer le prototype <Arrow />
