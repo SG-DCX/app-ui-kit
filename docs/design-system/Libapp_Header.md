@@ -91,7 +91,7 @@ Selon les 4 configurations officielles de la section *Anatomy* :
 * Rubriques : composant `LibappTabs` en `color="white"`, 16 px sous le trait.
 
 ## Rétraction au scroll de l’accueil
-* Le header est `sticky` en haut de l’accueil et reste dans le flux normal. Les notifications conservent leurs 16 px initiaux sous le header.
+* Par défaut, toutes les variantes du header sont `sticky` : le header reste fixe en haut de l’écran pendant le défilement, sans se réduire. Seul l’accueil (`home-tabs`) a une particularité : il replie sa rangée d’actions au scroll. Les notifications conservent leurs 16 px initiaux sous le header.
 * Au scroll vers le bas, la rangée d’actions passe de `--header-actions-height` (44 px) à zéro avec un fondu synchronisé. Au scroll vers le haut, elle se redéploie.
 * La barre de statut et `LibappTabs` restent toujours visibles et cliquables. Les actions repliées ne sont ni focusables ni annoncées.
 * La transition utilise `--header-collapse-duration` et `--header-collapse-easing`, avec neutralisation via `motion-reduce`.

@@ -96,3 +96,5 @@ use the editor.
 - Keep individually supplied Wero arrows at their original 17×20 geometry, centered in the 32px AppIcon slot; expose no synthetic sizes. Why: preserve designer artwork in consumers and Wero actions.
 
 - Keep reconstructed Avenir icon artwork and provenance in the separate AvenirIcon module, shared by the icon gallery and Virements; only the gallery displays review annotations. Why: consumers must not mistake reconstructions for official App artwork.
+
+- Every LibappHeader variant is sticky at the top of its screen; only `home-tabs` additionally collapses its action row on scroll. Why: DCX rule — the header stays fixed by default, the Home being the sole special case.

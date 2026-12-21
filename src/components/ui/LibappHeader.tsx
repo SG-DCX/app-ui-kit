@@ -36,7 +36,7 @@ const headerIconButtonClass =
 
 const surfaceIconButtonClass = headerIconButtonClass.replace('text-[var(--header-brand-icon)]', 'text-[var(--header-surface-icon)]');
 
-/** En-tête mobile ; preconnection conserve le dessin officiel de la jauge avant connexion. */
+/** En-tête mobile, fixe en haut de l’écran par défaut (seul home-tabs se replie au scroll) ; preconnection conserve le dessin officiel de la jauge avant connexion. */
 export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
   variant = 'search-actions',
   title = 'Titre',
@@ -62,7 +62,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
       <header
         {...props}
         ref={ref}
-        className={`relative w-full max-w-[var(--header-width)] bg-[var(--header-surface-bg)] text-[var(--header-surface-text-default)] ${className}`}
+        className={`sticky top-0 z-20 w-full max-w-[var(--header-width)] bg-[var(--header-surface-bg)] text-[var(--header-surface-text-default)] ${className}`}
       >
         <img
           src={preconnectionHeader}
@@ -80,7 +80,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
       <header
         {...props}
         ref={ref}
-        className={`relative w-full max-w-[var(--header-width)] bg-[var(--header-surface-bg)] text-[var(--header-surface-text-default)] ${className}`}
+        className={`sticky top-0 z-20 w-full max-w-[var(--header-width)] bg-[var(--header-surface-bg)] text-[var(--header-surface-text-default)] ${className}`}
       >
         <LibappStatusBar tone="dark" />
         <div className="flex h-[var(--header-preconnection-row-height)] items-center justify-between gap-[var(--header-icon-gap)] px-[var(--header-icon-edge)]">
@@ -115,7 +115,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
     <header
       {...props}
       ref={ref}
-      className={`${variant === 'home-tabs' ? 'sticky top-0 z-20' : 'relative'} w-full max-w-[390px] bg-[var(--header-brand-bg)] text-[var(--header-brand-text-default)] ${
+      className={`sticky top-0 z-20 w-full max-w-[390px] bg-[var(--header-brand-bg)] text-[var(--header-brand-text-default)] ${
         variant === 'overlap' ? 'pb-7' : ''
       } ${className}`}
     >
