@@ -30,7 +30,7 @@ function Notice() {
         </section>
         <section aria-labelledby="kit-evolution" className="grid gap-6 border-t border-[var(--color-border-tertiary)] py-8 lg:grid-cols-[280px_1fr] lg:gap-12">
           <h2 id="kit-evolution" className="m-0 font-[family-name:var(--font-heading)] text-xl font-semibold">Demander une évolution</h2>
-          <p className="m-0 text-base leading-7 text-[var(--color-text-secondary)]">Ne modifiez pas ce kit directement : écrivez à Melissa Goube pour toute demande d’évolution (nouveau composant, variante, token ou règle).</p>
+          <p className="m-0 text-base leading-7 text-[var(--color-text-secondary)]">Ne modifiez pas ce kit directement : écrivez à Melissa Azria (Goube) pour toute demande d’évolution (nouveau composant, variante, token ou règle).</p>
         </section>
         <section aria-labelledby="kit-start" className="grid gap-6 border-t border-[var(--color-border-tertiary)] py-8 lg:grid-cols-[280px_1fr] lg:gap-12">
           <h2 id="kit-start" className="m-0 font-[family-name:var(--font-heading)] text-xl font-semibold">Démarrer un projet</h2>
