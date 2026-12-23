@@ -55,8 +55,10 @@ Bulle d'aide contextuelle ou d'étape de visite guidée (*App tour*) pointant ve
 ### Plusieurs rubriques dans une même étape
 `additionalTargetRefs` accepte une liste facultative de références supplémentaires distinctes, sans superposition des zones découpées. Chaque cible conserve sa propre découpe et son contour ; la bulle se positionne par rapport aux limites de leur ensemble. La navigation Tab inclut toutes les cibles, puis les actions de la bulle. Stabiliser la liste de références pour éviter de réinitialiser le focus lors des rendus.
 
+`spotlightMode="grouped"` réunit les cibles dans une seule grande découpe arrondie, espace entre les éléments compris, avec un contour unique. Contact utilise ce mode pour réunir contestation et résiliation. Le défaut `separate` conserve une découpe par cible. N’utiliser le mode groupé que si aucun élément interactif non concerné ne se trouve entre les cibles.
+
 ```tsx
-<TooltipsSpotlight open={open} targetRef={complaintRef} additionalTargetRefs={extraTargets} containerRef={mobileRef} viewportBounded dismissOnBackdrop title="Retrouvez dans contact vos rubriques" position="Bottom" ctaLabel="Fermer" onNext={close} onClose={close} />
+<TooltipsSpotlight open={open} targetRef={complaintRef} additionalTargetRefs={extraTargets} spotlightMode="grouped" containerRef={mobileRef} viewportBounded dismissOnBackdrop title="Retrouvez dans contact vos rubriques" position="Bottom" ctaLabel="Fermer" onNext={close} onClose={close} />
 ```
 
 Ne pas découper tout un groupe si seules certaines entrées sont concernées. Sans `additionalTargetRefs`, le comportement à une seule cible est inchangé.

@@ -6,14 +6,26 @@ import { TooltipsSpotlight } from '@/components/ui/TooltipsSpotlight';
 
 afterEach(cleanup);
 
-function TwoTargets({ onClose = () => {} }: { onClose?: () => void }) {
+function TwoTargets({ onClose = () => {}, spotlightMode = 'separate' }: { onClose?: () => void; spotlightMode?: 'separate' | 'grouped' }) {
   const first = useRef<HTMLButtonElement>(null);
   const second = useRef<HTMLButtonElement>(null);
   const extra = useMemo(() => [second], []);
-  return <><button ref={first}>Contestation</button><button ref={second}>Résiliation</button><button>Messagerie</button><TooltipsSpotlight open targetRef={first} additionalTargetRefs={extra} title="Vos rubriques" ctaLabel="Fermer" dismissOnBackdrop onClose={onClose} onNext={onClose} /></>;
+  return <><button ref={first}>Contestation</button><button ref={second}>Résiliation</button><button>Messagerie</button><TooltipsSpotlight open targetRef={first} additionalTargetRefs={extra} spotlightMode={spotlightMode} title="Vos rubriques" ctaLabel="Fermer" dismissOnBackdrop onClose={onClose} onNext={onClose} /></>;
 }
 
 describe('Visite Contact', () => {
+  it('réunit les deux rubriques dans un seul cadre en mode grouped', async () => {
+    render(<TwoTargets spotlightMode="grouped" />);
+    await screen.findByRole('dialog');
+    expect(document.querySelectorAll('[data-part="tooltip-spotlight-outline"]')).toHaveLength(1);
+    const path = document.querySelector('[data-part="tooltip-overlay-backdrop"]')?.getAttribute('d');
+    expect(path?.match(/M /g)).toHaveLength(2);
+  });
+  it('préserve les découpes distinctes par défaut', async () => {
+    render(<TwoTargets />);
+    await screen.findByRole('dialog');
+    expect(document.querySelectorAll('[data-part="tooltip-spotlight-outline"]')).toHaveLength(2);
+  });
   it('reste facultative et distincte des guides Wero et Prélèvements', () => {
     expect(contactTourSearch.parse({})).toEqual({});
     expect(contactTourSearch.parse({ guide: 'contact' })).toEqual({ guide: 'contact' });

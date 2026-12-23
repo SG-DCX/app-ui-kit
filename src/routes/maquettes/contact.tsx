@@ -59,7 +59,7 @@ function Page() {
           <div ref={targetRef}><LibappTile type="Simple" title="Résilier un produit ou un service" onClick={() => { if (tourOpen) dismissTour(); else notify('Résilier un produit ou un service'); }} /></div>
         </div>
       </div>
-      <TooltipsSpotlight className={spotlightClass} open={ready} targetRef={complaintRef} additionalTargetRefs={extraTargets} containerRef={mobileRef} viewportBounded dismissOnBackdrop title="Retrouvez dans contact vos rubriques" position="Bottom" ctaLabel="Fermer" onNext={dismissTour} onClose={dismissTour} />
+      <TooltipsSpotlight className={spotlightClass} open={ready} targetRef={complaintRef} additionalTargetRefs={extraTargets} spotlightMode="grouped" containerRef={mobileRef} viewportBounded dismissOnBackdrop title="Retrouvez dans contact vos rubriques" position="Bottom" ctaLabel="Fermer" onNext={dismissTour} onClose={dismissTour} />
       <div className="fixed bottom-0 left-1/2 w-full max-w-[390px] -translate-x-1/2"><LibappTabbar variant="authenticated" activeTab="accueil" onTabChange={onTabChange} /></div>
       <LibAppDrawer open={assistant} onClose={() => setAssistant(false)} title="Posez-moi une question"><p className="m-0 py-4">Je veux une attestation d’assurance</p></LibAppDrawer>
       <LibappToaster open={Boolean(message)} message={message} onClose={() => setMessage('')} />

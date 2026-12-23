@@ -20,6 +20,8 @@ export interface TooltipsSpotlightProps extends Omit<TooltipsProps, 'onClose'> {
   targetRef: React.RefObject<HTMLElement | null>;
   /** Autres cibles distinctes et non superposées ; la bulle pointe vers leur ensemble. */
   additionalTargetRefs?: readonly React.RefObject<HTMLElement | null>[];
+  /** Découpe par cible ou cadre unique englobant toutes les cibles. */
+  spotlightMode?: 'separate' | 'grouped';
   /** Cadre mobile à couvrir ; sans valeur, le voile couvre le viewport. */
   containerRef?: React.RefObject<HTMLElement | null>;
   /** Ferme sur le voile sans activer l’élément situé dessous ; défaut false. */
@@ -56,6 +58,7 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
     open,
     targetRef,
     additionalTargetRefs = EMPTY_TARGETS,
+    spotlightMode = 'separate',
     containerRef,
     title,
     description,
@@ -129,13 +132,13 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
       viewportWidth,
       viewportHeight,
       hole,
-      holes,
+      holes: spotlightMode === 'grouped' ? [hole] : holes,
       tooltip: {
         x: clamp(x, margin, viewportWidth - tooltipWidth - margin),
         y: clamp(y, margin, viewportHeight - tooltipHeight - margin),
       },
     });
-  }, [containerRef, mounted, open, position, targetRef, targetRefs, viewportBounded]);
+  }, [containerRef, mounted, open, position, targetRef, targetRefs, viewportBounded, spotlightMode]);
 
   React.useLayoutEffect(() => {
     updateLayout();

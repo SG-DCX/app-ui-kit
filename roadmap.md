@@ -77,3 +77,4 @@
 - [x] Wero : animer le déplacement, le voile, la bulle et le repère de navigation sans attente longue.
 - [x] Prélèvements : Menu → Compte bancaire, transition fluide et bulle ciblant Prélèv., fermeture, tests et vérification desktop/mobile.
 - [x] Contact : parcours depuis le Menu, deux découpes, transition fluide, fermeture et vérification mobile/desktop sans régression.
+- [x] Contact : réunir contestation et résiliation dans un seul grand cadre, sans modifier le parcours.

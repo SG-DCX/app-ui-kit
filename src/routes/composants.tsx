@@ -159,7 +159,7 @@ function OpenButton({ label, onClick }: { label: string; onClick: () => void }) 
   return <LibappButton variant="secondary" size="lg" onClick={onClick}>{label}</LibappButton>;
 }
 
-function TooltipSpotlightDemo({ multiple = false }: { multiple?: boolean }) {
+function TooltipSpotlightDemo({ multiple = false, spotlightMode = 'separate' }: { multiple?: boolean; spotlightMode?: 'separate' | 'grouped' }) {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(1);
   const [action, setAction] = useState("Aucune action déclenchée");
@@ -193,6 +193,7 @@ function TooltipSpotlightDemo({ multiple = false }: { multiple?: boolean }) {
           open={open}
           targetRef={targetRef}
           additionalTargetRefs={extraTargets}
+          spotlightMode={spotlightMode}
           containerRef={containerRef}
           title={multiple ? "Vos raccourcis RIB et Carbo" : "RIB sur votre accueil"}
           description="Retrouvez votre RIB directement depuis vos raccourcis."
@@ -609,6 +610,7 @@ function ComposantsPage() {
           <Case label="Localisation Wero — sans description" status="next"><div className="p-4"><Tooltips title="Wero sur votre accueil" step={1} totalSteps={2} onNext={noop} onClose={noop} /></div></Case>
           <Case label="Voile et cible interactive" status="next" fullWidth><TooltipSpotlightDemo /></Case>
           <Case label="Voile et deux cibles distinctes" status="next" fullWidth><TooltipSpotlightDemo multiple /></Case>
+          <Case label="Voile et cadre unique pour deux cibles" status="next" fullWidth><TooltipSpotlightDemo multiple spotlightMode="grouped" /></Case>
         </Section>
 
         <Section name="Toaster">
