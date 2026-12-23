@@ -1914,6 +1914,10 @@
       }
     },
     "tooltip": {
+      "arrowSize": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.8}"
+      },
       "bgDefault": {
         "$type": "color",
         "$value": "{color.background.status.neutral}"

@@ -561,16 +561,16 @@ function ComposantsPage() {
         </Section>
 
         <Section name="ReviveHomeOffers">
-          <Case label="Avec croix, sur fond de page" fullWidth><div className="bg-[var(--color-bg-default)] py-6"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" onAction={noop} onDismiss={noop} /></div></Case>
-          <Case label="Sans croix, sur fond de page" fullWidth><div className="bg-[var(--color-bg-default)] py-6"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" onAction={noop} /></div></Case>
+          <Case status="next" label="Avec croix, sur fond de page" fullWidth><div className="bg-[var(--color-bg-default)] py-6"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" onAction={noop} onDismiss={noop} /></div></Case>
+          <Case status="next" label="Sans croix, sur fond de page" fullWidth><div className="bg-[var(--color-bg-default)] py-6"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" onAction={noop} /></div></Case>
         </Section>
 
         <Section name="Revive">
-          <Case label="A — visuel, titre, sous-titre, bouton"><LibappRevive visualSrc={reviveVisual.url} title="Bénéficiez de -25% HT sur votre cotisation" highlight="Bénéficiez de -25%" subtitle="Du 01/02 au 28/02 2025 inclus" cta="Découvrir" onAction={noop} onDismiss={noop} /></Case>
-          <Case label="B — visuel, tag, titre, sous-titre"><LibappRevive visualSrc={reviveVisual.url} tag="Nouveau" title="SG fait fondre l’auto, profitez-en !" subtitle="Offre jusqu’au 31 mars" onDismiss={noop} /></Case>
-          <Case label="C — tag, titre, mention légale"><LibappRevive tag="Assurance" title="Protégez votre famille" legal="Offre soumise à conditions, voir modalités en agence ou sur le site." onDismiss={noop} /></Case>
-          <Case label="Connexion — pleine largeur, sans croix"><div className="px-4"><LibappRevive placement="connexion" visualSrc={reviveVisual.url} title="Bénéficiez de -25% HT sur votre cotisation" highlight="-25%" subtitle="Du 01/02 au 28/02 2025 inclus" cta="Découvrir" /></div></Case>
-          <Case label="Carte bancaire — pleine largeur, avec croix"><div className="px-4"><LibappRevive placement="carte" visualSrc={reviveVisual.url} title="Payez sans contact avec votre mobile" subtitle="Activez Apple Pay" cta="Activer" onDismiss={noop} /></div></Case>
+          <Case status="next" label="A — visuel, titre, sous-titre, bouton"><LibappRevive visualSrc={reviveVisual.url} title="Bénéficiez de -25% HT sur votre cotisation" highlight="Bénéficiez de -25%" subtitle="Du 01/02 au 28/02 2025 inclus" cta="Découvrir" onAction={noop} onDismiss={noop} /></Case>
+          <Case status="next" label="B — visuel, tag, titre, sous-titre"><LibappRevive visualSrc={reviveVisual.url} tag="Nouveau" title="SG fait fondre l’auto, profitez-en !" subtitle="Offre jusqu’au 31 mars" onDismiss={noop} /></Case>
+          <Case status="next" label="C — tag, titre, mention légale"><LibappRevive tag="Assurance" title="Protégez votre famille" legal="Offre soumise à conditions, voir modalités en agence ou sur le site." onDismiss={noop} /></Case>
+          <Case status="next" label="Connexion — pleine largeur, sans croix"><div className="px-4"><LibappRevive placement="connexion" visualSrc={reviveVisual.url} title="Bénéficiez de -25% HT sur votre cotisation" highlight="-25%" subtitle="Du 01/02 au 28/02 2025 inclus" cta="Découvrir" /></div></Case>
+          <Case status="next" label="Carte bancaire — pleine largeur, avec croix"><div className="px-4"><LibappRevive placement="carte" visualSrc={reviveVisual.url} title="Payez sans contact avec votre mobile" subtitle="Activez Apple Pay" cta="Activer" onDismiss={noop} /></div></Case>
         </Section>
 
         <Section name="Carousseldot">
@@ -606,7 +606,8 @@ function ComposantsPage() {
         </Section>
 
         <Section name="Tooltips">
-          {positions.map((p) => <Case key={p} label={`Flèche ${p}`} status="next"><div className="p-4"><Tooltips title="Le titre peut passer sur deux lignes" description="Un texte d’accompagnement qui peut passer sur deux lignes" step={1} totalSteps={3} ctaLabel="Suivant" position={p} onNext={noop} onClose={noop} className="!static" /></div></Case>)}
+          {positions.map((p) => <Case key={p} label={`Flèche ${p}`} status="next"><div className="p-4"><Tooltips title="Le titre peut passer sur deux lignes" description="Un texte d’accompagnement qui peut passer sur deux lignes" step={1} totalSteps={3} ctaLabel="Suivant" position={p} onNext={noop} onClose={noop} /></div></Case>)}
+          {positions.map((p) => <Case key={`offset-${p}`} label={`Flèche ${p} décalée`} status="next"><div className="p-4"><Tooltips title="Retrouvez vos prélèvements ici" position={p} arrowOffset={85} ctaLabel="Fermer" onNext={noop} onClose={noop} /></div></Case>)}
           <Case label="Localisation Wero — sans description" status="next"><div className="p-4"><Tooltips title="Wero sur votre accueil" step={1} totalSteps={2} onNext={noop} onClose={noop} /></div></Case>
           <Case label="Voile et cible interactive" status="next" fullWidth><TooltipSpotlightDemo /></Case>
           <Case label="Voile et deux cibles distinctes" status="next" fullWidth><TooltipSpotlightDemo multiple /></Case>

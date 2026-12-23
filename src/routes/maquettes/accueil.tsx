@@ -110,7 +110,7 @@ export function HomeNotifications() {
             style={{ width: notification.kind === "revive" ? REVIVE_SLIDE_WIDTH : NOTIFICATION_SLIDE_WIDTH }}
           >
             {notification.kind === "revive" ? (
-              <LibappRevive visualSrc={reviveVisual.url} title={notification.title} highlight={notification.highlight} subtitle={notification.subtitle} tag={notification.tag} cta={notification.cta} onDismiss={() => dismissNotification(notification.id)} />
+              <StatusFrame status="next" name="Revive" layout="outline"><LibappRevive visualSrc={reviveVisual.url} title={notification.title} highlight={notification.highlight} subtitle={notification.subtitle} tag={notification.tag} cta={notification.cta} onDismiss={() => dismissNotification(notification.id)} /></StatusFrame>
             ) : (
             <StatusFrame status="next" name="ReviveHome — alerting" layout="outline"><LibappReviveHome
               title={notification.title}
@@ -190,7 +190,7 @@ function Page() {
       <div className="flex-1 pb-[92px] [overflow-anchor:none]">
         <LibappHeader variant="home-tabs" activeTab={tab} collapsed={headerCollapsed} onTabChange={setTab} onContact={() => void navigate({ to: "/maquettes/contact" })} onLogout={() => void navigate({ to: "/maquettes/jauge" })} />
         <HomeNotifications />
-        <div className="mt-4"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" /></div>
+        <div className="mt-4"><StatusFrame status="next" name="ReviveHomeOffers" layout="outline"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" /></StatusFrame></div>
         <div className="mt-6 px-4">
           <LibappWidget type="Compte" title="Mes comptes courants" onDotsClick={() => {}}
             account={{ label: "Compte principal", number: "N° ****5643", amount: "2 458,73 €", onClick: () => void navigate({ to: "/maquettes/compte" }) }}

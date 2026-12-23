@@ -1,4 +1,5 @@
 # Composant : Libapp_ReviveHomeOffers
+**Statut : Prochain — bientôt développé.** Comme les autres composants de la famille Revive, cette bannière ne sera pas développée immédiatement ; conserver ce statut au catalogue et dans les maquettes.
 
 ## Rôle & Contexte d'usage
 Bannière promotionnelle compacte affichée sur la Home Page (`HP` — section *"Les offres du moment : Découvrez vos avantages"*), associant une icône cadeau (`Cadeau`), un titre, un sous-titre et un bouton d'action `"J'en profite"` ou un chevron de navigation.

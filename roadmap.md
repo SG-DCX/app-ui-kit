@@ -78,3 +78,5 @@
 - [x] Prélèvements : Menu → Compte bancaire, transition fluide et bulle ciblant Prélèv., fermeture, tests et vérification desktop/mobile.
 - [x] Contact : parcours depuis le Menu, deux découpes, transition fluide, fermeture et vérification mobile/desktop sans régression.
 - [x] Contact : réunir contestation et résiliation dans un seul grand cadre, sans modifier le parcours.
+- [x] Tooltips : flèche réglable sur les quatre bords, alignement automatique vers Prélèv., catalogue et vérifications des parcours.
+- [x] Revive : classer les bannières publicitaires dans Prochain et harmoniser catalogue, accueil et documentation.

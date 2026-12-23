@@ -6,13 +6,13 @@
 Bulle d'aide contextuelle ou d'étape de visite guidée (*App tour*) pointant vers un élément précis de l'interface grâce à une flèche directionnelle (`Arrow`), affichant un compteur d'étapes (`Libapp_Tag` ex. `"1/2"`), un titre, un texte explicatif facultatif et un bouton d'action (`Libapp_Button` ex. `"Suivant"`).
 
 ## Anatomie
-1. **`Arrow` :** pointe triangulaire centrée sur le bord indiqué par `position` (`Top` | `Bottom` | `Left` | `Right`).
+1. **`Arrow` :** pointe triangulaire sur le bord indiqué par `position` (`Top` | `Bottom` | `Left` | `Right`). `arrowOffset` règle sa position en pourcentage le long du bord (0–100, défaut 50). Le placement protège les coins arrondis ; sa demi-largeur et sa hauteur utilisent `--tooltip-arrow-size`.
 2. **Rangée du haut :** titre à gauche (Montserrat Bold 16/22 px, 2 lignes max, `--tooltip-title-text`) et croix de fermeture 24 × 24 px à droite (« Fermer l'aide »).
 3. **Texte d'accompagnement :** Source Sans Pro Regular 16/22 px, 2 lignes max, `--tooltip-body-text`, 8 px sous le titre.
 4. **Rangée du bas (16 px sous le texte) :** compteur d'étapes à gauche sur fond tag neutre — **numéro de l'étape en gras**, « /total » en regular (ex. **1**/3), annoncé « Étape 1 sur 3 » — et bouton `LibappButton` primary `sm` 120 × 36 (« Suivant ») à droite.
 
 ## Propriétés
-* `title` (2 lignes max), `description` (facultative, 2 lignes max), `step` (défaut 1), `totalSteps` (compteur masqué sans valeur), `ctaLabel` (défaut « Suivant »), `position`, `onNext`, `onClose` (affiche la croix).
+* `title` (2 lignes max), `description` (facultative, 2 lignes max), `step` (défaut 1), `totalSteps` (compteur masqué sans valeur), `ctaLabel` (défaut « Suivant »), `position`, `arrowOffset`, `onNext`, `onClose` (affiche la croix).
 
 ## Dimensions & Tokens
 * Largeur `--tooltip-width` (265 px), coins `--tooltip-radius` (12 px), marges `--tooltip-padding` (16 px), ombre `--tooltip-shadow` (= `--shadow-elevated`), sans contour.
@@ -33,6 +33,8 @@ Bulle d'aide contextuelle ou d'étape de visite guidée (*App tour*) pointant ve
   * Ne pas afficher plusieurs tooltips simultanément sur le même écran.
 
 ## Visite guidée avec voile (`TooltipsSpotlight`)
+La flèche s’aligne automatiquement vers le centre de la cible après ajustement de la bulle aux limites du cadre. Pour plusieurs cibles, elle pointe vers le centre de leur ensemble. Un `arrowOffset` explicite permet un placement manuel. Sur Compte bancaire, `position="Top"` place la bulle sous « Prélèv. » avec la flèche décalée vers la droite, conformément à la capture. Ne pas déplacer la bulle avec une surcharge de page pour corriger la flèche.
+
 `TooltipsSpotlight` compose la bulle avec un voile `--tooltip-overlay-bg` (#010035 à 60 %) et une découpe arrondie autour de `targetRef`. La cible reste visible et cliquable ; les autres interactions pointeur sont bloquées. `dismissOnBackdrop` (défaut `false`) ferme au clic sur le voile sans déclencher une action sous-jacente. `viewportBounded` (défaut `false`) limite le cadre à sa partie visible après défilement ; à utiliser pour les parcours sur des pages longues. Sans description, aucun paragraphe ni espace associé n’est rendu. Le contour utilise `--tooltip-spotlight-border` et les barres système sont les composants `LibappStatusBar` / `LibappHomeIndicator` en variante claire, au-dessus du voile.
 
 ```tsx

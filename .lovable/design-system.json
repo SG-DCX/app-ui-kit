@@ -5138,7 +5138,7 @@
           "default": "Fermer la notification"
         }
       ],
-      "usage": "Notification d’alerting uniquement, dans le carrousel partagé avec les bannières LibappRevive. Date, compte et fermeture obligatoires ; modèle unique signalé Prochain. Format fixe 316 × 136 px, hauteur identique aux bannières Revive.",
+      "usage": "Notification d’alerting uniquement, dans le carrousel partagé avec les bannières LibappRevive. Date, compte et fermeture obligatoires ; modèle unique signalé Prochain. Format fixe 316 × 136 px, hauteur identique aux bannières Revive. Statut Prochain — bientôt développé : ce composant ne sera pas développé immédiatement.",
       "examples": [
         {
           "label": "Virement instantané",
@@ -5185,7 +5185,8 @@
           "type": "string",
           "default": "Fermer les offres du moment"
         }
-      ]
+      ],
+      "usage": " Statut Prochain — bientôt développé : ce composant ne sera pas développé immédiatement."
     },
     {
       "name": "LibappSearchbar",
@@ -5791,18 +5792,28 @@
         {
           "name": "onClose",
           "type": "function"
+        },
+        {
+          "name": "arrowOffset",
+          "type": "number",
+          "default": "50"
         }
       ],
-      "usage": "Bulle de visite guidée avec titre, description facultative, compteur et action ; omettre la description pour une étape de localisation concise.",
+      "usage": "Bulle de visite guidée avec titre, description facultative, compteur et action ; omettre la description pour une étape de localisation concise. La flèche accepte un décalage en pourcentage sur chacun des quatre bords, avec protection des coins.",
       "examples": [
         {
           "label": "Étape Wero sans description",
           "code": "\u003cTooltips title=\"Wero sur votre accueil\" step={1} totalSteps={2} onNext={next} onClose={close} /\u003e"
+        },
+        {
+          "label": "Localiser les prélèvements avec une flèche décalée",
+          "code": "\u003cTooltips title=\"Retrouvez vos prélèvements ici\" position=\"Top\" arrowOffset={85} ctaLabel=\"Fermer\" onNext={close} onClose={close} /\u003e"
         }
       ],
       "antipatterns": [
         "Ne pas ajouter un paragraphe vide pour espacer la bulle.",
-        "Ne pas afficher plusieurs bulles simultanément."
+        "Ne pas afficher plusieurs bulles simultanément.",
+        "Ne pas corriger la flèche par des surcharges CSS dans les pages ; utiliser arrowOffset ou son alignement automatique."
       ]
     },
     {
@@ -5822,7 +5833,7 @@
         },
         {
           "name": "additionalTargetRefs",
-          "type": "readonly React.RefObject<HTMLElement | null>[]"
+          "type": "readonly React.RefObject\u003cHTMLElement | null\u003e[]"
         },
         {
           "name": "spotlightMode",
@@ -5847,9 +5858,14 @@
           "name": "viewportBounded",
           "type": "boolean",
           "default": "false"
+        },
+        {
+          "name": "arrowOffset",
+          "type": "number",
+          "default": "automatic"
         }
       ],
-      "usage": "Compose Tooltips et une vraie découpe interactive par cible ; additionalTargetRefs permet de guider vers plusieurs rubriques, et spotlightMode=grouped les réunit dans un cadre unique. Activer viewportBounded sur une page longue, et dismissOnBackdrop uniquement si la visite se ferme au toucher ailleurs.",
+      "usage": "Compose Tooltips et une vraie découpe interactive par cible ; additionalTargetRefs permet de guider vers plusieurs rubriques, et spotlightMode=grouped les réunit dans un cadre unique. Activer viewportBounded sur une page longue, et dismissOnBackdrop uniquement si la visite se ferme au toucher ailleurs. La flèche pointe automatiquement vers la cible après ajustement aux limites du cadre.",
       "examples": [
         {
           "label": "Localiser Wero dans une page longue",
@@ -5858,13 +5874,18 @@
         {
           "label": "Localiser deux rubriques dans Contact",
           "code": "\u003cTooltipsSpotlight open={open} targetRef={complaintRef} additionalTargetRefs={extraTargets} spotlightMode=\"grouped\" containerRef={mobileRef} viewportBounded dismissOnBackdrop title=\"Retrouvez dans contact vos rubriques\" position=\"Bottom\" ctaLabel=\"Fermer\" onNext={close} onClose={close} /\u003e"
+        },
+        {
+          "label": "Localiser les prélèvements avec une flèche décalée",
+          "code": "\u003cTooltipsSpotlight open={open} targetRef={targetRef} containerRef={mobileRef} viewportBounded dismissOnBackdrop title=\"Retrouvez vos prélèvements ici\" position=\"Top\" ctaLabel=\"Fermer\" onNext={close} onClose={close} /\u003e"
         }
       ],
       "antipatterns": [
         "Ne pas simuler la découpe avec une copie opaque de la cible.",
         "Ne pas superposer les zones de cibles ni éclairer tout un groupe pour une seule entrée.",
         "Ne pas englober des actions non concernées entre les cibles du mode grouped.",
-        "Ne pas déclencher une action sous le voile lors de sa fermeture."
+        "Ne pas déclencher une action sous le voile lors de sa fermeture.",
+        "Ne pas corriger la flèche par des surcharges CSS dans les pages ; utiliser arrowOffset ou son alignement automatique."
       ]
     },
     {
@@ -5996,7 +6017,7 @@
           "type": "string"
         }
       ],
-      "usage": "Bannière publicitaire ciblée, variantes A/B/C. Hauteur fixe 136 px dans tous les usages ; largeur 316 px à l’accueil et pleine largeur sur Connexion ou Carte bancaire.",
+      "usage": "Bannière publicitaire ciblée, variantes A/B/C. Hauteur fixe 136 px dans tous les usages ; largeur 316 px à l’accueil et pleine largeur sur Connexion ou Carte bancaire. Statut Prochain — bientôt développé : ce composant ne sera pas développé immédiatement.",
       "examples": [
         {
           "label": "Offre à l’accueil",

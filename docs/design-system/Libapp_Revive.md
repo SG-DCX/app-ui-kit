@@ -1,4 +1,5 @@
 # Composant : Libapp_Revive
+**Statut : Prochain — bientôt développé.** Toutes les variantes et placements de cette bannière publicitaire sont prévus pour plus tard, comme ReviveHome et ReviveHomeOffers. Le catalogue les classe dans Prochains ; les maquettes les signalent sans modifier leurs dimensions.
 
 Bannière publicitaire ciblée selon le profil (source : guide « Règles Revive »). Différente des notifications `LibappReviveHome`.
 

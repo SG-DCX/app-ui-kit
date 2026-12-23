@@ -1,4 +1,7 @@
 # SG DS App / LibApp
+La famille Revive entière (LibappRevive, LibappReviveHome et LibappReviveHomeOffers) est Prochain — bientôt développé, sans développement immédiat. Conserver cette classification dans le catalogue et signaler ses usages dans les maquettes sans changer les dimensions ni les visuels.
+
+Tooltips accepte arrowOffset (pourcentage le long du bord choisi par position, centré par défaut). TooltipsSpotlight l’aligne automatiquement vers la cible après placement dans le cadre ; ne pas compenser dans les pages par des surcharges CSS. Voir Tooltips.md.
 
 La carte d’identité du Menu est `LibappProfileCard`, réutilisable et exportée par le kit, sans mention Manquant. Elle intègre l’avatar officiel, le nom, le sous-titre et la dernière connexion. Voir `Libapp_ProfileCard.md` ; ne pas recréer cette composition dans les maquettes.
 

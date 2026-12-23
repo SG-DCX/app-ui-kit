@@ -17,22 +17,26 @@ export interface TooltipsProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   ctaLabel?: string;
   /** Côté où pointe la flèche. */
   position?: TooltipPosition;
+  /** Position en pourcentage le long du bord (0–100), centrée par défaut. Protège les coins. */
+  arrowOffset?: number;
   onNext?: () => void;
   onClose?: () => void;
 }
 
 const arrowPositionClasses: Record<TooltipPosition, string> = {
-  Top: '-top-2 left-1/2 -translate-x-1/2 border-b-[var(--tooltip-bg-default)] border-b-8 border-x-transparent border-x-8 border-t-0',
-  Bottom: '-bottom-2 left-1/2 -translate-x-1/2 border-t-[var(--tooltip-bg-default)] border-t-8 border-x-transparent border-x-8 border-b-0',
-  Left: '-left-2 top-1/2 -translate-y-1/2 border-r-[var(--tooltip-bg-default)] border-r-8 border-y-transparent border-y-8 border-l-0',
-  Right: '-right-2 top-1/2 -translate-y-1/2 border-l-[var(--tooltip-bg-default)] border-l-8 border-y-transparent border-y-8 border-r-0',
+  Top: 'top-[calc(-1*var(--tooltip-arrow-size))] -translate-x-1/2 border-b-[var(--tooltip-bg-default)] border-b-[length:var(--tooltip-arrow-size)] border-x-transparent border-x-[length:var(--tooltip-arrow-size)] border-t-0',
+  Bottom: 'bottom-[calc(-1*var(--tooltip-arrow-size))] -translate-x-1/2 border-t-[var(--tooltip-bg-default)] border-t-[length:var(--tooltip-arrow-size)] border-x-transparent border-x-[length:var(--tooltip-arrow-size)] border-b-0',
+  Left: 'left-[calc(-1*var(--tooltip-arrow-size))] -translate-y-1/2 border-r-[var(--tooltip-bg-default)] border-r-[length:var(--tooltip-arrow-size)] border-y-transparent border-y-[length:var(--tooltip-arrow-size)] border-l-0',
+  Right: 'right-[calc(-1*var(--tooltip-arrow-size))] -translate-y-1/2 border-l-[var(--tooltip-bg-default)] border-l-[length:var(--tooltip-arrow-size)] border-y-transparent border-y-[length:var(--tooltip-arrow-size)] border-r-0',
 };
 
 /** Tooltips (App tour) : titre + croix, texte d'accompagnement, puis compteur et bouton « Suivant ». */
 export const Tooltips = React.forwardRef<HTMLDivElement, TooltipsProps>(
-  ({ title, description, step = 1, totalSteps, ctaLabel = 'Suivant', position = 'Bottom', onNext, onClose, className = '', ...rest }, ref) => {
+  ({ title, description, step = 1, totalSteps, ctaLabel = 'Suivant', position = 'Bottom', arrowOffset = 50, onNext, onClose, className = '', ...rest }, ref) => {
     const titleId = React.useId();
     const descriptionId = React.useId();
+    const offset = Number.isFinite(arrowOffset) ? Math.min(100, Math.max(0, arrowOffset)) : 50;
+    const arrowLocation = `clamp(calc(var(--tooltip-radius) + var(--tooltip-arrow-size)), ${offset}%, calc(100% - var(--tooltip-radius) - var(--tooltip-arrow-size)))`;
     return (
       <div
         ref={ref}
@@ -42,7 +46,7 @@ export const Tooltips = React.forwardRef<HTMLDivElement, TooltipsProps>(
         {...rest}
         className={`relative flex w-[var(--tooltip-width)] flex-col rounded-[var(--tooltip-radius)] bg-[var(--tooltip-bg-default)] p-[var(--tooltip-padding)] shadow-[var(--tooltip-shadow)] ${className}`}
       >
-        <span aria-hidden="true" className={`absolute h-0 w-0 ${arrowPositionClasses[position]}`} />
+        <span data-part="tooltip-arrow" aria-hidden="true" style={position === 'Top' || position === 'Bottom' ? { left: arrowLocation } : { top: arrowLocation }} className={`absolute h-0 w-0 ${arrowPositionClasses[position]}`} />
 
         <div data-part="header" className="flex items-start justify-between gap-[var(--tooltip-header-gap)]">
           <h4

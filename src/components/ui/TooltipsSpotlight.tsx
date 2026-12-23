@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { LibappHomeIndicator } from './LibappHomeIndicator';
 import { LibappStatusBar } from './LibappStatusBar';
 import { Tooltips, type TooltipsProps } from './Tooltips';
+import { tooltipArrowOffset } from '../../lib/tooltip-arrow';
 
 interface SpotlightLayout {
   left: number;
@@ -12,6 +13,7 @@ interface SpotlightLayout {
   hole: { x: number; y: number; width: number; height: number; radius: number };
   holes: { x: number; y: number; width: number; height: number; radius: number }[];
   tooltip: { x: number; y: number };
+  arrowOffset: number;
 }
 
 export interface TooltipsSpotlightProps extends Omit<TooltipsProps, 'onClose'> {
@@ -125,6 +127,10 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
       x = position === 'Left' ? hole.x + hole.width + gap : hole.x - gap - tooltipWidth;
       y = hole.y + hole.height / 2 - tooltipHeight / 2;
     }
+    const tooltipX = clamp(x, margin, viewportWidth - tooltipWidth - margin);
+    const tooltipY = clamp(y, margin, viewportHeight - tooltipHeight - margin);
+    const horizontal = position === 'Top' || position === 'Bottom';
+    const inset = pixels(styles, '--tooltip-radius') + pixels(styles, '--tooltip-arrow-size');
 
     setLayout({
       left: origin.left,
@@ -134,9 +140,10 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
       hole,
       holes: spotlightMode === 'grouped' ? [hole] : holes,
       tooltip: {
-        x: clamp(x, margin, viewportWidth - tooltipWidth - margin),
-        y: clamp(y, margin, viewportHeight - tooltipHeight - margin),
+        x: tooltipX,
+        y: tooltipY,
       },
+      arrowOffset: tooltipArrowOffset(horizontal ? hole.x + hole.width / 2 : hole.y + hole.height / 2, horizontal ? tooltipX : tooltipY, horizontal ? tooltipWidth : tooltipHeight, inset),
     });
   }, [containerRef, mounted, open, position, targetRef, targetRefs, viewportBounded, spotlightMode]);
 
@@ -237,6 +244,7 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
         title={title}
         description={description}
         position={position}
+        arrowOffset={tooltipProps.arrowOffset ?? layout?.arrowOffset ?? 50}
         onClose={onClose}
         className={`!absolute z-10 pointer-events-auto ${className}`}
         style={{

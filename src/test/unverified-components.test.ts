@@ -12,6 +12,14 @@ describe("composants à vérifier", () => {
 
 import { statusOf, sectionStatuses } from "@/lib/component-status";
 describe("statuts des composants", () => {
+  it("les bannières publicitaires Revive sont prochaines, pas développées immédiatement", () => {
+    expect(statusOf("Revive")).toBe("next");
+    expect(sectionStatuses("Revive")).toEqual(["next"]);
+  });
+  it("les offres du moment sont également prochaines", () => {
+    expect(statusOf("ReviveHomeOffers")).toBe("next");
+    expect(sectionStatuses("ReviveHomeOffers")).toEqual(["next"]);
+  });
   it("Secretcode est un nouveau composant prochain, pas encore développé", () => {
     expect(statusOf("Secretcode")).toBe("next");
     expect(sectionStatuses("Secretcode")).toEqual(["next"]);

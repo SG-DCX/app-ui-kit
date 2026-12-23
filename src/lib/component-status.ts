@@ -13,6 +13,8 @@ export const COMPONENT_STATUS: Record<string, Exclude<ComponentStatus, "current"
   OptionCard: "to-verify",
   AmountTile: "to-verify",
   ReviveHome: "next",
+  Revive: "next",
+  ReviveHomeOffers: "next",
   Tooltips: "next",
   Secretcode: "next",
 };
