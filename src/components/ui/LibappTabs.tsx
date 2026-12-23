@@ -1,7 +1,21 @@
 import React from 'react';
 
-/** Variante de couleur : `black` (fond clair, trait rouge) ou `white` (fond rouge/sombre, trait blanc). */
-export type TabsColor = 'white' | 'black';
+/**
+ * Variante : `neutral` (en production : bord à bord, texte et trait foncés),
+ * `black` (prochaine : fond clair, trait rouge) ou `white` (fond rouge/sombre, trait blanc).
+ */
+export type TabsColor = 'white' | 'black' | 'neutral';
+
+const textClasses: Record<TabsColor, string> = {
+  white: 'text-[var(--tabs-white-text-default)]',
+  black: 'text-[var(--tabs-black-text-default)]',
+  neutral: 'text-[var(--tabs-neutral-text-default)] font-[family-name:var(--font-heading)]',
+};
+const indicatorClasses: Record<TabsColor, string> = {
+  white: 'h-[2.5px] rounded-full bg-[var(--tabs-white-indicator-active)]',
+  black: 'h-[2.5px] rounded-full bg-[var(--tabs-black-indicator-active)]',
+  neutral: 'h-[var(--tabs-neutral-indicator-height)] bg-[var(--tabs-neutral-indicator-active)]',
+};
 
 export interface TabOption {
   id: string;
@@ -9,7 +23,7 @@ export interface TabOption {
 }
 
 export interface LibappTabsProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
-  /** Variante de couleur, `black` par défaut. */
+  /** Variante, `black` par défaut ; `neutral` est la version en production. */
   color?: TabsColor;
   /** 2 à 4 rubriques ; l'espace est partagé à parts égales. */
   tabs: TabOption[];
@@ -20,7 +34,7 @@ export interface LibappTabsProps extends Omit<React.HTMLAttributes<HTMLDivElemen
 /** Onglets pleine largeur, marges de 16 px, rubriques réparties automatiquement (4 max). */
 export const LibappTabs = React.forwardRef<HTMLDivElement, LibappTabsProps>(
   ({ color = 'black', tabs, activeTab, onTabChange, className = '', ...rest }, ref) => {
-    const isWhite = color === 'white';
+    const isNeutral = color === 'neutral';
     if (import.meta.env.DEV && tabs.length > 4) {
       console.warn('LibappTabs : 4 rubriques maximum.');
     }
@@ -28,7 +42,7 @@ export const LibappTabs = React.forwardRef<HTMLDivElement, LibappTabsProps>(
       <div
         ref={ref}
         role="tablist"
-        className={`flex h-[42px] w-full items-stretch gap-[var(--tabs-gap)] px-4 ${className}`}
+        className={`flex w-full items-stretch ${isNeutral ? 'h-[var(--tabs-neutral-height)]' : 'h-[42px] gap-[var(--tabs-gap)] px-4'} ${className}`}
         {...rest}
       >
         {tabs.slice(0, 4).map((tab) => {
@@ -40,18 +54,14 @@ export const LibappTabs = React.forwardRef<HTMLDivElement, LibappTabsProps>(
               role="tab"
               aria-selected={isActive}
               onClick={() => onTabChange(tab.id)}
-              className={`relative flex min-w-0 flex-1 basis-0 items-center justify-center whitespace-nowrap border-0 bg-transparent text-[16px] leading-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] ${
-                isWhite ? 'text-[var(--tabs-white-text-default)]' : 'text-[var(--tabs-black-text-default)]'
-              } ${isActive ? 'font-semibold' : 'font-normal'}`}
+              className={`relative flex min-w-0 flex-1 basis-0 items-center justify-center whitespace-nowrap border-0 bg-transparent text-[16px] leading-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] ${textClasses[color]} ${isActive ? (isNeutral ? 'font-medium' : 'font-semibold') : 'font-normal'}`}
             >
               <span>{tab.label}</span>
               {isActive && (
                 <span
                   aria-hidden="true"
                   data-testid="tabs-indicator"
-                  className={`absolute inset-x-0 bottom-0 h-[2.5px] rounded-full ${
-                    isWhite ? 'bg-[var(--tabs-white-indicator-active)]' : 'bg-[var(--tabs-black-indicator-active)]'
-                  }`}
+                  className={`absolute inset-x-0 bottom-0 ${indicatorClasses[color]}`}
                 />
               )}
             </button>

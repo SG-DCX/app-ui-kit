@@ -9,6 +9,7 @@ export const avenirIconEntries = [
   { name: 'contact-adviser', label: 'Mes autres contacts', usage: 'Contact · Mes autres contacts', source: 'extracted-from-supplied-svg' },
   { name: 'contact-help', label: 'Aide', usage: 'Contact · Aide', source: 'extracted-from-supplied-svg' },
   { name: 'contact-complaint', label: 'Contestation ou réclamation', usage: 'Contact · Contestation ou réclamation', source: 'extracted-from-supplied-svg' },
+  { name: 'direct-debit', label: 'Prélèvements', usage: 'Compte bancaire · Prélèv.', source: 'supplied-svg' },
 ] as const;
 
 export type AvenirIconName = (typeof avenirIconEntries)[number]['name'];

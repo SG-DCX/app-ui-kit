@@ -80,7 +80,7 @@ function IconesPage() {
               <li key={entry.name} className="flex min-w-0 flex-col items-center gap-3 rounded-lg bg-[var(--color-bg-surface)] p-4 text-center text-[var(--color-icon-primary)]">
                 <AvenirIcon name={entry.name} />
                 <span className="font-semibold">{entry.label}</span>
-                <span className="text-xs text-[var(--color-text-secondary)]">{entry.source === "extracted-from-supplied-svg" ? "Extrait de Reco.svg fourni" : "Reconstitué depuis la capture Virements"}</span>
+                <span className="text-xs text-[var(--color-text-secondary)]">{entry.source === "supplied-svg" ? "SVG Avenir web fourni, non modifié" : entry.source === "extracted-from-supplied-svg" ? "Extrait de Reco.svg fourni" : "Reconstitué depuis la capture Virements"}</span>
                 <code className="break-words text-xs text-[var(--color-text-secondary)]">{entry.name} · 32 px</code>
                 <span className="text-sm text-[var(--color-text-secondary)]">{entry.usage}</span>
                 <span className="text-sm font-semibold text-[var(--color-text-status-warning)]">Avenir — à revoir</span>

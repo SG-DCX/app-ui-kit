@@ -14,6 +14,13 @@ describe("LibappTabs", () => {
     render(<LibappTabs tabs={four} activeTab="A" onTabChange={() => {}} />);
     expect(screen.getAllByRole("tab")).toHaveLength(4);
   });
+  it("version en production : bord à bord, trait foncé, sans rouge", () => {
+    render(<LibappTabs color="neutral" tabs={four.slice(0, 2)} activeTab="A" onTabChange={() => {}} />);
+    expect(screen.getByRole("tablist").className).not.toContain("px-4");
+    const indicator = screen.getByTestId("tabs-indicator").className;
+    expect(indicator).toContain("--tabs-neutral-indicator-active");
+    expect(indicator).not.toContain("--tabs-black-indicator-active");
+  });
   it("trait rouge en noir, blanc en blanc", () => {
     const { rerender } = render(<LibappTabs tabs={four.slice(0, 2)} activeTab="A" onTabChange={() => {}} />);
     expect(screen.getByTestId("tabs-indicator").className).toContain("--tabs-black-indicator-active");

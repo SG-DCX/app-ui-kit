@@ -834,6 +834,24 @@
       }
     },
     "tabs": {
+      "neutral": {
+        "textDefault": {
+          "$type": "color",
+          "$value": "{color.text.primary}"
+        },
+        "indicatorActive": {
+          "$type": "color",
+          "$value": "{color.border.primary}"
+        },
+        "indicatorHeight": {
+          "$type": "dimension",
+          "$value": "3px"
+        },
+        "height": {
+          "$type": "dimension",
+          "$value": "52px"
+        }
+      },
       "white": {
         "textDefault": {
           "$type": "color",
@@ -1816,6 +1834,10 @@
       }
     },
     "tile": {
+      "amountPositive": {
+        "$type": "color",
+        "$value": "{color.text.status.success}"
+      },
       "bgDefault": {
         "$type": "color",
         "$value": "{color.background.surface}"

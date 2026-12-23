@@ -47,3 +47,6 @@ Six dessins sont extraits de `src/assets/icons/Reco.svg`, sans redessin : `conta
 Les entrées Contact ont la provenance extracted-from-supplied-svg ; les quatre entrées Virements gardent reconstructed-from-reference. La galerie affiche « DS Avenir — à revoir pour aligner avec les nouveaux pictos », jamais le proto Contact.
 
 Input affiche une coche officielle verte cerclée et une confirmation accessible avec `state="Valid"`, en conservant le contour neutre. Le parent décide de la validité : ne pas appliquer la limite de huit chiffres de la Connexion à tous les champs.
+
+## Onglets
+LibappTabs `color="neutral"` est la version en production (bord à bord, trait foncé). La version `black` à trait rouge est Prochain — bientôt développé : signaler ses usages. Le pictogramme Prélèvements est `AvenirIcon name="direct-debit"` (SVG Avenir web fourni, 32 px).

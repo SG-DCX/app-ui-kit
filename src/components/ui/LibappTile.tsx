@@ -9,6 +9,8 @@ export interface LibappTileProps extends Omit<React.HTMLAttributes<HTMLDivElemen
   title: string;
   subtitle?: string;
   amount?: string;
+  /** CompteDetail : `positive` affiche un montant reçu en vert. */
+  amountTone?: 'default' | 'positive';
   avatarInitials?: string;
   leadingIcon?: React.ReactNode;
   /** SoBot: source-sized pictogram without its colored square in plain presentation. */
@@ -24,6 +26,7 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
   title,
   subtitle,
   amount,
+  amountTone = 'default',
   avatarInitials = 'AZ',
   leadingIcon,
   visualVariant = 'surface',
@@ -62,6 +65,8 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
           <div className={cn("text-[var(--color-icon-primary)] flex items-center justify-center shrink-0", visualVariant === 'plain' ? "size-[var(--icon-size-32)]" : "size-[var(--icon-size-48)] rounded-[var(--tile-radius)] bg-[var(--color-bg-brand-light)]")}>
             {leadingIcon ?? <AppIcon name="chat" size={24} />}
           </div>
+        ) : type === 'CompteDetail' && leadingIcon ? (
+          <div data-part="leading-visual" className="flex shrink-0 items-center justify-center">{leadingIcon}</div>
         ) : null}
 
         <div className="min-w-0 flex flex-col gap-0.5">
@@ -87,7 +92,7 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
         {(type === 'CompteDetail' || isDisabled) && amount ? (
           <span
             style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
-            className="text-[14px] font-semibold text-[var(--color-text-primary)] whitespace-nowrap"
+            className={cn('text-[14px] font-semibold whitespace-nowrap', amountTone === 'positive' ? 'text-[var(--tile-amount-positive)]' : 'text-[var(--color-text-primary)]')}
           >
             {amount}
           </span>

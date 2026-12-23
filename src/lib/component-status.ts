@@ -17,6 +17,7 @@ export const COMPONENT_STATUS: Record<string, Exclude<ComponentStatus, "current"
   ReviveHomeOffers: "next",
   Tooltips: "next",
   Secretcode: "next",
+  "Tabs:black": "next",
 };
 
 export const statusOf = (key: string): ComponentStatus => COMPONENT_STATUS[key] ?? "current";

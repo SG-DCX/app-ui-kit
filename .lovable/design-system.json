@@ -5403,7 +5403,8 @@
           "type": "enum",
           "values": [
             "white",
-            "black"
+            "black",
+            "neutral"
           ],
           "default": "black"
         },
@@ -5440,6 +5441,15 @@
             "SoBot"
           ],
           "default": "CompteDetail"
+        },
+        {
+          "name": "amountTone",
+          "type": "enum",
+          "values": [
+            "default",
+            "positive"
+          ],
+          "default": "default"
         },
         {
           "name": "title",
@@ -6054,7 +6064,7 @@
           "type": "string"
         }
       ],
-      "usage": "Références Avenir à revoir : quatre dessins Virements reconstitués et six pictogrammes Contact extraits du SVG fourni, distincts des pictogrammes App officiels.",
+      "usage": "Références Avenir à revoir : quatre dessins Virements reconstitués, six pictogrammes Contact extraits du SVG fourni et le pictogramme Prélèvements (direct-debit) fourni tel quel, distincts des pictogrammes App officiels.",
       "examples": [
         {
           "label": "Virement International",

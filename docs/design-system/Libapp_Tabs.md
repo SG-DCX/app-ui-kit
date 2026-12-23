@@ -4,7 +4,8 @@
 Onglets horizontaux pour basculer entre 2 à 4 rubriques d'un même écran (ex. « Opérations » / « À venir »). Un seul composant, deux variantes de couleur.
 
 ## Variantes (`color`)
-* `black` *(défaut)* : fond clair, texte noir (`--tabs-black-text-default`), trait actif rouge marque (`--tabs-black-indicator-active`).
+* `neutral` — **Actuel, en production** : onglets bord à bord (sans marge latérale ni espace entre rubriques), libellés foncés en Montserrat 16 px (`--tabs-neutral-text-default`), trait actif foncé de 3 px (`--tabs-neutral-indicator-active`), hauteur 52 px. Aucun rouge.
+* `black` *(défaut)* — **Prochain, bientôt développé** : fond clair, texte noir (`--tabs-black-text-default`), trait actif rouge marque (`--tabs-black-indicator-active`).
 * `white` : fond rouge ou sombre, texte blanc (`--tabs-white-text-default`), trait actif blanc (`--tabs-white-indicator-active`).
 
 ## Comportement
@@ -25,3 +26,6 @@ Onglets horizontaux pour basculer entre 2 à 4 rubriques d'un même écran (ex. 
 * Placer le composant dans un conteneur qui ajoute déjà une marge latérale (les 16 px sont intégrés).
 * `color="white"` sur un fond clair.
 * Plus de 4 rubriques, ou des largeurs fixes par onglet.
+
+## Statuts
+La version `neutral` est celle en production ; la version `black` à trait rouge est la prochaine version, pas encore développée : la signaler dans les maquettes (`StatusFrame status="next"`). Les règles de marge de 16 px et d'espace entre rubriques ne concernent que `black` et `white`.

@@ -192,3 +192,6 @@ Les entrées Contact ont la provenance extracted-from-supplied-svg ; les quatre 
 ## Pictogramme SG IA fourni
 
 L’original `IA_-_Nouvelle_nav_24x24.svg` (dessin 32 × 32 malgré son nom) est conservé intact sous `src/assets/icons/`. Utiliser `<AppIcon name="sg-ia" size={32} />` : tracés et graisse d’origine, seule la couleur est reliée à `currentColor`. Disponible uniquement en 32 px / outline ; ne pas le passer au générateur historique ni remplacer les dessins de `TabbarIcon`.
+
+## Pictogramme Prélèvements — SVG Avenir web fourni
+Le dessin `direct-debit` vient du DS Avenir web ; l'original est conservé sans modification dans `src/assets/icons/Prelevements.svg` et seule sa couleur est reliée à currentColor. Utiliser `AvenirIcon name="direct-debit"` en 32 px (raccourci « Prélèv. » de Compte bancaire). Provenance `supplied-svg` ; la galerie affiche la mention « DS Avenir — à revoir pour aligner avec les nouveaux pictos ».

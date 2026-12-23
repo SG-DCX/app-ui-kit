@@ -338,7 +338,7 @@ function ComposantsPage() {
         <p className="m-0 max-w-[720px] text-[16px] text-[var(--color-text-secondary)]">Chaque composant est posé à l'échelle réelle sur une planche de la largeur d'un écran mobile (390 px de référence). Changez la largeur pour voir le rendu sur un petit (320 px) ou un grand téléphone (430 px).</p>
         <div className="sticky top-0 z-10 -mx-6 bg-[var(--color-bg-default)] px-6 py-2 lg:-mx-10 lg:px-10">
           <div className="w-[390px] max-w-full">
-            <LibappTabs color="black" activeTab={view} onTabChange={(v) => setView(v as ViewMode)} tabs={[{ id: "320", label: "320 px" }, { id: "390", label: "390 px" }, { id: "430", label: "430 px" }]} />
+            <LibappTabs color="neutral" activeTab={view} onTabChange={(v) => setView(v as ViewMode)} tabs={[{ id: "320", label: "320 px" }, { id: "390", label: "390 px" }, { id: "430", label: "430 px" }]} />
           </div>
         </div>
 
@@ -457,8 +457,10 @@ function ComposantsPage() {
         </Section>
 
         <Section name="Tabs">
-          <Case label="Noir, 2 rubriques (trait rouge)" fullWidth><LibappTabs color="black" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Opérations" }, { id: "budget", label: "À venir" }]} /></Case>
-          <Case label="Noir, 4 rubriques" fullWidth><LibappTabs color="black" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Comptes" }, { id: "budget", label: "Emprunter" }, { id: "e", label: "Épargner" }, { id: "a", label: "Assurer" }]} /></Case>
+          <Case label="Neutre, 2 rubriques — en production" fullWidth><LibappTabs color="neutral" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Solde indicatif" }, { id: "budget", label: "À venir" }]} /></Case>
+          <Case label="Neutre, 4 rubriques — en production" fullWidth><LibappTabs color="neutral" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Comptes" }, { id: "budget", label: "Emprunter" }, { id: "e", label: "Épargner" }, { id: "a", label: "Assurer" }]} /></Case>
+          <Case label="Noir, 2 rubriques (trait rouge)" status="next" fullWidth><LibappTabs color="black" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Opérations" }, { id: "budget", label: "À venir" }]} /></Case>
+          <Case label="Noir, 4 rubriques" status="next" fullWidth><LibappTabs color="black" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Comptes" }, { id: "budget", label: "Emprunter" }, { id: "e", label: "Épargner" }, { id: "a", label: "Assurer" }]} /></Case>
           <Case label="Blanc, 2 rubriques (trait blanc)" dark fullWidth><div className="pt-4 pb-12"><LibappTabs color="white" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Opérations" }, { id: "budget", label: "À venir" }]} /></div></Case>
           <Case label="Blanc, 4 rubriques" dark fullWidth><div className="pt-4 pb-12"><LibappTabs color="white" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Comptes" }, { id: "budget", label: "Emprunter" }, { id: "e", label: "Épargner" }, { id: "a", label: "Assurer" }]} /></div></Case>
         </Section>
@@ -489,6 +491,7 @@ function ComposantsPage() {
 
         <Section name="Tile">
           <Case label="SoBot — pictogramme sans fond (Contact)"><LibappTile type="SoBot" visualVariant="plain" title="Posez-moi une question" leadingIcon={<AvenirIcon name="contact-assistant" />} onClick={noop} /></Case>
+          <Case label="CompteDetail — visuel à gauche et montant reçu"><LibappTile type="CompteDetail" title="VIR INST RE 671670720367" subtitle="De : Domas Bertrand" amount="400,00 €" amountTone="positive" leadingIcon={<AvenirIcon name="direct-debit" />} /></Case>
           <Case label="Simple — 54 px"><LibappTile type="Simple" title="Informations légales" onClick={noop} /></Case>
           {tiles.filter((t) => t !== "CompteDetail").map((t) => (
             <Case key={t} label={t}><LibappTile type={t} title="Compte courant" subtitle="N° 0123456789" amount="1 250,00 €" avatarInitials="JD" onClick={noop} /></Case>

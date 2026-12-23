@@ -217,6 +217,10 @@
 
   /* Libapp_Tabs */
   --tabs-gap: 16px;
+  --tabs-neutral-text-default: var(--color-text-primary);
+  --tabs-neutral-indicator-active: var(--color-border-primary);
+  --tabs-neutral-indicator-height: 3px;
+  --tabs-neutral-height: 52px;
   --tabs-white-text-default: var(--color-text-inverse);
   --tabs-white-indicator-active: var(--color-border-inverse);
   --tabs-black-text-default: var(--color-text-primary);
@@ -449,6 +453,7 @@
   --tile-assistant-height: 80px;
   --tile-avatar-height: 96px;
   --tile-radius: 8px;
+  --tile-amount-positive: var(--color-text-status-success);
   --revivehome-width: 316px;
   --revivehome-height: 136px;
   --revivehome-padding-left: var(--primitive-dimension-16);

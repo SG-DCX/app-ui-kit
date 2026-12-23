@@ -33,6 +33,12 @@ describe("statuts des composants", () => {
     expect(statusOf("ReviveHome")).toBe("next");
     expect(sectionStatuses("ReviveHome").sort()).toEqual(["next"]);
   });
+  it("Tabs : la version à trait rouge est prochaine, la version neutre est en production", () => {
+    expect(statusOf("Tabs:black")).toBe("next");
+    expect(statusOf("Tabs:neutral")).toBe("current");
+    expect(statusOf("Tabs")).toBe("current");
+    expect(sectionStatuses("Tabs").sort()).toEqual(["current", "next"]);
+  });
   it("Tooltips et sa version avec voile sont Prochains", () => {
     expect(statusOf("Tooltips")).toBe("next");
     expect(sectionStatuses("Tooltips").sort()).toEqual(["next"]);

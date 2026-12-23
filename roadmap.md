@@ -80,3 +80,4 @@
 - [x] Contact : réunir contestation et résiliation dans un seul grand cadre, sans modifier le parcours.
 - [x] Tooltips : flèche réglable sur les quatre bords, alignement automatique vers Prélèv., catalogue et vérifications des parcours.
 - [x] Revive : classer les bannières publicitaires dans Prochain et harmoniser catalogue, accueil et documentation.
+- [x] Compte bancaire : onglets en production dans le kit, pictogramme Prélèvements Avenir, page revue d'après la capture.
