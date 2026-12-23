@@ -287,7 +287,7 @@
 .dev-inspector a:focus-visible, .connection-inspector-entry a:focus-visible { outline: 2px solid var(--color-border-brand-default); outline-offset: 2px; }
 @media (max-width: 760px) { .dev-inspector-layout { grid-template-columns: minmax(0, 1fr); gap: var(--primitive-dimension-24); } .dev-phone-column { max-width: var(--primitive-dimension-390); width: 100%; margin-inline: auto; } }
 
-/* Preview-only Wero choreography. Geometry and colours remain kit-owned. */
+/* Preview-only relocation tours share Wero choreography. Geometry and colours remain kit-owned. */
 @keyframes wero-page-in { from { opacity: .6; } to { opacity: 1; } }
 @keyframes wero-veil-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes wero-bubble-in { from { opacity: 0; transform: translateY(var(--primitive-dimension-8)); } to { opacity: 1; transform: translateY(0); } }
@@ -301,7 +301,8 @@
 [data-wero-phase="exiting"] [data-part="tooltip-spotlight"] > svg { animation: wero-veil-out 150ms ease-in both; }
 [data-wero-phase="pointing"][data-wero-tab="accueil"] nav[aria-label="Navigation principale"] li:nth-child(1) button,
 [data-wero-phase="pointing"][data-wero-tab="virements"] nav[aria-label="Navigation principale"] li:nth-child(2) button { animation: wero-tab-press 200ms ease-in-out; }
-[data-wero-phase="exiting"][data-wero-tab=""] section[aria-label="Rubriques déplacées"] button:first-child { background: var(--color-bg-brand-light); }
+[data-wero-phase="exiting"][data-wero-tab=""] [data-relocation-guide="wero"] section[aria-label="Rubriques déplacées"] button:first-child,
+[data-wero-phase="exiting"][data-wero-tab=""] [data-relocation-guide="prelevements"] section[aria-label="Rubriques déplacées"] button:nth-child(2) { background: var(--color-bg-brand-light); }
 @media (prefers-reduced-motion: reduce) {
   [data-wero-phase="moving"], .wero-spotlight, [data-part="tooltip-spotlight"]:has(.wero-spotlight) > svg,
   [data-wero-phase] nav[aria-label="Navigation principale"] button,

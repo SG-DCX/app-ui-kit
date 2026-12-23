@@ -29,10 +29,11 @@ function Page() {
   const { navigate, onTabChange } = useNativeNavigation();
   const [dismissed, setDismissed] = useState(false);
   const [unavailable, setUnavailable] = useState('');
+  const [relocationGuide, setRelocationGuide] = useState<'wero' | 'prelevements'>('wero');
   const notify = (name: string) => setUnavailable(`${name} : écran non fourni.`);
   return (
     <MobileFrame mobileRef={mobileRef}>
-      <div className="flex-1 pb-[92px]">
+      <div className="flex-1 pb-[92px]" data-relocation-guide={relocationGuide}>
         <LibappHeader variant="logout-only" title="Menu" onLogout={() => void navigate({ to: "/maquettes/jauge" })} />
         <div className="bg-[var(--color-bg-brand-light)] px-4 py-4">
           <LibappProfileCard name="Camille Rosaline" subtitle="Coordonnées • Identité • Résidence" lastConnection="12/10/2026 à 16h56" onClick={() => void navigate({ to: "/maquettes/profil" })} />
@@ -44,7 +45,15 @@ function Page() {
             items={ITEMS.map(([icon, title, sub]) => ({ title, subtitle: sub, visual: <AppIcon name={icon} size={32} />, onClick: () => notify(title) }))}
           />
           <LibappTile type="Simple" title="Informations légales" onClick={() => notify('Informations légales')} />
-          {!dismissed && <MenuRelocatedInfo onDismiss={() => setDismissed(true)} onAction={(label) => { if (label === "Retrouver Wero") depart("accueil", () => { void navigate({ to: "/maquettes/accueil", search: { guide: "wero" } }); }); else notify(label); }} />}
+          {!dismissed && <MenuRelocatedInfo onDismiss={() => setDismissed(true)} onAction={(label) => {
+            if (label === "Retrouver Wero") {
+              setRelocationGuide('wero');
+              depart("accueil", () => { void navigate({ to: "/maquettes/accueil", search: { guide: "wero" } }); });
+            } else if (label === "Retrouver Prélèvements") {
+              setRelocationGuide('prelevements');
+              depart("accueil", () => { void navigate({ to: "/maquettes/compte", search: { guide: "prelevements" } }); });
+            } else notify(label);
+          }} />}
           <p className="m-0 text-center text-[12px] text-[var(--color-text-secondary)]">V.5.18.4 (51841742)</p>
         </div>
       </div>

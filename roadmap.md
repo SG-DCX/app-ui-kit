@@ -75,3 +75,4 @@
 - [x] Parcours Retrouver Wero : Menu → Accueil → Virements, spotlight, fermetures et cibles 24 × 24 px vérifiés.
 
 - [x] Wero : animer le déplacement, le voile, la bulle et le repère de navigation sans attente longue.
+- [x] Prélèvements : Menu → Compte bancaire, transition fluide et bulle ciblant Prélèv., fermeture, tests et vérification desktop/mobile.

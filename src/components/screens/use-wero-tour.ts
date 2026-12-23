@@ -3,6 +3,7 @@ import { z } from 'zod';
 
 /** Preview-only navigation state: ordinary page visits never start the tour. */
 export const weroTourSearch = z.object({ guide: z.literal('wero').optional() });
+export const debitTourSearch = z.object({ guide: z.literal('prelevements').optional() });
 export const WERO_MOTION = { scroll: 600, exit: 150, point: 200, settle: 80 } as const;
 export type WeroPhase = 'idle' | 'moving' | 'ready' | 'exiting' | 'pointing';
 
