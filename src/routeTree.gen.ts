@@ -20,6 +20,7 @@ import { Route as MaquettesBeneficiaireRouteImport } from './routes/maquettes/be
 import { Route as MaquettesCodeSecretRouteImport } from './routes/maquettes/code-secret'
 import { Route as MaquettesCompteRouteImport } from './routes/maquettes/compte'
 import { Route as MaquettesConnexionRouteImport } from './routes/maquettes/connexion'
+import { Route as MaquettesConnexionInspecteurRouteImport } from './routes/maquettes/connexion-inspecteur'
 import { Route as MaquettesContactRouteImport } from './routes/maquettes/contact'
 import { Route as MaquettesJaugeRouteImport } from './routes/maquettes/jauge'
 import { Route as MaquettesMenuRouteImport } from './routes/maquettes/menu'
@@ -84,6 +85,12 @@ const MaquettesConnexionRoute = MaquettesConnexionRouteImport.update({
   path: '/maquettes/connexion',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MaquettesConnexionInspecteurRoute =
+  MaquettesConnexionInspecteurRouteImport.update({
+    id: '/maquettes/connexion-inspecteur',
+    path: '/maquettes/connexion-inspecteur',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const MaquettesContactRoute = MaquettesContactRouteImport.update({
   id: '/maquettes/contact',
   path: '/maquettes/contact',
@@ -138,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/maquettes/code-secret': typeof MaquettesCodeSecretRoute
   '/maquettes/compte': typeof MaquettesCompteRoute
   '/maquettes/connexion': typeof MaquettesConnexionRoute
+  '/maquettes/connexion-inspecteur': typeof MaquettesConnexionInspecteurRoute
   '/maquettes/contact': typeof MaquettesContactRoute
   '/maquettes/jauge': typeof MaquettesJaugeRoute
   '/maquettes/menu': typeof MaquettesMenuRoute
@@ -159,6 +167,7 @@ export interface FileRoutesByTo {
   '/maquettes/code-secret': typeof MaquettesCodeSecretRoute
   '/maquettes/compte': typeof MaquettesCompteRoute
   '/maquettes/connexion': typeof MaquettesConnexionRoute
+  '/maquettes/connexion-inspecteur': typeof MaquettesConnexionInspecteurRoute
   '/maquettes/contact': typeof MaquettesContactRoute
   '/maquettes/jauge': typeof MaquettesJaugeRoute
   '/maquettes/menu': typeof MaquettesMenuRoute
@@ -181,6 +190,7 @@ export interface FileRoutesById {
   '/maquettes/code-secret': typeof MaquettesCodeSecretRoute
   '/maquettes/compte': typeof MaquettesCompteRoute
   '/maquettes/connexion': typeof MaquettesConnexionRoute
+  '/maquettes/connexion-inspecteur': typeof MaquettesConnexionInspecteurRoute
   '/maquettes/contact': typeof MaquettesContactRoute
   '/maquettes/jauge': typeof MaquettesJaugeRoute
   '/maquettes/menu': typeof MaquettesMenuRoute
@@ -204,6 +214,7 @@ export interface FileRouteTypes {
     | '/maquettes/code-secret'
     | '/maquettes/compte'
     | '/maquettes/connexion'
+    | '/maquettes/connexion-inspecteur'
     | '/maquettes/contact'
     | '/maquettes/jauge'
     | '/maquettes/menu'
@@ -225,6 +236,7 @@ export interface FileRouteTypes {
     | '/maquettes/code-secret'
     | '/maquettes/compte'
     | '/maquettes/connexion'
+    | '/maquettes/connexion-inspecteur'
     | '/maquettes/contact'
     | '/maquettes/jauge'
     | '/maquettes/menu'
@@ -246,6 +258,7 @@ export interface FileRouteTypes {
     | '/maquettes/code-secret'
     | '/maquettes/compte'
     | '/maquettes/connexion'
+    | '/maquettes/connexion-inspecteur'
     | '/maquettes/contact'
     | '/maquettes/jauge'
     | '/maquettes/menu'
@@ -268,6 +281,7 @@ export interface RootRouteChildren {
   MaquettesCodeSecretRoute: typeof MaquettesCodeSecretRoute
   MaquettesCompteRoute: typeof MaquettesCompteRoute
   MaquettesConnexionRoute: typeof MaquettesConnexionRoute
+  MaquettesConnexionInspecteurRoute: typeof MaquettesConnexionInspecteurRoute
   MaquettesContactRoute: typeof MaquettesContactRoute
   MaquettesJaugeRoute: typeof MaquettesJaugeRoute
   MaquettesMenuRoute: typeof MaquettesMenuRoute
@@ -358,6 +372,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MaquettesConnexionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/maquettes/connexion-inspecteur': {
+      id: '/maquettes/connexion-inspecteur'
+      path: '/maquettes/connexion-inspecteur'
+      fullPath: '/maquettes/connexion-inspecteur'
+      preLoaderRoute: typeof MaquettesConnexionInspecteurRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/maquettes/contact': {
       id: '/maquettes/contact'
       path: '/maquettes/contact'
@@ -428,6 +449,7 @@ const rootRouteChildren: RootRouteChildren = {
   MaquettesCodeSecretRoute: MaquettesCodeSecretRoute,
   MaquettesCompteRoute: MaquettesCompteRoute,
   MaquettesConnexionRoute: MaquettesConnexionRoute,
+  MaquettesConnexionInspecteurRoute: MaquettesConnexionInspecteurRoute,
   MaquettesContactRoute: MaquettesContactRoute,
   MaquettesJaugeRoute: MaquettesJaugeRoute,
   MaquettesMenuRoute: MaquettesMenuRoute,

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { MobileFrame } from "@/components/screens/MobileFrame";
 import { ConnectionScreen } from "@/components/screens/ConnectionScreen";
 import { useNativeNavigation } from "@/components/screens/native-navigation";
@@ -13,8 +13,11 @@ export const Route = createFileRoute("/maquettes/connexion")({
 function Page() {
   const { navigate } = useNativeNavigation();
   return (
+    <>
+    <div className="connection-inspector-entry"><Link to="/maquettes/connexion-inspecteur">Ouvrir la simulation Inspecteur dev →</Link></div>
     <MobileFrame previewLabel="Ecran à venir - pas encore dev">
       <ConnectionScreen onSuccess={() => void navigate({ to: "/maquettes/accueil" })} />
     </MobileFrame>
+    </>
   );
 }

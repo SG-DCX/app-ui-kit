@@ -1,1 +1,2 @@
 src/components/screens/ConnectionScreen.tsx
+src/components/screens/connection-inspector-data.ts
