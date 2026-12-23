@@ -131,7 +131,7 @@ export function HomeNotifications() {
 function Page() {
   const { guide } = Route.useSearch();
   const tourOpen = guide === "wero";
-  const { mobileRef, targetRef, ready } = useWeroTour(tourOpen, true);
+  const { mobileRef, targetRef, ready, close, depart, spotlightClass } = useWeroTour(tourOpen, true);
   const { navigate, onTabChange } = useNativeNavigation();
   const [tab, setTab] = useState("Comptes");
   const [headerCollapsed, setHeaderCollapsed] = useState(false);
@@ -216,7 +216,7 @@ function Page() {
             actions={[{ label: "Demander", icon: <AppIcon name="arrow-down" size={32} /> }, { label: "QR code", icon: <AppIcon name="qr-code-scan" size={32} /> }, { label: "Envoyer", icon: <AppIcon name="arrow-up" size={32} />, primary: true }]} />
         </div></div>
       </div>
-      <TooltipsSpotlight open={ready} targetRef={targetRef} containerRef={mobileRef} viewportBounded dismissOnBackdrop title="Wero sur votre accueil" step={1} totalSteps={2} position="Bottom" ctaLabel="Suivant" onNext={() => { void navigate({ to: "/maquettes/virements", search: { guide: "wero" } }); }} onClose={() => { void navigate({ to: "/maquettes/accueil", search: {}, replace: true, resetScroll: false }); }} />
+      <TooltipsSpotlight className={spotlightClass} open={ready} targetRef={targetRef} containerRef={mobileRef} viewportBounded dismissOnBackdrop title="Wero sur votre accueil" step={1} totalSteps={2} position="Bottom" ctaLabel="Suivant" onNext={() => depart("virements", () => { void navigate({ to: "/maquettes/virements", search: { guide: "wero" } }); })} onClose={() => close(() => { void navigate({ to: "/maquettes/accueil", search: {}, replace: true, resetScroll: false }); })} />
       <div className="fixed bottom-0 left-1/2 w-full max-w-[390px] -translate-x-1/2"><LibappTabbar variant="authenticated" activeTab="accueil" onTabChange={onTabChange} /></div>
     </MobileFrame>
   );

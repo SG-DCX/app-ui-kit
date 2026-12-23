@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { useRef } from 'react';
 import { TooltipsSpotlight } from '@/components/ui/TooltipsSpotlight';
-import { weroTourSearch } from '@/components/screens/use-wero-tour';
+import { useWeroTour, WERO_MOTION, weroTourSearch } from '@/components/screens/use-wero-tour';
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 function Demo({ dismiss = false, onClose = () => {}, onTarget = () => {} }: { dismiss?: boolean; onClose?: () => void; onTarget?: () => void }) {
   const ref = useRef<HTMLButtonElement>(null);
@@ -12,6 +12,51 @@ function Demo({ dismiss = false, onClose = () => {}, onTarget = () => {} }: { di
 }
 
 describe('Visite Wero', () => {
+  it('retire le voile avant le repère de navigation et ignore les doubles appuis', () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    const done = vi.fn();
+    const { result } = renderHook(() => useWeroTour(false));
+    act(() => { result.current.depart('virements', done); result.current.depart('virements', done); });
+    expect(result.current.phase).toBe('exiting');
+    act(() => vi.advanceTimersByTime(150));
+    expect(result.current.phase).toBe('pointing');
+    expect(done).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(200));
+    expect(done).toHaveBeenCalledOnce();
+  });
+  it('annule la navigation différée quand la page est quittée', () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    const done = vi.fn();
+    const { result, unmount } = renderHook(() => useWeroTour(false));
+    act(() => result.current.depart('accueil', done));
+    unmount();
+    act(() => vi.runAllTimers());
+    expect(done).not.toHaveBeenCalled();
+  });
+  it('ferme en 150 ms sans changer immédiatement de page', () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    const done = vi.fn();
+    const { result } = renderHook(() => useWeroTour(false));
+    act(() => result.current.close(done));
+    expect(result.current.phase).toBe('exiting');
+    expect(done).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(150));
+    expect(done).toHaveBeenCalledOnce();
+    expect(result.current.phase).toBe('idle');
+  });
+  it('ne fait pas attendre les animations en mode mouvement réduit', () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    const done = vi.fn();
+    const { result } = renderHook(() => useWeroTour(false));
+    act(() => result.current.depart('accueil', done));
+    act(() => vi.runAllTimers());
+    expect(done).toHaveBeenCalledOnce();
+    expect(WERO_MOTION.scroll).toBe(600);
+  });
   it('ne lance pas la visite lors d’une navigation ordinaire', () => {
     expect(weroTourSearch.parse({})).toEqual({});
   });

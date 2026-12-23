@@ -73,3 +73,5 @@
 - [x] Header : fixe en haut de l’écran par défaut sur toutes les pages ; l’accueil garde son repli des actions.
 
 - [x] Parcours Retrouver Wero : Menu → Accueil → Virements, spotlight, fermetures et cibles 24 × 24 px vérifiés.
+
+- [x] Wero : animer le déplacement, le voile, la bulle et le repère de navigation sans attente longue.

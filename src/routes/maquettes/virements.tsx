@@ -22,7 +22,7 @@ export const Route = createFileRoute("/maquettes/virements")({
 function Page() {
   const { guide } = Route.useSearch();
   const tourOpen = guide === "wero";
-  const { mobileRef, targetRef, ready } = useWeroTour(tourOpen);
+  const { mobileRef, targetRef, ready, close, spotlightClass } = useWeroTour(tourOpen);
   const { navigate, onTabChange } = useNativeNavigation();
   const [unavailable, setUnavailable] = useState('');
   const notify = (name: string) => setUnavailable(`${name} : écran non fourni.`);
@@ -53,7 +53,7 @@ function Page() {
             </section>
         </div>
       </div>
-      <TooltipsSpotlight open={ready} targetRef={targetRef} containerRef={mobileRef} viewportBounded dismissOnBackdrop title="Wero dans virements" step={2} totalSteps={2} position="Top" ctaLabel="Fermer" onNext={() => { void navigate({ to: "/maquettes/virements", search: {}, replace: true, resetScroll: false }); }} onClose={() => { void navigate({ to: "/maquettes/virements", search: {}, replace: true, resetScroll: false }); }} />
+      <TooltipsSpotlight className={spotlightClass} open={ready} targetRef={targetRef} containerRef={mobileRef} viewportBounded dismissOnBackdrop title="Wero dans virements" step={2} totalSteps={2} position="Top" ctaLabel="Fermer" onNext={() => close(() => { void navigate({ to: "/maquettes/virements", search: {}, replace: true, resetScroll: false }); })} onClose={() => close(() => { void navigate({ to: "/maquettes/virements", search: {}, replace: true, resetScroll: false }); })} />
       <div className="fixed bottom-0 left-1/2 w-full max-w-[390px] -translate-x-1/2"><LibappTabbar activeTab="virements" onTabChange={onTabChange} /></div>
       <LibappToaster open={Boolean(unavailable)} message={unavailable} onClose={() => setUnavailable('')} />
     </MobileFrame>

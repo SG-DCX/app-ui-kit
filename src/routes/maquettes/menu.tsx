@@ -1,3 +1,4 @@
+import { useWeroTour } from "@/components/screens/use-wero-tour";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { AppIcon } from "@/components/icons/AppIcon";
@@ -24,12 +25,13 @@ const ITEMS = [
 ] as const;
 
 function Page() {
+  const { mobileRef, depart } = useWeroTour(false);
   const { navigate, onTabChange } = useNativeNavigation();
   const [dismissed, setDismissed] = useState(false);
   const [unavailable, setUnavailable] = useState('');
   const notify = (name: string) => setUnavailable(`${name} : écran non fourni.`);
   return (
-    <MobileFrame>
+    <MobileFrame mobileRef={mobileRef}>
       <div className="flex-1 pb-[92px]">
         <LibappHeader variant="logout-only" title="Menu" onLogout={() => void navigate({ to: "/maquettes/jauge" })} />
         <div className="bg-[var(--color-bg-brand-light)] px-4 py-4">
@@ -42,7 +44,7 @@ function Page() {
             items={ITEMS.map(([icon, title, sub]) => ({ title, subtitle: sub, visual: <AppIcon name={icon} size={32} />, onClick: () => notify(title) }))}
           />
           <LibappTile type="Simple" title="Informations légales" onClick={() => notify('Informations légales')} />
-          {!dismissed && <MenuRelocatedInfo onDismiss={() => setDismissed(true)} onAction={(label) => { if (label === "Retrouver Wero") void navigate({ to: "/maquettes/accueil", search: { guide: "wero" } }); else notify(label); }} />}
+          {!dismissed && <MenuRelocatedInfo onDismiss={() => setDismissed(true)} onAction={(label) => { if (label === "Retrouver Wero") depart("accueil", () => { void navigate({ to: "/maquettes/accueil", search: { guide: "wero" } }); }); else notify(label); }} />}
           <p className="m-0 text-center text-[12px] text-[var(--color-text-secondary)]">V.5.18.4 (51841742)</p>
         </div>
       </div>

@@ -286,3 +286,24 @@
 .dev-inspector a, .connection-inspector-entry a { color: var(--color-text-secondary); text-decoration: underline; }
 .dev-inspector a:focus-visible, .connection-inspector-entry a:focus-visible { outline: 2px solid var(--color-border-brand-default); outline-offset: 2px; }
 @media (max-width: 760px) { .dev-inspector-layout { grid-template-columns: minmax(0, 1fr); gap: var(--primitive-dimension-24); } .dev-phone-column { max-width: var(--primitive-dimension-390); width: 100%; margin-inline: auto; } }
+
+/* Preview-only Wero choreography. Geometry and colours remain kit-owned. */
+@keyframes wero-page-in { from { opacity: .6; } to { opacity: 1; } }
+@keyframes wero-veil-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wero-bubble-in { from { opacity: 0; transform: translateY(var(--primitive-dimension-8)); } to { opacity: 1; transform: translateY(0); } }
+@keyframes wero-veil-out { to { opacity: 0; } }
+@keyframes wero-bubble-out { to { opacity: 0; transform: translateY(var(--primitive-dimension-4)); } }
+@keyframes wero-tab-press { 50% { background: var(--color-bg-brand-light); box-shadow: inset 0 0 0 2px var(--color-border-brand-default); transform: scale(.96); } }
+[data-wero-phase="moving"] { animation: wero-page-in 180ms ease-out; }
+[data-part="tooltip-spotlight"]:has(.wero-spotlight) > svg { animation: wero-veil-in 180ms ease-out both; }
+.wero-spotlight { animation: wero-bubble-in 180ms 100ms cubic-bezier(.2,.8,.2,1) both; }
+.wero-spotlight-exit { animation: wero-bubble-out 150ms ease-in both; }
+[data-wero-phase="exiting"] [data-part="tooltip-spotlight"] > svg { animation: wero-veil-out 150ms ease-in both; }
+[data-wero-phase="pointing"][data-wero-tab="accueil"] nav[aria-label="Navigation principale"] li:nth-child(1) button,
+[data-wero-phase="pointing"][data-wero-tab="virements"] nav[aria-label="Navigation principale"] li:nth-child(2) button { animation: wero-tab-press 200ms ease-in-out; }
+[data-wero-phase="exiting"][data-wero-tab=""] section[aria-label="Rubriques déplacées"] button:first-child { background: var(--color-bg-brand-light); }
+@media (prefers-reduced-motion: reduce) {
+  [data-wero-phase="moving"], .wero-spotlight, [data-part="tooltip-spotlight"]:has(.wero-spotlight) > svg,
+  [data-wero-phase] nav[aria-label="Navigation principale"] button,
+  [data-wero-phase="exiting"] [data-part="tooltip-spotlight"] > svg { animation: none; }
+}
