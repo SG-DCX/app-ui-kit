@@ -5757,7 +5757,7 @@
         {
           "name": "description",
           "type": "string",
-          "required": true
+          "required": false
         },
         {
           "name": "step",
@@ -5792,6 +5792,17 @@
           "name": "onClose",
           "type": "function"
         }
+      ],
+      "usage": "Bulle de visite guidée avec titre, description facultative, compteur et action ; omettre la description pour une étape de localisation concise.",
+      "examples": [
+        {
+          "label": "Étape Wero sans description",
+          "code": "\u003cTooltips title=\"Wero sur votre accueil\" step={1} totalSteps={2} onNext={next} onClose={close} /\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ne pas ajouter un paragraphe vide pour espacer la bulle.",
+        "Ne pas afficher plusieurs bulles simultanément."
       ]
     },
     {
@@ -5817,19 +5828,28 @@
           "name": "onClose",
           "type": "function",
           "required": true
+        },
+        {
+          "name": "dismissOnBackdrop",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "viewportBounded",
+          "type": "boolean",
+          "default": "false"
         }
       ],
-      "usage": "Étape de visite guidée pointant un élément réel de l’écran. Le voile #010035 à 60 % laisse uniquement la cible visible et cliquable dans une découpe arrondie ; les barres système sont blanches au-dessus du voile.",
+      "usage": "Compose Tooltips et une vraie découpe interactive ; activer viewportBounded sur une page longue, et dismissOnBackdrop uniquement si la visite se ferme au toucher ailleurs.",
       "examples": [
         {
-          "label": "Mise en avant d’un raccourci",
-          "code": "\u003cTooltipsSpotlight open={open} targetRef={targetRef} containerRef={mobileFrameRef} title=\"RIB sur votre accueil\" description=\"Retrouvez votre RIB directement depuis vos raccourcis.\" step={1} totalSteps={2} position=\"Bottom\" onNext={next} onClose={close} /\u003e"
+          "label": "Localiser Wero dans une page longue",
+          "code": "\u003cTooltipsSpotlight open={open} targetRef={targetRef} containerRef={mobileRef} viewportBounded dismissOnBackdrop title=\"Wero sur votre accueil\" step={1} totalSteps={2} onNext={next} onClose={close} /\u003e"
         }
       ],
       "antipatterns": [
-        "Ne pas simuler la découpe avec une surface opaque posée sur la cible.",
-        "Ne pas laisser les autres contrôles de l’écran interagir pendant l’étape.",
-        "Ne pas remplacer les barres système claires du kit par des dessins ad hoc."
+        "Ne pas simuler la découpe avec une copie opaque de la cible.",
+        "Ne pas déclencher une action sous le voile lors de sa fermeture."
       ]
     },
     {

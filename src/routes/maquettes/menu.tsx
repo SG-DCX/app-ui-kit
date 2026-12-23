@@ -42,7 +42,7 @@ function Page() {
             items={ITEMS.map(([icon, title, sub]) => ({ title, subtitle: sub, visual: <AppIcon name={icon} size={32} />, onClick: () => notify(title) }))}
           />
           <LibappTile type="Simple" title="Informations légales" onClick={() => notify('Informations légales')} />
-          {!dismissed && <MenuRelocatedInfo onDismiss={() => setDismissed(true)} onAction={notify} />}
+          {!dismissed && <MenuRelocatedInfo onDismiss={() => setDismissed(true)} onAction={(label) => { if (label === "Retrouver Wero") void navigate({ to: "/maquettes/accueil", search: { guide: "wero" } }); else notify(label); }} />}
           <p className="m-0 text-center text-[12px] text-[var(--color-text-secondary)]">V.5.18.4 (51841742)</p>
         </div>
       </div>

@@ -71,3 +71,5 @@
 - [x] Connexion : fond d’écran blanc.
 - [x] Connexion : étape « Saisissez votre code secret » supprimée ; l’identifiant validé ouvre l’accueil.
 - [x] Header : fixe en haut de l’écran par défaut sur toutes les pages ; l’accueil garde son repli des actions.
+
+- [x] Parcours Retrouver Wero : Menu → Accueil → Virements, spotlight, fermetures et cibles 24 × 24 px vérifiés.

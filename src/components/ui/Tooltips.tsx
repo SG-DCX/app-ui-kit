@@ -8,7 +8,7 @@ export interface TooltipsProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   /** Titre, 2 lignes maximum. */
   title: string;
   /** Texte d'accompagnement, 2 lignes maximum. */
-  description: string;
+  description?: string | undefined;
   /** Étape en cours, affichée en gras dans le compteur en bas à gauche. */
   step?: number;
   /** Nombre total d'étapes ; sans valeur, le compteur est masqué. */
@@ -38,7 +38,7 @@ export const Tooltips = React.forwardRef<HTMLDivElement, TooltipsProps>(
         ref={ref}
         role="dialog"
         aria-labelledby={titleId}
-        aria-describedby={descriptionId}
+        aria-describedby={description ? descriptionId : undefined}
         {...rest}
         className={`relative flex w-[var(--tooltip-width)] flex-col rounded-[var(--tooltip-radius)] bg-[var(--tooltip-bg-default)] p-[var(--tooltip-padding)] shadow-[var(--tooltip-shadow)] ${className}`}
       >
@@ -64,13 +64,13 @@ export const Tooltips = React.forwardRef<HTMLDivElement, TooltipsProps>(
           )}
         </div>
 
-        <p
+        {description && <p
           id={descriptionId}
           style={{ fontFamily: 'var(--font-body)' }}
           className="m-0 mt-[var(--tooltip-text-gap)] line-clamp-2 text-[length:var(--tooltip-body-font-size)] leading-[var(--tooltip-body-line-height)] text-[var(--tooltip-body-text)]"
         >
           {description}
-        </p>
+        </p>}
 
         <div data-part="footer" className="mt-[var(--tooltip-footer-gap)] flex items-center justify-between">
           {totalSteps ? (

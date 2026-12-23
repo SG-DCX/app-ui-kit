@@ -6,3 +6,5 @@
 - Compose Contact with existing kit tiles and current authenticated navigation; route unavailable services to preview feedback. Why: reference screenshots must not restore legacy navigation or imply real banking actions.
 
 - Keep connection inspector scenario data preview-only and excluded from attach; never export it from the kit barrel. Why: simulated handoff guidance must not imply a native implementation or become an official component.
+
+- Keep Wero guided-tour state in preview routes with validated optional search parameters; use viewport-bounded TooltipsSpotlight for long pages and opt-in backdrop dismissal. Why: ordinary navigation and existing kit tours must keep their behavior.

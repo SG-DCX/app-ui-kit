@@ -3,7 +3,7 @@
 **Statut : Prochain — bientôt développé.** Cette classification concerne la bulle `Tooltips` et sa version avec voile `TooltipsSpotlight`.
 
 ## Rôle & Contexte d'usage
-Bulle d'aide contextuelle ou d'étape de visite guidée (*App tour*) pointant vers un élément précis de l'interface grâce à une flèche directionnelle (`Arrow`), affichant un compteur d'étapes (`Libapp_Tag` ex. `"1/2"`), un titre, un texte explicatif et un bouton d'action (`Libapp_Button` ex. `"Suivant"`).
+Bulle d'aide contextuelle ou d'étape de visite guidée (*App tour*) pointant vers un élément précis de l'interface grâce à une flèche directionnelle (`Arrow`), affichant un compteur d'étapes (`Libapp_Tag` ex. `"1/2"`), un titre, un texte explicatif facultatif et un bouton d'action (`Libapp_Button` ex. `"Suivant"`).
 
 ## Anatomie
 1. **`Arrow` :** pointe triangulaire centrée sur le bord indiqué par `position` (`Top` | `Bottom` | `Left` | `Right`).
@@ -12,7 +12,7 @@ Bulle d'aide contextuelle ou d'étape de visite guidée (*App tour*) pointant ve
 4. **Rangée du bas (16 px sous le texte) :** compteur d'étapes à gauche sur fond tag neutre — **numéro de l'étape en gras**, « /total » en regular (ex. **1**/3), annoncé « Étape 1 sur 3 » — et bouton `LibappButton` primary `sm` 120 × 36 (« Suivant ») à droite.
 
 ## Propriétés
-* `title`, `description` (2 lignes max chacun), `step` (défaut 1), `totalSteps` (compteur masqué sans valeur), `ctaLabel` (défaut « Suivant »), `position`, `onNext`, `onClose` (affiche la croix).
+* `title` (2 lignes max), `description` (facultative, 2 lignes max), `step` (défaut 1), `totalSteps` (compteur masqué sans valeur), `ctaLabel` (défaut « Suivant »), `position`, `onNext`, `onClose` (affiche la croix).
 
 ## Dimensions & Tokens
 * Largeur `--tooltip-width` (265 px), coins `--tooltip-radius` (12 px), marges `--tooltip-padding` (16 px), ombre `--tooltip-shadow` (= `--shadow-elevated`), sans contour.
@@ -33,7 +33,7 @@ Bulle d'aide contextuelle ou d'étape de visite guidée (*App tour*) pointant ve
   * Ne pas afficher plusieurs tooltips simultanément sur le même écran.
 
 ## Visite guidée avec voile (`TooltipsSpotlight`)
-`TooltipsSpotlight` compose la bulle avec un voile `--tooltip-overlay-bg` (#010035 à 60 %) et une découpe arrondie autour de `targetRef`. La cible reste visible et cliquable ; les autres interactions pointeur sont bloquées. Le contour utilise `--tooltip-spotlight-border` et les barres système sont les composants `LibappStatusBar` / `LibappHomeIndicator` en variante claire, au-dessus du voile.
+`TooltipsSpotlight` compose la bulle avec un voile `--tooltip-overlay-bg` (#010035 à 60 %) et une découpe arrondie autour de `targetRef`. La cible reste visible et cliquable ; les autres interactions pointeur sont bloquées. `dismissOnBackdrop` (défaut `false`) ferme au clic sur le voile sans déclencher une action sous-jacente. `viewportBounded` (défaut `false`) limite le cadre à sa partie visible après défilement ; à utiliser pour les parcours sur des pages longues. Sans description, aucun paragraphe ni espace associé n’est rendu. Le contour utilise `--tooltip-spotlight-border` et les barres système sont les composants `LibappStatusBar` / `LibappHomeIndicator` en variante claire, au-dessus du voile.
 
 ```tsx
 <TooltipsSpotlight

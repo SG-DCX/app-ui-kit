@@ -5,6 +5,8 @@ import { LibappStatusBar } from './LibappStatusBar';
 import { Tooltips, type TooltipsProps } from './Tooltips';
 
 interface SpotlightLayout {
+  left: number;
+  top: number;
   viewportWidth: number;
   viewportHeight: number;
   hole: { x: number; y: number; width: number; height: number; radius: number };
@@ -17,6 +19,10 @@ export interface TooltipsSpotlightProps extends Omit<TooltipsProps, 'onClose'> {
   targetRef: React.RefObject<HTMLElement | null>;
   /** Cadre mobile à couvrir ; sans valeur, le voile couvre le viewport. */
   containerRef?: React.RefObject<HTMLElement | null>;
+  /** Ferme sur le voile sans activer l’élément situé dessous ; défaut false. */
+  dismissOnBackdrop?: boolean;
+  /** Limite le cadre à sa partie visible après défilement ; défaut false. */
+  viewportBounded?: boolean;
   onClose: () => void;
 }
 
@@ -49,6 +55,8 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
     title,
     description,
     position = 'Bottom',
+    dismissOnBackdrop = false,
+    viewportBounded = false,
     onClose,
     className = '',
     style,
@@ -77,10 +85,11 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
     if (!target || !tooltip) return;
 
     const container = containerRef?.current ?? null;
-    const origin = container?.getBoundingClientRect() ?? { left: 0, top: 0 };
+    const bounds = container?.getBoundingClientRect();
+    const origin = { left: bounds?.left ?? 0, top: viewportBounded ? Math.max(0, bounds?.top ?? 0) : bounds?.top ?? 0 };
     const targetBox = target.getBoundingClientRect();
     const viewportWidth = container?.clientWidth ?? window.innerWidth;
-    const viewportHeight = container?.clientHeight ?? window.innerHeight;
+    const viewportHeight = viewportBounded ? Math.max(0, Math.min(bounds?.bottom ?? window.innerHeight, window.innerHeight) - origin.top) : container?.clientHeight ?? window.innerHeight;
     const styles = getComputedStyle(container ?? document.documentElement);
     const padding = pixels(styles, '--tooltip-spotlight-padding');
     const radius = pixels(styles, '--tooltip-spotlight-radius');
@@ -106,6 +115,8 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
     }
 
     setLayout({
+      left: origin.left,
+      top: origin.top,
       viewportWidth,
       viewportHeight,
       hole,
@@ -114,7 +125,7 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
         y: clamp(y, margin, viewportHeight - tooltipHeight - margin),
       },
     });
-  }, [containerRef, mounted, open, position, targetRef]);
+  }, [containerRef, mounted, open, position, targetRef, viewportBounded]);
 
   React.useLayoutEffect(() => {
     updateLayout();
@@ -143,7 +154,7 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
     if (!open || !mounted) return;
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const focusTimer = window.setTimeout(() => {
-      localTooltipRef.current?.querySelector<HTMLElement>('button')?.focus();
+      localTooltipRef.current?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
     }, 0);
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -165,19 +176,20 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
     return () => {
       window.clearTimeout(focusTimer);
       document.removeEventListener('keydown', onKeyDown);
-      previousFocus?.focus();
+      if (previousFocus?.isConnected && previousFocus !== document.body) previousFocus.focus({ preventScroll: true });
+      else focusableElements(targetRef.current)[0]?.focus({ preventScroll: true });
     };
   }, [mounted, open, targetRef]);
 
   if (!open || !mounted || typeof document === 'undefined') return null;
   const container = containerRef?.current ?? null;
   const portalContainer = container ?? document.body;
-  const overlayPosition = container ? 'absolute' : 'fixed';
+  const overlayPosition = container && !viewportBounded ? 'absolute' : 'fixed';
   const outerPath = layout ? `M 0 0 H ${layout.viewportWidth} V ${layout.viewportHeight} H 0 Z` : '';
   const holePath = layout ? roundedRectPath(layout.hole.x, layout.hole.y, layout.hole.width, layout.hole.height, layout.hole.radius) : '';
 
   return createPortal(
-    <div data-part="tooltip-spotlight" className={`${overlayPosition} inset-0 z-50 pointer-events-none`}>
+    <div data-part="tooltip-spotlight" className={`${overlayPosition} inset-0 z-50 pointer-events-none`} style={viewportBounded && layout ? { left: layout.left, top: layout.top, width: layout.viewportWidth, height: layout.viewportHeight } : undefined}>
       <svg aria-hidden="true" className="absolute inset-0 h-full w-full" width={layout?.viewportWidth ?? '100%'} height={layout?.viewportHeight ?? '100%'}>
         {layout ? (
           <path
@@ -186,10 +198,10 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
             fill="var(--tooltip-overlay-bg)"
             fillRule="evenodd"
             className="pointer-events-auto"
-            onClick={(event) => event.preventDefault()}
+            onClick={(event) => { event.preventDefault(); event.stopPropagation(); if (dismissOnBackdrop) onClose(); }}
           />
         ) : (
-          <rect data-part="tooltip-overlay-backdrop" width="100%" height="100%" fill="var(--tooltip-overlay-bg)" className="pointer-events-auto" />
+          <rect data-part="tooltip-overlay-backdrop" width="100%" height="100%" fill="var(--tooltip-overlay-bg)" className="pointer-events-auto" onClick={(event) => { event.preventDefault(); event.stopPropagation(); if (dismissOnBackdrop) onClose(); }} />
         )}
         {layout && (
           <rect

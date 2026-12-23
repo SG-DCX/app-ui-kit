@@ -1,3 +1,5 @@
+import { TooltipsSpotlight } from "@/components/ui/TooltipsSpotlight";
+import { useWeroTour, weroTourSearch } from "@/components/screens/use-wero-tour";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { AppIcon } from "@/components/icons/AppIcon";
@@ -16,6 +18,7 @@ import { StatusFrame } from "@/components/screens/Gaps";
 import { useNativeNavigation } from "@/components/screens/native-navigation";
 
 export const Route = createFileRoute("/maquettes/accueil")({
+  validateSearch: weroTourSearch,
   head: () => ({ meta: [{ title: "Maquette — Accueil Wero | App-UI-kit" }, { name: "description", content: "Accueil connecté avec notifications, accès rapides et Wero." }, { property: "og:title", content: "Maquette — Accueil Wero | App-UI-kit" }, { property: "og:description", content: "Accueil connecté avec carrousel de notifications, cartes bancaires officielles, accès rapides et Wero." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
@@ -126,6 +129,9 @@ export function HomeNotifications() {
 }
 
 function Page() {
+  const { guide } = Route.useSearch();
+  const tourOpen = guide === "wero";
+  const { mobileRef, targetRef, ready } = useWeroTour(tourOpen, true);
   const { navigate, onTabChange } = useNativeNavigation();
   const [tab, setTab] = useState("Comptes");
   const [headerCollapsed, setHeaderCollapsed] = useState(false);
@@ -180,7 +186,7 @@ function Page() {
   }, []);
 
   return (
-    <MobileFrame>
+    <MobileFrame mobileRef={mobileRef} previewLabel={tourOpen ? "Tooltips — Prochain, bientôt développé" : undefined}>
       <div className="flex-1 pb-[92px] [overflow-anchor:none]">
         <LibappHeader variant="home-tabs" activeTab={tab} collapsed={headerCollapsed} onTabChange={setTab} onContact={() => void navigate({ to: "/maquettes/contact" })} onLogout={() => void navigate({ to: "/maquettes/jauge" })} />
         <HomeNotifications />
@@ -204,12 +210,13 @@ function Page() {
             <LibappQuickaccess label="Banxup" icon={<AppIcon name="users" size={32} />} />
           </div>
         </section>
-        <div className="mt-6 px-4">
+        <div className="mt-6 px-4"><div ref={targetRef}>
           <LibappWidget type="Wero" title="Paiement mobile" onDotsClick={() => {}}
             service={{ label: "Accéder au service", onClick: () => {} }}
             actions={[{ label: "Demander", icon: <AppIcon name="arrow-down" size={32} /> }, { label: "QR code", icon: <AppIcon name="qr-code-scan" size={32} /> }, { label: "Envoyer", icon: <AppIcon name="arrow-up" size={32} />, primary: true }]} />
-        </div>
+        </div></div>
       </div>
+      <TooltipsSpotlight open={ready} targetRef={targetRef} containerRef={mobileRef} viewportBounded dismissOnBackdrop title="Wero sur votre accueil" step={1} totalSteps={2} position="Bottom" ctaLabel="Suivant" onNext={() => { void navigate({ to: "/maquettes/virements", search: { guide: "wero" } }); }} onClose={() => { void navigate({ to: "/maquettes/accueil", search: {}, replace: true, resetScroll: false }); }} />
       <div className="fixed bottom-0 left-1/2 w-full max-w-[390px] -translate-x-1/2"><LibappTabbar variant="authenticated" activeTab="accueil" onTabChange={onTabChange} /></div>
     </MobileFrame>
   );

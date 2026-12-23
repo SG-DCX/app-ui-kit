@@ -1,2 +1,3 @@
 src/components/screens/ConnectionScreen.tsx
 src/components/screens/connection-inspector-data.ts
+src/components/screens/use-wero-tour.ts
