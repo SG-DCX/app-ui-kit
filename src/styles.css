@@ -302,7 +302,8 @@
 [data-wero-phase="pointing"][data-wero-tab="accueil"] nav[aria-label="Navigation principale"] li:nth-child(1) button,
 [data-wero-phase="pointing"][data-wero-tab="virements"] nav[aria-label="Navigation principale"] li:nth-child(2) button { animation: wero-tab-press 200ms ease-in-out; }
 [data-wero-phase="exiting"][data-wero-tab=""] [data-relocation-guide="wero"] section[aria-label="Rubriques déplacées"] button:first-child,
-[data-wero-phase="exiting"][data-wero-tab=""] [data-relocation-guide="prelevements"] section[aria-label="Rubriques déplacées"] button:nth-child(2) { background: var(--color-bg-brand-light); }
+[data-wero-phase="exiting"][data-wero-tab=""] [data-relocation-guide="prelevements"] section[aria-label="Rubriques déplacées"] button:nth-child(2),
+[data-wero-phase="exiting"][data-wero-tab=""] [data-relocation-guide="contact"] section[aria-label="Rubriques déplacées"] button:nth-child(3) { background: var(--color-bg-brand-light); }
 @media (prefers-reduced-motion: reduce) {
   [data-wero-phase="moving"], .wero-spotlight, [data-part="tooltip-spotlight"]:has(.wero-spotlight) > svg,
   [data-wero-phase] nav[aria-label="Navigation principale"] button,

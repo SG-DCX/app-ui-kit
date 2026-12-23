@@ -159,11 +159,13 @@ function OpenButton({ label, onClick }: { label: string; onClick: () => void }) 
   return <LibappButton variant="secondary" size="lg" onClick={onClick}>{label}</LibappButton>;
 }
 
-function TooltipSpotlightDemo() {
+function TooltipSpotlightDemo({ multiple = false }: { multiple?: boolean }) {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(1);
   const [action, setAction] = useState("Aucune action déclenchée");
   const targetRef = useRef<HTMLDivElement>(null);
+  const secondTargetRef = useRef<HTMLDivElement>(null);
+  const extraTargets = useMemo(() => multiple ? [secondTargetRef] : [], [multiple]);
   const containerRef = useRef<HTMLDivElement>(null);
 
   return (
@@ -181,7 +183,7 @@ function TooltipSpotlightDemo() {
               <div ref={targetRef} className="rounded-[var(--tooltip-spotlight-radius)]">
                 <LibappQuickaccess label="RIB" icon={<AppIcon name="file-rib" size={32} />} onClick={() => setAction("RIB activé par le clic")} />
               </div>
-              <LibappQuickaccess label="Carbo" icon={<AppIcon name="carbo-tree" size={32} />} onClick={() => setAction("Carbo activé par le clic")} />
+              <div ref={secondTargetRef}><LibappQuickaccess label="Carbo" icon={<AppIcon name="carbo-tree" size={32} />} onClick={() => setAction("Carbo activé par le clic")} /></div>
               <LibappQuickaccess label="Banxup" icon={<AppIcon name="users" size={32} />} onClick={() => setAction("Banxup activé par le clic")} />
             </div>
           </div>
@@ -190,8 +192,9 @@ function TooltipSpotlightDemo() {
         <TooltipsSpotlight
           open={open}
           targetRef={targetRef}
+          additionalTargetRefs={extraTargets}
           containerRef={containerRef}
-          title="RIB sur votre accueil"
+          title={multiple ? "Vos raccourcis RIB et Carbo" : "RIB sur votre accueil"}
           description="Retrouvez votre RIB directement depuis vos raccourcis."
           step={step}
           totalSteps={3}
@@ -605,6 +608,7 @@ function ComposantsPage() {
           {positions.map((p) => <Case key={p} label={`Flèche ${p}`} status="next"><div className="p-4"><Tooltips title="Le titre peut passer sur deux lignes" description="Un texte d’accompagnement qui peut passer sur deux lignes" step={1} totalSteps={3} ctaLabel="Suivant" position={p} onNext={noop} onClose={noop} className="!static" /></div></Case>)}
           <Case label="Localisation Wero — sans description" status="next"><div className="p-4"><Tooltips title="Wero sur votre accueil" step={1} totalSteps={2} onNext={noop} onClose={noop} /></div></Case>
           <Case label="Voile et cible interactive" status="next" fullWidth><TooltipSpotlightDemo /></Case>
+          <Case label="Voile et deux cibles distinctes" status="next" fullWidth><TooltipSpotlightDemo multiple /></Case>
         </Section>
 
         <Section name="Toaster">

@@ -7,4 +7,4 @@
 
 - Keep connection inspector scenario data preview-only and excluded from attach; never export it from the kit barrel. Why: simulated handoff guidance must not imply a native implementation or become an official component.
 
-- Keep relocation guided-tour state in preview routes with route-specific optional search parameters; reuse Wero motion phases for Prélèvements, viewport-bounded TooltipsSpotlight and opt-in backdrop dismissal, cancelling pending work on unmount. Why: ordinary navigation and existing kit tours must keep their behavior without shipping preview state to consumers.
+- Keep relocation guided-tour state in preview routes with route-specific optional search parameters; reuse Wero motion phases for Prélèvements and Contact, viewport-bounded TooltipsSpotlight and opt-in backdrop dismissal, cancelling pending work on unmount. Resolve Contact's existing final GroupTile row as a target without splitting the group or simulating a Contact tab. Why: ordinary navigation and existing kit tours must keep their behavior without shipping preview state to consumers.

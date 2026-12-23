@@ -52,3 +52,12 @@ Bulle d'aide contextuelle ou d'étape de visite guidée (*App tour*) pointant ve
 
 `containerRef` limite le voile au cadre mobile ; sans cette référence, il couvre le viewport. La découpe suit les redimensionnements et le défilement. La bulle est nommée par son titre, Échap ferme le tour, Tab parcourt uniquement la cible et les actions de la bulle, puis le focus revient au déclencheur. Ne pas placer une seconde couche interactive au-dessus de la découpe.
 
+### Plusieurs rubriques dans une même étape
+`additionalTargetRefs` accepte une liste facultative de références supplémentaires distinctes, sans superposition des zones découpées. Chaque cible conserve sa propre découpe et son contour ; la bulle se positionne par rapport aux limites de leur ensemble. La navigation Tab inclut toutes les cibles, puis les actions de la bulle. Stabiliser la liste de références pour éviter de réinitialiser le focus lors des rendus.
+
+```tsx
+<TooltipsSpotlight open={open} targetRef={complaintRef} additionalTargetRefs={extraTargets} containerRef={mobileRef} viewportBounded dismissOnBackdrop title="Retrouvez dans contact vos rubriques" position="Bottom" ctaLabel="Fermer" onNext={close} onClose={close} />
+```
+
+Ne pas découper tout un groupe si seules certaines entrées sont concernées. Sans `additionalTargetRefs`, le comportement à une seule cible est inchangé.
+

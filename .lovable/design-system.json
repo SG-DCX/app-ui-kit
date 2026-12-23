@@ -5821,6 +5821,10 @@
           "required": true
         },
         {
+          "name": "additionalTargetRefs",
+          "type": "readonly React.RefObject<HTMLElement | null>[]"
+        },
+        {
           "name": "containerRef",
           "type": "any"
         },
@@ -5840,15 +5844,20 @@
           "default": "false"
         }
       ],
-      "usage": "Compose Tooltips et une vraie découpe interactive ; activer viewportBounded sur une page longue, et dismissOnBackdrop uniquement si la visite se ferme au toucher ailleurs.",
+      "usage": "Compose Tooltips et une vraie découpe interactive par cible ; additionalTargetRefs permet de guider vers plusieurs rubriques distinctes. Activer viewportBounded sur une page longue, et dismissOnBackdrop uniquement si la visite se ferme au toucher ailleurs.",
       "examples": [
         {
           "label": "Localiser Wero dans une page longue",
           "code": "\u003cTooltipsSpotlight open={open} targetRef={targetRef} containerRef={mobileRef} viewportBounded dismissOnBackdrop title=\"Wero sur votre accueil\" step={1} totalSteps={2} onNext={next} onClose={close} /\u003e"
+        },
+        {
+          "label": "Localiser deux rubriques dans Contact",
+          "code": "\u003cTooltipsSpotlight open={open} targetRef={complaintRef} additionalTargetRefs={extraTargets} containerRef={mobileRef} viewportBounded dismissOnBackdrop title=\"Retrouvez dans contact vos rubriques\" position=\"Bottom\" ctaLabel=\"Fermer\" onNext={close} onClose={close} /\u003e"
         }
       ],
       "antipatterns": [
         "Ne pas simuler la découpe avec une copie opaque de la cible.",
+        "Ne pas superposer les zones de cibles ni éclairer tout un groupe pour une seule entrée.",
         "Ne pas déclencher une action sous le voile lors de sa fermeture."
       ]
     },

@@ -10,6 +10,7 @@ interface SpotlightLayout {
   viewportWidth: number;
   viewportHeight: number;
   hole: { x: number; y: number; width: number; height: number; radius: number };
+  holes: { x: number; y: number; width: number; height: number; radius: number }[];
   tooltip: { x: number; y: number };
 }
 
@@ -17,6 +18,8 @@ export interface TooltipsSpotlightProps extends Omit<TooltipsProps, 'onClose'> {
   open: boolean;
   /** Élément à laisser visible et interactif dans la découpe. */
   targetRef: React.RefObject<HTMLElement | null>;
+  /** Autres cibles distinctes et non superposées ; la bulle pointe vers leur ensemble. */
+  additionalTargetRefs?: readonly React.RefObject<HTMLElement | null>[];
   /** Cadre mobile à couvrir ; sans valeur, le voile couvre le viewport. */
   containerRef?: React.RefObject<HTMLElement | null>;
   /** Ferme sur le voile sans activer l’élément situé dessous ; défaut false. */
@@ -27,6 +30,7 @@ export interface TooltipsSpotlightProps extends Omit<TooltipsProps, 'onClose'> {
 }
 
 const FOCUSABLE = 'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const EMPTY_TARGETS: readonly React.RefObject<HTMLElement | null>[] = [];
 
 const focusableElements = (root: HTMLElement | null): HTMLElement[] => {
   if (!root) return [];
@@ -51,6 +55,7 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
   {
     open,
     targetRef,
+    additionalTargetRefs = EMPTY_TARGETS,
     containerRef,
     title,
     description,
@@ -69,6 +74,7 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
   const localTooltipRef = React.useRef<HTMLDivElement | null>(null);
   const closeRef = React.useRef(onClose);
   closeRef.current = onClose;
+  const targetRefs = React.useMemo(() => [targetRef, ...additionalTargetRefs], [targetRef, additionalTargetRefs]);
 
   const setTooltipRef = React.useCallback((node: HTMLDivElement | null) => {
     localTooltipRef.current = node;
@@ -87,7 +93,7 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
     const container = containerRef?.current ?? null;
     const bounds = container?.getBoundingClientRect();
     const origin = { left: bounds?.left ?? 0, top: viewportBounded ? Math.max(0, bounds?.top ?? 0) : bounds?.top ?? 0 };
-    const targetBox = target.getBoundingClientRect();
+    const targetBoxes = targetRefs.flatMap(ref => ref.current ? [ref.current.getBoundingClientRect()] : []);
     const viewportWidth = container?.clientWidth ?? window.innerWidth;
     const viewportHeight = viewportBounded ? Math.max(0, Math.min(bounds?.bottom ?? window.innerHeight, window.innerHeight) - origin.top) : container?.clientHeight ?? window.innerHeight;
     const styles = getComputedStyle(container ?? document.documentElement);
@@ -96,13 +102,16 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
     const gap = pixels(styles, '--tooltip-spotlight-gap');
     const margin = pixels(styles, '--tooltip-viewport-margin');
 
-    const hole = {
-      x: targetBox.left - origin.left - padding,
-      y: targetBox.top - origin.top - padding,
-      width: targetBox.width + padding * 2,
-      height: targetBox.height + padding * 2,
+    const holes = targetBoxes.map(box => ({
+      x: box.left - origin.left - padding,
+      y: box.top - origin.top - padding,
+      width: box.width + padding * 2,
+      height: box.height + padding * 2,
       radius,
-    };
+    }));
+    const left = Math.min(...holes.map(hole => hole.x));
+    const top = Math.min(...holes.map(hole => hole.y));
+    const hole = { x: left, y: top, width: Math.max(...holes.map(hole => hole.x + hole.width)) - left, height: Math.max(...holes.map(hole => hole.y + hole.height)) - top, radius };
     const tooltipWidth = tooltip.offsetWidth || pixels(styles, '--tooltip-width');
     const tooltipHeight = tooltip.offsetHeight;
     let x = hole.x + hole.width / 2 - tooltipWidth / 2;
@@ -120,12 +129,13 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
       viewportWidth,
       viewportHeight,
       hole,
+      holes,
       tooltip: {
         x: clamp(x, margin, viewportWidth - tooltipWidth - margin),
         y: clamp(y, margin, viewportHeight - tooltipHeight - margin),
       },
     });
-  }, [containerRef, mounted, open, position, targetRef, viewportBounded]);
+  }, [containerRef, mounted, open, position, targetRef, targetRefs, viewportBounded]);
 
   React.useLayoutEffect(() => {
     updateLayout();
@@ -133,10 +143,9 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
 
   React.useEffect(() => {
     if (!open || !mounted) return;
-    const target = targetRef.current;
     const container = containerRef?.current ?? null;
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(updateLayout);
-    if (target) observer?.observe(target);
+    targetRefs.forEach(ref => { if (ref.current) observer?.observe(ref.current); });
     if (container) observer?.observe(container);
     if (localTooltipRef.current) observer?.observe(localTooltipRef.current);
     window.addEventListener('resize', updateLayout);
@@ -148,7 +157,7 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
       window.removeEventListener('scroll', updateLayout, true);
       container?.removeEventListener('scroll', updateLayout);
     };
-  }, [containerRef, mounted, open, targetRef, updateLayout]);
+  }, [containerRef, mounted, open, targetRefs, updateLayout]);
 
   React.useEffect(() => {
     if (!open || !mounted) return;
@@ -163,7 +172,7 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
         return;
       }
       if (event.key !== 'Tab') return;
-      const focusable = [...focusableElements(targetRef.current), ...focusableElements(localTooltipRef.current)];
+      const focusable = [...new Set([...targetRefs.flatMap(ref => focusableElements(ref.current)), ...focusableElements(localTooltipRef.current)])];
       if (!focusable.length) return;
       const current = focusable.indexOf(document.activeElement as HTMLElement);
       const next = event.shiftKey
@@ -179,14 +188,14 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
       if (previousFocus?.isConnected && previousFocus !== document.body) previousFocus.focus({ preventScroll: true });
       else focusableElements(targetRef.current)[0]?.focus({ preventScroll: true });
     };
-  }, [mounted, open, targetRef]);
+  }, [mounted, open, targetRef, targetRefs]);
 
   if (!open || !mounted || typeof document === 'undefined') return null;
   const container = containerRef?.current ?? null;
   const portalContainer = container ?? document.body;
   const overlayPosition = container && !viewportBounded ? 'absolute' : 'fixed';
   const outerPath = layout ? `M 0 0 H ${layout.viewportWidth} V ${layout.viewportHeight} H 0 Z` : '';
-  const holePath = layout ? roundedRectPath(layout.hole.x, layout.hole.y, layout.hole.width, layout.hole.height, layout.hole.radius) : '';
+  const holePath = layout ? layout.holes.map(hole => roundedRectPath(hole.x, hole.y, hole.width, hole.height, hole.radius)).join(' ') : '';
 
   return createPortal(
     <div data-part="tooltip-spotlight" className={`${overlayPosition} inset-0 z-50 pointer-events-none`} style={viewportBounded && layout ? { left: layout.left, top: layout.top, width: layout.viewportWidth, height: layout.viewportHeight } : undefined}>
@@ -203,19 +212,20 @@ export const TooltipsSpotlight = React.forwardRef<HTMLDivElement, TooltipsSpotli
         ) : (
           <rect data-part="tooltip-overlay-backdrop" width="100%" height="100%" fill="var(--tooltip-overlay-bg)" className="pointer-events-auto" onClick={(event) => { event.preventDefault(); event.stopPropagation(); if (dismissOnBackdrop) onClose(); }} />
         )}
-        {layout && (
+        {layout?.holes.map((hole, index) => (
           <rect
+            key={index}
             data-part="tooltip-spotlight-outline"
-            x={layout.hole.x}
-            y={layout.hole.y}
-            width={layout.hole.width}
-            height={layout.hole.height}
-            rx={layout.hole.radius}
+            x={hole.x}
+            y={hole.y}
+            width={hole.width}
+            height={hole.height}
+            rx={hole.radius}
             fill="none"
             stroke="var(--tooltip-spotlight-border)"
             strokeWidth="var(--tooltip-spotlight-border-width)"
           />
-        )}
+        ))}
       </svg>
 
       <Tooltips

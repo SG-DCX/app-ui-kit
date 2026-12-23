@@ -4,6 +4,7 @@ import { z } from 'zod';
 /** Preview-only navigation state: ordinary page visits never start the tour. */
 export const weroTourSearch = z.object({ guide: z.literal('wero').optional() });
 export const debitTourSearch = z.object({ guide: z.literal('prelevements').optional() });
+export const contactTourSearch = z.object({ guide: z.literal('contact').optional() });
 export const WERO_MOTION = { scroll: 600, exit: 150, point: 200, settle: 80 } as const;
 export type WeroPhase = 'idle' | 'moving' | 'ready' | 'exiting' | 'pointing';
 
@@ -11,7 +12,7 @@ export function useWeroTour(open: boolean, scrollToWidget = false) {
   const mobileRef = useRef<HTMLDivElement>(null);
   const targetRef = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<WeroPhase>('idle');
-  const [pointedTab, setPointedTab] = useState<'accueil' | 'virements' | ''>('');
+  const [pointedTab, setPointedTab] = useState<'accueil' | 'virements' | 'contact' | ''>('');
   const busy = useRef(false);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -59,7 +60,7 @@ export function useWeroTour(open: boolean, scrollToWidget = false) {
     later(() => { setPhase('idle'); done(); }, reduced() ? 0 : WERO_MOTION.exit);
   }, [later]);
 
-  const depart = useCallback((tab: 'accueil' | 'virements', done: () => void) => {
+  const depart = useCallback((tab: 'accueil' | 'virements' | 'contact', done: () => void) => {
     if (busy.current) return;
     busy.current = true;
     setPhase('exiting');

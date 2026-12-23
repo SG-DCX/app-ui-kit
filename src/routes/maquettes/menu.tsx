@@ -29,7 +29,7 @@ function Page() {
   const { navigate, onTabChange } = useNativeNavigation();
   const [dismissed, setDismissed] = useState(false);
   const [unavailable, setUnavailable] = useState('');
-  const [relocationGuide, setRelocationGuide] = useState<'wero' | 'prelevements'>('wero');
+  const [relocationGuide, setRelocationGuide] = useState<'wero' | 'prelevements' | 'contact'>('wero');
   const notify = (name: string) => setUnavailable(`${name} : écran non fourni.`);
   return (
     <MobileFrame mobileRef={mobileRef}>
@@ -52,6 +52,9 @@ function Page() {
             } else if (label === "Retrouver Prélèvements") {
               setRelocationGuide('prelevements');
               depart("accueil", () => { void navigate({ to: "/maquettes/compte", search: { guide: "prelevements" } }); });
+            } else if (label === "Contestation, réclamation, résiliation") {
+              setRelocationGuide('contact');
+              depart('contact', () => { void navigate({ to: '/maquettes/contact', search: { guide: 'contact' } }); });
             } else notify(label);
           }} />}
           <p className="m-0 text-center text-[12px] text-[var(--color-text-secondary)]">V.5.18.4 (51841742)</p>
