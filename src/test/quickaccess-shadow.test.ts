@@ -14,19 +14,18 @@ describe("quick access : ombre relevée", () => {
   it("le token quick access pointe sur l'ombre DCX Elevated", () => {
     expect(css).toMatch(/--quickaccess-shadow:\s*var\(--shadow-elevated\);/);
     expect(css).toMatch(/--shadow-elevated:\s*0 2px 4px rgba\(0, 0, 0, 0\.12\);/);
-    expect(w3c.component.quickaccess.shadow).toEqual({
+    expect(w3c.component.quickaccess.shadow).toMatchObject({
       $type: "shadow",
-      $description: "Ombre de la pastille circulaire",
-      $value: "{shadow.elevated}",
+      $value: "{semantic.shadow.elevated}",
     });
   });
 });
 
 describe("quick access : mesures", () => {
   it("rond 56, picto 32, texte 16 px", () => {
-    expect(css).toMatch(/--quickaccess-size:\s*56px;/);
-    expect(css).toMatch(/--quickaccess-icon-size:\s*32px;/);
-    expect(css).toMatch(/--quickaccess-label-font-size:\s*16px;/);
+    expect(css).toMatch(/--quickaccess-size:\s*var\(--primitive-dimension-56\);/);
+    expect(css).toMatch(/--quickaccess-icon-size:\s*var\(--primitive-dimension-32\);/);
+    expect(css).toMatch(/--quickaccess-label-font-size:\s*var\(--primitive-dimension-16\);/);
     expect(component).not.toContain("truncate");
   });
 });

@@ -34,8 +34,8 @@ describe('Profil et ajustements du Menu', () => {
   it('la hauteur de la tuile simple est 54 px dans les deux sources', () => {
     const css = readFileSync('src/tokens.css', 'utf8');
     const w3c = JSON.parse(readFileSync('src/tokens.w3c.json', 'utf8'));
-    expect(css).toMatch(/--tile-simple-height:\s*54px;/);
-    expect(w3c.component.tile.simpleHeight.$value).toBe('54px');
+    expect(css).toMatch(/--tile-simple-height:\s*var\(--primitive-dimension-54\);/);
+    expect(w3c.component.tile["simple-height"].$value).toBe("{primitive.dimension.54}");
   });
   it('utilise Info par défaut comme le catalogue', () => {
     render(<LibappToaster open message="Documents : écran non fourni." duration={0} onClose={() => {}} />);

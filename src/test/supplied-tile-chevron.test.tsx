@@ -37,7 +37,7 @@ describe('Chevron des tuiles fourni', () => {
     const tokens = JSON.parse(readFileSync('src/tokens.w3c.json', 'utf8'));
     expect(css).toContain('--widget-chevron: var(--color-icon-secondary);');
     expect(css).toContain('--grouptile-chevron-color: var(--color-icon-secondary);');
-    expect(tokens.component.widget.chevron.$value).toBe('{color.icon.secondary}');
-    expect(tokens.component.groupTile.chevronColor.$value).toBe('{color.icon.secondary}');
+    expect(tokens.component.widget.chevron.$value).toBe('{semantic.color.icon.secondary}');
+    expect(tokens.component.grouptile["chevron-color"].$value).toBe('{semantic.color.icon.secondary}');
   });
 });
