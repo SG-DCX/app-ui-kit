@@ -56,7 +56,7 @@ _Flèche Wero_
 import { AvenirIcon } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-baeb-31eebee1f8ff"
 ```
 
-Références Avenir à revoir : quatre dessins Virements reconstitués et six pictogrammes Contact extraits du SVG fourni, distincts des pictogrammes App officiels.
+Références Avenir à revoir : quatre dessins Virements reconstitués, six pictogrammes Contact extraits du SVG fourni et le pictogramme Prélèvements (direct-debit) fourni tel quel, distincts des pictogrammes App officiels.
 
 **Props:**
 
@@ -632,7 +632,7 @@ import { LibappQuickaccess } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-b
 import { LibappRevive } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-baeb-31eebee1f8ff"
 ```
 
-Bannière publicitaire ciblée, variantes A/B/C. Hauteur fixe 136 px dans tous les usages ; largeur 316 px à l’accueil et pleine largeur sur Connexion ou Carte bancaire.
+Bannière publicitaire ciblée, variantes A/B/C. Hauteur fixe 136 px dans tous les usages ; largeur 316 px à l’accueil et pleine largeur sur Connexion ou Carte bancaire. Statut Prochain — bientôt développé : ce composant ne sera pas développé immédiatement.
 
 **Props:**
 
@@ -674,7 +674,7 @@ _Connexion_
 import { LibappReviveHome } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-baeb-31eebee1f8ff"
 ```
 
-Notification d’alerting uniquement, dans le carrousel partagé avec les bannières LibappRevive. Date, compte et fermeture obligatoires ; modèle unique signalé Prochain. Format fixe 316 × 136 px, hauteur identique aux bannières Revive.
+Notification d’alerting uniquement, dans le carrousel partagé avec les bannières LibappRevive. Date, compte et fermeture obligatoires ; modèle unique signalé Prochain. Format fixe 316 × 136 px, hauteur identique aux bannières Revive. Statut Prochain — bientôt développé : ce composant ne sera pas développé immédiatement.
 
 **Props:**
 
@@ -707,6 +707,8 @@ _Virement instantané_
 ```ts
 import { LibappReviveHomeOffers } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-baeb-31eebee1f8ff"
 ```
+
+ Statut Prochain — bientôt développé : ce composant ne sera pas développé immédiatement.
 
 **Props:**
 
@@ -822,7 +824,7 @@ import { LibappTabs } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-baeb-31e
 
 | Prop | Type | Default |
 |---|---|---|
-| `color` | white · black | `black` |
+| `color` | white · black · neutral | `black` |
 | `tabs` | any | `—` |
 | `activeTab` | string | `—` |
 | `onTabChange` | function | `—` |
@@ -843,6 +845,7 @@ Tuile de compte ou d’opération sans pictogramme ni espace réservé à gauche
 | `title` | string | `—` |
 | `subtitle` | string | `—` |
 | `amount` | string | `—` |
+| `amountTone` | default · positive | `default` |
 | `avatarInitials` | string | `AZ` |
 | `leadingIcon` | any | `—` |
 | `visualVariant` | surface · plain | `surface` |
@@ -994,6 +997,8 @@ import { Tag } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-baeb-31eebee1f8
 import { Tooltips } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-baeb-31eebee1f8ff"
 ```
 
+Bulle de visite guidée avec titre, description facultative, compteur et action ; omettre la description pour une étape de localisation concise. La flèche accepte un décalage en pourcentage sur chacun des quatre bords, avec protection des coins.
+
 **Props:**
 
 | Prop | Type | Default |
@@ -1004,8 +1009,27 @@ import { Tooltips } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-baeb-31eeb
 | `totalSteps` | number | `—` |
 | `ctaLabel` | string | `Suivant` |
 | `position` | Top · Bottom · Left · Right | `Bottom` |
+| `arrowOffset` | number | `50` |
 | `onNext` | function | `—` |
 | `onClose` | function | `—` |
+
+**Examples:**
+
+_Étape Wero sans description_
+```tsx
+<Tooltips title="Wero sur votre accueil" step={1} totalSteps={2} onNext={next} onClose={close} />
+```
+
+_Localiser les prélèvements avec une flèche décalée_
+```tsx
+<Tooltips title="Retrouvez vos prélèvements ici" position="Top" arrowOffset={85} ctaLabel="Fermer" onNext={close} onClose={close} />
+```
+
+**Avoid:**
+
+- Ne pas ajouter un paragraphe vide pour espacer la bulle.
+- Ne pas afficher plusieurs bulles simultanément.
+- Ne pas corriger la flèche par des surcharges CSS dans les pages ; utiliser arrowOffset ou son alignement automatique.
 
 ### TooltipsSpotlight
 
@@ -1013,7 +1037,7 @@ import { Tooltips } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-baeb-31eeb
 import { TooltipsSpotlight } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-baeb-31eebee1f8ff"
 ```
 
-Étape de visite guidée pointant un élément réel de l’écran. Le voile #010035 à 60 % laisse uniquement la cible visible et cliquable dans une découpe arrondie ; les barres système sont blanches au-dessus du voile.
+Compose Tooltips et une vraie découpe interactive par cible ; additionalTargetRefs permet de guider vers plusieurs rubriques, et spotlightMode=grouped les réunit dans un cadre unique. Activer viewportBounded sur une page longue, et dismissOnBackdrop uniquement si la visite se ferme au toucher ailleurs. La flèche pointe automatiquement vers la cible après ajustement aux limites du cadre.
 
 **Props:**
 
@@ -1021,19 +1045,35 @@ import { TooltipsSpotlight } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-b
 |---|---|---|
 | `open` | boolean | `—` |
 | `targetRef` | any | `—` |
+| `additionalTargetRefs` | any | `—` |
+| `spotlightMode` | separate · grouped | `separate` |
 | `containerRef` | any | `—` |
+| `dismissOnBackdrop` | boolean | `false` |
+| `viewportBounded` | boolean | `false` |
 | `onClose` | function | `—` |
 
 **Examples:**
 
-_Mise en avant d’un raccourci_
+_Localiser Wero dans une page longue_
 ```tsx
-<TooltipsSpotlight open={open} targetRef={targetRef} containerRef={mobileFrameRef} title="RIB sur votre accueil" description="Retrouvez votre RIB directement depuis vos raccourcis." step={1} totalSteps={2} position="Bottom" onNext={next} onClose={close} />
+<TooltipsSpotlight open={open} targetRef={targetRef} containerRef={mobileRef} viewportBounded dismissOnBackdrop title="Wero sur votre accueil" step={1} totalSteps={2} onNext={next} onClose={close} />
+```
+
+_Localiser deux rubriques dans Contact_
+```tsx
+<TooltipsSpotlight open={open} targetRef={complaintRef} additionalTargetRefs={extraTargets} spotlightMode="grouped" containerRef={mobileRef} viewportBounded dismissOnBackdrop title="Retrouvez dans contact vos rubriques" position="Bottom" ctaLabel="Fermer" onNext={close} onClose={close} />
+```
+
+_Localiser les prélèvements avec une flèche décalée_
+```tsx
+<TooltipsSpotlight open={open} targetRef={targetRef} containerRef={mobileRef} viewportBounded dismissOnBackdrop title="Retrouvez vos prélèvements ici" position="Top" ctaLabel="Fermer" onNext={close} onClose={close} />
 ```
 
 **Avoid:**
 
-- Ne pas simuler la découpe avec une surface opaque posée sur la cible.
-- Ne pas laisser les autres contrôles de l’écran interagir pendant l’étape.
-- Ne pas remplacer les barres système claires du kit par des dessins ad hoc.
+- Ne pas simuler la découpe avec une copie opaque de la cible.
+- Ne pas superposer les zones de cibles ni éclairer tout un groupe pour une seule entrée.
+- Ne pas englober des actions non concernées entre les cibles du mode grouped.
+- Ne pas déclencher une action sous le voile lors de sa fermeture.
+- Ne pas corriger la flèche par des surcharges CSS dans les pages ; utiliser arrowOffset ou son alignement automatique.
 

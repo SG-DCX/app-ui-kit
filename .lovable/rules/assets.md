@@ -22,6 +22,7 @@ The full machine-readable catalog lives in this library's `design-system.json` (
 - `@/design-system/{slug}/assets/icons/Chevron_right.svg` (svg)
 - `@/design-system/{slug}/assets/icons/IA_-_Nouvelle_nav_24x24.svg` (svg)
 - `@/design-system/{slug}/assets/icons/Icons.svg` (svg)
+- `@/design-system/{slug}/assets/icons/Prelevements.svg` (svg)
 - `@/design-system/{slug}/assets/icons/Reco.svg` (svg)
 - `@/design-system/{slug}/assets/icons/wero-arrow-down.svg` (svg)
 - `@/design-system/{slug}/assets/icons/wero-arrow-up.svg` (svg)

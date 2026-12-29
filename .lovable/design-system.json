@@ -2,7 +2,7 @@
   "meta": {
     "name": "App-UI-kit",
     "package": "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-baeb-31eebee1f8ff",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "framework": "react",
     "css_framework": "tailwind",
     "starter_template": "custom_design_system",
@@ -11,12 +11,14 @@
     ],
     "source_type": "local",
     "source_manifest": {
-      "#enrichment": "fcd965ba36b3525cd96069bfbc6def247bb0f79da47542f7da112b3382d8e768",
-      ".cursorrules": "06072d67c96e62de401dbf111e8d59f8",
-      ".dsignore": "b858ad0e1bb81cff21d68d09426d9283",
-      ".github/copilot-instructions.md": "5323a29462940703eb5ebaa2852fcfd3",
+      "#enrichment": "082b8cd5e3f025b9faabb20e1ed2e8956458dedf55bd9776005030ed218c8f6f",
+      ".agents/skills/ctx-app-mobile/SKILL.md": "405985fbeccf88ba8e000c3fb665a09c",
+      ".agents/skills/handoff-dev-mobile/SKILL.md": "c90d0bcb91815d35f4b937d43a76c02e",
+      ".cursorrules": "e95bdb08e4be22d8d75679dd41fbb670",
+      ".dsignore": "4f3d349b404f677def5f5f031c661a96",
+      ".github/copilot-instructions.md": "15397a96f6b6691c52d8b03bd9ce5a39",
       ".gitignore": "6d9e901a692b46a83707c245fb03bc91",
-      ".lovable/meta.yaml": "8ec7245def9c0ef39976dd2bc212ff0a",
+      ".lovable/meta.yaml": "8794970d6049858cc148d2b86f7a2b22",
       ".lovable/north-star/north-star.md": "5c8014ffab53e46b33f4518ed9ad70a3",
       ".lovable/plan/accès-rapides-rond-56-56-picto-32-px-texte-16-px-2026-12-14.md": "9f9d01a77273fef9f7e8652e37dc89a7",
       ".lovable/plan/bannières-revive-publicité-ciblée-dans-le-carrousel-de-l-acc-2026-12-14.md": "dbdb7a42c0cf1cf74537d55b3b84698f",
@@ -29,9 +31,11 @@
       ".lovable/plan/classer-les-tooltips-comme-prochain-2026-12-17.md": "5c7d3a2ecd33ae49cbbace65129eb7ac",
       ".lovable/plan/code-secret-rendu-visuel-saisie-animée-et-états-d-erreur-2026-12-11.md": "b3968fbbcd61a78c787912c7d4c8926f",
       ".lovable/plan/composants-à-vérifier-2026-12-14.md": "32604b3411e9739a0460bd3823545d6d",
+      ".lovable/plan/compte-bancaire-conforme-à-la-capture-2026-12-23.md": "6d06e3bdd7d6b40462d0598aa81681e7",
       ".lovable/plan/données-fictives-pour-l-accueil-du-proto-2026-12-17.md": "f1e0b96486295ccbc764faa22d714a0d",
       ".lovable/plan/espacement-des-pictogrammes-du-header-24-px-2026-12-14.md": "e4b5252449554540bacb5dea6e757837",
       ".lovable/plan/extraire-les-pictogrammes-de-la-planche-svg-2026-12-17.md": "8e0ccbdac42b5d6d14f7be631d6e76c2",
+      ".lovable/plan/flèche-des-bulles-conforme-à-la-capture-2026-12-23.md": "44762881c092b74359aeb0a979c3f696",
       ".lovable/plan/flèches-des-boutons-espacement-de-4-px-avec-le-texte-2026-12-11.md": "ce5047b1d107d2fcc04c900518b0bb2b",
       ".lovable/plan/header-accueil-avec-rubriques-alignement-sur-la-référence-2026-12-11.md": "c96a277f0ad0ad74cbc7ba602e78536d",
       ".lovable/plan/header-d-accueil-rétractable-et-pictogrammes-noirs-2026-12-17.md": "2d329747aedbe075aec0bc679fb15512",
@@ -49,6 +53,8 @@
       ".lovable/plan/page-menu-reprise-d-après-la-capture-2026-12-17.md": "feea8430874cd03fcaf14980e83a240e",
       ".lovable/plan/page-profil-depuis-le-menu-2026-12-17.md": "e2797878c3cf9976bd0c77cc66064713",
       ".lovable/plan/paiement-mobile-conformité-à-la-capture-2026-12-16.md": "033a554ab71af1f860d61cb8321dc00d",
+      ".lovable/plan/parcours-guidé-retrouver-wero-2026-12-23.md": "c3d92982f68153c9c947f58b0c1fb364",
+      ".lovable/plan/parcours-guidé-vers-contact-2026-12-23.md": "881c1164b9d2f1ce420218f466c6ac32",
       ".lovable/plan/pictogrammes-5-tailles-officielles-marges-intérieures-et-épa-2026-12-11.md": "3643832a3b7a9654a5bf06cb61ee8f8e",
       ".lovable/plan/pictogrammes-virements-et-références-avenir-2026-12-17.md": "9400158ef861d00b3564179137776475",
       ".lovable/plan/proto-de-l-app-entrée-directe-sur-l-accueil-2026-12-21.md": "ea07c37101c8ba431238b8fb8c1af6b3",
@@ -62,14 +68,15 @@
       ".lovable/plan/tag-uniquement-les-deux-tags-natifs-de-l-app-2026-12-14.md": "6da8b715c12d62da0ae980caf92d5172",
       ".lovable/plan/tooltips-avec-voile-et-élément-ciblé-2026-12-17.md": "feb240ed0a4cac73c9db596f593ef1f9",
       ".lovable/plan/tuiles-radius-8-px-et-ombre-portée-sans-contour-2026-12-14.md": "ce483a3069ff7db674edbe68d8306403",
+      ".lovable/plan/un-parcours-wero-fluide-et-démonstratif-2026-12-23.md": "6388d54886de16448dda7ccabc11f216",
       ".lovable/plan/écran-de-connexion-saisie-de-l-identifiant-2026-12-21.md": "b981e9076e30617e4f3335bb0ba93e80",
       ".lovable/project.json": "0da9fa3cb3fd7e5bd4e7ab4a8e280f50",
       ".lovable/sources.yaml": "be9aae363f366c73f932f3fbe7d8ea11",
-      ".lovable/system.md": "ab52787d446442d144d32673f0ae245b",
+      ".lovable/system.md": "7d20e797dd87ef70d4f68ddffaeb178a",
       ".prettierignore": "7279a476f196a2da5f7edd18db568dc6",
       ".prettierrc": "185ef0234746ab738ac1ab6cec5e2bd9",
-      "AGENTS.md": "6a3ddc7fa3bbab5e938ef7bc4760066c",
-      "CLAUDE.md": "b05fa98ef1fe8d0c8b620772cc2958f6",
+      "AGENTS.md": "e903956f9b4faaf7b04811ee08b7e5f9",
+      "CLAUDE.md": "a00f065757071e5e5ba04c6a8d9c8fc1",
       "README.md": "d18de43d00aa003302b1a2282d825221",
       "bunfig.toml": "02c11aa7752f7340eb381baf51963668",
       "components.json": "30d3d035361ce807021f5c54620962e9",
@@ -77,10 +84,10 @@
       "docs/design-system/Connexion_Layout.md": "4138eba3467bf0195200b8ac29d1f920",
       "docs/design-system/Contact_Layout.md": "e81591cb55f88d8a2d21493243f2526d",
       "docs/design-system/Controles_Systeme.md": "db71ef5e5ef66ced243b4cd2bd3d766c",
-      "docs/design-system/DESIGN_SYSTEM.md": "5ce52bc87f3d0428fc3d337412dd187b",
+      "docs/design-system/DESIGN_SYSTEM.md": "35dd8e80e23668530bafaaf5e24c34dd",
       "docs/design-system/HomePage_Layout.md": "d3885a43812cb57b977daf7cdd59da0b",
-      "docs/design-system/Icones_App.md": "f1d0ca7faf697e5d095d50eee108f1d4",
-      "docs/design-system/LOVABLE_KNOWLEDGE.md": "dd42c6b517cc06b13fdc9fd205fbc98c",
+      "docs/design-system/Icones_App.md": "a11c205fcc248a3fe5a264e01dca485c",
+      "docs/design-system/LOVABLE_KNOWLEDGE.md": "9452b01480d42c09f866ccf9fae707d3",
       "docs/design-system/LibApp_Drawer.md": "1dc3cabb6c00cdcabf510f5c9bd3b199",
       "docs/design-system/Libapp_AmountTile.md": "b208f149f4f07dfcdc1b0888440d6b2d",
       "docs/design-system/Libapp_AppTour.md": "529d09149d24c50929836a2f9c5c2226",
@@ -91,7 +98,7 @@
       "docs/design-system/Libapp_Carousseldot.md": "afb22a39f5e36a2a1d8468adf2764ea4",
       "docs/design-system/Libapp_Checkbox.md": "d6b9e0c4836e92231295c85801da27fa",
       "docs/design-system/Libapp_GroupTile.md": "bccab113fe28342977e49f0d5a407382",
-      "docs/design-system/Libapp_Header.md": "2b41770a824e8ac8af7e7be8480df3a8",
+      "docs/design-system/Libapp_Header.md": "34e1d10eeae5b1ecbc6462dde1e87ed7",
       "docs/design-system/Libapp_Input.md": "ef2810d80db3f9d3dda987b52ebebe17",
       "docs/design-system/Libapp_Jauge.md": "aa7224442eb8f7a334f0c7280dde20d4",
       "docs/design-system/Libapp_MessageInfo.md": "b1804ca8804b47a191681b71027b5bbf",
@@ -101,28 +108,28 @@
       "docs/design-system/Libapp_ProgressBar.md": "f45a1b985c817ace32ff7515c5953ae8",
       "docs/design-system/Libapp_ProgressStep.md": "1e291fefe9a9e673232f4b6d3553665c",
       "docs/design-system/Libapp_Quickaccess.md": "c357a1be0161de76444e9c213e6102e5",
-      "docs/design-system/Libapp_Revive.md": "5efc3c0ac2a5e7a633ca4ef24830c93b",
+      "docs/design-system/Libapp_Revive.md": "e88f0279e632f6b46f859acb10779077",
       "docs/design-system/Libapp_ReviveHome.md": "9cd158f5de922c44df447377e65397b0",
-      "docs/design-system/Libapp_ReviveHomeOffers.md": "945a1beeeba9146fd67d8c99fe168466",
+      "docs/design-system/Libapp_ReviveHomeOffers.md": "95ef98fd562ea262b251f108a65b0f0b",
       "docs/design-system/Libapp_Searchbar.md": "3f14f33aefd6c676e6a89b56f545d263",
-      "docs/design-system/Libapp_Secretcode.md": "c5504ffe5f0a2e6d48b6b96f1126f020",
+      "docs/design-system/Libapp_Secretcode.md": "9f745e0b35753c07c26faa3a586759b3",
       "docs/design-system/Libapp_Tabbar.md": "6a2f6f3bdab8dae8acc3b130c4cde46e",
-      "docs/design-system/Libapp_Tabs.md": "4c40c231172c8ffe710b225e4d50d2d8",
-      "docs/design-system/Libapp_Tile.md": "69cb57bb169a7c6e9b937f675997808d",
+      "docs/design-system/Libapp_Tabs.md": "8aec7219aefafc0a84e340a6de9b9272",
+      "docs/design-system/Libapp_Tile.md": "e9258b494fcc1ed18c1dad18c9d4ae65",
       "docs/design-system/Libapp_Title.md": "c17e0d26768313b0c95e2a00e3d24238",
       "docs/design-system/Libapp_Toaster.md": "048c2040953d043bd40c3afa241d4cf5",
       "docs/design-system/Libapp_Widget.md": "6ce7668057a0d90754ad294a746da77c",
       "docs/design-system/Menu_Layout.md": "9702598c5aaf922a6ad6956b938f697d",
       "docs/design-system/Profil_Layout.md": "c7d01e09bbae7aba5cbca4439c556e43",
       "docs/design-system/Tag.md": "c08c340426bf7861c452215e1e14299a",
-      "docs/design-system/Tooltips.md": "eb845a91cb48bb7b1b1d1e605306d322",
+      "docs/design-system/Tooltips.md": "63e4b01ab7af6ab9107b64ace0dd7a2b",
       "docs/design-system/Virements_Layout.md": "4ba2b08c01ff27312e50607b9548a214",
       "eslint.config.js": "653b9933038bf5dcf6fcfd0889774f99",
       "lovable.toml": "9636c1bf32f9901bfba4eabb92981217",
       "package.json": "fbe30ffe117b6e60b19e8dace2bfea6e",
       "public/favicon.svg": "5a7322da36354cbe8d088dc2f3143bf7",
       "public/robots.txt": "f9dff89adf98833e676de2205921996a",
-      "roadmap.md": "5ab8302c0fd54bb1d15e60eafcb45026",
+      "roadmap.md": "81be124ee50e34169a15a4d744fd38c4",
       "scripts/extract-app-icon-sheet.py": "c07afbbb67415acf2f4a24121bb1b04e",
       "scripts/generate-app-icons.py": "5360e0392ad935cb42eb46bbd4f8bef5",
       "scripts/icon-sheet-map.json": "3d6df4fd8485bf63c5ec6146aa9e70b1",
@@ -144,6 +151,7 @@
       "src/assets/icons/Chevron_right.svg": "4280836c419c90819737e2db0b20fcad",
       "src/assets/icons/IA_-_Nouvelle_nav_24x24.svg": "5a7da4a459e13b3edc11377f5c8f4937",
       "src/assets/icons/Icons.svg": "823315c8ca0af219a23ea41597872daa",
+      "src/assets/icons/Prelevements.svg": "0ea39e76b0b526d9b38c8c68164148af",
       "src/assets/icons/Reco.svg": "fc5f66fa7c58a6c22b1ab061249cf173",
       "src/assets/icons/wero-arrow-down.svg": "02c274c7d90816601be84558d63a4535",
       "src/assets/icons/wero-arrow-up.svg": "0ce2031a0f874966a2db6a452d7d189d",
@@ -160,13 +168,14 @@
       "src/components/icons/AppIcon.tsx": "730754ef78febb203788c23cc7864804",
       "src/components/icons/AvenirIcon.tsx": "6020d46d588a32ed953930f435ee241a",
       "src/components/icons/TabbarIcon.tsx": "0a9e78447e2884b3086dbf710d02086c",
-      "src/components/icons/avenir-icons.ts": "aa73c2c7f2052093e243d25af4dc2535",
+      "src/components/icons/avenir-icons.ts": "fdd4583de16cb1c741a9df0812c0c4b2",
       "src/components/icons/avenir/32/contact-adviser.svg": "73aea9a1ee64e8404ea8ef14fb12de58",
       "src/components/icons/avenir/32/contact-assistant.svg": "e070b23eea1d910d4bcf113a1a0cf28e",
       "src/components/icons/avenir/32/contact-complaint.svg": "72873887dcd8d6c730a981da46cab160",
       "src/components/icons/avenir/32/contact-help.svg": "3195981d4377de638a9cc277d6d450c4",
       "src/components/icons/avenir/32/contact-location.svg": "448775d6f63f37d5d8ae8614e62c1beb",
       "src/components/icons/avenir/32/contact-message.svg": "218c1ea87d9c450fee23963686b4496e",
+      "src/components/icons/avenir/32/direct-debit.svg": "028901b1f826717fc9ed8168f561a12c",
       "src/components/icons/avenir/32/international.svg": "e91b1909818edee572e0a83d25ac02f7",
       "src/components/icons/avenir/32/pel.svg": "32fb8adf6ac6b41c179dfae8488506fd",
       "src/components/icons/avenir/32/transfer-limit.svg": "627efb142db988acaf2ef0991b8d0d20",
@@ -1357,14 +1366,16 @@
       "src/components/icons/tabbar/sg-ia-outline.svg": "2a68fb85af98e5d4625d620e7dffa087",
       "src/components/icons/tabbar/transfers-filled.svg": "e49a342f409e157a8627fcc768f0a1c1",
       "src/components/icons/tabbar/transfers-outline.svg": "2aef1ef41e9805a9fafc8377b3eb25a8",
-      "src/components/screens/AGENTS.md": "916b5abb93c2f765d0483d56d96354bd",
-      "src/components/screens/ConnectionScreen.tsx": "3caed90651e0c3fcdc2c5c0cc883a82b",
+      "src/components/screens/AGENTS.md": "b655dbad7f28fcc688e85e8cedd82747",
+      "src/components/screens/ConnectionScreen.tsx": "0f3e9c8138976d0d1062afc770933d47",
       "src/components/screens/Gaps.tsx": "2d89a96649a4823fac895cf5c0ec3d83",
-      "src/components/screens/MobileFrame.tsx": "d7e5173465cb0be111e8088bdac7f81f",
+      "src/components/screens/MobileFrame.tsx": "6fecfb6df11f0ee30a75b24a1fac51c7",
       "src/components/screens/SecretcodeDemo.tsx": "3cca2057dbc3c4797a0cf14df0f9e58f",
+      "src/components/screens/connection-inspector-data.ts": "bfdff9a8f6fc07be0b197dc16d3819fd",
       "src/components/screens/maquette-pages.ts": "a7cf895f265906e0d29bb91c91821c2a",
       "src/components/screens/native-navigation.ts": "0e7ad2da729c00e650016db0f071f136",
       "src/components/screens/switch-platform.ts": "dfbe9716ceef62da0e108cacadd5f0a8",
+      "src/components/screens/use-wero-tour.ts": "4b1b334e6b76ba719809f13c9223c236",
       "src/components/ui/LibAppDrawer.tsx": "16f5e4e08acd92b763379320970e59c5",
       "src/components/ui/LibappAmountTile.tsx": "38c8612f2c2c8b76e28fdcf2d0bcd2ba",
       "src/components/ui/LibappAppTour.tsx": "3caefa45357fd2f4db09192dc6964f56",
@@ -1376,7 +1387,7 @@
       "src/components/ui/LibappCheckbox.tsx": "c7f3d5cedec4eaf8286538ea59c1db8a",
       "src/components/ui/LibappFieldInfo.tsx": "27d5975a0cf5ab0046eb587ba8f17ca6",
       "src/components/ui/LibappGroupTile.tsx": "5a8976b10a73386fe2aa9dbf80417c8a",
-      "src/components/ui/LibappHeader.tsx": "6d4cdea40602bc4e67ffa017cd0b9571",
+      "src/components/ui/LibappHeader.tsx": "a380d7fed6b81b078825d426a487a330",
       "src/components/ui/LibappHomeIndicator.tsx": "33fb4fef8e5243103955e40176cc099a",
       "src/components/ui/LibappInput.tsx": "353d96de72d397150d05d400cf9597f0",
       "src/components/ui/LibappJauge.tsx": "de2649afbb8677ce9d61d9a107baab50",
@@ -1391,17 +1402,17 @@
       "src/components/ui/LibappReviveHome.tsx": "10a5741fe92d1f8433079b27a800cd3c",
       "src/components/ui/LibappReviveHomeOffers.tsx": "32e21014cd6da08afed64bee8184a1cf",
       "src/components/ui/LibappSearchbar.tsx": "e8ff95e42e3493ad8760c07322ff3593",
-      "src/components/ui/LibappSecretcode.tsx": "22a4b6ab8deb64d59b533261ebb7b19b",
+      "src/components/ui/LibappSecretcode.tsx": "d5e17a6924903ae923435ebb43365c62",
       "src/components/ui/LibappStatusBar.tsx": "405b967326b79f3a7585debe5df479cf",
       "src/components/ui/LibappTabbar.tsx": "bcb51af20ce0c5a866e6b277f86fa864",
-      "src/components/ui/LibappTabs.tsx": "d68aba0909d068d3a2cafba3b25df9af",
-      "src/components/ui/LibappTile.tsx": "2671937416f711f7319b7d8f8a57fe33",
+      "src/components/ui/LibappTabs.tsx": "8a81352d4c0408beb620440452f04463",
+      "src/components/ui/LibappTile.tsx": "b46c68c38a2c6e6ba1a0152a4d351ff5",
       "src/components/ui/LibappTitle.tsx": "46da31c995557c20d38bcfc8f49631bc",
       "src/components/ui/LibappToaster.tsx": "2c660a0631d4a79e595e5975eb675ce2",
       "src/components/ui/LibappWidget.tsx": "f11b61739e8b70937109f250f15cc47e",
       "src/components/ui/Tag.tsx": "ee6ec0000e169b64b590d8c623282c7d",
-      "src/components/ui/Tooltips.tsx": "69d5ac080d2bac6cdfba8b0929eb8904",
-      "src/components/ui/TooltipsSpotlight.tsx": "83dc549d09f7e8265acfbc8d993028e8",
+      "src/components/ui/Tooltips.tsx": "cac57bdbd573d56a9572114343823d7d",
+      "src/components/ui/TooltipsSpotlight.tsx": "f2be7c28f11cd0432c913b53481f0429",
       "src/components/ui/accordion.tsx": "55f9dda62b4e3913c9b23e5015a86aef",
       "src/components/ui/alert-dialog.tsx": "96350e949e9b7b674545430a410ab89c",
       "src/components/ui/alert.tsx": "f993d7e96b1e25ce50e68ed97e11d2a8",
@@ -1452,89 +1463,97 @@
       "src/generated/ai-gateway/models.d.ts": "74c6788583e20a667a0af5ce124ce56d",
       "src/hooks/use-mobile.tsx": "c0a0bdd4638c391a1dd06ac82074e60b",
       "src/index.ts": "78f74a9c387389e8635417bfdafad0bb",
-      "src/lib/component-status.ts": "885e7a3df55e15f60f60ac21bb46c194",
+      "src/lib/component-status.ts": "cc772548298cae2aa22bfa7f8d8411b0",
       "src/lib/error-capture.ts": "f630d9686a9a989170f22eff4de7b30d",
       "src/lib/error-page.ts": "8da0ddd7569bac2676b9a5c8edff8a36",
       "src/lib/lovable-error-reporting.ts": "920280997099588d609de792663bcbf0",
       "src/lib/revive-rules.ts": "812a57097e163458fb543ba07306dbee",
+      "src/lib/tooltip-arrow.ts": "191a8bf9d5e24a7dadfe03fd152f55a6",
       "src/lib/unverified-components.ts": "5ef79e03338b01fb9d16f48186ebc837",
       "src/lib/utils.ts": "d9837f38cc05303254571985e3164050",
-      "src/routeTree.gen.ts": "b33cd20892141df176b0583c6294e255",
+      "src/routeTree.gen.ts": "12bd8f122940c2bbc796fd6555df9988",
       "src/router.tsx": "d448cb947dcf9afe7d0cf849cd6ad7f0",
       "src/routes/README.md": "b3a2f259b66fd1a11f54b6d5ac83bf57",
       "src/routes/__root.tsx": "6e2abf043bded9b8a0aaa7142f640681",
-      "src/routes/composants.tsx": "1010044244d95a9f69755ac8efbbe7a2",
-      "src/routes/icones.tsx": "975f5d5cf73d4fdf0c7a3dc7677862a0",
+      "src/routes/composants.tsx": "3611c18c4c644aac98c063d01fbc6ecf",
+      "src/routes/icones.tsx": "20146735e1b3ab61a0c09264eb98a20f",
       "src/routes/index.tsx": "4107f49112efa4735d37dd7e9316c412",
       "src/routes/kit-ui-app.tsx": "baf8edda2f277e7b73c86682489af0a0",
-      "src/routes/maquettes/accueil.tsx": "f0792f8eee0c76c0dc010d36d926e9ee",
+      "src/routes/maquettes/accueil.tsx": "e74f29cbfa8605e859cc14ac8a9124d3",
       "src/routes/maquettes/beneficiaire.tsx": "c923b2b8ab823991d8e29ece008a5091",
       "src/routes/maquettes/code-secret.tsx": "a24cbd5377f46b73d22994b2cc717ddf",
-      "src/routes/maquettes/compte.tsx": "84280a159cd14d9459f5a6ffe2b4f0bf",
-      "src/routes/maquettes/connexion.tsx": "17f8e5ff88bad12c71b3f06c4f5de222",
-      "src/routes/maquettes/contact.tsx": "ff576573587c6ac77ee782a18f8fcd1a",
+      "src/routes/maquettes/compte.tsx": "ceaaf3dabe0241016320571edaf457cb",
+      "src/routes/maquettes/connexion-inspecteur.tsx": "a4e43f3c40219557b58c2a70b673376d",
+      "src/routes/maquettes/connexion.tsx": "7ea1e501cbd0167b8b7a43fdaad1a4b1",
+      "src/routes/maquettes/contact.tsx": "3ccac73c0e7aaa0e4cdcb3b228bc39e2",
       "src/routes/maquettes/index.tsx": "84f00bdc3812653f4f9c36e1af4d0e27",
       "src/routes/maquettes/jauge.tsx": "04444556d5a5241fa0f3febe43643b8a",
-      "src/routes/maquettes/menu.tsx": "384f93c90acbfdf5acd3c926e55f3d35",
+      "src/routes/maquettes/menu.tsx": "f5660504801376c7d1903627c9ac8e2f",
       "src/routes/maquettes/profil.tsx": "4eda902b2fa5702866e5939d6de95afa",
       "src/routes/maquettes/proposition.tsx": "eaa26b2df601d0a61a68427d26e80c50",
       "src/routes/maquettes/simulateur-charges.tsx": "b79593a6985b22e7acc83c20a8e7828a",
       "src/routes/maquettes/simulateur-projet.tsx": "4ab4c866ba383f01c49e881545d25d5e",
-      "src/routes/maquettes/virements.tsx": "3fbf0077e7e760d83442f7d85df6d00d",
+      "src/routes/maquettes/virements.tsx": "d26292f2032d24f59a6e656d3309d058",
       "src/routes/notice.tsx": "743c63839e2e16fcd48dcd1c0b1030b4",
       "src/server.ts": "91c9b724fb9ad417dc7702ca0fb39157",
       "src/start.ts": "9030f90d3c25adb1524fe659ea1eb42b",
-      "src/styles.css": "15d590b5bb34a8198c46aeb4af329a38",
+      "src/styles.css": "dc5cc8a67a9c4ac5027a3a118ea9bea9",
       "src/test/app-icon-sizes.test.ts": "fc1cf2d5c5e1ae3fef32b0e48a0082d3",
       "src/test/app-routing.test.tsx": "3b9c9b575ae64ff41c57faa6a787f563",
       "src/test/avenir-icons.test.ts": "afacabc0dacaa5a2225c76caec88b164",
       "src/test/button-arrow-gap.test.tsx": "eac9d5b93840575c4a7d518f06434e62",
-      "src/test/button-behavior.test.tsx": "e4b8fc8b8fafcb80331076e2596dba26",
-      "src/test/buttonicon-label.test.tsx": "6cce0f3d05d471e220ed3478e65c2fd8",
+      "src/test/button-behavior.test.tsx": "090f80f92f690dbdb1934d941c0f5921",
+      "src/test/buttonicon-label.test.tsx": "0cd151b32629c66e5b1708c1f63ddf9f",
       "src/test/card-illustrations.test.ts": "dcf2e3dae4843e4d6b7939e22f2c576a",
       "src/test/cashback-button.test.tsx": "86c554f5d11967a7a10a92732424a038",
       "src/test/catalog-status-filter.test.tsx": "aeab784977fd2eda0aa8c42ea7120f23",
+      "src/test/connection-inspector.test.tsx": "18189a5288df337874189580065ea83c",
       "src/test/connection-screen.test.tsx": "3d2ad160bb319d997be67affe5a1de01",
       "src/test/contact-icons.test.tsx": "2c534ace74533c1577156fcf089c47f0",
-      "src/test/design-system-rules.test.ts": "07a969a020b43e5bb49606aaf3a3a07f",
+      "src/test/contact-tour.test.tsx": "45ff575a16a6abb2cbc9455363c8edfa",
+      "src/test/debit-tour.test.tsx": "77a02903154334cec56245f70286963d",
+      "src/test/design-system-rules.test.ts": "60f1492fe587bc966315dab7d13773fa",
       "src/test/field-info.test.tsx": "f7e8814da6bf114afc1061a9aaa3ec2c",
-      "src/test/header-collapse.test.tsx": "183dea5be5df77d3c057f3cdec10a64b",
-      "src/test/header-icon-zones.test.ts": "eb2de72412a486e682fab67b2c7736e5",
+      "src/test/header-collapse.test.tsx": "824d2742b6c9448c65b1f542ac722f57",
+      "src/test/header-icon-zones.test.ts": "d0acbb7d925a0432fad93349612261b8",
       "src/test/home-notifications.test.tsx": "99e9fdce1fc2e3fd4b8e3107c393e7de",
       "src/test/icon-sheet.test.tsx": "a4291f9a444e36ce4c299ca0d0782719",
       "src/test/jauge-drawer.test.tsx": "f214278b7c881cd52695a0da0c543fbb",
       "src/test/maquette-universes.test.ts": "8e41370fd4e17cc0345e62b61dfcdb40",
       "src/test/menu-actions.test.tsx": "2b86744444765c8c298b30874d04eb59",
-      "src/test/messageinfo.test.tsx": "c973adfffb8e9d89e52e7fe2fb99fcad",
+      "src/test/messageinfo.test.tsx": "529068239e57ac28a096afd217fd97ad",
       "src/test/portal-navigation.test.ts": "32acdb6ab3f4ae7a9b1049a3d4317034",
       "src/test/preconnection-header.test.tsx": "84b4942bcbd0d75f27719ddc7e533823",
       "src/test/profile-card.test.tsx": "554866cd73aa5f50ebbb9c808487cb20",
-      "src/test/profile-components.test.tsx": "1f8dd06b31fb17cb94983b9b921b359a",
+      "src/test/profile-components.test.tsx": "11d9c36de6a6a81572abc45e4a357b96",
       "src/test/progressstep-mobile.test.tsx": "b36b2022b77ba175436ff0e6c21aad51",
-      "src/test/quickaccess-shadow.test.ts": "aa9fe8f16834d857042416fc43ed2359",
+      "src/test/quickaccess-shadow.test.ts": "996429d3b827b347633fba2128982a1a",
       "src/test/raam-kit.test.tsx": "db52932f78c6f1ac78b2323bb3972076",
       "src/test/revive-rules.test.ts": "16b7d4a2758cb535a9321065918544a8",
       "src/test/revivehome-next.test.tsx": "67ec53119c11b15e8692b04da8decee4",
       "src/test/searchbar.test.tsx": "749276586bf8bf928485be36ea443158",
       "src/test/secretcode.test.tsx": "fa47b0e41dd5ba23b082d554a25d6d2c",
       "src/test/setup.ts": "ef5807c07db57482ab718e40246688a2",
-      "src/test/supplied-tile-chevron.test.tsx": "f558fda7918bea5e8ec273cf50c70a2c",
+      "src/test/supplied-tile-chevron.test.tsx": "ffb5e8c858ce31c6bf5dce21867c8e3f",
       "src/test/system-bars.test.tsx": "9c9503c73233f72e01520f91f9dbc922",
       "src/test/system-switch.test.tsx": "d52761d76a18afc50317161007d78179",
       "src/test/tabbar-conversation.test.tsx": "b671ece8a7eb95469d8fedb5e3239aea",
       "src/test/tabbar-icons.test.ts": "f0461284843c2ed2dc8caed6236fc626",
-      "src/test/tabs.test.tsx": "0aecc6746814a87c6e20da3e7bea3a1e",
+      "src/test/tabs.test.tsx": "cabe840cf26ea650d0e733e5d9c55c0e",
       "src/test/tag-native.test.tsx": "44a29d81bfcb7dc157b023e6af0b763c",
-      "src/test/tile-shadow.test.ts": "eedbc6bc19f89a6eb8526d1cf8445886",
+      "src/test/tile-shadow.test.ts": "ff241a6338fcfb0f6406839009141f65",
+      "src/test/tokens-w3c.test.ts": "80216a617e73517971b587684098a592",
+      "src/test/tooltip-arrow.test.ts": "6a8334217146cd60fa10cb4ddb9f4d5a",
       "src/test/tooltips-layout.test.tsx": "42968029cf3c7080752f529bdd0ab499",
       "src/test/tooltips-spotlight.test.tsx": "fa04d4f0c6f1cbc0589f956f320e3869",
-      "src/test/unverified-components.test.ts": "0af06b1f696b8796619d954a83dc27e3",
+      "src/test/unverified-components.test.ts": "45ea71fc973ba258e86a7972fb50d770",
       "src/test/wero-arrows.test.tsx": "7b22e70d18348681bae15b4a79feb5b5",
+      "src/test/wero-tour.test.tsx": "895b7dc01af305ddb2f7b9d3d207cec2",
       "src/test/wero-widget-actions.test.tsx": "f050a62f280aed88b442aa9700c4dcd5",
       "src/test/widget-card-variant.test.tsx": "efaa7aeaf79caf2c2749105e4989144f",
       "src/theme.css": "2f4a8295dbeb4180d8e961dbd54db3d0",
-      "src/tokens.css": "be467da4b9bf59cee6df2bd7980c5b06",
-      "src/tokens.w3c.json": "7d7b09bb9d40252ca379d0abefe912e5",
+      "src/tokens.css": "d67b5b9224b7792f57a3cfe945f6ff96",
+      "src/tokens.w3c.json": "32bf72303a1b7b44e6fd1508802907f6",
       "tsconfig.json": "3d34aff71739a382bec105bad1c6948f",
       "vite.config.ts": "180b60beec140d99f0bb7ed91fbaa4b4",
       "vitest.config.ts": "cdf9aff9538e6bc3eb92842264b030a9"
@@ -2572,6 +2591,11 @@
         "name": "--revive-tag-bg",
         "raw": "#000000",
         "source": "src/tokens.css"
+      },
+      {
+        "name": "--focus-ring-offset",
+        "raw": "2px",
+        "source": "src/tokens.css"
       }
     ],
     "spacing": [
@@ -3485,11 +3509,6 @@
       {
         "name": "--revive-body-font",
         "raw": "'Source Sans Pro', 'Source Sans 3', sans-serif",
-        "source": "src/tokens.css"
-      },
-      {
-        "name": "--input-height-textarea",
-        "raw": "96px",
         "source": "src/tokens.css"
       }
     ],
@@ -4554,11 +4573,6 @@
         "source": "src/tokens.css"
       },
       {
-        "name": "--focus-ring-offset",
-        "raw": "2px",
-        "source": "src/tokens.css"
-      },
-      {
         "name": "--input-height",
         "raw": "48px",
         "source": "src/tokens.css"
@@ -4566,6 +4580,11 @@
       {
         "name": "--input-height-transfer",
         "raw": "60px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--input-height-textarea",
+        "raw": "96px",
         "source": "src/tokens.css"
       },
       {
@@ -4919,7 +4938,7 @@
       "examples": [
         {
           "label": "Aide contextuelle",
-          "code": "<LibappFieldInfo label=\"Montant\">Montant hors frais de notaire.</LibappFieldInfo>"
+          "code": "\u003cLibappFieldInfo label=\"Montant\"\u003eMontant hors frais de notaire.\u003c/LibappFieldInfo\u003e"
         }
       ],
       "antipatterns": [
@@ -4974,7 +4993,7 @@
       "examples": [
         {
           "label": "Solde avant connexion",
-          "code": "<LibappJauge value={56} amount=\"2 345,56 €\" hidden={hidden} onToggleHidden={() => setHidden(!hidden)} />"
+          "code": "\u003cLibappJauge value={56} amount=\"2 345,56 €\" hidden={hidden} onToggleHidden={() =\u003e setHidden(!hidden)} /\u003e"
         }
       ],
       "antipatterns": [
@@ -5020,7 +5039,7 @@
       "examples": [
         {
           "label": "Profil",
-          "code": "<LibappGroupTile visualVariant=\"plain\" showText={false} items={profileItems} aria-label=\"Profil\" />"
+          "code": "\u003cLibappGroupTile visualVariant=\"plain\" showText={false} items={profileItems} aria-label=\"Profil\" /\u003e"
         }
       ],
       "antipatterns": [
@@ -5120,15 +5139,15 @@
       "examples": [
         {
           "label": "Jauge avant connexion",
-          "code": "<LibappHeader variant=\"preconnection\" />"
+          "code": "\u003cLibappHeader variant=\"preconnection\" /\u003e"
         },
         {
           "label": "Détail avec recherche",
-          "code": "<LibappHeader variant=\"search-actions\" title=\"Mes comptes\" onBack={goBack} onSearch={openSearch} onMore={openMenu} />"
+          "code": "\u003cLibappHeader variant=\"search-actions\" title=\"Mes comptes\" onBack={goBack} onSearch={openSearch} onMore={openMenu} /\u003e"
         },
         {
           "label": "Profil avec retour seul",
-          "code": "<LibappHeader variant=\"back-only\" title=\"Profil\" onBack={openMenu} />"
+          "code": "\u003cLibappHeader variant=\"back-only\" title=\"Profil\" onBack={openMenu} /\u003e"
         }
       ],
       "antipatterns": [
@@ -5260,15 +5279,15 @@
       "examples": [
         {
           "label": "Aide contextuelle",
-          "code": "<LibappInput label=\"Montant\" value=\"\" onChange={setValue} infoText=\"Montant hors frais de notaire.\" />"
+          "code": "\u003cLibappInput label=\"Montant\" value=\"\" onChange={setValue} infoText=\"Montant hors frais de notaire.\" /\u003e"
         },
         {
           "label": "Identifiant numérique",
-          "code": "<LibappInput label=\"Quel est votre identifiant ?\" labelPresentation=\"hidden\" inputMode=\"numeric\" value={identifier} onChange={setIdentifier} placeholder=\"\" />"
+          "code": "\u003cLibappInput label=\"Quel est votre identifiant ?\" labelPresentation=\"hidden\" inputMode=\"numeric\" value={identifier} onChange={setIdentifier} placeholder=\"\" /\u003e"
         },
         {
           "label": "Saisie validée",
-          "code": "<LibappInput label=\"Identifiant\" value=\"12345678\" onChange={setIdentifier} state=\"Valid\" maxLength={8} inputMode=\"numeric\" />"
+          "code": "\u003cLibappInput label=\"Identifiant\" value=\"12345678\" onChange={setIdentifier} state=\"Valid\" maxLength={8} inputMode=\"numeric\" /\u003e"
         }
       ],
       "antipatterns": [
@@ -5310,7 +5329,7 @@
       "examples": [
         {
           "label": "Rubriques déplacées avec lien",
-          "code": "<LibappMessageInfo title=\"Rubriques déplacées\" message=\"Découvrez où elles se trouvent désormais\" links={[{ label: \"Retrouver Wero\", onClick: openWero }]} onDismiss={dismissInfo} />"
+          "code": "\u003cLibappMessageInfo title=\"Rubriques déplacées\" message=\"Découvrez où elles se trouvent désormais\" links={[{ label: \"Retrouver Wero\", onClick: openWero }]} onDismiss={dismissInfo} /\u003e"
         }
       ],
       "antipatterns": [
@@ -5456,7 +5475,7 @@
       "examples": [
         {
           "label": "Profil du Menu",
-          "code": "<LibappProfileCard name=\"Camille Rosaline\" subtitle=\"Coordonnées • Identité • Résidence\" lastConnection=\"12/10/2026 à 16h56\" onClick={openProfile} />"
+          "code": "\u003cLibappProfileCard name=\"Camille Rosaline\" subtitle=\"Coordonnées • Identité • Résidence\" lastConnection=\"12/10/2026 à 16h56\" onClick={openProfile} /\u003e"
         }
       ],
       "antipatterns": [
@@ -5527,7 +5546,7 @@
       "examples": [
         {
           "label": "Première étape",
-          "code": "<LibappProgressStep totalSteps={3} currentStep={1} stepTitle=\"Projet\" />"
+          "code": "\u003cLibappProgressStep totalSteps={3} currentStep={1} stepTitle=\"Projet\" /\u003e"
         }
       ],
       "antipatterns": [
@@ -5612,7 +5631,7 @@
       "examples": [
         {
           "label": "Virement instantané",
-          "code": "<LibappReviveHome date=\"3 décembre 2026\" info=\"Compte N°0385 76543 7632\" title=\"Vous avez reçu un virement instantané\" onDismiss={dismissAlert} />"
+          "code": "\u003cLibappReviveHome date=\"3 décembre 2026\" info=\"Compte N°0385 76543 7632\" title=\"Vous avez reçu un virement instantané\" onDismiss={dismissAlert} /\u003e"
         }
       ],
       "antipatterns": [
@@ -5732,15 +5751,15 @@
       "examples": [
         {
           "label": "Sur fond blanc, sans titre",
-          "code": "<LibappSearchbar value={query} onChange={setQuery} placeholder=\"Rechercher une opération\" />"
+          "code": "\u003cLibappSearchbar value={query} onChange={setQuery} placeholder=\"Rechercher une opération\" /\u003e"
         },
         {
           "label": "Dans un header rouge",
-          "code": "<LibappSearchbar context=\"header\" label=\"Recherche\" value={query} onChange={setQuery} />"
+          "code": "\u003cLibappSearchbar context=\"header\" label=\"Recherche\" value={query} onChange={setQuery} /\u003e"
         },
         {
           "label": "Titre et aide facultatifs",
-          "code": "<LibappSearchbar label=\"Recherche\" value={query} onChange={setQuery} infoText=\"Recherche par bénéficiaire ou montant.\" />"
+          "code": "\u003cLibappSearchbar label=\"Recherche\" value={query} onChange={setQuery} infoText=\"Recherche par bénéficiaire ou montant.\" /\u003e"
         }
       ],
       "antipatterns": [
@@ -5913,15 +5932,6 @@
           "default": "CompteDetail"
         },
         {
-          "name": "amountTone",
-          "type": "enum",
-          "values": [
-            "default",
-            "positive"
-          ],
-          "default": "default"
-        },
-        {
           "name": "title",
           "type": "string",
           "required": true
@@ -5933,6 +5943,15 @@
         {
           "name": "amount",
           "type": "string"
+        },
+        {
+          "name": "amountTone",
+          "type": "enum",
+          "values": [
+            "default",
+            "positive"
+          ],
+          "default": "default"
         },
         {
           "name": "avatarInitials",
@@ -5969,19 +5988,19 @@
       "examples": [
         {
           "label": "Opération bancaire",
-          "code": "<LibappTile type=\"CompteDetail\" title=\"Cotisation annuelle\" subtitle=\"Visa Premier\" amount=\"-46,65 €\" />"
+          "code": "\u003cLibappTile type=\"CompteDetail\" title=\"Cotisation annuelle\" subtitle=\"Visa Premier\" amount=\"-46,65 €\" /\u003e"
         },
         {
           "label": "Assistance",
-          "code": "<LibappTile type=\"SoBot\" title=\"Posez-moi une question\" onClick={openAssistant} />"
+          "code": "\u003cLibappTile type=\"SoBot\" title=\"Posez-moi une question\" onClick={openAssistant} /\u003e"
         },
         {
           "label": "Informations légales",
-          "code": "<LibappTile type=\"Simple\" title=\"Informations légales\" onClick={openLegal} />"
+          "code": "\u003cLibappTile type=\"Simple\" title=\"Informations légales\" onClick={openLegal} /\u003e"
         },
         {
           "label": "Assistant Contact",
-          "code": "<LibappTile type=\"SoBot\" visualVariant=\"plain\" title=\"Posez-moi une question\" leadingIcon={<AvenirIcon name=\"contact-assistant\" />} onClick={openAssistant} />"
+          "code": "\u003cLibappTile type=\"SoBot\" visualVariant=\"plain\" title=\"Posez-moi une question\" leadingIcon={\u003cAvenirIcon name=\"contact-assistant\" /\u003e} onClick={openAssistant} /\u003e"
         }
       ],
       "antipatterns": [
@@ -6064,7 +6083,7 @@
       "examples": [
         {
           "label": "Information",
-          "code": "<LibappToaster open={visible} message=\"Documents : écran non fourni.\" onClose={close} />"
+          "code": "\u003cLibappToaster open={visible} message=\"Documents : écran non fourni.\" onClose={close} /\u003e"
         }
       ],
       "antipatterns": [
@@ -6136,11 +6155,11 @@
       "examples": [
         {
           "label": "Paiement mobile",
-          "code": "<LibappWidget type=\"Wero\" title=\"Paiement mobile\" service={{label: \"Accéder au service\", onClick: openWero}} actions={weroActions} />"
+          "code": "\u003cLibappWidget type=\"Wero\" title=\"Paiement mobile\" service={{label: \"Accéder au service\", onClick: openWero}} actions={weroActions} /\u003e"
         },
         {
           "label": "Flèches Wero fournies",
-          "code": "<LibappWidget type=\"Wero\" title=\"Paiement mobile\" service={{ label: \"Accéder au service\" }} actions={[{ label: \"Demander\", icon: <AppIcon name=\"arrow-down\" size={32} /> }, { label: \"QR code\", icon: <AppIcon name=\"qr-code-scan\" size={32} /> }, { label: \"Envoyer\", icon: <AppIcon name=\"arrow-up\" size={32} />, primary: true }]} />"
+          "code": "\u003cLibappWidget type=\"Wero\" title=\"Paiement mobile\" service={{ label: \"Accéder au service\" }} actions={[{ label: \"Demander\", icon: \u003cAppIcon name=\"arrow-down\" size={32} /\u003e }, { label: \"QR code\", icon: \u003cAppIcon name=\"qr-code-scan\" size={32} /\u003e }, { label: \"Envoyer\", icon: \u003cAppIcon name=\"arrow-up\" size={32} /\u003e, primary: true }]} /\u003e"
         }
       ],
       "antipatterns": [
@@ -6195,7 +6214,7 @@
       "examples": [
         {
           "label": "Informations légales",
-          "code": "<LibAppDrawer open={open} onClose={() => setOpen(false)} title=\"Informations légales\"><p>Informations et liens légaux</p></LibAppDrawer>"
+          "code": "\u003cLibAppDrawer open={open} onClose={() =\u003e setOpen(false)} title=\"Informations légales\"\u003e\u003cp\u003eInformations et liens légaux\u003c/p\u003e\u003c/LibAppDrawer\u003e"
         }
       ],
       "antipatterns": [
@@ -6237,8 +6256,7 @@
         },
         {
           "name": "description",
-          "type": "string",
-          "required": false
+          "type": "string"
         },
         {
           "name": "step",
@@ -6266,28 +6284,28 @@
           "default": "Bottom"
         },
         {
+          "name": "arrowOffset",
+          "type": "number",
+          "default": "50"
+        },
+        {
           "name": "onNext",
           "type": "function"
         },
         {
           "name": "onClose",
           "type": "function"
-        },
-        {
-          "name": "arrowOffset",
-          "type": "number",
-          "default": "50"
         }
       ],
       "usage": "Bulle de visite guidée avec titre, description facultative, compteur et action ; omettre la description pour une étape de localisation concise. La flèche accepte un décalage en pourcentage sur chacun des quatre bords, avec protection des coins.",
       "examples": [
         {
           "label": "Étape Wero sans description",
-          "code": "<Tooltips title=\"Wero sur votre accueil\" step={1} totalSteps={2} onNext={next} onClose={close} />"
+          "code": "\u003cTooltips title=\"Wero sur votre accueil\" step={1} totalSteps={2} onNext={next} onClose={close} /\u003e"
         },
         {
           "label": "Localiser les prélèvements avec une flèche décalée",
-          "code": "<Tooltips title=\"Retrouvez vos prélèvements ici\" position=\"Top\" arrowOffset={85} ctaLabel=\"Fermer\" onNext={close} onClose={close} />"
+          "code": "\u003cTooltips title=\"Retrouvez vos prélèvements ici\" position=\"Top\" arrowOffset={85} ctaLabel=\"Fermer\" onNext={close} onClose={close} /\u003e"
         }
       ],
       "antipatterns": [
@@ -6313,21 +6331,20 @@
         },
         {
           "name": "additionalTargetRefs",
-          "type": "readonly React.RefObject<HTMLElement | null>[]"
+          "type": "any"
         },
         {
           "name": "spotlightMode",
-          "type": "'separate' | 'grouped'",
+          "type": "enum",
+          "values": [
+            "separate",
+            "grouped"
+          ],
           "default": "separate"
         },
         {
           "name": "containerRef",
           "type": "any"
-        },
-        {
-          "name": "onClose",
-          "type": "function",
-          "required": true
         },
         {
           "name": "dismissOnBackdrop",
@@ -6340,24 +6357,24 @@
           "default": "false"
         },
         {
-          "name": "arrowOffset",
-          "type": "number",
-          "default": "automatic"
+          "name": "onClose",
+          "type": "function",
+          "required": true
         }
       ],
       "usage": "Compose Tooltips et une vraie découpe interactive par cible ; additionalTargetRefs permet de guider vers plusieurs rubriques, et spotlightMode=grouped les réunit dans un cadre unique. Activer viewportBounded sur une page longue, et dismissOnBackdrop uniquement si la visite se ferme au toucher ailleurs. La flèche pointe automatiquement vers la cible après ajustement aux limites du cadre.",
       "examples": [
         {
           "label": "Localiser Wero dans une page longue",
-          "code": "<TooltipsSpotlight open={open} targetRef={targetRef} containerRef={mobileRef} viewportBounded dismissOnBackdrop title=\"Wero sur votre accueil\" step={1} totalSteps={2} onNext={next} onClose={close} />"
+          "code": "\u003cTooltipsSpotlight open={open} targetRef={targetRef} containerRef={mobileRef} viewportBounded dismissOnBackdrop title=\"Wero sur votre accueil\" step={1} totalSteps={2} onNext={next} onClose={close} /\u003e"
         },
         {
           "label": "Localiser deux rubriques dans Contact",
-          "code": "<TooltipsSpotlight open={open} targetRef={complaintRef} additionalTargetRefs={extraTargets} spotlightMode=\"grouped\" containerRef={mobileRef} viewportBounded dismissOnBackdrop title=\"Retrouvez dans contact vos rubriques\" position=\"Bottom\" ctaLabel=\"Fermer\" onNext={close} onClose={close} />"
+          "code": "\u003cTooltipsSpotlight open={open} targetRef={complaintRef} additionalTargetRefs={extraTargets} spotlightMode=\"grouped\" containerRef={mobileRef} viewportBounded dismissOnBackdrop title=\"Retrouvez dans contact vos rubriques\" position=\"Bottom\" ctaLabel=\"Fermer\" onNext={close} onClose={close} /\u003e"
         },
         {
           "label": "Localiser les prélèvements avec une flèche décalée",
-          "code": "<TooltipsSpotlight open={open} targetRef={targetRef} containerRef={mobileRef} viewportBounded dismissOnBackdrop title=\"Retrouvez vos prélèvements ici\" position=\"Top\" ctaLabel=\"Fermer\" onNext={close} onClose={close} />"
+          "code": "\u003cTooltipsSpotlight open={open} targetRef={targetRef} containerRef={mobileRef} viewportBounded dismissOnBackdrop title=\"Retrouvez vos prélèvements ici\" position=\"Top\" ctaLabel=\"Fermer\" onNext={close} onClose={close} /\u003e"
         }
       ],
       "antipatterns": [
@@ -6397,19 +6414,19 @@
       "examples": [
         {
           "label": "Logo Wero",
-          "code": "<AppIcon name=\"wero\" size={48} label=\"Wero\" />"
+          "code": "\u003cAppIcon name=\"wero\" size={48} label=\"Wero\" /\u003e"
         },
         {
           "label": "Pictogramme vectorisé",
-          "code": "<AppIcon name=\"bell\" variant=\"flattened\" size={32} />"
+          "code": "\u003cAppIcon name=\"bell\" variant=\"flattened\" size={32} /\u003e"
         },
         {
           "label": "Chevron des tuiles fourni",
-          "code": "<AppIcon name=\"chevron-right\" variant=\"compact\" size={16} />"
+          "code": "\u003cAppIcon name=\"chevron-right\" variant=\"compact\" size={16} /\u003e"
         },
         {
           "label": "Flèche Wero",
-          "code": "<AppIcon name=\"arrow-down\" size={32} />"
+          "code": "\u003cAppIcon name=\"arrow-down\" size={32} /\u003e"
         }
       ],
       "antipatterns": [
@@ -6501,11 +6518,11 @@
       "examples": [
         {
           "label": "Offre à l’accueil",
-          "code": "<LibappRevive title=\"Protégez votre famille\" tag=\"Assurance\" legal=\"Offre soumise à conditions.\" onDismiss={dismissOffer} />"
+          "code": "\u003cLibappRevive title=\"Protégez votre famille\" tag=\"Assurance\" legal=\"Offre soumise à conditions.\" onDismiss={dismissOffer} /\u003e"
         },
         {
           "label": "Connexion",
-          "code": "<LibappRevive placement=\"connexion\" visualSrc={visualUrl} title=\"Payez avec votre mobile\" subtitle=\"Activez Apple Pay\" cta=\"Activer\" onAction={activate} />"
+          "code": "\u003cLibappRevive placement=\"connexion\" visualSrc={visualUrl} title=\"Payez avec votre mobile\" subtitle=\"Activez Apple Pay\" cta=\"Activer\" onAction={activate} /\u003e"
         }
       ],
       "antipatterns": [
@@ -6538,11 +6555,11 @@
       "examples": [
         {
           "label": "Virement International",
-          "code": "<AvenirIcon name=\"international\" size={32} />"
+          "code": "\u003cAvenirIcon name=\"international\" size={32} /\u003e"
         },
         {
           "label": "Messagerie Contact",
-          "code": "<AvenirIcon name=\"contact-message\" size={32} />"
+          "code": "\u003cAvenirIcon name=\"contact-message\" size={32} /\u003e"
         }
       ],
       "antipatterns": [
@@ -6633,6 +6650,11 @@
     },
     {
       "file": "src/assets/icons/Icons.svg",
+      "kind": "icon",
+      "format": "svg"
+    },
+    {
+      "file": "src/assets/icons/Prelevements.svg",
       "kind": "icon",
       "format": "svg"
     },
