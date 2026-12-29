@@ -12,8 +12,8 @@ const textClasses: Record<TabsColor, string> = {
   neutral: 'text-[var(--tabs-neutral-text-default)] font-[family-name:var(--font-heading)]',
 };
 const indicatorClasses: Record<TabsColor, string> = {
-  white: 'h-[var(--tabs-indicator-height)] rounded-full bg-[var(--tabs-white-indicator-active)]',
-  black: 'h-[var(--tabs-indicator-height)] rounded-full bg-[var(--tabs-black-indicator-active)]',
+  white: 'h-[var(--tabs-indicator-height)] rounded-[var(--radius-pill)] bg-[var(--tabs-white-indicator-active)]',
+  black: 'h-[var(--tabs-indicator-height)] rounded-[var(--radius-pill)] bg-[var(--tabs-black-indicator-active)]',
   neutral: 'h-[var(--tabs-neutral-indicator-height)] bg-[var(--tabs-neutral-indicator-active)]',
 };
 
@@ -54,7 +54,7 @@ export const LibappTabs = React.forwardRef<HTMLDivElement, LibappTabsProps>(
               role="tab"
               aria-selected={isActive}
               onClick={() => onTabChange(tab.id)}
-              className={`libapp-focus-inset ${color === 'white' ? 'libapp-focus-inverse ' : ''}relative flex min-w-0 flex-1 basis-0 rounded-[var(--radius-8)] items-center justify-center whitespace-nowrap border-0 bg-transparent text-[16px] leading-none ${textClasses[color]} ${isActive ? (isNeutral ? 'font-medium' : 'font-semibold') : 'font-normal'}`}
+              className={`libapp-focus-inset ${color === 'white' ? 'libapp-focus-inverse ' : ''}relative flex min-w-0 flex-1 basis-0 rounded-[var(--radius-8)] items-center justify-center whitespace-nowrap border-0 bg-transparent text-[length:var(--font-size-16)] leading-[var(--line-height-24)] ${textClasses[color]} ${isActive ? (isNeutral ? 'font-medium' : 'font-semibold') : 'font-[number:var(--font-weight-regular)]'}`}
             >
               <span>{tab.label}</span>
               {isActive && (

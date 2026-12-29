@@ -306,7 +306,7 @@ function ComposantsPage() {
   const cardTypes: CardType[] = ["Visa", "Visa Evolution", "Visa Premier", "Visa Infinite", "Mastercard", "Gold Mastercard", "Service Eclair CIRRUS"];
   const toasts: ToasterStatus[] = ["info", "success", "danger"];
   const positions: TooltipPosition[] = ["Top", "Bottom", "Left", "Right"];
-  const headers: HeaderVariant[] = ["home-tabs", "search-actions", "logout-only", "back-only", "overlap", "preconnection"];
+  const headers: HeaderVariant[] = ["home-tabs", "search-actions", "logout-only", "back-only", "overlap", "surface", "preconnection"];
   const tabIds: TabId[] = ["accueil", "virements", "cartes", "sobot", "menu"];
   const icon = <AppIcon name="chevron-down" size={16} className="-rotate-90" />;
 

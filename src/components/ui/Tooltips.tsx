@@ -62,7 +62,7 @@ export const Tooltips = React.forwardRef<HTMLDivElement, TooltipsProps>(
               type="button"
               onClick={onClose}
               aria-label="Fermer l'aide"
-              className="libapp-focus-icon flex h-[var(--tooltip-close-size)] w-[var(--tooltip-close-size)] shrink-0 cursor-pointer items-center justify-center rounded border-0 bg-transparent p-0 text-[var(--color-icon-primary)] "
+              className="libapp-focus-icon flex h-[var(--tooltip-close-size)] w-[var(--tooltip-close-size)] shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-4)] border-0 bg-transparent p-0 text-[var(--color-icon-primary)] "
             >
               <X className="h-full w-full" strokeWidth={1.8} aria-hidden="true" />
             </button>

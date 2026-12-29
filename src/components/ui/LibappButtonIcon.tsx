@@ -32,7 +32,7 @@ export const LibappButtonIcon: React.FC<LibappButtonIconProps> = ({
     }
     switch (variantStyle) {
       case 'Primary':
-        return 'bg-[var(--buttonicon-primary-bg)] text-[var(--buttonicon-primary-icon)] border-0 hover:opacity-90 cursor-pointer';
+        return 'bg-[var(--buttonicon-primary-bg)] text-[var(--buttonicon-primary-icon)] border-0 hover:opacity-[var(--opacity-hover)] cursor-pointer';
       case 'Secondary':
         return 'bg-[var(--buttonicon-secondary-bg)] text-[var(--buttonicon-secondary-icon)] border-[length:var(--buttonicon-border-width)] border-[var(--buttonicon-secondary-border)] hover:bg-[var(--color-bg-default)] cursor-pointer';
       case 'Tertiary':

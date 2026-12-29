@@ -32,7 +32,7 @@
 ## 2. Règles d'Assemblage des Écrans Types
 
 ### A. Accueil Connecté (`HomePage` — `HP`)
-1. **En-tête (`Libapp_Header` `variant="home-tabs"`) :** Bandeau rouge marque (`#E9041E`) avec Status Bar iOS, actions rapides (`Contact`, `Notification`, `Logout`) et instance `Libapp_Tabs` (`Comptes`, `Emprunter`, `Epargner`, `Assurer`). Sticky sur l’accueil : les actions se replient progressivement au scroll descendant et se redéploient à la remontée ; Status Bar et rubriques restent visibles.
+1. **En-tête (`Libapp_Header` `variant="home-tabs"`) :** Bandeau rouge marque (`#E9041E`) avec Status Bar iOS, actions rapides (`Contact`, `Notification`, `Logout`) et instance `Libapp_Tabs` (`Comptes`, `Emprunter`, `Épargner`, `Assurer`). Sticky sur l’accueil : les actions se replient progressivement au scroll descendant et se redéploient à la remontée ; Status Bar et rubriques restent visibles.
 2. **Notifications (sans chevauchement) :** Carrousel partagé de notifications d’alerting `Libapp_ReviveHome` (modèle unique) et de bannières `LibappRevive`, placé à `16px` sous le bas du header (aucune superposition, cf. `HomePage_Layout.md`). Les tuiles se balayent horizontalement, ne comportent pas de pastilles de pagination et se ferment individuellement.
 3. **Bannière avantages (`Libapp_ReviveHomeOffers`) :** Encart `"Les offres du moment / Découvrez vos avantages"` avec bouton `"J'en profite"`.
 4. **Sections de comptes (`Libapp_Widget`) :** Titres `"Mes comptes courants"`, `"Mon épargne"` suivis des tuiles de comptes et soldes.
@@ -542,7 +542,7 @@ Case à cocher permettant à l'utilisateur de sélectionner une ou plusieurs opt
 ## Rôle & Contexte d'usage
 En-tête principal de l'application mobile Société Générale (DS App), placé tout en haut du viewport (`390px`) et intégrant nativement la barre de statut système (`iOS Status Bar - iPhone`).
 
-* **Variante Home Page (`home-tabs`) :** Utilisée sur l'écran d'accueil principal (`HP`) pour exposer les accès transverses (`Contact`, `Notification`, `Logout`) et la navigation par rubriques via l'instance imbriquée `Libapp_Tabs` (`Comptes`, `Emprunter`, `Epargner`, `Assurer`).
+* **Variante Home Page (`home-tabs`) :** Utilisée sur l'écran d'accueil principal (`HP`) pour exposer les accès transverses (`Contact`, `Notification`, `Logout`) et la navigation par rubriques via l'instance imbriquée `Libapp_Tabs` (`Comptes`, `Emprunter`, `Épargner`, `Assurer`).
 * **Variante Sous-page Brand (`search-actions` / `logout-only`) :** Utilisée sur les pages internes à forte identité marque avec retour arrière (`Chevron`), titre centré et actions contextuelles à droite (`Search` + `Dots`, ou `Logout` seul).
 * **Variante Illustration chevauchante (`overlap`) :** Utilisée sur les fiches produit/service ou pages de détail mettant en avant un visuel encadré (`Illustration`, ex. logo partenaire/service) qui déborde à cheval sur le bord inférieur du header.
 * **Variante Standard / Tunnel (`surface` — issue des écrans types) :** Fond blanc (`--color-bg-surface`) utilisé dans les parcours multi-étapes (`Simulateur de financement`, `Ouverture de compte`) et écrans secondaires (`Compte bancaire`, `Profil`), souvent suivi d'un composant Stepper.
@@ -574,7 +574,7 @@ Selon les 4 configurations officielles de la section *Anatomy* :
    * `Contact` (INSTANCE) : Icône relation client/messagerie à droite.
    * `Notification` (INSTANCE) : Icône cloche à droite.
    * `Logout` (INSTANCE) : Icône déconnexion à l'extrême droite.
-   * `Libapp_Tabs` (INSTANCE) : Barre d'onglets horizontale ancrée en bas du header (`Comptes`, `Emprunter`, `Epargner`, `Assurer`) avec indicateur blanc sous l'onglet actif.
+   * `Libapp_Tabs` (INSTANCE) : Barre d'onglets horizontale ancrée en bas du header (`Comptes`, `Emprunter`, `Épargner`, `Assurer`) avec indicateur blanc sous l'onglet actif.
 
 ## Propriétés & Variantes officielles
 * **`variant` :**
@@ -582,18 +582,18 @@ Selon les 4 configurations officielles de la section *Anatomy* :
   * `search-actions` : Retour `Chevron` + `Titre page` + actions `Search` et `Dots`.
   * `logout-only` : `Titre page` centré + action `Logout` à droite (sans chevron retour).
   * `overlap` : Retour `Chevron` + `Titre page` + médaillon `Illustration` / `Lottie` centré à cheval sur le bord inférieur.
-  * `surface` *(extension écrans types)* : Fond blanc `--header-surface-bg` avec titre et icônes noirs.
+  * `surface` : fond blanc `--header-surface-bg`, titre et pictogrammes noirs, barre de statut foncée. Retour à gauche ; recherche et menu affichés seulement si `onSearch` ou `onMore` est fourni. Pour les parcours en plusieurs étapes.
 * **`title` (string) :** Libellé de la page (ex. `"Titre"`, `"Compte bancaire"`). Non affiché sur `home-tabs`.
-* **`tabs` & `activeTab` (pour `home-tabs`) :** Liste des onglets (`Comptes`, `Emprunter`, `Epargner`, `Assurer`) et onglet sélectionné.
+* **`tabs` & `activeTab` (pour `home-tabs`) :** Liste des onglets (`Comptes`, `Emprunter`, `Épargner`, `Assurer`) et onglet sélectionné.
 * **`illustration` (ReactNode, pour `overlap`) :** Contenu visuel / animation Lottie du badge chevauchant.
 
 ## Dimensions & Tokens appliqués
 * **Largeur :** `390px` (pleine largeur viewport).
 * **Zones de pictogrammes :** chaque action occupe une zone de `24px × 24px` (`--header-icon-size`), espacée de `24px` de sa voisine (`--header-icon-gap`) et placée à `16px` du bord de l'écran (`--header-icon-edge`). La rangée conserve `44px` de haut.
 * **Hauteur :**
-  * Variantes standard (`search-actions`, `logout-only`, `overlap`) : `~96px` à `104px` (incluant `44px` de Status Bar iOS + `52px`–`60px` de barre de navigation) `[À confirmer sur page Measurements]`.
+  * Variantes standard (`search-actions`, `logout-only`, `overlap`) : `~96px` à `104px` (incluant `44px` de Status Bar iOS + `52px`–`60px` de barre de navigation) ``.
   * Variante `home-tabs` : `~136px` à `144px` (incluant la rangée `Libapp_Tabs` en bas) `[À confirmer]`.
-  * Médaillon `Illustration` (`overlap`) : `~56px × 56px` à `64px × 64px`, débordement inférieur de `50%` (`-28px` / `-32px`), fond `--header-brand-overlap-bg` (`#FFFFFF`), border-radius `8px` à `12px` `[À confirmer]`.
+  * Médaillon `Illustration` (`overlap`) : 56 × 56 px (`--header-overlap-size`), débordement de 28 px, fond `--header-brand-overlap-bg`, arrondi 12 px, ombre `--shadow-elevated`.
 * **Couleurs :**
   * Fond Brand : `var(--header-brand-bg)` (`#E9041E`)
   * Texte & Titres : `var(--header-brand-text-default)` (`#FFFFFF`)
@@ -610,7 +610,7 @@ Selon les 4 configurations officielles de la section *Anatomy* :
 * **À éviter :**
   * Ne jamais combiner un `Chevron` retour avec la barre d'onglets `Libapp_Tabs` dans le même header.
   * Ne pas dépasser 4 onglets visibles sans défilement dans `Libapp_Tabs`.
-  * Ne pas utiliser de texte de titre long qui entrerait en collision avec le `Chevron` à gauche ou les icônes `Search` / `Dots` à droite.
+  * Un titre de plus de deux lignes : il passe à la ligne sans être coupé, puis s'arrête à deux.
 
 
 ---
@@ -1124,7 +1124,7 @@ Barre de navigation principale ancrée en bas de l'écran (`bottom: 0`) permetta
 ## Rôle & Contexte d'usage
 Barre de navigation secondaire par onglets horizontaux permettant de basculer entre plusieurs vues ou rubriques au sein d'un même contexte.
 
-* **Variante `HomePage` (`color="white"`) :** Intégrée directement dans la partie basse de `Libapp_Header` (variante `home-tabs`) sur fond rouge marque (`#E9041E`). Permet de naviguer entre les 4 univers principaux de l'application (`Comptes`, `Emprunter`, `Epargner`, `Assurer`).
+* **Variante `HomePage` (`color="white"`) :** Intégrée directement dans la partie basse de `Libapp_Header` (variante `home-tabs`) sur fond rouge marque (`#E9041E`). Permet de naviguer entre les 4 univers principaux de l'application (`Comptes`, `Emprunter`, `Épargner`, `Assurer`).
 * **Variante `Détails de compte` (`color="black"`) :** Utilisée sur fond clair (`--color-bg-surface` ou `--color-bg-default`) dans l'écran de détail d'un compte (`Compte bancaire`) pour basculer entre 2 vues (`Solde indicatif` et `Solde à venir`).
 
 ## Anatomie
@@ -1135,7 +1135,7 @@ Le composant est constitué d'un conteneur horizontal regroupant des instances i
 
 ## Propriétés & Variantes officielles
 * **`Type` (Variant) :**
-  * `HomePage` *(défaut)* : Affiche **4 instances** de `Tab_base` (`Comptes`, `Emprunter`, `Epargner`, `Assurer`).
+  * `HomePage` *(défaut)* : Affiche **4 instances** de `Tab_base` (`Comptes`, `Emprunter`, `Épargner`, `Assurer`).
   * `Détails de compte` : Affiche **2 instances** de `Tab_base` (`Solde indicatif`, `Solde à venir`).
 * **`color` (Variant) :**
   * `white` : Texte blanc (`--tabs-white-text-default`) et soulignement blanc (`--tabs-white-indicator-active`), conçu pour un fond sombre ou rouge marque (`Libapp_Header`).

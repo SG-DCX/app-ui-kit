@@ -25,7 +25,7 @@ export const LibappQuickaccess: React.FC<LibappQuickaccessProps> = ({
     className={`libapp-focus-text mx-auto flex min-w-[var(--quickaccess-size)] flex-col items-center justify-start gap-[var(--quickaccess-label-gap)] bg-transparent border-0 p-0 cursor-pointer group rounded-[var(--radius-12)] ${className}`}
   >
     <span
-      className={`flex h-[var(--quickaccess-size)] w-[var(--quickaccess-size)] shrink-0 items-center justify-center rounded-full shadow-[var(--quickaccess-shadow)] transition-transform group-hover:scale-105 text-[var(--quickaccess-icon-default)] ${
+      className={`flex h-[var(--quickaccess-size)] w-[var(--quickaccess-size)] shrink-0 items-center justify-center rounded-[var(--radius-pill)] shadow-[var(--quickaccess-shadow)] transition-transform group-hover:scale-105 text-[var(--quickaccess-icon-default)] ${
         variantStyle === 'Tertiary' ? 'bg-[var(--color-bg-brand-light)]' : 'bg-[var(--quickaccess-bg-default)]'
       }`}
     >

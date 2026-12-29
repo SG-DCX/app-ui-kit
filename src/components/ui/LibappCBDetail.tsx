@@ -26,7 +26,7 @@ export const LibappCBDetail: React.FC<LibappCBDetailProps> = ({
     <div className={`w-[var(--cbdetail-width)] flex flex-col items-center gap-[var(--cbdetail-gap)] ${className}`}>
       {/* CB_base (286px x 176px) */}
       <img src={getCardIllustration(type).url} alt={`Carte ${type}`} width={286} height={176} className="w-[var(--cbdetail-visual-width)] h-[var(--cbdetail-visual-height)] rounded-[var(--cbdetail-visual-radius)] object-contain select-none" />
-      <div className="flex flex-col items-center gap-[var(--cbdetail-text-gap)] text-[14px] text-[var(--color-text-primary)] font-[family-name:var(--font-body)]">
+      <div className="flex flex-col items-center gap-[var(--cbdetail-text-gap)] text-[length:var(--font-size-14)] text-[var(--color-text-primary)] font-[family-name:var(--font-body)]">
         <span>**** **** **** {lastFourDigits.slice(-4)}</span>
         <span>{holderName}</span>
       </div>
@@ -36,18 +36,18 @@ export const LibappCBDetail: React.FC<LibappCBDetailProps> = ({
         <button
           type="button"
           onClick={onChangeCard}
-          className="libapp-focus w-[var(--cbdetail-action-width)] min-h-[var(--cbdetail-action-height)] px-[var(--cbdetail-action-padding-x)] rounded-[var(--cbdetail-action-radius)] bg-[var(--cbdetail-action-bg)] shadow-sm border-[length:var(--cbdetail-action-border-width)] border-[var(--color-border-disabled)] flex items-center justify-center gap-[var(--cbdetail-action-gap)] text-[13px] font-semibold text-[var(--color-text-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
+          className="libapp-focus w-[var(--cbdetail-action-width)] min-h-[var(--cbdetail-action-height)] px-[var(--cbdetail-action-padding-x)] rounded-[var(--cbdetail-action-radius)] bg-[var(--cbdetail-action-bg)] shadow-[var(--shadow-elevated)] border-[length:var(--cbdetail-action-border-width)] border-[var(--color-border-disabled)] flex items-center justify-center gap-[var(--cbdetail-action-gap)] text-[length:var(--font-size-13)] font-semibold text-[var(--color-text-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
         >
-          <AppIcon name="sync" className="w-[16px] h-[16px] shrink-0" />
+          <AppIcon name="sync" className="size-[var(--size-icon-16)] shrink-0" />
           <span className="min-w-0 text-center">Changer ma carte</span>
         </button>
 
         <button
           type="button"
           onClick={onAddOption}
-          className="libapp-focus w-[var(--cbdetail-action-width)] min-h-[var(--cbdetail-action-height)] px-[var(--cbdetail-action-padding-x)] rounded-[var(--cbdetail-action-radius)] bg-[var(--cbdetail-action-bg)] shadow-sm border-[length:var(--cbdetail-action-border-width)] border-[var(--color-border-disabled)] flex items-center justify-center gap-[var(--cbdetail-action-gap)] text-[13px] font-semibold text-[var(--color-text-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
+          className="libapp-focus w-[var(--cbdetail-action-width)] min-h-[var(--cbdetail-action-height)] px-[var(--cbdetail-action-padding-x)] rounded-[var(--cbdetail-action-radius)] bg-[var(--cbdetail-action-bg)] shadow-[var(--shadow-elevated)] border-[length:var(--cbdetail-action-border-width)] border-[var(--color-border-disabled)] flex items-center justify-center gap-[var(--cbdetail-action-gap)] text-[length:var(--font-size-13)] font-semibold text-[var(--color-text-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
         >
-          <AppIcon name="plus" className="w-[16px] h-[16px] shrink-0" />
+          <AppIcon name="plus" className="size-[var(--size-icon-16)] shrink-0" />
           <span className="min-w-0 text-center">Ajouter une option</span>
         </button>
       </div>

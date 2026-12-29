@@ -51,13 +51,13 @@ const body: React.CSSProperties = { fontFamily: 'var(--font-body)' };
 const Divider = () => <div aria-hidden className="h-[var(--widget-border-width)] w-full bg-[var(--widget-divider)]" />;
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <span style={head} className="truncate text-[14px] font-bold text-[var(--widget-label-text)]">{children}</span>
+  <span style={head} className="truncate text-[length:var(--font-size-14)] font-bold text-[var(--widget-label-text)]">{children}</span>
 );
 const Sub = ({ children }: { children: React.ReactNode }) => (
-  <span style={body} className="text-[14px] text-[var(--widget-number-text)]">{children}</span>
+  <span style={body} className="text-[length:var(--font-size-14)] text-[var(--widget-number-text)]">{children}</span>
 );
 const Amount = ({ value, positive = true }: { value: string; positive?: boolean }) => (
-  <span style={head} className={`shrink-0 whitespace-nowrap text-[16px] font-semibold ${positive ? 'text-[var(--widget-amount-text)]' : 'text-[var(--widget-label-text)]'}`}>{value}</span>
+  <span style={head} className={`shrink-0 whitespace-nowrap text-[length:var(--font-size-16)] font-semibold ${positive ? 'text-[var(--widget-amount-text)]' : 'text-[var(--widget-label-text)]'}`}>{value}</span>
 );
 
 const Row = ({ onClick, children, cols, wero = false }: { onClick?: (() => void) | undefined; children: React.ReactNode; cols: string; wero?: boolean }) => {
@@ -131,8 +131,8 @@ export const LibappWidget = React.forwardRef<HTMLElement, LibappWidgetProps>(fun
         {type === 'Cashback' && cashback && (
           <div className="flex flex-col gap-[var(--widget-gap)] p-[var(--widget-padding)]">
             {cashback.logo}
-            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2"><Label>Cagnotte</Label><Amount value={cashback.amount} /></div>
-            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2"><Sub>Remboursements en attente</Sub><Sub>{cashback.pending}</Sub></div>
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-[var(--spacing-8)]"><Label>Cagnotte</Label><Amount value={cashback.amount} /></div>
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-[var(--spacing-8)]"><Sub>Remboursements en attente</Sub><Sub>{cashback.pending}</Sub></div>
             <div className="flex justify-center">
               <LibappButton
                 variant="primary"

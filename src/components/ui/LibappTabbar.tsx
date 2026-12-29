@@ -70,7 +70,7 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
   return (
     <nav
       aria-label="Navigation principale"
-      className={`w-full max-w-[390px] bg-[var(--tabbar-bg-default)] border-t-[length:var(--tabbar-border-width)] border-[var(--tabbar-border-top)] shadow-[var(--tabbar-shadow)] ${className}`}
+      className={`w-full max-w-[var(--layout-screen-width)] bg-[var(--tabbar-bg-default)] border-t-[length:var(--tabbar-border-width)] border-[var(--tabbar-border-top)] shadow-[var(--tabbar-shadow)] ${className}`}
     >
       <ul className="grid grid-cols-5 min-h-[var(--tabbar-row-height)] m-0 p-0 list-none">
         {tabs.map((tab) => {
@@ -95,7 +95,7 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
                       data-badge="conversation"
                       aria-hidden="true"
                       viewBox="0 0 19 13"
-                      className="absolute -top-[2px] left-[14px] h-[var(--tabbar-conversation-badge-height)] w-[var(--tabbar-conversation-badge-width)]"
+                      className="absolute -top-[var(--spacing-2)] left-[var(--tabbar-conversation-offset-x)] h-[var(--tabbar-conversation-badge-height)] w-[var(--tabbar-conversation-badge-width)]"
                     >
                       <path d="M0 6.08C0 2.72211 2.72211 0 6.08 0H12.4449C16.0652 0 19 2.93481 19 6.55508C19 10.1145 16.1145 13 12.5551 13H0.6281C0.28121 13 0 12.7188 0 12.3719V6.08Z" fill="var(--tabbar-badge-bg)" />
                       <circle cx="5.5" cy="6.5" r="1.5" fill="var(--color-text-inverse)" />
@@ -104,7 +104,7 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
                     </svg>
                   )}
                   {badge && !conversation && (
-                    <span data-badge="dot" className="absolute top-[-1px] right-[-6px] h-[var(--tabbar-badge-size)] w-[var(--tabbar-badge-size)] rounded-full bg-[var(--tabbar-badge-bg)]" />
+                    <span data-badge="dot" className="absolute -top-[var(--tabbar-badge-offset-y)] -right-[var(--tabbar-badge-offset-x)] h-[var(--tabbar-badge-size)] w-[var(--tabbar-badge-size)] rounded-[var(--radius-pill)] bg-[var(--tabbar-badge-bg)]" />
                   )}
                 </span>
 
@@ -112,7 +112,7 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
                   className={`text-[length:var(--tabbar-label-font-size)] leading-[var(--tabbar-label-line-height)] whitespace-nowrap transition-colors ${
                     isActive
                       ? 'font-semibold text-[var(--tabbar-item-text-active)]'
-                      : 'font-normal text-[var(--tabbar-item-text-default)]'
+                      : 'font-[number:var(--font-weight-regular)] text-[var(--tabbar-item-text-default)]'
                   }`}
                 >
                   {tab.label}

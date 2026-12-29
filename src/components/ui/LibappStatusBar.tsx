@@ -14,15 +14,15 @@ export const LibappStatusBar = React.forwardRef<HTMLDivElement, LibappStatusBarP
       ref={ref}
       aria-hidden="true"
       data-system="statusbar"
-      className={`flex h-[var(--statusbar-height)] items-center justify-between px-[var(--statusbar-padding-x)] pt-[var(--statusbar-padding-top)] text-[length:var(--statusbar-font-size)] font-semibold leading-none select-none ${
+      className={`flex h-[var(--statusbar-height)] items-center justify-between px-[var(--statusbar-padding-x)] pt-[var(--statusbar-padding-top)] text-[length:var(--statusbar-font-size)] font-semibold leading-[var(--line-height-20)] select-none ${
         tone === 'light' ? 'text-[var(--statusbar-text-light)]' : 'text-[var(--statusbar-text-dark)]'
       } ${className}`}
     >
-      <span className="w-[54px] text-center">09:41</span>
+      <span className="w-[var(--statusbar-time-width)] text-center">09:41</span>
       <span className="flex items-center gap-[var(--statusbar-icon-gap)]">
-        <Signal className="h-[14px] w-[17px]" strokeWidth={2.4} />
-        <Wifi className="h-[14px] w-[16px]" strokeWidth={2.4} />
-        <BatteryFull className="h-[14px] w-[26px]" strokeWidth={1.8} />
+        <Signal className="h-[var(--statusbar-icon-height)] w-[var(--statusbar-signal-width)]" strokeWidth={2.4} />
+        <Wifi className="h-[var(--statusbar-icon-height)] w-[var(--statusbar-wifi-width)]" strokeWidth={2.4} />
+        <BatteryFull className="h-[var(--statusbar-icon-height)] w-[var(--statusbar-battery-width)]" strokeWidth={1.8} />
       </span>
     </div>
   ),

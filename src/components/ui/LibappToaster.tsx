@@ -52,13 +52,13 @@ export const LibappToaster = React.forwardRef<HTMLDivElement, LibappToasterProps
       ref={ref}
       role={status === 'danger' ? 'alert' : 'status'}
       aria-live={status === 'danger' ? 'assertive' : 'polite'}
-      className={`fixed bottom-[var(--toaster-offset-bottom)] left-1/2 -translate-x-1/2 z-50 w-full max-w-[var(--toaster-width)] min-h-[var(--toaster-min-height)] px-[var(--toaster-padding-x)] py-[var(--toaster-padding-y)] rounded-[var(--toaster-radius)] shadow-lg flex items-center justify-between gap-[var(--toaster-gap)] text-[var(--toaster-text-inverse)] ${bg} ${className}`}
+      className={`fixed bottom-[var(--toaster-offset-bottom)] left-1/2 -translate-x-1/2 z-50 w-full max-w-[var(--toaster-width)] min-h-[var(--toaster-min-height)] px-[var(--toaster-padding-x)] py-[var(--toaster-padding-y)] rounded-[var(--toaster-radius)] shadow-[var(--shadow-elevated)] flex items-center justify-between gap-[var(--toaster-gap)] text-[var(--toaster-text-inverse)] ${bg} ${className}`}
     >
       <div className="flex items-center gap-[var(--toaster-icon-gap)] min-w-0">
         <Icon className="size-[var(--toaster-icon-size)] shrink-0" />
         <span
           style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-          className="text-[length:var(--toaster-font-size)] font-normal leading-snug"
+          className="text-[length:var(--toaster-font-size)] font-[number:var(--font-weight-regular)] leading-[var(--line-height-20)]"
         >
           {message}
         </span>
@@ -68,7 +68,7 @@ export const LibappToaster = React.forwardRef<HTMLDivElement, LibappToasterProps
         type="button"
         onClick={onClose}
         aria-label="Fermer la notification"
-        className="libapp-focus-icon libapp-focus-inverse size-[var(--toaster-close-size)] p-0 bg-transparent border-0 flex items-center justify-center text-current cursor-pointer shrink-0 rounded hover:opacity-80 "
+        className="libapp-focus-icon libapp-focus-inverse size-[var(--toaster-close-size)] p-0 bg-transparent border-0 flex items-center justify-center text-current cursor-pointer shrink-0 rounded-[var(--radius-4)] hover:opacity-[var(--opacity-hover)] "
       >
         <X className="size-[var(--toaster-close-icon-size)]" strokeWidth={2.2} />
       </button>

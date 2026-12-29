@@ -51,7 +51,7 @@ export const LibappModal: React.FC<LibappModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="libapp-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center px-4"
+      className="fixed inset-0 z-50 flex items-center justify-center px-[var(--layout-margin)]"
     >
       <div
         aria-hidden="true"
@@ -60,7 +60,7 @@ export const LibappModal: React.FC<LibappModalProps> = ({
       />
 
       <div
-        className={`relative z-10 w-full max-w-[var(--modal-width)] bg-[var(--modal-bg-default)] rounded-[var(--modal-radius)] shadow-xl p-[var(--modal-padding)] flex flex-col gap-[var(--modal-gap)] ${
+        className={`relative z-10 w-full max-w-[var(--modal-width)] bg-[var(--modal-bg-default)] rounded-[var(--modal-radius)] shadow-[var(--shadow-elevated)] p-[var(--modal-padding)] flex flex-col gap-[var(--modal-gap)] ${
           isCentered ? 'items-center text-center' : 'items-start text-left'
         } ${className}`}
       >
@@ -69,14 +69,14 @@ export const LibappModal: React.FC<LibappModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fermer"
-            className="libapp-focus-icon absolute top-[var(--modal-close-offset)] right-[var(--modal-close-offset)] flex items-center justify-center size-[var(--modal-close-size)] rounded-full bg-transparent border-0 text-[var(--modal-close-icon)] cursor-pointer hover:bg-[var(--color-bg-default)]"
+            className="libapp-focus-icon absolute top-[var(--modal-close-offset)] right-[var(--modal-close-offset)] flex items-center justify-center size-[var(--modal-close-size)] rounded-[var(--radius-pill)] bg-transparent border-0 text-[var(--modal-close-icon)] cursor-pointer hover:bg-[var(--color-bg-default)]"
           >
             <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--modal-close-icon-size)]" />
           </button>
         )}
 
         {illustration && (
-          <div className="mt-1 flex items-center justify-center">
+          <div className="mt-[var(--spacing-4)] flex items-center justify-center">
             {illustration}
           </div>
         )}
@@ -84,13 +84,13 @@ export const LibappModal: React.FC<LibappModalProps> = ({
         <div className="flex flex-col gap-[var(--modal-text-gap)] w-full">
           <h2
             id="libapp-modal-title"
-            className="text-[length:var(--modal-title-font-size)] font-bold leading-snug text-[var(--modal-title-text)] m-0"
+            className="text-[length:var(--modal-title-font-size)] font-bold leading-[var(--line-height-24)] text-[var(--modal-title-text)] m-0"
           >
             {title}
           </h2>
 
           {description && (
-            <p className="text-[length:var(--modal-body-font-size)] leading-relaxed text-[var(--modal-body-text)] m-0">
+            <p className="text-[length:var(--modal-body-font-size)] leading-[var(--line-height-22)] text-[var(--modal-body-text)] m-0">
               {description}
             </p>
           )}

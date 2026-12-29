@@ -30,7 +30,7 @@ export const LibappCheckbox: React.FC<LibappCheckboxProps> = ({
       <label
         htmlFor={fieldId}
         className={`inline-flex items-start gap-[var(--checkbox-gap)] select-none ${
-          disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'
+          disabled ? 'cursor-not-allowed opacity-[var(--opacity-disabled)]' : 'cursor-pointer'
         }`}
       >
         <input
@@ -53,12 +53,12 @@ export const LibappCheckbox: React.FC<LibappCheckboxProps> = ({
               : 'bg-[var(--color-bg-surface)] border-[var(--checkbox-border-default)]'
           }`}
         >
-          {checked && <Check className="w-4 h-4" strokeWidth={2.5} />}
+          {checked && <Check className="size-[var(--size-icon-16)]" strokeWidth={2.5} />}
         </span>
 
         <span
           style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-          className={`text-[length:var(--font-size-16)] leading-[var(--line-height-22)] font-normal ${
+          className={`text-[length:var(--font-size-16)] leading-[var(--line-height-22)] font-[number:var(--font-weight-regular)] ${
             disabled
               ? 'text-[var(--color-text-disabled)]'
               : 'text-[var(--checkbox-label-text)]'

@@ -58,7 +58,7 @@ export const LibAppDrawer: React.FC<LibAppDrawerProps> = ({
           <div className="flex justify-center pb-[var(--drawer-section-gap)]">
             <span
               aria-hidden="true"
-              className="w-[var(--drawer-handle-width)] h-[var(--drawer-handle-height)] rounded-full bg-[var(--drawer-handle-bg)] opacity-40"
+              className="w-[var(--drawer-handle-width)] h-[var(--drawer-handle-height)] rounded-[var(--radius-pill)] bg-[var(--drawer-handle-bg)] opacity-[var(--drawer-handle-opacity)]"
             />
           </div>
         )}
@@ -68,7 +68,7 @@ export const LibAppDrawer: React.FC<LibAppDrawerProps> = ({
             {title ? (
               <h2
                 id="libapp-drawer-title"
-                className="text-[length:var(--drawer-title-font-size)] font-bold leading-snug text-[var(--drawer-title-text)] m-0"
+                className="text-[length:var(--drawer-title-font-size)] font-bold leading-[var(--line-height-24)] text-[var(--drawer-title-text)] m-0"
               >
                 {title}
               </h2>
@@ -81,7 +81,7 @@ export const LibAppDrawer: React.FC<LibAppDrawerProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Fermer"
-                className="libapp-focus-icon flex items-center justify-center size-[var(--drawer-close-size)] -mr-[var(--spacing-8)] rounded-full bg-transparent border-0 text-[var(--drawer-close-icon)] cursor-pointer hover:bg-[var(--color-bg-default)]"
+                className="libapp-focus-icon flex items-center justify-center size-[var(--drawer-close-size)] -mr-[var(--spacing-8)] rounded-[var(--radius-pill)] bg-transparent border-0 text-[var(--drawer-close-icon)] cursor-pointer hover:bg-[var(--color-bg-default)]"
               >
                 <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--drawer-close-icon-size)]" />
               </button>

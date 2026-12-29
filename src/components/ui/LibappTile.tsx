@@ -47,7 +47,7 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
       ref={ref}
       className={cn(`w-full max-w-[var(--tile-width)] ${heightClass} rounded-[var(--tile-radius)] flex transition-colors ${
         isDisabled
-          ? 'bg-transparent border-[length:var(--tile-border-width)] border-dashed border-[var(--color-border-tertiary)] opacity-75'
+          ? 'bg-transparent border-[length:var(--tile-border-width)] border-dashed border-[var(--color-border-tertiary)] opacity-[var(--tile-disabled-opacity)]'
           : 'bg-[var(--color-bg-surface)] shadow-[var(--tile-shadow)]'
       }`, className)}
     >
@@ -58,7 +58,7 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
       {/* Leading slot */}
       <div className="flex items-center gap-[var(--tile-gap)] min-w-0">
         {isAvatar ? (
-          <div className="size-[var(--tile-avatar-size)] rounded-full bg-[var(--tile-avatar-bg)] text-[var(--color-text-inverse)] flex items-center justify-center text-[20px] font-bold shrink-0">
+          <div className="size-[var(--tile-avatar-size)] rounded-[var(--radius-pill)] bg-[var(--tile-avatar-bg)] text-[var(--color-text-inverse)] flex items-center justify-center text-[length:var(--font-size-20)] font-bold shrink-0">
             {avatarInitials}
           </div>
         ) : isSoBot ? (

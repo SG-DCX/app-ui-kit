@@ -35,11 +35,11 @@ export const LibappOptionCard: React.FC<LibappOptionCardProps> = ({
 
       {/* Contenu */}
       <div className="flex-1 min-w-0 px-[var(--optioncard-padding-x)] py-[var(--optioncard-padding-y)] flex flex-col justify-between">
-        <div className="flex items-start justify-between gap-2">
+        <div className="flex items-start justify-between gap-[var(--spacing-8)]">
           <div className="flex items-center gap-[var(--optioncard-title-gap)] min-w-0">
             <h4
               style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
-              className="text-[14px] font-semibold text-[var(--color-text-primary)] m-0"
+              className="text-[length:var(--font-size-14)] font-semibold text-[var(--color-text-primary)] m-0"
             >
               {title}
             </h4>
@@ -50,7 +50,7 @@ export const LibappOptionCard: React.FC<LibappOptionCardProps> = ({
                 aria-label={`Plus d'informations sur ${title}`}
                 className="libapp-focus-icon p-0 bg-transparent border-0 text-[var(--color-icon-status-info)] cursor-pointer shrink-0"
               >
-                <AppIcon name="info" className="w-[16px] h-[16px]" />
+                <AppIcon name="info" className="size-[var(--size-icon-16)]" />
               </button>
             )}
           </div>
@@ -58,7 +58,7 @@ export const LibappOptionCard: React.FC<LibappOptionCardProps> = ({
 
         <span
           style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-          className={`text-[14px] font-normal ${
+          className={`text-[length:var(--font-size-14)] font-[number:var(--font-weight-regular)] ${
             isActive
               ? 'text-[var(--color-text-status-success)] font-semibold'
               : 'text-[var(--color-text-secondary)]'
@@ -72,7 +72,7 @@ export const LibappOptionCard: React.FC<LibappOptionCardProps> = ({
             <button
               type="button"
               onClick={onAction}
-              className="libapp-focus-text rounded-[var(--radius-pill)] min-h-[24px] p-0 bg-transparent border-0 text-[16px] font-semibold text-[var(--color-text-brand-default)] cursor-pointer hover:underline"
+              className="libapp-focus-text rounded-[var(--radius-pill)] min-h-[var(--size-control-24)] p-0 bg-transparent border-0 text-[length:var(--font-size-16)] font-semibold text-[var(--color-text-brand-default)] cursor-pointer hover:underline"
             >
               Découvrir
             </button>
@@ -81,7 +81,7 @@ export const LibappOptionCard: React.FC<LibappOptionCardProps> = ({
               type="button"
               onClick={onAction}
               aria-label={`Gérer ${title}`}
-              className="libapp-focus-icon w-[24px] h-[24px] p-0 bg-transparent border-0 flex items-center justify-center text-[var(--color-icon-primary)] cursor-pointer"
+              className="libapp-focus-icon size-[var(--size-control-24)] p-0 bg-transparent border-0 flex items-center justify-center text-[var(--color-icon-primary)] cursor-pointer"
             >
               <AppIcon name="chevron-down" className="size-[var(--size-icon-24)] -rotate-90" />
             </button>

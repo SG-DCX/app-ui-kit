@@ -151,6 +151,10 @@
   --primitive-font-weight-400: 400;
   --primitive-font-weight-600: 600;
   --primitive-font-weight-700: 700;
+  --primitive-opacity-40: 0.4;
+  --primitive-opacity-60: 0.6;
+  --primitive-opacity-75: 0.75;
+  --primitive-opacity-90: 0.9;
 
   /* === NIVEAU 2 : TOKENS SÉMANTIQUES === */
   /* Typography */
@@ -203,6 +207,7 @@
   --line-height-22: var(--primitive-dimension-22);
   --line-height-24: var(--primitive-dimension-24);
   --line-height-28: var(--primitive-dimension-28);
+  --line-height-32: var(--primitive-dimension-32);
   --line-height-40: var(--primitive-dimension-40);
   --font-weight-regular: var(--primitive-font-weight-400);
   --font-weight-semibold: var(--primitive-font-weight-600);
@@ -236,6 +241,8 @@
   --motion-duration-standard: var(--primitive-duration-250);
   --motion-duration-slow: var(--primitive-duration-900);
   --motion-easing-standard: var(--primitive-easing-standard);
+  --opacity-hover: var(--primitive-opacity-90);
+  --opacity-disabled: var(--primitive-opacity-60);
 
   /* Shadows */
   --shadow-tabbar: 0 -2px 8px rgba(0, 0, 0, 0.06);
@@ -351,6 +358,11 @@
   --statusbar-text-light: var(--color-text-inverse);
   --statusbar-text-dark: var(--color-text-primary);
   --statusbar-icon-gap: var(--spacing-4);
+  --statusbar-time-width: var(--primitive-dimension-54);
+  --statusbar-icon-height: var(--primitive-dimension-14);
+  --statusbar-signal-width: var(--primitive-dimension-17);
+  --statusbar-wifi-width: var(--size-icon-16);
+  --statusbar-battery-width: var(--primitive-dimension-26);
   --home-indicator-height: var(--primitive-dimension-34);
   --home-indicator-bottom: var(--spacing-8);
   --home-indicator-bar-width: var(--primitive-dimension-134);
@@ -377,6 +389,9 @@
   --tabbar-icon-size: var(--size-icon-24);
   --tabbar-item-gap: var(--spacing-4);
   --tabbar-border-width: var(--border-width-1);
+  --tabbar-badge-offset-x: var(--primitive-dimension-6);
+  --tabbar-badge-offset-y: var(--primitive-dimension-1);
+  --tabbar-conversation-offset-x: var(--primitive-dimension-14);
 
   /* Libapp_Tabs */
   --tabs-gap: var(--spacing-16);
@@ -530,6 +545,7 @@
   --drawer-body-font-size: var(--font-size-14);
   --drawer-close-size: var(--size-control-32);
   --drawer-close-icon-size: var(--size-icon-16);
+  --drawer-handle-opacity: var(--primitive-opacity-40);
 
   /* Libapp_Modal */
   --modal-overlay-bg: var(--color-overlay-default);
@@ -669,6 +685,7 @@
   --tile-avatar-size: var(--size-visual-64);
   --tile-border-width: var(--border-width-1);
   --tile-avatar-bg: var(--color-bg-dark);
+  --tile-disabled-opacity: var(--primitive-opacity-75);
   --grouptile-divider-color: var(--color-border-divider);
   --grouptile-title-text: var(--color-text-primary);
   --grouptile-subtitle-text: var(--color-text-secondary);

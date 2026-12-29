@@ -90,7 +90,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
   };
 
   return (
-    <div {...props} ref={ref} className={`flex flex-col gap-2 w-full ${className}`}>
+    <div {...props} ref={ref} className={`flex flex-col gap-[var(--input-gap)] w-full ${className}`}>
       {/* Atoms/Label */}
       <div className={labelPresentation === 'hidden' ? 'sr-only' : 'flex items-center gap-[var(--spacing-8)]'}>
         <label
@@ -111,22 +111,22 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
 
       {/* Conteneur de saisie */}
       <div
-        className={`flex items-center rounded-[8px] border transition-colors ${isSearch ? "pl-3 pr-0" : "px-3"} ${
-          isTextarea ? 'min-h-[96px] py-[var(--input-padding-y-textarea)] items-start' : isTransfer ? 'min-h-[var(--input-height-transfer)]' : 'min-h-[var(--input-height)]'
+        className={`flex items-center rounded-[var(--input-radius)] ${isError ? 'border-[length:var(--input-border-width-error)]' : 'border-[length:var(--input-border-width)]'} transition-colors ${isSearch ? "pl-[var(--input-padding-x)] pr-0" : "px-[var(--input-padding-x)]"} ${
+          isTextarea ? 'min-h-[var(--input-height-textarea)] py-[var(--input-padding-y-textarea)] items-start' : isTransfer ? 'min-h-[var(--input-height-transfer)]' : 'min-h-[var(--input-height)]'
         } ${
           isDisabled
             ? 'bg-[var(--color-bg-default)] border-[var(--color-border-disabled)]'
             : 'bg-[var(--input-bg-default)]'
         } ${
           isError
-            ? 'border-[var(--input-border-error)] border-[1.5px]'
+            ? 'border-[var(--input-border-error)]'
             : state === 'Valid'
               ? 'border-[var(--input-border-default)]'
               : 'border-[var(--input-border-default)] focus-within:border-[var(--color-border-brand-default)]'
         }`}
       >
         {prefix && (
-          <span className="text-[16px] text-[var(--color-text-secondary)] mr-2 shrink-0">
+          <span className="text-[length:var(--font-size-16)] text-[var(--color-text-secondary)] mr-[var(--spacing-8)] shrink-0">
             {prefix}
           </span>
         )}
@@ -137,7 +137,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
             onClick={() => handleStep(-1)}
             disabled={isDisabled}
             aria-label="Diminuer"
-            className="libapp-focus-icon p-1 bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer mr-2"
+            className="libapp-focus-icon p-[var(--spacing-4)] bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer mr-[var(--spacing-8)]"
           >
             <Minus className="size-[var(--input-icon-size)]" />
           </button>
@@ -154,7 +154,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
             disabled={isDisabled}
             readOnly={isReadOnly}
             maxLength={maxLength}
-            className="w-full h-full bg-transparent border-0 resize-none text-[16px] font-semibold text-[var(--input-text-filled)] placeholder:text-[var(--input-text-placeholder)] focus:outline-none"
+            className="w-full h-full bg-transparent border-0 resize-none text-[length:var(--font-size-16)] font-semibold text-[var(--input-text-filled)] placeholder:text-[var(--input-text-placeholder)] focus:outline-none"
           />
         ) : (
           <input
@@ -172,8 +172,8 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
             aria-invalid={isError}
             className={`flex-1 min-w-0 bg-transparent border-0 focus:outline-none ${
               isTransfer
-                ? 'text-[32px] font-semibold'
-                : 'text-[16px] font-semibold'
+                ? 'text-[length:var(--font-size-32)] font-semibold'
+                : 'text-[length:var(--font-size-16)] font-semibold'
             } ${
               isDisabled
                 ? 'text-[var(--input-text-disabled)]'
@@ -192,8 +192,8 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
         {(showCurrency || isPrice || isTransfer || isQuantity) && (
           <span
             style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
-            className={`ml-2 shrink-0 text-[var(--color-text-tertiary)] ${
-              isTransfer ? 'text-[36px]' : isPrice ? 'text-[24px]' : 'text-[14px]'
+            className={`ml-[var(--spacing-8)] shrink-0 text-[var(--color-text-tertiary)] ${
+              isTransfer ? 'text-[length:var(--font-size-32)]' : isPrice ? 'text-[length:var(--font-size-24)]' : 'text-[length:var(--font-size-14)]'
             }`}
           >
             {currency}
@@ -206,7 +206,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
             onClick={() => handleStep(1)}
             disabled={isDisabled}
             aria-label="Augmenter"
-            className="libapp-focus-icon p-1 bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer ml-2"
+            className="libapp-focus-icon p-[var(--spacing-4)] bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer ml-[var(--spacing-8)]"
           >
             <AppIcon name="plus" className="size-[var(--input-icon-size)]" />
           </button>
@@ -217,7 +217,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
             type="button"
             onClick={() => setPasswordVisible((v) => !v)}
             aria-label={passwordVisible ? 'Masquer' : 'Afficher'}
-            className="libapp-focus-icon p-1 bg-transparent border-0 text-[var(--color-icon-secondary)] cursor-pointer ml-2"
+            className="libapp-focus-icon p-[var(--spacing-4)] bg-transparent border-0 text-[var(--color-icon-secondary)] cursor-pointer ml-[var(--spacing-8)]"
           >
             {passwordVisible ? <AppIcon name="eye-off" className="size-[var(--input-icon-size)]" /> : <AppIcon name="eye" className="size-[var(--input-icon-size)]" />}
           </button>
@@ -227,9 +227,9 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
           <button
             type="button"
             onClick={onSearchAction}
-            className="libapp-focus-inset libapp-focus-inverse ml-2 inline-flex self-stretch items-center justify-center gap-[var(--spacing-8)] px-3 py-0 rounded-r-[inherit] bg-[var(--color-bg-brand-default)] text-[var(--color-text-inverse)] text-[14px] font-semibold border-0 cursor-pointer shrink-0"
+            className="libapp-focus-inset libapp-focus-inverse ml-[var(--spacing-8)] inline-flex self-stretch items-center justify-center gap-[var(--spacing-8)] px-[var(--spacing-12)] py-0 rounded-r-[inherit] bg-[var(--color-bg-brand-default)] text-[var(--color-text-inverse)] text-[length:var(--font-size-14)] font-semibold border-0 cursor-pointer shrink-0"
           >
-            <AppIcon name="search" className="w-4 h-4" />
+            <AppIcon name="search" className="size-[var(--size-icon-16)]" />
             <span>Rechercher</span>
           </button>
         )}
@@ -237,13 +237,13 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
 
       {/* Pied de champ : Helper / Compteur / Popover error */}
       {isTextarea && (
-        <div className="text-right text-[12px] text-[var(--color-text-secondary)]">
+        <div className="text-right text-[length:var(--font-size-12)] text-[var(--color-text-secondary)]">
           {value.length}/{maxLength}
         </div>
       )}
 
       {helperText && !isError && (
-        <p id={`${fieldId}-help`} className="text-[14px] text-[var(--color-text-secondary)] m-0">{helperText}</p>
+        <p id={`${fieldId}-help`} className="text-[length:var(--font-size-14)] text-[var(--color-text-secondary)] m-0">{helperText}</p>
       )}
 
       {isError && errorMessage && (

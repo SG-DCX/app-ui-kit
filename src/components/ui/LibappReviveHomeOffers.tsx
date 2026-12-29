@@ -90,7 +90,7 @@ export const LibappReviveHomeOffers = React.forwardRef<HTMLDivElement, LibappRev
           type="button"
           aria-label={dismissLabel}
           onClick={onDismiss}
-          className="libapp-focus-icon absolute right-2 top-2 flex h-[var(--revive-close-zone)] w-[var(--revive-close-zone)] items-center justify-center rounded-full text-[var(--color-text-primary)]"
+          className="libapp-focus-icon absolute right-[var(--spacing-8)] top-[var(--spacing-8)] flex h-[var(--revive-close-zone)] w-[var(--revive-close-zone)] items-center justify-center rounded-[var(--radius-pill)] text-[var(--color-text-primary)]"
         >
           <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--revive-close-cross)]" />
         </button>

@@ -25,7 +25,7 @@ export interface LibappReviveProps extends Omit<React.HTMLAttributes<HTMLElement
   dismissLabel?: string;
 }
 
-const body = 'font-[family-name:var(--revive-body-font)] text-[14px] leading-[22px]';
+const body = 'font-[family-name:var(--revive-body-font)] text-[length:var(--font-size-14)] leading-[var(--line-height-22)]';
 
 export const LibappRevive = React.forwardRef<HTMLElement, LibappReviveProps>(
   (
@@ -64,13 +64,13 @@ export const LibappRevive = React.forwardRef<HTMLElement, LibappReviveProps>(
         {shown.hasVisual && (
           <img src={visualSrc} alt="" className="w-[var(--revive-visual-width)] shrink-0 self-stretch object-cover" />
         )}
-        <div className="flex min-w-0 flex-1 flex-col items-start justify-center gap-1 p-[var(--revive-padding)] pr-[calc(var(--revive-padding)+var(--revive-close-zone))]">
+        <div className="flex min-w-0 flex-1 flex-col items-start justify-center gap-[var(--spacing-4)] p-[var(--revive-padding)] pr-[calc(var(--revive-padding)+var(--revive-close-zone))]">
           {shown.tag && (
-            <span className="max-w-full rounded-[4px] bg-[var(--revive-tag-bg)] px-2 font-[family-name:var(--revive-body-font)] text-[14px] font-semibold leading-[20px] text-[var(--revive-tag-text)]">
+            <span className="max-w-full rounded-[var(--radius-4)] bg-[var(--revive-tag-bg)] px-[var(--spacing-8)] font-[family-name:var(--revive-body-font)] text-[length:var(--font-size-14)] font-semibold leading-[var(--line-height-20)] text-[var(--revive-tag-text)]">
               {shown.tag}
             </span>
           )}
-          <h3 className={`w-full font-[family-name:var(--revive-title-font)] text-[14px] font-bold leading-[22px] ${titleLines}`}>
+          <h3 className={`w-full font-[family-name:var(--revive-title-font)] text-[length:var(--font-size-14)] font-bold leading-[var(--line-height-22)] ${titleLines}`}>
             {at < 0 ? (
               shown.title
             ) : (
@@ -87,7 +87,7 @@ export const LibappRevive = React.forwardRef<HTMLElement, LibappReviveProps>(
             <button
               type="button"
               onClick={onAction}
-              className="libapp-focus-text flex items-center gap-1 whitespace-nowrap rounded-[var(--radius-pill)] font-[family-name:var(--revive-body-font)] text-[16px] font-semibold leading-[24px] text-[var(--revive-cta-text)] "
+              className="libapp-focus-text flex items-center gap-[var(--spacing-4)] whitespace-nowrap rounded-[var(--radius-pill)] font-[family-name:var(--revive-body-font)] text-[length:var(--font-size-16)] font-semibold leading-[var(--line-height-24)] text-[var(--revive-cta-text)] "
             >
               {shown.cta}
               <AppIcon name="chevron-right" variant="compact" size={16} aria-hidden="true" className="shrink-0" />
@@ -99,7 +99,7 @@ export const LibappRevive = React.forwardRef<HTMLElement, LibappReviveProps>(
             type="button"
             aria-label={dismissLabel ?? `Fermer : ${shown.title}`}
             onClick={onDismiss}
-            className="libapp-focus-icon absolute right-2 top-2 flex h-[var(--revive-close-zone)] w-[var(--revive-close-zone)] items-center justify-center rounded-full text-[var(--revive-text)] "
+            className="libapp-focus-icon absolute right-[var(--spacing-8)] top-[var(--spacing-8)] flex h-[var(--revive-close-zone)] w-[var(--revive-close-zone)] items-center justify-center rounded-[var(--radius-pill)] text-[var(--revive-text)] "
           >
             <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--revive-close-cross)]" />
           </button>

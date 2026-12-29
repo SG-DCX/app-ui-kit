@@ -35,21 +35,21 @@ export const LibappCarousseldot: React.FC<LibappCarousseldotProps> = ({
               onClick={() => onSelect(index)}
               aria-current={isActive ? 'true' : undefined}
               aria-label={getDotAriaLabel(index, totalItems)}
-              className="libapp-focus group flex items-center justify-center w-[var(--carouseldot-touch-size)] h-[var(--carouseldot-touch-size)] p-0 bg-transparent border-0 rounded-full cursor-pointer "
+              className="libapp-focus group flex items-center justify-center w-[var(--carouseldot-touch-size)] h-[var(--carouseldot-touch-size)] p-0 bg-transparent border-0 rounded-[var(--radius-pill)] cursor-pointer "
             >
               {/* Différenciation visuelle par taille + forme + couleur (WCAG) :
                   actif = disque rouge plein cerclé de rouge, inactif = anneau gris. */}
               {isActive ? (
                 <span
                   aria-hidden="true"
-                  className="flex items-center justify-center rounded-full border border-[var(--carouseldot-bg-active)] w-[var(--carouseldot-visual-size-active)] h-[var(--carouseldot-visual-size-active)] transition-all duration-200"
+                  className="flex items-center justify-center rounded-[var(--radius-pill)] border-[length:var(--border-width-1)] border-[var(--carouseldot-bg-active)] w-[var(--carouseldot-visual-size-active)] h-[var(--carouseldot-visual-size-active)] transition-all duration-[var(--motion-duration-standard)]"
                 >
-                  <span className="block rounded-full bg-[var(--carouseldot-bg-active)] w-[var(--carouseldot-active-fill)] h-[var(--carouseldot-active-fill)]" />
+                  <span className="block rounded-[var(--radius-pill)] bg-[var(--carouseldot-bg-active)] w-[var(--carouseldot-active-fill)] h-[var(--carouseldot-active-fill)]" />
                 </span>
               ) : (
                 <span
                   aria-hidden="true"
-                  className="block rounded-full border-[length:var(--carouseldot-ring-width)] border-[var(--carouseldot-border-inactive)] w-[var(--carouseldot-visual-size-default)] h-[var(--carouseldot-visual-size-default)] transition-all duration-200 group-hover:opacity-80"
+                  className="block rounded-[var(--radius-pill)] border-[length:var(--carouseldot-ring-width)] border-[var(--carouseldot-border-inactive)] w-[var(--carouseldot-visual-size-default)] h-[var(--carouseldot-visual-size-default)] transition-all duration-[var(--motion-duration-standard)] group-hover:opacity-[var(--opacity-hover)]"
                 />
               )}
             </button>

@@ -41,8 +41,8 @@ const sizeClasses: Record<ButtonSize, string> = {
 
 const variantClasses: Record<ButtonVariant, Record<ButtonTone, string>> = {
   primary: {
-    default: 'bg-[var(--button-primary-bg-default)] text-[var(--button-primary-text-default)] border-0 hover:opacity-90',
-    inverse: 'bg-[var(--button-primary-inverse-bg)] text-[var(--button-primary-inverse-text)] border-0 hover:opacity-90',
+    default: 'bg-[var(--button-primary-bg-default)] text-[var(--button-primary-text-default)] border-0 hover:opacity-[var(--opacity-hover)]',
+    inverse: 'bg-[var(--button-primary-inverse-bg)] text-[var(--button-primary-inverse-text)] border-0 hover:opacity-[var(--opacity-hover)]',
   },
   secondary: {
     default: 'bg-transparent border-[length:var(--button-border-width)] border-[var(--button-secondary-border-default)] text-[var(--button-secondary-text-default)]',

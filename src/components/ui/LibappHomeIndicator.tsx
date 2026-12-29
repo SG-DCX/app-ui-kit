@@ -16,7 +16,7 @@ export const LibappHomeIndicator = React.forwardRef<HTMLDivElement, LibappHomeIn
       className={`flex h-[var(--home-indicator-height)] items-end justify-center pb-[var(--home-indicator-bottom)] ${className}`}
     >
       <span
-        className={`block h-[var(--home-indicator-bar-height)] w-[var(--home-indicator-bar-width)] rounded-full ${
+        className={`block h-[var(--home-indicator-bar-height)] w-[var(--home-indicator-bar-width)] rounded-[var(--radius-pill)] ${
           tone === 'dark' ? 'bg-[var(--home-indicator-bar-dark)]' : 'bg-[var(--home-indicator-bar-light)]'
         }`}
       />

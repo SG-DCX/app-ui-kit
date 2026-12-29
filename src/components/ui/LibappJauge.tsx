@@ -61,11 +61,11 @@ export const LibappJauge = React.forwardRef<HTMLDivElement, LibappJaugeProps>(({
         )}
       </svg>
       <div
-        className={`absolute inset-x-6 top-[40%] flex flex-col items-center text-center text-[var(--color-text-primary)] transition-[opacity,translate] duration-[var(--jauge-enter-duration)] ease-[var(--jauge-easing)] motion-reduce:transition-none ${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}
+        className={`absolute inset-x-[var(--spacing-24)] top-[40%] flex flex-col items-center text-center text-[var(--color-text-primary)] transition-[opacity,translate] duration-[var(--jauge-enter-duration)] ease-[var(--jauge-easing)] motion-reduce:transition-none ${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-[var(--spacing-8)]'}`}
       >
-        <p className="m-0 font-[family-name:var(--font-heading)] text-[length:var(--jauge-title-size)] font-bold leading-[32px]">{title}</p>
-        <div className="mt-3 flex items-center justify-center gap-4">
-          <p className="m-0 whitespace-nowrap font-[family-name:var(--font-heading)] text-[length:var(--jauge-amount-size)] font-bold leading-[40px]">
+        <p className="m-0 font-[family-name:var(--font-heading)] text-[length:var(--jauge-title-size)] font-bold leading-[var(--line-height-32)]">{title}</p>
+        <div className="mt-[var(--spacing-12)] flex items-center justify-center gap-[var(--spacing-16)]">
+          <p className="m-0 whitespace-nowrap font-[family-name:var(--font-heading)] text-[length:var(--jauge-amount-size)] font-bold leading-[var(--line-height-40)]">
             {hidden && <span className="sr-only">Solde masqué</span>}
             {/* Montant et étoiles superposés : fondu croisé au clic sur l'œil. */}
             <span aria-hidden={hidden} className="relative inline-grid items-center justify-items-center align-middle">
@@ -91,13 +91,13 @@ export const LibappJauge = React.forwardRef<HTMLDivElement, LibappJaugeProps>(({
               onClick={onToggleHidden}
               aria-label={hidden ? 'Afficher le solde' : 'Masquer le solde'}
               aria-pressed={hidden}
-              className="libapp-focus-icon flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-icon-secondary)] "
+              className="libapp-focus-icon flex size-[var(--size-control-32)] items-center justify-center rounded-[var(--radius-pill)] text-[var(--color-icon-secondary)] "
             >
               <AppIcon name={hidden ? 'eye' : 'eye-off'} size={24} />
             </button>
           )}
         </div>
-         <p className="m-0 mt-3 font-[family-name:var(--font-body)] text-[14px] leading-[22px] text-[var(--color-text-secondary)]">{text}</p>
+         <p className="m-0 mt-[var(--spacing-12)] font-[family-name:var(--font-body)] text-[length:var(--font-size-14)] leading-[var(--line-height-22)] text-[var(--color-text-secondary)]">{text}</p>
       </div>
     </div>
   );

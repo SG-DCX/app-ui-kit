@@ -2226,6 +2226,56 @@
           }
         }
       }
+    },
+    "opacity": {
+      "40": {
+        "$type": "number",
+        "$value": 0.4,
+        "$description": "Valeur brute. Ne pas appliquer directement : passer par un token sémantique ou de composant.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--primitive-opacity-40",
+            "figmaCollection": "1. Primitives",
+            "figmaVariable": "opacity/40"
+          }
+        }
+      },
+      "60": {
+        "$type": "number",
+        "$value": 0.6,
+        "$description": "Valeur brute. Ne pas appliquer directement : passer par un token sémantique ou de composant.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--primitive-opacity-60",
+            "figmaCollection": "1. Primitives",
+            "figmaVariable": "opacity/60"
+          }
+        }
+      },
+      "75": {
+        "$type": "number",
+        "$value": 0.75,
+        "$description": "Valeur brute. Ne pas appliquer directement : passer par un token sémantique ou de composant.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--primitive-opacity-75",
+            "figmaCollection": "1. Primitives",
+            "figmaVariable": "opacity/75"
+          }
+        }
+      },
+      "90": {
+        "$type": "number",
+        "$value": 0.9,
+        "$description": "Valeur brute. Ne pas appliquer directement : passer par un token sémantique ou de composant.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--primitive-opacity-90",
+            "figmaCollection": "1. Primitives",
+            "figmaVariable": "opacity/90"
+          }
+        }
+      }
     }
   },
   "semantic": {
@@ -3985,6 +4035,18 @@
           }
         }
       },
+      "32": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.32}",
+        "$description": "Interligne. Avec 24 px.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--line-height-32",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "line-height/32"
+          }
+        }
+      },
       "40": {
         "$type": "dimension",
         "$value": "{primitive.dimension.40}",
@@ -4234,6 +4296,32 @@
               "figmaCollection": "2. Sémantique",
               "figmaVariable": "motion/easing/standard"
             }
+          }
+        }
+      }
+    },
+    "opacity": {
+      "hover": {
+        "$type": "number",
+        "$value": "{primitive.opacity.90}",
+        "$description": "Opacité. Élément survolé.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--opacity-hover",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "opacity/hover"
+          }
+        }
+      },
+      "disabled": {
+        "$type": "number",
+        "$value": "{primitive.opacity.60}",
+        "$description": "Opacité. Élément indisponible.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--opacity-disabled",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "opacity/disabled"
           }
         }
       }
@@ -4675,6 +4763,66 @@
             "figmaVariable": "statusbar/icon-gap"
           }
         }
+      },
+      "time-width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.54}",
+        "$description": "Largeur de l’heure.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--statusbar-time-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "statusbar/time-width"
+          }
+        }
+      },
+      "icon-height": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.14}",
+        "$description": "Hauteur des pictogrammes système.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--statusbar-icon-height",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "statusbar/icon-height"
+          }
+        }
+      },
+      "signal-width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.17}",
+        "$description": "Largeur du pictogramme réseau.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--statusbar-signal-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "statusbar/signal-width"
+          }
+        }
+      },
+      "wifi-width": {
+        "$type": "dimension",
+        "$value": "{semantic.size.icon.16}",
+        "$description": "Largeur du pictogramme Wi-Fi.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--statusbar-wifi-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "statusbar/wifi-width"
+          }
+        }
+      },
+      "battery-width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.26}",
+        "$description": "Largeur du pictogramme batterie.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--statusbar-battery-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "statusbar/battery-width"
+          }
+        }
       }
     },
     "home-indicator": {
@@ -4990,6 +5138,42 @@
             "css": "--tabbar-border-width",
             "figmaCollection": "3. Composants",
             "figmaVariable": "tabbar/border-width"
+          }
+        }
+      },
+      "badge-offset-x": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.6}",
+        "$description": "Dépassement de la pastille à droite du pictogramme.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--tabbar-badge-offset-x",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "tabbar/badge-offset-x"
+          }
+        }
+      },
+      "badge-offset-y": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.1}",
+        "$description": "Dépassement de la pastille au-dessus du pictogramme.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--tabbar-badge-offset-y",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "tabbar/badge-offset-y"
+          }
+        }
+      },
+      "conversation-offset-x": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.14}",
+        "$description": "Position de la bulle de conversation.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--tabbar-conversation-offset-x",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "tabbar/conversation-offset-x"
           }
         }
       }
@@ -6995,6 +7179,18 @@
             "figmaVariable": "drawer/close-icon-size"
           }
         }
+      },
+      "handle-opacity": {
+        "$type": "number",
+        "$value": "{primitive.opacity.40}",
+        "$description": "Opacité de la poignée.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--drawer-handle-opacity",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "drawer/handle-opacity"
+          }
+        }
       }
     },
     "modal": {
@@ -8394,6 +8590,18 @@
             "css": "--tile-avatar-bg",
             "figmaCollection": "3. Composants",
             "figmaVariable": "tile/avatar-bg"
+          }
+        }
+      },
+      "disabled-opacity": {
+        "$type": "number",
+        "$value": "{primitive.opacity.75}",
+        "$description": "Opacité de la tuile indisponible.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--tile-disabled-opacity",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "tile/disabled-opacity"
           }
         }
       }
