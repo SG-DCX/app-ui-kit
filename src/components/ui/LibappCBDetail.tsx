@@ -36,19 +36,19 @@ export const LibappCBDetail: React.FC<LibappCBDetailProps> = ({
         <button
           type="button"
           onClick={onChangeCard}
-          className="w-[var(--cbdetail-action-width)] h-[var(--cbdetail-action-height)] px-[var(--cbdetail-action-padding-x)] rounded-[var(--cbdetail-action-radius)] bg-[var(--cbdetail-action-bg)] shadow-sm border-[length:var(--cbdetail-action-border-width)] border-[var(--color-border-disabled)] flex items-center justify-center gap-[var(--cbdetail-action-gap)] text-[13px] font-semibold text-[var(--color-text-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
+          className="w-[var(--cbdetail-action-width)] min-h-[var(--cbdetail-action-height)] px-[var(--cbdetail-action-padding-x)] rounded-[var(--cbdetail-action-radius)] bg-[var(--cbdetail-action-bg)] shadow-sm border-[length:var(--cbdetail-action-border-width)] border-[var(--color-border-disabled)] flex items-center justify-center gap-[var(--cbdetail-action-gap)] text-[13px] font-semibold text-[var(--color-text-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
         >
           <AppIcon name="sync" className="w-[16px] h-[16px] shrink-0" />
-          <span className="truncate">Changer ma carte</span>
+          <span className="min-w-0 text-center">Changer ma carte</span>
         </button>
 
         <button
           type="button"
           onClick={onAddOption}
-          className="w-[var(--cbdetail-action-width)] h-[var(--cbdetail-action-height)] px-[var(--cbdetail-action-padding-x)] rounded-[var(--cbdetail-action-radius)] bg-[var(--cbdetail-action-bg)] shadow-sm border-[length:var(--cbdetail-action-border-width)] border-[var(--color-border-disabled)] flex items-center justify-center gap-[var(--cbdetail-action-gap)] text-[13px] font-semibold text-[var(--color-text-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
+          className="w-[var(--cbdetail-action-width)] min-h-[var(--cbdetail-action-height)] px-[var(--cbdetail-action-padding-x)] rounded-[var(--cbdetail-action-radius)] bg-[var(--cbdetail-action-bg)] shadow-sm border-[length:var(--cbdetail-action-border-width)] border-[var(--color-border-disabled)] flex items-center justify-center gap-[var(--cbdetail-action-gap)] text-[13px] font-semibold text-[var(--color-text-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
         >
           <AppIcon name="plus" className="w-[16px] h-[16px] shrink-0" />
-          <span className="truncate">Ajouter une option</span>
+          <span className="min-w-0 text-center">Ajouter une option</span>
         </button>
       </div>
     </div>

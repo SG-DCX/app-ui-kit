@@ -44,6 +44,11 @@ export const LibappButtonIcon: React.FC<LibappButtonIconProps> = ({
     showFocus ? 'ring-2 ring-[var(--color-border-brand-default)] ring-offset-2' : ''
   }`;
 
+  // Avec libellé : anneau arrondi autour de la pastille et du texte, à 4 px, au lieu d'un rectangle.
+  const labelFocusClasses = `rounded-[var(--radius-12)] focus-visible:outline-[length:var(--focus-ring-width)] focus-visible:outline-offset-[var(--offset-focus-text)] focus-visible:outline-[var(--color-border-brand-default)] ${
+    showFocus ? 'outline-[length:var(--focus-ring-width)] outline-offset-[var(--offset-focus-text)] outline-[var(--color-border-brand-default)]' : ''
+  }`;
+
   const glyph = <span className="w-[16px] h-[16px] flex items-center justify-center">{icon}</span>;
 
   if (label) {
@@ -52,7 +57,7 @@ export const LibappButtonIcon: React.FC<LibappButtonIconProps> = ({
     return (
       <button
         type="button"
-        className={`inline-flex flex-col items-center gap-[var(--buttonicon-label-gap)] border-0 bg-transparent p-0 ${focusClasses} ${className}`}
+        className={`inline-flex flex-col items-center gap-[var(--buttonicon-label-gap)] border-0 bg-transparent p-0 ${labelFocusClasses} ${className}`}
         {...props}
       >
         <span

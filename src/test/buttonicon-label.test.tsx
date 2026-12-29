@@ -7,6 +7,12 @@ afterEach(cleanup);
 const icon = <svg />;
 
 describe("Variante avec libellé du Libapp_ButtonIcon", () => {
+  it("arrondit l'anneau de focus autour de la pastille et du libellé", () => {
+    render(<LibappButtonIcon icon={icon} label="Envoyer" />);
+    const { className } = screen.getByRole("button", { name: "Envoyer" });
+    expect(className).toContain("rounded-[var(--radius-12)]");
+    expect(className).toContain("focus-visible:outline-offset-[var(--offset-focus-text)]");
+  });
   it("affiche le texte sous la pastille et en fait le nom accessible", () => {
     render(<LibappButtonIcon icon={icon} variantStyle="Primary" label="Envoyer" />);
 

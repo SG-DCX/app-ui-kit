@@ -171,7 +171,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
       )}
 
       {variant !== 'home-tabs' && (
-        <div className={`relative flex items-center justify-between px-[var(--header-icon-edge)] ${variant === 'logout-only' ? 'h-[var(--header-actions-height)]' : 'h-[var(--header-row-height)]'}`}>
+        <div className={`relative flex items-center justify-between px-[var(--header-icon-edge)] ${variant === 'logout-only' ? 'min-h-[var(--header-actions-height)]' : 'min-h-[var(--header-row-height)]'}`}>
           <div className="w-[var(--header-side-width)] flex items-center justify-start">
             {variant !== 'logout-only' && (
               <button
@@ -185,7 +185,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
             )}
           </div>
 
-          <h1 className="flex-1 text-center text-[16px] font-bold leading-tight truncate px-[var(--header-title-padding-x)] text-[var(--header-brand-text-default)]">
+          <h1 className="flex-1 text-center text-[16px] font-bold leading-tight line-clamp-2 px-[var(--header-title-padding-x)] text-[var(--header-brand-text-default)]">
             {title}
           </h1>
 

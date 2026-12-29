@@ -112,7 +112,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
       {/* Conteneur de saisie */}
       <div
         className={`flex items-center rounded-[8px] border transition-colors ${isSearch ? "pl-3 pr-0" : "px-3"} ${
-          isTextarea ? 'min-h-[96px] py-[var(--input-padding-y-textarea)] items-start' : isTransfer ? 'h-[60px]' : 'h-[48px]'
+          isTextarea ? 'min-h-[96px] py-[var(--input-padding-y-textarea)] items-start' : isTransfer ? 'min-h-[var(--input-height-transfer)]' : 'min-h-[var(--input-height)]'
         } ${
           isDisabled
             ? 'bg-[var(--color-bg-default)] border-[var(--color-border-disabled)]'

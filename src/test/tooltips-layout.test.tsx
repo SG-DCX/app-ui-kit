@@ -20,11 +20,11 @@ describe("Tooltips selon la capture DCX", () => {
     expect(footer.contains(screen.getByRole("button", { name: "Suivant" }))).toBe(true);
     expect(footer.querySelector('[aria-label="Étape 1 sur 3"]')).not.toBeNull();
   });
-  it("affiche le numéro de l'étape en gras, le total en regular", () => {
+  it("affiche le compteur avec le composant Tag neutral", () => {
     const { container } = ui();
-    const current = container.querySelector('[data-part="current-step"]')!;
-    expect(current.textContent).toBe("1");
-    expect(current.className).toContain("font-bold");
-    expect(current.parentElement!.textContent).toBe("1/3");
+    const counter = container.querySelector('[aria-label="Étape 1 sur 3"]')!;
+    expect(counter.textContent).toBe("1/3");
+    expect(counter.className).toContain("bg-[var(--tag-neutral-bg)]");
+    expect(counter.getAttribute("role")).toBe("img");
   });
 });

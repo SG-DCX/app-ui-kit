@@ -42,7 +42,7 @@ export const LibappTabs = React.forwardRef<HTMLDivElement, LibappTabsProps>(
       <div
         ref={ref}
         role="tablist"
-        className={`flex w-full items-stretch ${isNeutral ? 'h-[var(--tabs-neutral-height)]' : 'h-[var(--tabs-height)] gap-[var(--tabs-gap)] px-[var(--tabs-padding-x)]'} ${className}`}
+        className={`flex w-full items-stretch ${isNeutral ? 'min-h-[var(--tabs-neutral-height)]' : 'min-h-[var(--tabs-height)] gap-[var(--tabs-gap)] px-[var(--tabs-padding-x)]'} ${className}`}
         {...rest}
       >
         {tabs.slice(0, 4).map((tab) => {

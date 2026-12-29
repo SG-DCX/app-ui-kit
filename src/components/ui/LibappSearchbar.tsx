@@ -86,7 +86,7 @@ export const LibappSearchbar = React.forwardRef<HTMLDivElement, LibappSearchbarP
 
       <form
         onSubmit={handleFormSubmit}
-        className={`flex h-[var(--searchbar-height)] w-full items-center gap-[var(--searchbar-action-gap)] rounded-[var(--searchbar-radius)] border pl-4 pr-[var(--searchbar-action-inset)] transition-colors ${
+        className={`flex min-h-[var(--searchbar-height)] w-full items-center gap-[var(--searchbar-action-gap)] rounded-[var(--searchbar-radius)] border pl-4 pr-[var(--searchbar-action-inset)] transition-colors ${
           isDisabled
             ? 'bg-[var(--searchbar-bg-disabled)]'
             : 'bg-[var(--searchbar-bg-default)]'
