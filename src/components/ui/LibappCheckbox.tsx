@@ -45,7 +45,7 @@ export const LibappCheckbox: React.FC<LibappCheckboxProps> = ({
         />
         <span
           aria-hidden="true"
-          className={`flex items-center justify-center size-[var(--checkbox-size)] rounded-[var(--checkbox-radius)] shrink-0 transition-colors peer-focus-visible:outline-[length:var(--focus-ring-width)] peer-focus-visible:outline-offset-[var(--checkbox-focus-offset)] peer-focus-visible:outline-[var(--color-border-brand-default)] ${isError && !checked ? 'border-[length:var(--checkbox-border-width-error)]' : 'border-[length:var(--checkbox-border-width)]'} ${
+          className={`flex items-center justify-center size-[var(--checkbox-size)] rounded-[var(--checkbox-radius)] shrink-0 transition-colors libapp-focus-peer ${isError && !checked ? 'border-[length:var(--checkbox-border-width-error)]' : 'border-[length:var(--checkbox-border-width)]'} ${
             checked
               ? 'bg-[var(--checkbox-bg-checked)] border-[var(--checkbox-bg-checked)] text-[var(--color-text-inverse)]'
               : isError

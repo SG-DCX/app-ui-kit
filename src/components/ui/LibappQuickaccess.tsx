@@ -22,7 +22,7 @@ export const LibappQuickaccess: React.FC<LibappQuickaccessProps> = ({
   <button
     type="button"
     onClick={onClick}
-    className={`mx-auto flex min-w-[var(--quickaccess-size)] flex-col items-center justify-start gap-[var(--quickaccess-label-gap)] bg-transparent border-0 p-0 cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] rounded-lg ${className}`}
+    className={`libapp-focus-text mx-auto flex min-w-[var(--quickaccess-size)] flex-col items-center justify-start gap-[var(--quickaccess-label-gap)] bg-transparent border-0 p-0 cursor-pointer group rounded-[var(--radius-12)] ${className}`}
   >
     <span
       className={`flex h-[var(--quickaccess-size)] w-[var(--quickaccess-size)] shrink-0 items-center justify-center rounded-full shadow-[var(--quickaccess-shadow)] transition-transform group-hover:scale-105 text-[var(--quickaccess-icon-default)] ${

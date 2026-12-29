@@ -76,7 +76,7 @@ export const LibappSecretcode = React.forwardRef<HTMLDivElement, LibappSecretcod
             type="button"
             onClick={() => { if (safeCount > 0) onDelete(); }}
             aria-label="Effacer le dernier chiffre"
-            className="ml-[16px] flex items-center justify-center w-[32px] h-[32px] bg-transparent border-0 p-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] rounded"
+            className="libapp-focus-icon ml-[16px] flex items-center justify-center w-[32px] h-[32px] bg-transparent border-0 p-0 cursor-pointer rounded"
             style={{ color: isError ? 'var(--secretcode-delete-error-icon)' : 'var(--secretcode-delete-icon)' }}
           >
             <AppIcon name="backspace" size={32} />

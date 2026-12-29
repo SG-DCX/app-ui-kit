@@ -87,7 +87,7 @@ export const LibappRevive = React.forwardRef<HTMLElement, LibappReviveProps>(
             <button
               type="button"
               onClick={onAction}
-              className="flex items-center gap-1 whitespace-nowrap rounded-[4px] font-[family-name:var(--revive-body-font)] text-[16px] font-semibold leading-[24px] text-[var(--revive-cta-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--revive-cta-text)]"
+              className="libapp-focus-text flex items-center gap-1 whitespace-nowrap rounded-[var(--radius-pill)] font-[family-name:var(--revive-body-font)] text-[16px] font-semibold leading-[24px] text-[var(--revive-cta-text)] "
             >
               {shown.cta}
               <AppIcon name="chevron-right" variant="compact" size={16} aria-hidden="true" className="shrink-0" />
@@ -99,7 +99,7 @@ export const LibappRevive = React.forwardRef<HTMLElement, LibappReviveProps>(
             type="button"
             aria-label={dismissLabel ?? `Fermer : ${shown.title}`}
             onClick={onDismiss}
-            className="absolute right-2 top-2 flex h-[var(--revive-close-zone)] w-[var(--revive-close-zone)] items-center justify-center rounded-full text-[var(--revive-text)] focus-visible:outline-2 focus-visible:outline-[var(--revive-text)]"
+            className="libapp-focus-icon absolute right-2 top-2 flex h-[var(--revive-close-zone)] w-[var(--revive-close-zone)] items-center justify-center rounded-full text-[var(--revive-text)] "
           >
             <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--revive-close-cross)]" />
           </button>

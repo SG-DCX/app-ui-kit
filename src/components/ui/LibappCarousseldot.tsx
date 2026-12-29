@@ -35,7 +35,7 @@ export const LibappCarousseldot: React.FC<LibappCarousseldotProps> = ({
               onClick={() => onSelect(index)}
               aria-current={isActive ? 'true' : undefined}
               aria-label={getDotAriaLabel(index, totalItems)}
-              className="group flex items-center justify-center w-[var(--carouseldot-touch-size)] h-[var(--carouseldot-touch-size)] p-0 bg-transparent border-0 rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--carouseldot-focus-ring)]"
+              className="libapp-focus group flex items-center justify-center w-[var(--carouseldot-touch-size)] h-[var(--carouseldot-touch-size)] p-0 bg-transparent border-0 rounded-full cursor-pointer "
             >
               {/* Différenciation visuelle par taille + forme + couleur (WCAG) :
                   actif = disque rouge plein cerclé de rouge, inactif = anneau gris. */}

@@ -69,7 +69,7 @@ export const LibappModal: React.FC<LibappModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fermer"
-            className="absolute top-[var(--modal-close-offset)] right-[var(--modal-close-offset)] flex items-center justify-center size-[var(--modal-close-size)] rounded-full bg-transparent border-0 text-[var(--modal-close-icon)] cursor-pointer hover:bg-[var(--color-bg-default)]"
+            className="libapp-focus-icon absolute top-[var(--modal-close-offset)] right-[var(--modal-close-offset)] flex items-center justify-center size-[var(--modal-close-size)] rounded-full bg-transparent border-0 text-[var(--modal-close-icon)] cursor-pointer hover:bg-[var(--color-bg-default)]"
           >
             <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--modal-close-icon-size)]" />
           </button>

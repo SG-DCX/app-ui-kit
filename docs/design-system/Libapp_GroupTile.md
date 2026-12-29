@@ -30,13 +30,13 @@ Carte blanche unique (`358px` de large, soit `390px` moins 16 px de marge de cha
 Padding conteneur `16px` sur les 4 côtés, rayon `8px`, ombre portée `--shadow-elevated`, jamais de contour, chaque tuile ≈ `81px` (visuel 49px + 16px haut/bas).
 
 ## Tokens (`src/tokens.css`, `component.groupTile` dans `tokens.w3c.json`)
-`--grouptile-width`, `--grouptile-padding`, `--grouptile-radius`, `--grouptile-bg`, `--grouptile-shadow`, `--grouptile-divider-color`, `--grouptile-title-text`, `--grouptile-subtitle-text`, `--grouptile-visual-bg`, `--grouptile-visual-icon`, `--grouptile-chevron-color`, `--grouptile-focus-ring`.
+`--grouptile-width`, `--grouptile-padding`, `--grouptile-radius`, `--grouptile-bg`, `--grouptile-shadow`, `--grouptile-divider-color`, `--grouptile-title-text`, `--grouptile-subtitle-text`, `--grouptile-visual-bg`, `--grouptile-visual-icon`, `--grouptile-chevron-color`.
 
 Le visuel de tuile utilise `--grouptile-visual-bg` = `{primitive.color.blue.50}` (`#F1F1FA`), la même teinte que les bannières Revive et les accès rapides.
 
 ## Accessibilité
 * Rendue en liste `<ul>/<li>` ; passer `aria-label` pour nommer le groupe.
-* Chaque tuile est un vrai `<button>` avec focus visible (`focus-visible:ring-2`), zone cliquable ≥ 24px.
+* Chaque tuile est un vrai `<button>` avec focus visible (`libapp-focus-text`), zone cliquable ≥ 24px.
 
 ## Exemple
 ```tsx

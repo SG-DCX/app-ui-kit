@@ -31,6 +31,6 @@ export const LibappReviveHome = forwardRef<HTMLElement, LibappReviveHomeProps>(f
       <span className="text-[var(--color-text-secondary)]">{date}</span>
       <LibappButtonIcon variantStyle="Tertiary" icon={<AppIcon name="close" size={16} aria-hidden="true" />} aria-label={dismissLabel} onClick={onDismiss} className="h-[var(--revivehome-close-size)]! w-[var(--revivehome-close-size)]! p-0! -mr-[var(--revivehome-close-offset)] text-[var(--color-icon-primary)]!" />
     </div>
-    {onClick ? <button type="button" onClick={onClick} className="flex w-full items-center gap-[var(--revivehome-gap)] border-0 bg-transparent p-0 text-left cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)]">{content}</button> : <div className="flex items-center gap-[var(--revivehome-gap)]">{content}</div>}
+    {onClick ? <button type="button" onClick={onClick} className="libapp-focus-text flex w-full items-center gap-[var(--revivehome-gap)] rounded-[var(--revivehome-radius)] border-0 bg-transparent p-0 text-left cursor-pointer ">{content}</button> : <div className="flex items-center gap-[var(--revivehome-gap)]">{content}</div>}
   </article>;
 });

@@ -52,7 +52,7 @@ export const LibappAppTour: React.FC<LibappAppTourProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fermer la visite guidée"
-            className="absolute top-[var(--apptour-close-offset)] right-[var(--apptour-close-offset)] size-[var(--apptour-close-size)] flex items-center justify-center rounded-full bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
+            className="libapp-focus-icon absolute top-[var(--apptour-close-offset)] right-[var(--apptour-close-offset)] size-[var(--apptour-close-size)] flex items-center justify-center rounded-full bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
           >
             <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--apptour-close-icon-size)]" />
           </button>

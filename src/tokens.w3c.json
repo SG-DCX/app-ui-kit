@@ -6025,18 +6025,6 @@
             "figmaVariable": "checkbox/message-gap"
           }
         }
-      },
-      "focus-offset": {
-        "$type": "dimension",
-        "$value": "{semantic.offset.focus}",
-        "$description": "Décalage du focus.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--checkbox-focus-offset",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "checkbox/focus-offset"
-          }
-        }
       }
     },
     "field-error": {
@@ -6243,30 +6231,6 @@
             "css": "--field-info-font-size",
             "figmaCollection": "3. Composants",
             "figmaVariable": "field-info/font-size"
-          }
-        }
-      },
-      "focus-width": {
-        "$type": "dimension",
-        "$value": "{semantic.border-width.2}",
-        "$description": "Largeur : focus. Composant : LibappFieldInfo.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--field-info-focus-width",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "field-info/focus-width"
-          }
-        }
-      },
-      "focus-offset": {
-        "$type": "dimension",
-        "$value": "{semantic.offset.focus}",
-        "$description": "Décalage : focus. Composant : LibappFieldInfo.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--field-info-focus-offset",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "field-info/focus-offset"
           }
         }
       }
@@ -7291,18 +7255,6 @@
           }
         }
       },
-      "focus-ring": {
-        "$type": "color",
-        "$value": "{semantic.color.border.brand.default}",
-        "$description": "Anneau : focus. Composant : LibappCarousseldot.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--carouseldot-focus-ring",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "carouseldot/focus-ring"
-          }
-        }
-      },
       "touch-size": {
         "$type": "dimension",
         "$value": "{semantic.size.control.32}",
@@ -8241,18 +8193,6 @@
           }
         }
       },
-      "focus-ring": {
-        "$type": "color",
-        "$value": "{semantic.color.border.status.info}",
-        "$description": "Anneau : focus. Composant : LibappGroupTile.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--grouptile-focus-ring",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "grouptile/focus-ring"
-          }
-        }
-      },
       "shadow": {
         "$type": "shadow",
         "$value": "{semantic.shadow.elevated}",
@@ -8807,18 +8747,6 @@
             "figmaCollection": "3. Composants",
             "figmaVariable": "widget/card-visual-to",
             "usageConfirmed": false
-          }
-        }
-      },
-      "focus-ring": {
-        "$type": "color",
-        "$value": "{semantic.color.border.brand.default}",
-        "$description": "Anneau : focus. Composant : LibappWidget.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--widget-focus-ring",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "widget/focus-ring"
           }
         }
       },
@@ -10705,6 +10633,42 @@
             "css": "--focus-ring-offset",
             "figmaCollection": "3. Composants",
             "figmaVariable": "focus/ring-offset"
+          }
+        }
+      },
+      "ring-offset-text": {
+        "$type": "dimension",
+        "$value": "{semantic.offset.focus-text}",
+        "$description": "Décalage de l’anneau autour d’un texte ou d’un pictogramme seul.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--focus-ring-offset-text",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "focus/ring-offset-text"
+          }
+        }
+      },
+      "ring-color": {
+        "$type": "color",
+        "$value": "{semantic.color.border.brand.default}",
+        "$description": "Anneau de focus sur fond clair.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--focus-ring-color",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "focus/ring-color"
+          }
+        }
+      },
+      "ring-color-inverse": {
+        "$type": "color",
+        "$value": "{semantic.color.border.inverse}",
+        "$description": "Anneau de focus sur fond rouge ou foncé.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--focus-ring-color-inverse",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "focus/ring-color-inverse"
           }
         }
       }

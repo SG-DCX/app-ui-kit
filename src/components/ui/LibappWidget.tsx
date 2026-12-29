@@ -63,7 +63,7 @@ const Amount = ({ value, positive = true }: { value: string; positive?: boolean 
 const Row = ({ onClick, children, cols, wero = false }: { onClick?: (() => void) | undefined; children: React.ReactNode; cols: string; wero?: boolean }) => {
   const cls = `grid ${cols} w-full items-center text-left ${wero ? 'gap-[var(--widget-wero-service-gap)] px-[var(--widget-padding)] py-[var(--widget-wero-service-padding-y)]' : 'gap-[var(--widget-gap)] p-[var(--widget-padding)]'}`;
   return onClick ? (
-    <button type="button" onClick={onClick} className={`${cls} cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--widget-focus-ring)]`}>{children}</button>
+    <button type="button" onClick={onClick} className={`libapp-focus-inset rounded-[var(--widget-radius)] ${cls} cursor-pointer `}>{children}</button>
   ) : <div className={cls}>{children}</div>;
 };
 

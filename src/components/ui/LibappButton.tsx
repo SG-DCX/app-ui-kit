@@ -54,18 +54,6 @@ const variantClasses: Record<ButtonVariant, Record<ButtonTone, string>> = {
   },
 };
 
-/** Focus : anneau rouge sur fond clair ; anneau blanc sur fond rouge ou sombre, le fond restant visible dans l'intervalle. */
-const focusClasses: Record<ButtonTone, string> = {
-  default: 'focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] focus-visible:ring-offset-2',
-  inverse: 'focus-visible:outline-[length:var(--focus-ring-width)] focus-visible:outline-offset-[var(--focus-ring-offset)] focus-visible:outline-[var(--color-border-inverse)]',
-};
-
-/** Tertiaire : sans fond ni contour, l'anneau s'écarte de 4 px pour ne pas serrer le texte. */
-const tertiaryFocusClasses: Record<ButtonTone, string> = {
-  default: 'focus-visible:outline-[length:var(--focus-ring-width)] focus-visible:outline-offset-[var(--offset-focus-text)] focus-visible:outline-[var(--color-border-brand-default)]',
-  inverse: 'focus-visible:outline-[length:var(--focus-ring-width)] focus-visible:outline-offset-[var(--offset-focus-text)] focus-visible:outline-[var(--color-border-inverse)]',
-};
-
 export const LibappButton = React.forwardRef<HTMLButtonElement, LibappButtonProps>(({
   variant = 'primary',
   size = 'lg',
@@ -98,7 +86,7 @@ export const LibappButton = React.forwardRef<HTMLButtonElement, LibappButtonProp
       data-variant={variant}
       data-size={isTertiary ? undefined : size}
       data-tone={tone}
-      className={`inline-flex cursor-pointer flex-nowrap whitespace-nowrap items-center justify-center ${gap} rounded-[var(--button-radius)] font-semibold transition-all ${isTertiary ? tertiaryFocusClasses[tone] : focusClasses[tone]} ${sizing} ${widthClass} ${variantClasses[variant][tone]} ${className}`}
+      className={`inline-flex cursor-pointer flex-nowrap whitespace-nowrap items-center justify-center ${gap} rounded-[var(--button-radius)] font-semibold transition-all ${isTertiary ? 'libapp-focus-text' : 'libapp-focus'} ${tone === 'inverse' ? 'libapp-focus-inverse' : ''} ${sizing} ${widthClass} ${variantClasses[variant][tone]} ${className}`}
       {...props}
     >
       {icon && iconPosition === 'left' && <span aria-hidden="true" className={`shrink-0 flex flex-nowrap items-center ${iconBox}`} data-icon-type={iconType}>{icon}</span>}

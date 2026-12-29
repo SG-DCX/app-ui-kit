@@ -16,7 +16,7 @@ export interface LibappProfileCardProps extends Omit<ComponentPropsWithoutRef<'b
 export const LibappProfileCard = forwardRef<HTMLButtonElement, LibappProfileCardProps>(function LibappProfileCard({ name, subtitle, lastConnection, lastConnectionLabel = 'Dernière connexion\u00a0:', children, className, ...props }, ref) {
   return (
     <div className={cn('w-full min-w-0 rounded-[var(--tile-radius)] bg-[var(--color-bg-surface)] p-[var(--tile-padding)] shadow-[var(--tile-shadow)]', className)}>
-      <button {...props} ref={ref} type={props.type ?? 'button'} className="flex w-full items-center gap-[var(--profilecard-gap)] rounded-[var(--radius-4)] border-0 bg-transparent p-0 text-left text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--color-border-brand-default)]">
+      <button {...props} ref={ref} type={props.type ?? 'button'} className="libapp-focus-text flex w-full items-center gap-[var(--profilecard-gap)] rounded-[var(--radius-4)] border-0 bg-transparent p-0 text-left text-[var(--color-text-primary)] ">
         <span aria-hidden="true" className="flex size-[var(--icon-size-64)] shrink-0 items-center justify-center rounded-[var(--radius-pill)] bg-[var(--color-icon-secondary)] text-[var(--color-text-inverse)]"><AppIcon name="user" size={32} /></span>
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-[var(--profilecard-name-gap)]">

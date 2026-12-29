@@ -32,9 +32,9 @@ export interface LibappHeaderProps extends React.HTMLAttributes<HTMLElement> {
 
 /** Zone de pictogramme du header : 24 × 24, espacée de 24 px, à 16 px du bord. */
 const headerIconButtonClass =
-  'flex h-[var(--header-actions-height)] w-[var(--header-icon-size)] shrink-0 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-current';
+  'libapp-focus-icon libapp-focus-inverse flex h-[var(--header-actions-height)] w-[var(--header-icon-size)] shrink-0 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer ';
 
-const surfaceIconButtonClass = headerIconButtonClass.replace('text-[var(--header-brand-icon)]', 'text-[var(--header-surface-icon)]');
+const surfaceIconButtonClass = headerIconButtonClass.replace('libapp-focus-inverse ', '').replace('text-[var(--header-brand-icon)]', 'text-[var(--header-surface-icon)]');
 
 /** En-tête mobile, fixe en haut de l’écran par défaut (seul home-tabs se replie au scroll) ; preconnection conserve le dessin officiel de la jauge avant connexion. */
 export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({

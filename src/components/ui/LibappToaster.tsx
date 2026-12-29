@@ -68,7 +68,7 @@ export const LibappToaster = React.forwardRef<HTMLDivElement, LibappToasterProps
         type="button"
         onClick={onClose}
         aria-label="Fermer la notification"
-        className="size-[var(--toaster-close-size)] p-0 bg-transparent border-0 flex items-center justify-center text-current cursor-pointer shrink-0 rounded hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        className="libapp-focus-icon libapp-focus-inverse size-[var(--toaster-close-size)] p-0 bg-transparent border-0 flex items-center justify-center text-current cursor-pointer shrink-0 rounded hover:opacity-80 "
       >
         <X className="size-[var(--toaster-close-icon-size)]" strokeWidth={2.2} />
       </button>

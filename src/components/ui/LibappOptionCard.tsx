@@ -48,7 +48,7 @@ export const LibappOptionCard: React.FC<LibappOptionCardProps> = ({
                 type="button"
                 onClick={onInfoClick}
                 aria-label={`Plus d'informations sur ${title}`}
-                className="p-0 bg-transparent border-0 text-[var(--color-icon-status-info)] cursor-pointer shrink-0"
+                className="libapp-focus-icon p-0 bg-transparent border-0 text-[var(--color-icon-status-info)] cursor-pointer shrink-0"
               >
                 <AppIcon name="info" className="w-[16px] h-[16px]" />
               </button>
@@ -72,7 +72,7 @@ export const LibappOptionCard: React.FC<LibappOptionCardProps> = ({
             <button
               type="button"
               onClick={onAction}
-              className="min-h-[24px] p-0 bg-transparent border-0 text-[16px] font-semibold text-[var(--color-text-brand-default)] cursor-pointer hover:underline"
+              className="libapp-focus-text rounded-[var(--radius-pill)] min-h-[24px] p-0 bg-transparent border-0 text-[16px] font-semibold text-[var(--color-text-brand-default)] cursor-pointer hover:underline"
             >
               Découvrir
             </button>
@@ -81,7 +81,7 @@ export const LibappOptionCard: React.FC<LibappOptionCardProps> = ({
               type="button"
               onClick={onAction}
               aria-label={`Gérer ${title}`}
-              className="w-[24px] h-[24px] p-0 bg-transparent border-0 flex items-center justify-center text-[var(--color-icon-primary)] cursor-pointer"
+              className="libapp-focus-icon w-[24px] h-[24px] p-0 bg-transparent border-0 flex items-center justify-center text-[var(--color-icon-primary)] cursor-pointer"
             >
               <AppIcon name="chevron-down" className="size-[var(--size-icon-24)] -rotate-90" />
             </button>

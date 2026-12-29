@@ -91,7 +91,7 @@ export const LibappJauge = React.forwardRef<HTMLDivElement, LibappJaugeProps>(({
               onClick={onToggleHidden}
               aria-label={hidden ? 'Afficher le solde' : 'Masquer le solde'}
               aria-pressed={hidden}
-              className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-icon-secondary)] focus-visible:outline-2 focus-visible:outline-[var(--color-text-primary)]"
+              className="libapp-focus-icon flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-icon-secondary)] "
             >
               <AppIcon name={hidden ? 'eye' : 'eye-off'} size={24} />
             </button>

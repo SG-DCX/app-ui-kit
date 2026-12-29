@@ -18,7 +18,7 @@ Case à cocher permettant à l'utilisateur de sélectionner une ou plusieurs opt
 * **Taille de `Libapp_Check` :** `24px × 24px` (`border-radius: 4px`)
 * **Espacement case-libellé :** `12px` `[À confirmer]`
 * **Typographie du libellé :** `Text/Regular` — `Source Sans Pro Regular 16px`
-* **Focus :** anneau rouge de 2 px, à 2 px de la case, comme les boutons (`--focus-ring-width`, `--checkbox-focus-offset`).
+* **Focus :** anneau rouge de 2 px, à 2 px de la case, comme les boutons (`libapp-focus-peer`).
 * **Couleurs :**
   * Fond coché : `var(--checkbox-bg-checked)` (`#E9041E`)
   * Bordure décochée : `var(--checkbox-border-default)` (`#545454`)

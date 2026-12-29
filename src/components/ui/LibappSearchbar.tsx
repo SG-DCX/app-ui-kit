@@ -111,7 +111,7 @@ export const LibappSearchbar = React.forwardRef<HTMLDivElement, LibappSearchbarP
             type="button"
             onClick={handleClear}
             aria-label="Effacer la recherche"
-            className="flex h-[var(--searchbar-action-size)] w-[var(--searchbar-action-size)] shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-[var(--searchbar-clear-bg)] text-[var(--searchbar-clear-icon)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] focus-visible:ring-offset-2"
+            className="libapp-focus flex h-[var(--searchbar-action-size)] w-[var(--searchbar-action-size)] shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-[var(--searchbar-clear-bg)] text-[var(--searchbar-clear-icon)] "
           >
             <X className="h-[var(--searchbar-clear-icon-size)] w-[var(--searchbar-clear-icon-size)]" strokeWidth={2} />
           </button>
@@ -121,7 +121,7 @@ export const LibappSearchbar = React.forwardRef<HTMLDivElement, LibappSearchbarP
           type="submit"
           disabled={isDisabled}
           aria-label="Lancer la recherche"
-          className={`flex h-[var(--searchbar-action-size)] w-[var(--searchbar-action-size)] shrink-0 items-center justify-center rounded-full border-0 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] focus-visible:ring-offset-2 ${
+          className={`libapp-focus flex h-[var(--searchbar-action-size)] w-[var(--searchbar-action-size)] shrink-0 items-center justify-center rounded-full border-0 transition-opacity ${
             isDisabled
               ? 'bg-[var(--searchbar-action-bg-disabled)] cursor-not-allowed'
               : 'bg-[var(--searchbar-action-bg-default)] cursor-pointer hover:opacity-90'

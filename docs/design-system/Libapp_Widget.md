@@ -41,7 +41,7 @@ Pour une carte rattachée, `variant="deferred"` est la valeur par défaut : four
 * Libellés d'actions et de boutons : SemiBold (jamais Bold).
 
 ## Tokens (`src/tokens.css`, `component.widget` dans `src/tokens.w3c.json`)
-`--widget-gap`, `--widget-padding` (16px), `--widget-radius` (12px), `--widget-bg` (blanc), `--widget-border`, `--widget-divider`, `--widget-label-text`, `--widget-number-text`, `--widget-amount-text`, `--widget-chevron`, `--widget-visual-bg`, `--widget-focus-ring`. Les anciens tokens `--widget-card-visual-from` / `-to` restent pour compatibilité, mais ne sont plus utilisés : les cartes sont des images officielles.
+`--widget-gap`, `--widget-padding` (16px), `--widget-radius` (12px), `--widget-bg` (blanc), `--widget-border`, `--widget-divider`, `--widget-label-text`, `--widget-number-text`, `--widget-amount-text`, `--widget-chevron`, `--widget-visual-bg`. Les anciens tokens `--widget-card-visual-from` / `-to` restent pour compatibilité, mais ne sont plus utilisés : les cartes sont des images officielles.
 
 ## Accessibilité
 `<section aria-label={title}>` ; lignes cliquables rendues en `<button>` avec focus visible ; visuels décoratifs `aria-hidden` ; chaque action Wero est un bouton icône dont le libellé visible sert de nom accessible.

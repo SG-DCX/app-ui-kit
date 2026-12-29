@@ -45,7 +45,7 @@ export const LibappTitle: React.FC<LibappTitleProps> = ({
           type="button"
           onClick={onDotsClick}
           aria-label={`Options pour ${title}`}
-          className="size-[var(--title-action-size)] p-0 bg-transparent border-0 flex items-center justify-center text-[var(--color-icon-primary)] cursor-pointer rounded hover:bg-[var(--color-bg-default)]"
+          className="libapp-focus-icon size-[var(--title-action-size)] p-0 bg-transparent border-0 flex items-center justify-center text-[var(--color-icon-primary)] cursor-pointer rounded hover:bg-[var(--color-bg-default)]"
         >
           <AppIcon name="more-vertical" className="size-[var(--title-icon-size)]" />
         </button>

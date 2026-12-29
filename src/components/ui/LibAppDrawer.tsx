@@ -81,7 +81,7 @@ export const LibAppDrawer: React.FC<LibAppDrawerProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Fermer"
-                className="flex items-center justify-center size-[var(--drawer-close-size)] -mr-[var(--spacing-8)] rounded-full bg-transparent border-0 text-[var(--drawer-close-icon)] cursor-pointer hover:bg-[var(--color-bg-default)]"
+                className="libapp-focus-icon flex items-center justify-center size-[var(--drawer-close-size)] -mr-[var(--spacing-8)] rounded-full bg-transparent border-0 text-[var(--drawer-close-icon)] cursor-pointer hover:bg-[var(--color-bg-default)]"
               >
                 <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--drawer-close-icon-size)]" />
               </button>
@@ -89,7 +89,8 @@ export const LibAppDrawer: React.FC<LibAppDrawerProps> = ({
           </div>
         )}
 
-        <div className="overflow-y-auto text-[length:var(--drawer-body-font-size)] text-[var(--drawer-body-text)]">
+        {/* 4 px de débord : l’anneau de focus du contenu n’est pas coupé par le défilement. */}
+        <div className="-mx-[var(--spacing-4)] px-[var(--spacing-4)] overflow-y-auto text-[length:var(--drawer-body-font-size)] text-[var(--drawer-body-text)]">
           {children}
         </div>
         <LibappHomeIndicator className="shrink-0" />

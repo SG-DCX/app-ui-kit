@@ -29,7 +29,7 @@ Indicateur de pagination interactive permettant de visualiser la position couran
 * **Couleurs & États :**
   * Actif (`aria-current="true"`) : `var(--carouseldot-bg-active)` (`#E9041E`) + agrandissement visuel
   * Inactif (`default`) : `var(--carouseldot-bg-inactive)` (`rgba(0, 0, 0, 0.4)`)
-  * Focus clavier (`focus-visible`) : contour visible `2px` `var(--carouseldot-focus-ring)` (`#E9041E`)
+  * Focus clavier (`focus-visible`) : anneau commun `libapp-focus`
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**

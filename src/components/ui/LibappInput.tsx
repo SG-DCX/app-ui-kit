@@ -137,7 +137,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
             onClick={() => handleStep(-1)}
             disabled={isDisabled}
             aria-label="Diminuer"
-            className="p-1 bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer mr-2"
+            className="libapp-focus-icon p-1 bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer mr-2"
           >
             <Minus className="size-[var(--input-icon-size)]" />
           </button>
@@ -206,7 +206,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
             onClick={() => handleStep(1)}
             disabled={isDisabled}
             aria-label="Augmenter"
-            className="p-1 bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer ml-2"
+            className="libapp-focus-icon p-1 bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer ml-2"
           >
             <AppIcon name="plus" className="size-[var(--input-icon-size)]" />
           </button>
@@ -217,7 +217,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
             type="button"
             onClick={() => setPasswordVisible((v) => !v)}
             aria-label={passwordVisible ? 'Masquer' : 'Afficher'}
-            className="p-1 bg-transparent border-0 text-[var(--color-icon-secondary)] cursor-pointer ml-2"
+            className="libapp-focus-icon p-1 bg-transparent border-0 text-[var(--color-icon-secondary)] cursor-pointer ml-2"
           >
             {passwordVisible ? <AppIcon name="eye-off" className="size-[var(--input-icon-size)]" /> : <AppIcon name="eye" className="size-[var(--input-icon-size)]" />}
           </button>
@@ -227,7 +227,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
           <button
             type="button"
             onClick={onSearchAction}
-            className="ml-2 inline-flex self-stretch items-center justify-center gap-[var(--spacing-8)] px-3 py-0 rounded-r-[inherit] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--color-text-inverse)] bg-[var(--color-bg-brand-default)] text-[var(--color-text-inverse)] text-[14px] font-semibold border-0 cursor-pointer shrink-0"
+            className="libapp-focus-inset libapp-focus-inverse ml-2 inline-flex self-stretch items-center justify-center gap-[var(--spacing-8)] px-3 py-0 rounded-r-[inherit] bg-[var(--color-bg-brand-default)] text-[var(--color-text-inverse)] text-[14px] font-semibold border-0 cursor-pointer shrink-0"
           >
             <AppIcon name="search" className="w-4 h-4" />
             <span>Rechercher</span>

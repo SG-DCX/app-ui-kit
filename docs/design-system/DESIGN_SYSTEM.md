@@ -16,7 +16,12 @@
   * **Accessibilité RGAA / WCAG :**
     * Zone cliquable minimale de `24px × 24px` partout (notamment sur `Libapp_Button` `tertiary` et `Libapp_ButtonLink`) ; règles transverses dans le skill `ctx-app-mobile`.
     * Le bouton `Libapp_Button` `tertiary` doit **toujours** comporter une icône.
-    * Focus clavier visible obligatoire (`focus-visible:ring-2`) sur tous les éléments interactifs.
+    * Focus clavier visible obligatoire sur tous les éléments interactifs, avec les classes communes de `tokens.css` et jamais un anneau écrit à la main. Anneau de 2 px, **rouge** sur fond clair, **blanc** sur fond rouge ou foncé (`libapp-focus-inverse`, à ajouter).
+        * `libapp-focus` : élément plein ou à contour, à 2 px (Button, ButtonIcon, Tile, Checkbox).
+        * `libapp-focus-text` : texte ou élément sans fond, à 4 px (Button tertiaire, ButtonLink, Quickaccess, lignes de GroupTile).
+        * `libapp-focus-icon` : pictogramme seul, anneau rond à 4 px du dessin (Header, croix de fermeture, œil).
+        * `libapp-focus-inset` : éléments collés les uns aux autres, anneau à l'intérieur (Tabs, Tabbar, lignes de Widget).
+        * Exceptions : l'interrupteur système garde l'anneau bleu ; un champ de saisie signale le focus par son contour.
     * Texte agrandi : un élément qui contient du texte a une hauteur **minimale** (`min-h`), jamais fixe. Le texte passe à la ligne plutôt que d'être coupé. Exceptions : `LibappButton` (taille fixe DCX) et la famille Revive (refonte en cours).
     * Les points de carrousel (`Libapp_Carousseldot`) doivent être de vrais `<button>` avec `aria-label` explicite et différenciation de taille/forme (pas uniquement de couleur).
 

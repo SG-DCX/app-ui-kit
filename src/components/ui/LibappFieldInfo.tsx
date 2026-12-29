@@ -18,7 +18,7 @@ export const LibappFieldInfo = React.forwardRef<HTMLButtonElement, LibappFieldIn
           type="button"
           aria-label={`Information sur ${label}`}
           onClick={onClick}
-          className={`libapp-field-info-trigger ${className}`}
+          className={`libapp-focus-icon libapp-field-info-trigger ${className}`}
         >
           <AppIcon name="info" size={16} />
         </button>

@@ -86,7 +86,7 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
                 type="button"
                 onClick={() => onTabChange(tab.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className="flex-1 flex flex-col items-center justify-start gap-[var(--tabbar-item-gap)] pt-[var(--tabbar-row-padding-top)] bg-transparent border-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)]"
+                className="libapp-focus-inset flex-1 flex flex-col items-center justify-start rounded-[var(--radius-8)] gap-[var(--tabbar-item-gap)] pt-[var(--tabbar-row-padding-top)] bg-transparent border-0 cursor-pointer "
               >
                 <span className="relative flex items-center justify-center size-[var(--tabbar-icon-size)]">
                   {tab.tabbarIcon ? <TabbarIcon name={tab.tabbarIcon} selected={isActive} className={iconClassName} /> : IconComponent ? <IconComponent className={iconClassName} /> : null}

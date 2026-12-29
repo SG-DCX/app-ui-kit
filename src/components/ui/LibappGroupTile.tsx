@@ -45,7 +45,7 @@ export const LibappGroupTile = React.forwardRef<HTMLUListElement, LibappGroupTil
           <button
             type="button"
             onClick={item.onClick}
-            className="w-full min-h-[var(--grouptile-visual-size)] py-[var(--grouptile-padding)] flex items-center gap-[var(--grouptile-gap)] text-left rounded-[var(--grouptile-radius)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--grouptile-focus-ring)]"
+            className="libapp-focus-text w-full min-h-[var(--grouptile-visual-size)] py-[var(--grouptile-padding)] flex items-center gap-[var(--grouptile-gap)] text-left rounded-[var(--grouptile-radius)] "
           >
             {showVisual && (
               <span className={cn('shrink-0 text-[var(--grouptile-visual-icon)] flex items-center justify-center', visualVariant === 'plain' ? 'size-[var(--icon-size-24)] [&>svg]:w-[var(--icon-size-24)] [&>svg]:h-[var(--icon-size-24)]' : 'size-[var(--grouptile-visual-size)] [&>svg]:w-[var(--icon-size-32)] [&>svg]:h-[var(--icon-size-32)] rounded-[var(--grouptile-radius)] bg-[var(--grouptile-visual-bg)]')}>

@@ -54,7 +54,7 @@ export const LibappTabs = React.forwardRef<HTMLDivElement, LibappTabsProps>(
               role="tab"
               aria-selected={isActive}
               onClick={() => onTabChange(tab.id)}
-              className={`relative flex min-w-0 flex-1 basis-0 items-center justify-center whitespace-nowrap border-0 bg-transparent text-[16px] leading-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] ${textClasses[color]} ${isActive ? (isNeutral ? 'font-medium' : 'font-semibold') : 'font-normal'}`}
+              className={`libapp-focus-inset ${color === 'white' ? 'libapp-focus-inverse ' : ''}relative flex min-w-0 flex-1 basis-0 rounded-[var(--radius-8)] items-center justify-center whitespace-nowrap border-0 bg-transparent text-[16px] leading-none ${textClasses[color]} ${isActive ? (isNeutral ? 'font-medium' : 'font-semibold') : 'font-normal'}`}
             >
               <span>{tab.label}</span>
               {isActive && (

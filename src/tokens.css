@@ -478,8 +478,6 @@
   --field-info-padding: var(--spacing-16);
   --field-info-radius: var(--radius-8);
   --field-info-font-size: var(--font-size-14);
-  --field-info-focus-width: var(--border-width-2);
-  --field-info-focus-offset: var(--offset-focus);
   --input-label-text: var(--color-text-primary);
   --input-label-font-size: var(--font-size-16);
   --input-label-font-weight: var(--font-weight-regular); /* Regular : libellé de champ en 16 pt */
@@ -557,7 +555,6 @@
   --carouseldot-bg-active: var(--color-bg-brand-default);
   --carouseldot-bg-inactive: var(--color-border-tertiary);
   --carouseldot-border-inactive: var(--color-text-secondary);
-  --carouseldot-focus-ring: var(--color-border-brand-default);
   --carouseldot-touch-size: var(--size-control-32);
   --carouseldot-visual-size-default: var(--primitive-dimension-14);
   --carouseldot-visual-size-active: var(--primitive-dimension-23);
@@ -678,7 +675,6 @@
   --grouptile-visual-bg: var(--color-bg-brand-light);
   --grouptile-visual-icon: var(--color-icon-primary);
   --grouptile-chevron-color: var(--color-icon-secondary);
-  --grouptile-focus-ring: var(--color-border-status-info);
   --grouptile-divider-width: var(--border-width-1);
   /* Libapp_Widget */
   --widget-gap: var(--spacing-12);
@@ -694,7 +690,6 @@
   --widget-visual-bg: var(--color-bg-brand-light);
   --widget-card-visual-from: var(--primitive-color-yellow-800);
   --widget-card-visual-to: var(--primitive-color-orange-800);
-  --widget-focus-ring: var(--color-border-brand-default);
   --widget-wero-radius: var(--radius-8);
   --widget-wero-visual-size: var(--size-visual-49);
   --widget-wero-visual-bg: var(--primitive-color-yellow-800);
@@ -879,6 +874,9 @@
   --buttonlink-focus-radius: var(--radius-pill);
   --focus-ring-width: var(--border-width-2);
   --focus-ring-offset: var(--offset-focus);
+  --focus-ring-offset-text: var(--offset-focus-text);
+  --focus-ring-color: var(--color-border-brand-default);
+  --focus-ring-color-inverse: var(--color-border-inverse);
   --input-height: var(--size-control-48);
   --input-height-transfer: var(--primitive-dimension-60);
   --input-height-textarea: var(--min-height-96);
@@ -900,7 +898,6 @@
   --checkbox-border-width: var(--border-width-1);
   --checkbox-border-width-error: var(--border-width-1-5);
   --checkbox-message-gap: var(--spacing-8);
-  --checkbox-focus-offset: var(--offset-focus);
   --secretcode-delete-gap: var(--spacing-16);
   --secretcode-message-gap: var(--spacing-8);
   --secretcode-dot-radius: var(--radius-pill);
@@ -960,10 +957,6 @@
   cursor: pointer;
   border-radius: var(--field-info-radius);
 }
-.libapp-field-info-trigger:focus-visible {
-  outline: var(--field-info-focus-width) solid var(--field-info-icon);
-  outline-offset: var(--field-info-focus-offset);
-}
 .libapp-field-info-trigger svg {
   width: var(--field-info-icon-size);
   height: var(--field-info-icon-size);
@@ -981,3 +974,33 @@
   box-shadow: var(--shadow-elevated);
   overflow-wrap: anywhere;
 }
+
+/* Anneau de focus : une seule règle pour tout le kit.
+   libapp-focus        élément plein ou à contour, anneau à 2 px
+   libapp-focus-text   texte ou élément sans fond, anneau à 4 px
+   libapp-focus-icon   pictogramme seul, anneau rond à 4 px du dessin
+   libapp-focus-inset  éléments collés les uns aux autres, anneau à l'intérieur
+   libapp-focus-inverse  à ajouter sur fond rouge ou foncé : anneau blanc */
+.libapp-focus:focus-visible,
+.libapp-focus[data-focus],
+:focus-visible + .libapp-focus-peer {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+.libapp-focus-text:focus-visible,
+.libapp-focus-text[data-focus] {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset-text);
+}
+.libapp-focus-inset:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+.libapp-focus-icon:focus-visible { outline: none; }
+.libapp-focus-icon:focus-visible > svg {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset-text);
+  border-radius: var(--radius-pill);
+}
+.libapp-focus-inverse:focus-visible,
+.libapp-focus-inverse:focus-visible > svg { outline-color: var(--focus-ring-color-inverse); }

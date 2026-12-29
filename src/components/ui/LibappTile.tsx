@@ -53,7 +53,7 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
     >
       {React.createElement(onClick ? 'button' : 'div', {
         ...(onClick ? { type: 'button', onClick } : {}),
-        className: 'flex w-full flex-1 items-center justify-between gap-[var(--tile-gap)] rounded-[var(--tile-radius)] border-0 bg-transparent p-[var(--tile-padding)] text-left focus-visible:outline-2 focus-visible:outline-[var(--color-border-brand-default)]',
+        className: 'libapp-focus flex w-full flex-1 items-center justify-between gap-[var(--tile-gap)] rounded-[var(--tile-radius)] border-0 bg-transparent p-[var(--tile-padding)] text-left ',
       }, <>
       {/* Leading slot */}
       <div className="flex items-center gap-[var(--tile-gap)] min-w-0">
