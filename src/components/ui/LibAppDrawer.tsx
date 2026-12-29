@@ -117,7 +117,7 @@ export const LibAppDrawer: React.FC<LibAppDrawerProps> = ({
               {showTitle ? (
                 <h2
                   id={titleId}
-                  className="min-w-0 text-[length:var(--drawer-title-font-size)] font-bold leading-[var(--line-height-24)] text-[var(--drawer-title-text)] m-0"
+                  className="min-w-0 font-[family-name:var(--font-heading)] text-[length:var(--drawer-title-font-size)] font-bold leading-[var(--line-height-28)] text-[var(--drawer-title-text)] m-0"
                 >
                   {title}
                 </h2>
@@ -140,7 +140,7 @@ export const LibAppDrawer: React.FC<LibAppDrawerProps> = ({
         </div>
 
         {/* 4 px de débord : l’anneau de focus du contenu n’est pas coupé par le défilement. */}
-        <div className="-mx-[var(--spacing-4)] px-[var(--spacing-4)] overflow-y-auto overscroll-contain text-[length:var(--drawer-body-font-size)] leading-[var(--line-height-22)] text-[var(--drawer-body-text)]">
+        <div className="-mx-[var(--spacing-4)] px-[var(--spacing-4)] overflow-y-auto overscroll-contain text-[length:var(--drawer-body-font-size)] leading-[var(--line-height-24)] text-[var(--drawer-body-text)]">
           {children}
         </div>
         <LibappHomeIndicator className="shrink-0" />

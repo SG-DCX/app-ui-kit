@@ -66,7 +66,7 @@ function Page() {
                 <img src={getCardIllustration("Visa").url} alt="" width={40} height={25} className="h-[25px] w-10 shrink-0 rounded-[2px] object-cover" />
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5 text-[14px]">
                   <span className="font-[family-name:var(--font-heading)] font-medium text-[var(--color-text-primary)]">CB Visa</span>
-                  <span className="flex flex-wrap items-center gap-2" style={s}>N° **** 0717 <Tag label="Débit différé" variant="neutral" /></span>
+                  <span className="flex flex-wrap items-center gap-2 text-[var(--tile-subtitle-text)]" style={s}>N° **** 0717 <Tag label="Débit différé" variant="neutral" /></span>
                 </div>
                 <span className="shrink-0 whitespace-nowrap font-[family-name:var(--font-heading)] text-[14px] text-[var(--color-text-primary)]">- 690,01&nbsp;€</span>
               </div>

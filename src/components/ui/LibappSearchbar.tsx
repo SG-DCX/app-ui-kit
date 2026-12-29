@@ -102,7 +102,7 @@ export const LibappSearchbar = React.forwardRef<HTMLDivElement, LibappSearchbarP
           placeholder={placeholder}
           aria-label={label || placeholder}
           aria-invalid={isError}
-          className="flex-1 min-w-0 bg-transparent border-0 text-[length:var(--font-size-14)] leading-[var(--line-height-22)] text-[var(--searchbar-text-default)] placeholder:text-[var(--searchbar-text-placeholder)] caret-[var(--searchbar-caret-color)] focus:outline-none disabled:text-[var(--color-text-disabled)] [&::-webkit-search-cancel-button]:hidden"
+          className="flex-1 min-w-0 bg-transparent border-0 text-[length:var(--font-size-16)] leading-[var(--line-height-24)] text-[var(--searchbar-text-default)] placeholder:text-[var(--searchbar-text-placeholder)] caret-[var(--searchbar-caret-color)] focus:outline-none disabled:text-[var(--color-text-disabled)] [&::-webkit-search-cancel-button]:hidden"
         />
 
         {value.length > 0 && !isDisabled && (

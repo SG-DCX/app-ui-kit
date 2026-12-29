@@ -156,7 +156,7 @@ Panneau modale coulissant depuis le bas de l'écran (*Bottom Sheet*), superposé
 
 ## Anatomie
 1. **Voile d'arrière-plan (`Overlay` / `Backdrop`) :** Couvre l'intégralité du viewport `390px` (`--drawer-overlay-bg`).
-2. **Conteneur panneau (`SheetContainer`) :** Carte blanche (`--drawer-bg-default`) ancrée en bas, aux coins supérieurs arrondis (`border-top-left-radius` / `border-top-right-radius`).
+2. **Conteneur panneau (`SheetContainer`) :** Panneau gris très clair (`--drawer-bg-default`) ancrée en bas, aux coins supérieurs arrondis (`border-top-left-radius` / `border-top-right-radius`).
 3. **Indicateur de glissement (`Handle` — optionnel) :** Pilule horizontale centrée en haut du panneau.
 4. **En-tête du Drawer (`DrawerHeader`) :**
    * **Titre (`Title`) :** Libellé principal aligné à gauche (`--drawer-title-text`).
@@ -179,12 +179,13 @@ Panneau modale coulissant depuis le bas de l'écran (*Bottom Sheet*), superposé
 * **Largeur :** `390px` (100% du viewport mobile).
 * **Ombre :** `var(--drawer-shadow)` → `--shadow-drawer` dans les états replié et ouvert : X `2px`, Y `-2px`, flou `13,8px`, étalement `-3px`, noir à `20%`. Cette ombre dédiée ne remplace pas `--shadow-elevated` des tuiles et bannières. Ne pas rogner l’ombre avec un conteneur intermédiaire masquant les débordements.
 * **Hauteur :** celle du contenu, sans hauteur fixe ni minimale. Au plus `85vh`, pour garder la page visible derrière ; au-delà (texte agrandi, petit écran), le contenu défile. Un contenu qui défile beaucoup en taille normale relève d'une page dédiée.
-* **Arrondis supérieurs :** `16px 16px 0px 0px` (`--drawer-radius-top`) `[À confirmer]`.
+* **Arrondis supérieurs :** `16px 16px 0px 0px` (`--drawer-radius-top`).
+* **Typographie :** titre Montserrat Bold 20/28 (`--drawer-title-font-size`), texte Source Sans Pro Regular 16/24 (`--drawer-body-font-size`).
 * **Padding interne :** `12px` en haut (`--drawer-padding-top`), `16px` sur les côtés (`--drawer-padding-x`), barre système en bas.
 * **Poignée (`Handle`) :** `36px × 4px`, rayon `9999px` `[À confirmer]`.
 * **Couleurs :**
-  * Voile arrière : `var(--drawer-overlay-bg)` (`rgba(0, 0, 0, 0.4)`)
-  * Fond panneau : `var(--drawer-bg-default)` (`#FFFFFF`)
+  * Voile arrière : `var(--drawer-overlay-bg)` (bleu nuit à 60 %, `rgba(1, 0, 53, 0.6)`)
+  * Fond panneau : `var(--drawer-bg-default)` (`#FBFBFB`) : les tuiles blanches s’y détachent
   * Titre : `var(--drawer-title-text)` (`#000000`)
   * Texte courant : `var(--drawer-body-text)` (`#545454`)
   * Icône fermeture : `var(--drawer-close-icon)` (`#000000`)
@@ -271,7 +272,7 @@ Tuile financière détaillée permettant d'afficher un plafond ou un montant de 
    * **`Icons/News/Image/Square` (INSTANCE) :** Illustration ou pictogramme centré en en-tête.
    * **`Label` (TEXT) :** Titre principal centré, `Heading` (`Montserrat Bold 20px`), `#000000`.
    * **`Paragraph` (TEXT) :** Texte explicatif centré (`Source Sans Pro Regular 14px`–`16px`), `#545454`.
-   * **`Libapp_Button` (INSTANCE × 2) :** Empilement vertical du bouton `Primary` rouge et du bouton `Secondary` contour noir (espacement vertical `16px`).
+   * **`Libapp_Button` (INSTANCE × 2) :** Empilement vertical du bouton `Primary` rouge et du bouton `Secondary` contour gris foncé (espacement vertical `16px`).
 4. **`LibappHomeIndicator` `tone="light"` :** la barre inférieure commune.
 
 ## Propriétés & Variantes officielles
@@ -311,7 +312,7 @@ Tuile financière détaillée permettant d'afficher un plafond ou un montant de 
 Bouton d'action principal de l'application mobile Société Générale (DS App) permettant de déclencher une action primaire, secondaire ou tertiaire.
 
 * **Écrans types identifiés :**
-  * **En bas de formulaire / tunnel :** Empilement vertical centré (boutons fixes 248 × 48) avec le bouton `Primary` rouge plein (`Continuer`, `Suivant`), suivi du `Secondary` contour noir (`Retour`) et du `Tertiary` rouge sans fond avec icône (`Abandonner ma simulation`, `Terminer plus tard`).
+  * **En bas de formulaire / tunnel :** Empilement vertical centré (boutons fixes 248 × 48) avec le bouton `Primary` rouge plein (`Continuer`, `Suivant`), suivi du `Secondary` contour gris foncé (`Retour`) et du `Tertiary` rouge sans fond avec icône (`Abandonner ma simulation`, `Terminer plus tard`).
   * **Dans les cartes et en-têtes :** Petite taille `sm` (`120x36`), en `tone="inverse"` blanc sur fond rouge (`J'en profite`) ou dans les modales.
 * **Accessibilité (RGAA / WCAG) :** Zone tactile minimale de `24px` de hauteur (en particulier sur `Tertiary`), focus clavier visible (`3:1`), et icône obligatoire sur la variante `Tertiary` pour signifier l'interactivité sans fond ni bordure.
 
@@ -323,7 +324,7 @@ Bouton d'action principal de l'application mobile Société Générale (DS App) 
 ## Propriétés & Variantes officielles
 * **`variant` :** trois types seulement.
   * `primary` *(défaut)* : bouton plein. `tone="default"` rouge marque, texte blanc ; `tone="inverse"` blanc, texte rouge (sur fond sombre ou rouge).
-  * `secondary` : bouton à contour. `tone="default"` contour et texte gris foncé ; `tone="inverse"` contour et texte blancs.
+  * `secondary` : bouton à contour. `tone="default"` contour et texte gris foncé (`#545454`), contour de 2 px (`--button-border-width`) ; `tone="inverse"` contour et texte blancs.
   * `tertiary` : texte seul, sans fond ni contour, rouge (`default`) ou blanc (`inverse`), avec **pictogramme obligatoire** à gauche ou à droite (exigé par le typage).
 * **`size` (primary / secondary) :** deux tailles seulement.
   * `lg` *(défaut)* : `48px` de haut, `248px` de large, fixe.
@@ -582,7 +583,7 @@ Indicateur de pagination interactive permettant de visualiser la position couran
 Case à cocher permettant à l'utilisateur de sélectionner une ou plusieurs options indépendantes ou d'attester d'une condition obligatoire dans un formulaire (ex. *"Je possède un justificatif de domicile à mes nom et prénom"* sur l'écran `Ouverture de compte`).
 
 ## Anatomie
-1. **`Libapp_Check` (INSTANCE) :** Carré interactif de `24px × 24px` aux coins légèrement arrondis (`4px`), contenant une coche blanche lorsqu'il est coché.
+1. **`Libapp_Check` (INSTANCE) :** Carré interactif de `24px × 24px` aux coins légèrement arrondis (`4px`), contenant une coche blanche sur fond **vert** lorsqu'il est coché.
 2. **`Checkbox label` (TEXT) :** Libellé descriptif en `Text/Regular` (`Source Sans Pro Regular 16px`), couleur `--checkbox-label-text` (`#545454`).
 3. **Message d'erreur (`Show Error Message` — conditionnel) :** Texte d'alerte en rouge danger (`--checkbox-error-text` / `#DC0117`).
 
@@ -594,15 +595,17 @@ Case à cocher permettant à l'utilisateur de sélectionner une ou plusieurs opt
 
 ## Dimensions & Tokens appliqués
 * **Taille de `Libapp_Check` :** `24px × 24px` (`border-radius: 4px`)
-* **Espacement case-libellé :** `12px` `[À confirmer]`
-* **Typographie du libellé :** `Text/Regular` — `Source Sans Pro Regular 16px`
+* **Espacement case-libellé :** `8px` (`--checkbox-gap`)
+* **Contour :** `2px` (`--checkbox-border-width`, `--checkbox-border-width-error`)
+* **Typographie du libellé :** `Text/Regular` — `Source Sans Pro Regular 16/24`
 * **Focus :** anneau rouge de 2 px, à 2 px de la case, comme les boutons (`libapp-focus-peer`).
 * **Couleurs :**
-  * Fond coché : `var(--checkbox-bg-checked)` (`#E9041E`)
+  * Fond coché : `var(--checkbox-bg-checked)` (`#29873D`). Le rouge est réservé à l’erreur.
+  * Fond coché en erreur : `var(--checkbox-bg-checked-error)` (`#DC0117`)
   * Bordure décochée : `var(--checkbox-border-default)` (`#545454`)
   * Bordure erreur : `var(--checkbox-border-error)` (`#DC0117`)
   * Texte libellé : `var(--checkbox-label-text)` (`#545454`)
-  * Texte erreur : `var(--checkbox-error-text)` (`#DC0117`)
+  * Libellé en erreur : `var(--checkbox-error-text)` (`#DC0117`), avec le message sous la case : jamais la couleur seule.
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**
@@ -699,11 +702,11 @@ Champ de saisie universel de l'application Société Générale (DS App — `50 
 
 ## Anatomie
 1. **`Atoms/Label` (INSTANCE, `69px × 24px`) :** Libellé supérieur en `Source Sans Pro Regular 16px` (`--input-label-font-weight` = `400`, `--input-label-font-size` = `16px`, couleur `--input-label-text`), accompagné optionnellement de `Etats/Information` (`24px × 24px`).
-2. **Conteneur de saisie (`Frame 74`) :** Fond `--input-bg-default` (`#FBFBFB`), bordure `--input-border-default` (`#010035` ou `#545454`), coins arrondis (`8px`), contenant selon le style :
+2. **Conteneur de saisie (`Frame 74`) :** Fond `--input-bg-default` (`#FBFBFB`), bordure `--input-border-default` (`#010035` ou `#545454`), coins arrondis (`4px`), contenant selon le style :
    * **`Préfixe` (optionnel) :** Texte ou icône avant la valeur.
    * **Champ de saisie (`Value` / `Placeholder`) :** `Source Sans Pro SemiBold 16px` (standard) ou `32px` (`Inputs transfert`).
    * **Sufffixe / Devise (`Atoms/Devise`, `Show €`) :** Symbole `€` (`Montserrat Regular 24px` ou `40px`) ou code devise (`SAR`).
-   * **Contrôles intégrés :** Boutons `Navigations/Plus` & `Navigations/Moins` (`24px × 24px`), bouton d'action rouge (`Frame 6`, `#EE3B45` / `#E9041E` avec `Services/Loupe_recherche`), ou icône visibilité `Fonctionnel/Oeil`.
+   * **Contrôles intégrés :** Boutons `Navigations/Plus` & `Navigations/Moins` (`24px × 24px`), bouton d'action rouge (`Frame 6`, `#E9041E` avec `Services/Loupe_recherche`), ou icône visibilité `Fonctionnel/Oeil`.
 3. **Zone inférieure (conditionnelle) :**
    * **`Helper` (`Source Sans Pro Regular 12px`) :** Texte d'aide sous le champ.
    * **Compteur (`1/100`) :** Pour la variante `Textarea`.
@@ -725,7 +728,7 @@ Champ de saisie universel de l'application Société Générale (DS App — `50 
   * Texte saisi : `var(--input-text-filled)` (`#545454` ou `#000000`)
   * Placeholder : `var(--input-text-placeholder)` (`#999999`)
   * Disabled : `var(--input-text-disabled)` (`#DCDCDC`)
-  * Erreur : `var(--input-border-error)` (`#DC0117`)
+  * Erreur : `var(--input-border-error)` (`#DC0117`), contour de `2px` (`--input-border-width-error`)
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**
@@ -789,13 +792,13 @@ Fenêtre de dialogue modale centrée à l'écran, utilisée pour capter l'attent
 
 ## Anatomie
 1. **Voile d'arrière-plan (`Overlay`) :** Calque sombre plein écran (`--modal-overlay-bg`).
-2. **Conteneur de dialogue (`DialogBox`) :** Carte blanche (`--modal-bg-default`) centrée horizontalement et verticalement avec coins arrondis (`16px`).
+2. **Conteneur de dialogue (`DialogBox`) :** Carte blanche (`--modal-bg-default`) centrée horizontalement et verticalement avec coins arrondis (`8px`).
 3. **Bouton de fermeture (`CloseButton` — optionnel) :** Icône croix `X` (`--modal-close-icon`) positionnée en haut à droite, le dessin à 16 px des bords (zone tactile de 32 px à 8 px, `--modal-close-offset`).
 4. **Zone visuelle (`MediaSlot` — optionnelle) :** Illustration, pictogramme ou logo partenaire/service centré en haut de la modale (ex. logo `WERO`).
 5. **Bloc textuel (`Content`) :**
    * **Titre (`Title`) :** Libellé court et impactant (`--modal-title-text`), centré ou aligné à gauche selon la variante.
    * **Description (`Description`) :** Paragraphe explicatif (`--modal-body-text`).
-6. **Zone d'actions (`ActionFooter`) :** Empilement vertical ou côte-à-côte de boutons `Libapp_Button` (ex. bouton primaire rouge `#E9041E` + bouton secondaire contour noir ou tertiaire texte rouge).
+6. **Zone d'actions (`ActionFooter`) :** Empilement vertical ou côte-à-côte de boutons `Libapp_Button` (ex. bouton primaire rouge `#E9041E` + bouton secondaire contour gris foncé ou tertiaire texte rouge).
 
 ## Propriétés & Variantes officielles
 *(Planche PDF `Libapp_Modal` présentant 6 déclinaisons visuelles autour du cas d'usage WERO — propriétés détaillées `[À confirmer]`)*
@@ -812,12 +815,13 @@ Fenêtre de dialogue modale centrée à l'écran, utilisée pour capter l'attent
 ## Dimensions & Tokens appliqués
 * **Largeur du conteneur :** `342px` à `358px` (soit `390px` moins `16px` à `24px` de marge latérale de chaque côté) `[À confirmer]`.
 * **Padding interne :** `24px 20px` `[À confirmer]`.
-* **Arrondi (`border-radius`) :** `16px` (`--modal-radius`) `[À confirmer]`.
+* **Arrondi (`border-radius`) :** `8px` (`--modal-radius`).
+* **Typographie :** titre Montserrat Bold 20/28 (`--modal-title-font-size`), texte Source Sans Pro Regular 16/24 (`--modal-body-font-size`).
 * **Espacement interne (`gap`) :** `16px` entre illustration, textes et boutons `[À confirmer]`.
 * **Ombre :** `var(--modal-shadow)` (alias de `--shadow-elevated`).
 * **Titre et croix :** sans illustration, le titre garde `24px` (`--modal-title-inset`) libres du côté de la croix, et autant à gauche s'il est centré. Un titre long passe à la ligne sans jamais la toucher.
 * **Couleurs :**
-  * Voile arrière : `var(--modal-overlay-bg)` (`rgba(0, 0, 0, 0.4)`)
+  * Voile arrière : `var(--modal-overlay-bg)` (bleu nuit à 60 %, `rgba(1, 0, 53, 0.6)`)
   * Fond carte : `var(--modal-bg-default)` (`#FFFFFF`)
   * Titre : `var(--modal-title-text)` (`#000000`)
   * Texte courant : `var(--modal-body-text)` (`#545454`)
@@ -960,7 +964,7 @@ Indicateur d'avancement multi-étapes (Stepper) affiché immédiatement sous `Li
 * **Hauteur des segments `progress_bar` :** `8px` (ex. `3x progress_bar` = `172px × 8px`)
 * **Typographie `Title step_base` :** `Text/Semibold 16px`
 * **Couleurs :**
-  * Segment complété / actif : `var(--progressstep-fill-active)` (`#E9041E`)
+  * Segment complété / actif : `var(--progressstep-fill-active)` (`#9F2D62`, prune)
   * Segment à venir : `var(--progressstep-track-default)` (`#F1F1FA` / `#E0E0E0`)
   * Titre étape : `var(--progressstep-title-text)` (`#000000`)
 
@@ -1312,6 +1316,9 @@ Tuile de liste polyvalente de l'application mobile (`358px` de large), utilisée
 * **Largeur :** `358px` (viewport `390px` avec marges latérales de `16px`)
 * **Hauteurs officielles :** `76px` (`CompteDetail`), `80px` (`SoBot`), `96px` (`Tile Avatar`)
 * **Padding interne :** `16px 16px 16px 16px`
+* **Espacement visuel-texte :** `16px` (`--tile-gap`)
+* **Textes :** titre Montserrat Bold 14/22, SemiBold pour les opérations (`CompteDetail`, `CompteDetail À venir`) ; sous-titre noir (`--tile-subtitle-text`)
+* **Avatar :** fond gris foncé `--tile-avatar-bg` (`#333333`), initiales Montserrat Bold 24/32
 * **Tailles visuels :** `48px × 48px` (SoBot), `64px × 64px` (Avatar), `16px × 16px` (`Chevron_right`)
 
 ## Règles d'usage (À faire / À éviter)
@@ -1362,10 +1369,10 @@ Notification temporaire flottante (*Toast / Snackbar*) affichée en superpositio
 
 ## Anatomie
 *(Planche PDF `Libapp_Toaster` — détails complémentaires `[À confirmer]`)*
-1. **Conteneur flottant (`ToastContainer`) :** Bandeau arrondi (`12px`), fond contrasté selon le statut (`success`, `info`, `warning`, `danger`, `neutral`), ombre portée élevée (`z-index: 60`).
+1. **Conteneur flottant (`ToastContainer`) :** Bandeau arrondi (`8px`), fond contrasté selon le statut (`success`, `info`, `warning`, `danger`, `neutral`), ombre portée élevée (`z-index: 60`).
 2. **Icône de statut (`StatusIcon`, `24px × 24px`) :** Pictogramme cohérent avec le niveau d'alerte.
-3. **Message (`Label`) :** Texte court sur 1 à 2 lignes (`Source Sans Pro Regular/SemiBold 14px`).
-4. **Bouton de fermeture (`CloseButton`, `24px × 24px` minimum RGAA) :** Icône `X` permettant de fermer manuellement la notification.
+3. **Message (`Label`) :** Texte court sur 1 à 2 lignes (`Source Sans Pro Regular 16/24`).
+4. **Bouton de fermeture (`CloseButton`, zone tactile de `32px × 32px`, dessin de `16px`) :** Icône `X` permettant de fermer manuellement la notification.
 
 ## Propriétés & Variantes officielles
 * **`open` (boolean) :** Contrôle la visibilité du toaster.
@@ -1376,7 +1383,8 @@ Notification temporaire flottante (*Toast / Snackbar*) affichée en superpositio
 
 ## Dimensions & Tokens appliqués
 * **Largeur :** `358px` (marges `16px` sur viewport `390px`) `[À confirmer]`
-* **Hauteur minimale :** `48px` `[À confirmer]`
+* **Hauteur minimale :** `56px` (`--toaster-min-height`)
+* **Marges et espacements :** `12px` de marge intérieure ; `16px` entre pictogramme, texte et croix.
 * **Couleurs :**
   * `neutral` / `dark` : fond `var(--toaster-bg-default)` (`#15262D`), texte `var(--toaster-text-inverse)` (`#FFFFFF`)
   * `success` : fond `var(--color-bg-status-success)` (`#29873D`), texte `#FFFFFF`

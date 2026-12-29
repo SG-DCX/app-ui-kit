@@ -11,8 +11,8 @@ const textClasses: Record<TabsColor, string> = {
   black: 'text-[var(--tabs-black-text-default)]',
 };
 const indicatorClasses: Record<TabsColor, string> = {
-  white: 'h-[var(--tabs-indicator-height)] rounded-[var(--radius-pill)] bg-[var(--tabs-white-indicator-active)]',
-  black: 'h-[var(--tabs-indicator-height)] rounded-[var(--radius-pill)] bg-[var(--tabs-black-indicator-active)]',
+  white: 'h-[var(--tabs-indicator-height)] bg-[var(--tabs-white-indicator-active)]',
+  black: 'h-[var(--tabs-indicator-height)] bg-[var(--tabs-black-indicator-active)]',
 };
 
 export interface TabOption {

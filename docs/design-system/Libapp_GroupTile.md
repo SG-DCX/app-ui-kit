@@ -27,7 +27,7 @@ Carte blanche unique (`358px` de large, soit `390px` moins 16 px de marge de cha
 | 06 | 486px | 5 |
 | 07 | 567px | 6 |
 
-Padding conteneur `16px` sur les 4 côtés, rayon `8px`, ombre portée `--shadow-elevated`, jamais de contour, chaque tuile ≈ `80px` (visuel 48px + 16px haut/bas).
+Espacement visuel-texte `16px` (`--grouptile-gap`), sous-titre noir (`--grouptile-subtitle-text`). Padding conteneur `16px` sur les 4 côtés, rayon `8px`, ombre portée `--shadow-elevated`, jamais de contour, chaque tuile ≈ `80px` (visuel 48px + 16px haut/bas).
 
 ## Tokens (`src/tokens.css`, `component.groupTile` dans `tokens.w3c.json`)
 `--grouptile-width`, `--grouptile-padding`, `--grouptile-radius`, `--grouptile-bg`, `--grouptile-shadow`, `--grouptile-divider-color`, `--grouptile-title-text`, `--grouptile-subtitle-text`, `--grouptile-visual-bg`, `--grouptile-visual-icon`, `--grouptile-chevron-color`.

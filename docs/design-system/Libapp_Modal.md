@@ -8,13 +8,13 @@ Fenêtre de dialogue modale centrée à l'écran, utilisée pour capter l'attent
 
 ## Anatomie
 1. **Voile d'arrière-plan (`Overlay`) :** Calque sombre plein écran (`--modal-overlay-bg`).
-2. **Conteneur de dialogue (`DialogBox`) :** Carte blanche (`--modal-bg-default`) centrée horizontalement et verticalement avec coins arrondis (`16px`).
+2. **Conteneur de dialogue (`DialogBox`) :** Carte blanche (`--modal-bg-default`) centrée horizontalement et verticalement avec coins arrondis (`8px`).
 3. **Bouton de fermeture (`CloseButton` — optionnel) :** Icône croix `X` (`--modal-close-icon`) positionnée en haut à droite, le dessin à 16 px des bords (zone tactile de 32 px à 8 px, `--modal-close-offset`).
 4. **Zone visuelle (`MediaSlot` — optionnelle) :** Illustration, pictogramme ou logo partenaire/service centré en haut de la modale (ex. logo `WERO`).
 5. **Bloc textuel (`Content`) :**
    * **Titre (`Title`) :** Libellé court et impactant (`--modal-title-text`), centré ou aligné à gauche selon la variante.
    * **Description (`Description`) :** Paragraphe explicatif (`--modal-body-text`).
-6. **Zone d'actions (`ActionFooter`) :** Empilement vertical ou côte-à-côte de boutons `Libapp_Button` (ex. bouton primaire rouge `#E9041E` + bouton secondaire contour noir ou tertiaire texte rouge).
+6. **Zone d'actions (`ActionFooter`) :** Empilement vertical ou côte-à-côte de boutons `Libapp_Button` (ex. bouton primaire rouge `#E9041E` + bouton secondaire contour gris foncé ou tertiaire texte rouge).
 
 ## Propriétés & Variantes officielles
 *(Planche PDF `Libapp_Modal` présentant 6 déclinaisons visuelles autour du cas d'usage WERO — propriétés détaillées `[À confirmer]`)*
@@ -31,12 +31,13 @@ Fenêtre de dialogue modale centrée à l'écran, utilisée pour capter l'attent
 ## Dimensions & Tokens appliqués
 * **Largeur du conteneur :** `342px` à `358px` (soit `390px` moins `16px` à `24px` de marge latérale de chaque côté) `[À confirmer]`.
 * **Padding interne :** `24px 20px` `[À confirmer]`.
-* **Arrondi (`border-radius`) :** `16px` (`--modal-radius`) `[À confirmer]`.
+* **Arrondi (`border-radius`) :** `8px` (`--modal-radius`).
+* **Typographie :** titre Montserrat Bold 20/28 (`--modal-title-font-size`), texte Source Sans Pro Regular 16/24 (`--modal-body-font-size`).
 * **Espacement interne (`gap`) :** `16px` entre illustration, textes et boutons `[À confirmer]`.
 * **Ombre :** `var(--modal-shadow)` (alias de `--shadow-elevated`).
 * **Titre et croix :** sans illustration, le titre garde `24px` (`--modal-title-inset`) libres du côté de la croix, et autant à gauche s'il est centré. Un titre long passe à la ligne sans jamais la toucher.
 * **Couleurs :**
-  * Voile arrière : `var(--modal-overlay-bg)` (`rgba(0, 0, 0, 0.4)`)
+  * Voile arrière : `var(--modal-overlay-bg)` (bleu nuit à 60 %, `rgba(1, 0, 53, 0.6)`)
   * Fond carte : `var(--modal-bg-default)` (`#FFFFFF`)
   * Titre : `var(--modal-title-text)` (`#000000`)
   * Texte courant : `var(--modal-body-text)` (`#545454`)

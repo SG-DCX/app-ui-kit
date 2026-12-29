@@ -7,10 +7,10 @@ Notification temporaire flottante (*Toast / Snackbar*) affichée en superpositio
 
 ## Anatomie
 *(Planche PDF `Libapp_Toaster` — détails complémentaires `[À confirmer]`)*
-1. **Conteneur flottant (`ToastContainer`) :** Bandeau arrondi (`12px`), fond contrasté selon le statut (`success`, `info`, `warning`, `danger`, `neutral`), ombre portée élevée (`z-index: 60`).
+1. **Conteneur flottant (`ToastContainer`) :** Bandeau arrondi (`8px`), fond contrasté selon le statut (`success`, `info`, `warning`, `danger`, `neutral`), ombre portée élevée (`z-index: 60`).
 2. **Icône de statut (`StatusIcon`, `24px × 24px`) :** Pictogramme cohérent avec le niveau d'alerte.
-3. **Message (`Label`) :** Texte court sur 1 à 2 lignes (`Source Sans Pro Regular/SemiBold 14px`).
-4. **Bouton de fermeture (`CloseButton`, `24px × 24px` minimum RGAA) :** Icône `X` permettant de fermer manuellement la notification.
+3. **Message (`Label`) :** Texte court sur 1 à 2 lignes (`Source Sans Pro Regular 16/24`).
+4. **Bouton de fermeture (`CloseButton`, zone tactile de `32px × 32px`, dessin de `16px`) :** Icône `X` permettant de fermer manuellement la notification.
 
 ## Propriétés & Variantes officielles
 * **`open` (boolean) :** Contrôle la visibilité du toaster.
@@ -21,7 +21,8 @@ Notification temporaire flottante (*Toast / Snackbar*) affichée en superpositio
 
 ## Dimensions & Tokens appliqués
 * **Largeur :** `358px` (marges `16px` sur viewport `390px`) `[À confirmer]`
-* **Hauteur minimale :** `48px` `[À confirmer]`
+* **Hauteur minimale :** `56px` (`--toaster-min-height`)
+* **Marges et espacements :** `12px` de marge intérieure ; `16px` entre pictogramme, texte et croix.
 * **Couleurs :**
   * `neutral` / `dark` : fond `var(--toaster-bg-default)` (`#15262D`), texte `var(--toaster-text-inverse)` (`#FFFFFF`)
   * `success` : fond `var(--color-bg-status-success)` (`#29873D`), texte `#FFFFFF`

@@ -45,8 +45,10 @@ export const LibappCheckbox: React.FC<LibappCheckboxProps> = ({
         />
         <span
           aria-hidden="true"
-          className={`flex items-center justify-center size-[var(--checkbox-size)] rounded-[var(--checkbox-radius)] shrink-0 transition-colors libapp-focus-peer ${isError && !checked ? 'border-[length:var(--checkbox-border-width-error)]' : 'border-[length:var(--checkbox-border-width)]'} ${
-            checked
+          className={`flex items-center justify-center size-[var(--checkbox-size)] rounded-[var(--checkbox-radius)] shrink-0 transition-colors libapp-focus-peer ${isError ? 'border-[length:var(--checkbox-border-width-error)]' : 'border-[length:var(--checkbox-border-width)]'} ${
+            checked && isError
+              ? 'bg-[var(--checkbox-bg-checked-error)] border-[var(--checkbox-bg-checked-error)] text-[var(--color-text-inverse)]'
+              : checked
               ? 'bg-[var(--checkbox-bg-checked)] border-[var(--checkbox-bg-checked)] text-[var(--color-text-inverse)]'
               : isError
               ? 'bg-[var(--color-bg-surface)] border-[var(--checkbox-border-error)]'
@@ -58,9 +60,11 @@ export const LibappCheckbox: React.FC<LibappCheckboxProps> = ({
 
         <span
           style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-          className={`text-[length:var(--font-size-16)] leading-[var(--line-height-22)] font-[number:var(--font-weight-regular)] ${
+          className={`text-[length:var(--font-size-16)] leading-[var(--line-height-24)] font-[number:var(--font-weight-regular)] ${
             disabled
               ? 'text-[var(--color-text-disabled)]'
+              : isError
+              ? 'text-[var(--checkbox-error-text)]'
               : 'text-[var(--checkbox-label-text)]'
           }`}
         >

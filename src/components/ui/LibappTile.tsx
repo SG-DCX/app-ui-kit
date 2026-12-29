@@ -59,7 +59,7 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
       {/* Leading slot */}
       <div className="flex items-center gap-[var(--tile-gap)] min-w-0">
         {isAvatar ? (
-          <div className="size-[var(--tile-avatar-size)] rounded-[var(--radius-pill)] bg-[var(--tile-avatar-bg)] text-[var(--color-text-inverse)] flex items-center justify-center text-[length:var(--font-size-20)] font-bold shrink-0">
+          <div className="size-[var(--tile-avatar-size)] rounded-[var(--radius-pill)] bg-[var(--tile-avatar-bg)] text-[var(--color-text-inverse)] flex items-center justify-center font-[family-name:var(--font-heading)] text-[length:var(--font-size-24)] leading-[var(--line-height-32)] font-bold shrink-0">
             {avatarInitials}
           </div>
         ) : isSoBot ? (
@@ -73,14 +73,14 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
         <div className="min-w-0 flex flex-col gap-[var(--tile-text-gap)]">
           <span
             style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
-            className="text-[length:var(--tile-font-size)] leading-[var(--line-height-22)] font-bold text-[var(--color-text-primary)]"
+            className={cn('text-[length:var(--tile-font-size)] leading-[var(--line-height-22)] text-[var(--color-text-primary)]', type === 'CompteDetail' || isUpcoming ? 'font-semibold' : 'font-bold')}
           >
             {title}
           </span>
           {subtitle && (
             <span
               style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-              className="text-[length:var(--tile-font-size)] leading-[var(--line-height-22)] text-[var(--color-text-secondary)]"
+              className="text-[length:var(--tile-font-size)] leading-[var(--line-height-22)] text-[var(--tile-subtitle-text)]"
             >
               {subtitle}
             </span>
