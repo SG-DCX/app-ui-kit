@@ -11,7 +11,7 @@
    * **`Icons/News/Image/Square` (INSTANCE) :** Illustration ou pictogramme centré en en-tête.
    * **`Label` (TEXT) :** Titre principal centré, `Heading` (`Montserrat Bold 20px`), `#000000`.
    * **`Paragraph` (TEXT) :** Texte explicatif centré (`Source Sans Pro Regular 14px`–`16px`), `#545454`.
-   * **`Libapp_Button` (INSTANCE × 2) :** Empilement vertical du bouton `Primary` rouge et du bouton `Secondary` contour noir (espacement vertical `16px`).
+   * **`Libapp_Button` (INSTANCE × 2) :** Empilement vertical du bouton `Primary` rouge et du bouton `Secondary` contour gris foncé (espacement vertical `16px`).
 4. **`LibappHomeIndicator` `tone="light"` :** la barre inférieure commune.
 
 ## Propriétés & Variantes officielles
