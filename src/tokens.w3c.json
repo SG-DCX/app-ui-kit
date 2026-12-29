@@ -6153,13 +6153,12 @@
       "error-text": {
         "$type": "color",
         "$value": "{semantic.color.text.status.danger}",
-        "$description": "Texte : erreur. Composant : LibappCheckbox. À confirmer : aucun usage direct repéré dans le code.",
+        "$description": "Texte : erreur. Composant : LibappCheckbox.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
             "css": "--checkbox-error-text",
             "figmaCollection": "3. Composants",
-            "figmaVariable": "checkbox/error-text",
-            "usageConfirmed": false
+            "figmaVariable": "checkbox/error-text"
           }
         }
       },
@@ -6966,12 +6965,13 @@
       "action-radius": {
         "$type": "dimension",
         "$value": "{semantic.radius.pill}",
-        "$description": "Forme ronde des boutons loupe et croix.",
+        "$description": "Forme ronde des boutons loupe et croix. À confirmer : aucun usage direct repéré dans le code.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
             "css": "--searchbar-action-radius",
             "figmaCollection": "3. Composants",
-            "figmaVariable": "searchbar/action-radius"
+            "figmaVariable": "searchbar/action-radius",
+            "usageConfirmed": false
           }
         }
       }
@@ -7307,13 +7307,12 @@
       "radius": {
         "$type": "dimension",
         "$value": "{semantic.radius.8}",
-        "$description": "Arrondi. Composant : LibappModal. À confirmer : aucun usage direct repéré dans le code.",
+        "$description": "Arrondi. Composant : LibappModal.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
             "css": "--modal-radius",
             "figmaCollection": "3. Composants",
-            "figmaVariable": "modal/radius",
-            "usageConfirmed": false
+            "figmaVariable": "modal/radius"
           }
         }
       },
@@ -8072,12 +8071,13 @@
       "dot-radius": {
         "$type": "dimension",
         "$value": "{semantic.radius.pill}",
-        "$description": "Forme ronde d’un chiffre.",
+        "$description": "Forme ronde d’un chiffre. À confirmer : aucun usage direct repéré dans le code.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
             "css": "--secretcode-dot-radius",
             "figmaCollection": "3. Composants",
-            "figmaVariable": "secretcode/dot-radius"
+            "figmaVariable": "secretcode/dot-radius",
+            "usageConfirmed": false
           }
         }
       }
@@ -8232,13 +8232,12 @@
       "divider-color": {
         "$type": "color",
         "$value": "{semantic.color.border.disabled}",
-        "$description": "Séparateur. Composant : LibappAmountTile. À confirmer : aucun usage direct repéré dans le code.",
+        "$description": "Séparateur. Composant : LibappAmountTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
             "css": "--amounttile-divider-color",
             "figmaCollection": "3. Composants",
-            "figmaVariable": "amounttile/divider-color",
-            "usageConfirmed": false
+            "figmaVariable": "amounttile/divider-color"
           }
         }
       },
@@ -8837,11 +8836,12 @@
       "shadow": {
         "$type": "shadow",
         "$value": "{semantic.shadow.elevated}",
-        "$description": "Ombre du composant.",
+        "$description": "Ombre du composant. À confirmer : aucun usage direct repéré dans le code.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
             "css": "--revivehome-shadow",
-            "figmaEffectStyle": "Shadow/Elevated"
+            "figmaEffectStyle": "Shadow/Elevated",
+            "usageConfirmed": false
           }
         }
       }
@@ -9960,52 +9960,48 @@
       "bg-success": {
         "$type": "color",
         "$value": "{semantic.color.bg.status.success}",
-        "$description": "Fond : succès. Composant : LibappToaster. À confirmer : aucun usage direct repéré dans le code.",
+        "$description": "Fond : succès. Composant : LibappToaster.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
             "css": "--toaster-bg-success",
             "figmaCollection": "3. Composants",
-            "figmaVariable": "toaster/bg-success",
-            "usageConfirmed": false
+            "figmaVariable": "toaster/bg-success"
           }
         }
       },
       "bg-danger": {
         "$type": "color",
         "$value": "{semantic.color.bg.status.danger}",
-        "$description": "Fond : erreur. Composant : LibappToaster. À confirmer : aucun usage direct repéré dans le code.",
+        "$description": "Fond : erreur. Composant : LibappToaster.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
             "css": "--toaster-bg-danger",
             "figmaCollection": "3. Composants",
-            "figmaVariable": "toaster/bg-danger",
-            "usageConfirmed": false
+            "figmaVariable": "toaster/bg-danger"
           }
         }
       },
       "bg-info": {
         "$type": "color",
         "$value": "{semantic.color.bg.status.info}",
-        "$description": "Fond : information. Composant : LibappToaster. À confirmer : aucun usage direct repéré dans le code.",
+        "$description": "Fond : information. Composant : LibappToaster.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
             "css": "--toaster-bg-info",
             "figmaCollection": "3. Composants",
-            "figmaVariable": "toaster/bg-info",
-            "usageConfirmed": false
+            "figmaVariable": "toaster/bg-info"
           }
         }
       },
       "bg-warning": {
         "$type": "color",
         "$value": "{semantic.color.bg.status.warning}",
-        "$description": "Fond : avertissement. Composant : LibappToaster. À confirmer : aucun usage direct repéré dans le code.",
+        "$description": "Fond : avertissement. Composant : LibappToaster.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
             "css": "--toaster-bg-warning",
             "figmaCollection": "3. Composants",
-            "figmaVariable": "toaster/bg-warning",
-            "usageConfirmed": false
+            "figmaVariable": "toaster/bg-warning"
           }
         }
       },
