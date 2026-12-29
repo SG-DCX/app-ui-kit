@@ -90,6 +90,62 @@
   --primitive-dimension-390: 390px;
   --primitive-dimension-pill: 9999px;
 
+  /* Primitives ajoutées pour supprimer les valeurs en dur des tokens de composants */
+  --primitive-color-black-alpha-0: transparent;
+  --primitive-color-system-android-grey-light: #FAFAFA;
+  --primitive-color-system-android-grey: #BDBDBD;
+  --primitive-color-system-android-teal-light: #80CBC4;
+  --primitive-color-system-android-teal: #009688;
+  --primitive-color-system-ios-green: #34C759;
+  --primitive-color-system-ios-grey: #E9E9EB;
+  --primitive-dimension-1: 1px;
+  --primitive-dimension-1-2: 1.2px;
+  --primitive-dimension-1-5: 1.5px;
+  --primitive-dimension-1-8: 1.8px;
+  --primitive-dimension-2: 2px;
+  --primitive-dimension-2-1: 2.1px;
+  --primitive-dimension-2-4: 2.4px;
+  --primitive-dimension-3: 3px;
+  --primitive-dimension-5: 5px;
+  --primitive-dimension-6: 6px;
+  --primitive-dimension-9-5: 9.5px;
+  --primitive-dimension-11: 11px;
+  --primitive-dimension-12: 12px;
+  --primitive-dimension-13: 13px;
+  --primitive-dimension-14: 14px;
+  --primitive-dimension-15: 15px;
+  --primitive-dimension-17: 17px;
+  --primitive-dimension-19: 19px;
+  --primitive-dimension-20: 20px;
+  --primitive-dimension-22: 22px;
+  --primitive-dimension-23: 23px;
+  --primitive-dimension-28: 28px;
+  --primitive-dimension-34: 34px;
+  --primitive-dimension-36: 36px;
+  --primitive-dimension-49: 49px;
+  --primitive-dimension-52: 52px;
+  --primitive-dimension-54: 54px;
+  --primitive-dimension-60: 60px;
+  --primitive-dimension-64: 64px;
+  --primitive-dimension-68: 68px;
+  --primitive-dimension-76: 76px;
+  --primitive-dimension-80: 80px;
+  --primitive-dimension-87: 87px;
+  --primitive-dimension-96: 96px;
+  --primitive-dimension-120: 120px;
+  --primitive-dimension-134: 134px;
+  --primitive-dimension-136: 136px;
+  --primitive-dimension-248: 248px;
+  --primitive-dimension-316: 316px;
+  --primitive-dimension-398: 398px;
+  --primitive-duration-150: 150ms;
+  --primitive-duration-250: 250ms;
+  --primitive-duration-900: 900ms;
+  --primitive-easing-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --primitive-font-weight-400: 400;
+  --primitive-font-weight-600: 600;
+  --primitive-font-weight-700: 700;
+
   /* === NIVEAU 2 : TOKENS SÉMANTIQUES === */
   /* Typography */
   --font-heading: var(--primitive-font-montserrat);
@@ -178,32 +234,32 @@
   --header-actions-height: var(--primitive-dimension-44);
   --header-preconnection-row-height: calc(var(--header-actions-height) + var(--primitive-dimension-24));
   --header-badge-size: var(--primitive-dimension-16);
-  --header-badge-font-size: 11px;
+  --header-badge-font-size: var(--primitive-dimension-11);
   --header-badge-bg: var(--color-bg-brand-default);
   --header-badge-text: var(--color-text-inverse);
-  --header-collapse-duration: 250ms;
-  --header-collapse-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-collapse-duration: var(--primitive-duration-250);
+  --header-collapse-easing: var(--primitive-easing-standard);
 
   /* Libapp_Tabbar */
-  --statusbar-height: 54px;
-  --statusbar-padding-x: 16px;
-  --statusbar-padding-top: 4px;
-  --statusbar-font-size: 17px;
+  --statusbar-height: var(--primitive-dimension-54);
+  --statusbar-padding-x: var(--primitive-dimension-16);
+  --statusbar-padding-top: var(--primitive-dimension-4);
+  --statusbar-font-size: var(--primitive-dimension-17);
   --statusbar-text-light: var(--color-text-inverse);
   --statusbar-text-dark: var(--color-text-primary);
-  --home-indicator-height: 34px;
-  --home-indicator-bottom: 8px;
-  --home-indicator-bar-width: 134px;
-  --home-indicator-bar-height: 5px;
+  --home-indicator-height: var(--primitive-dimension-34);
+  --home-indicator-bottom: var(--primitive-dimension-8);
+  --home-indicator-bar-width: var(--primitive-dimension-134);
+  --home-indicator-bar-height: var(--primitive-dimension-5);
   --home-indicator-bar-dark: var(--color-text-primary);
   --home-indicator-bar-light: var(--color-text-inverse);
-  --tabbar-row-height: 56px;
-  --tabbar-row-padding-top: 10px;
-  --tabbar-badge-size: 12px;
-  --tabbar-label-font-size: 13px;
-  --tabbar-label-line-height: 16px;
-  --tabbar-label-weight-default: 400;
-  --tabbar-label-weight-active: 600;
+  --tabbar-row-height: var(--primitive-dimension-56);
+  --tabbar-row-padding-top: var(--primitive-dimension-10);
+  --tabbar-badge-size: var(--primitive-dimension-12);
+  --tabbar-label-font-size: var(--primitive-dimension-13);
+  --tabbar-label-line-height: var(--primitive-dimension-16);
+  --tabbar-label-weight-default: var(--primitive-font-weight-400);
+  --tabbar-label-weight-active: var(--primitive-font-weight-600);
   --tabbar-bg-default: var(--color-bg-surface);
   --tabbar-border-top: var(--color-border-disabled);
   --tabbar-shadow: var(--shadow-tabbar);
@@ -212,15 +268,15 @@
   --tabbar-item-text-default: var(--color-text-secondary);
   --tabbar-item-text-active: var(--color-text-primary);
   --tabbar-badge-bg: var(--color-bg-brand-default);
-  --tabbar-conversation-badge-width: 19px;
-  --tabbar-conversation-badge-height: 13px;
+  --tabbar-conversation-badge-width: var(--primitive-dimension-19);
+  --tabbar-conversation-badge-height: var(--primitive-dimension-13);
 
   /* Libapp_Tabs */
-  --tabs-gap: 16px;
+  --tabs-gap: var(--primitive-dimension-16);
   --tabs-neutral-text-default: var(--color-text-primary);
   --tabs-neutral-indicator-active: var(--color-border-primary);
-  --tabs-neutral-indicator-height: 3px;
-  --tabs-neutral-height: 52px;
+  --tabs-neutral-indicator-height: var(--primitive-dimension-3);
+  --tabs-neutral-height: var(--primitive-dimension-52);
   --tabs-white-text-default: var(--color-text-inverse);
   --tabs-white-indicator-active: var(--color-border-inverse);
   --tabs-black-text-default: var(--color-text-primary);
@@ -230,31 +286,31 @@
   --button-radius: var(--primitive-dimension-pill);
   --button-primary-bg-default: var(--color-bg-brand-default);
   /* Pictogrammes : 5 tailles, marge intérieure et trait */
-  --icon-size-16: 16px;
-  --icon-padding-16: 1px;
-  --icon-stroke-16: 1.2px;
-  --icon-size-24: 24px;
-  --icon-padding-24: 1.5px;
-  --icon-stroke-24: 1.5px;
-  --icon-size-32: 32px;
-  --icon-padding-32: 2px;
-  --icon-stroke-32: 1.8px;
-  --icon-size-48: 48px;
-  --icon-padding-48: 3px;
-  --icon-stroke-48: 2.1px;
-  --icon-size-64: 64px;
-  --icon-padding-64: 4px;
-  --icon-stroke-64: 2.4px;
+  --icon-size-16: var(--primitive-dimension-16);
+  --icon-padding-16: var(--primitive-dimension-1);
+  --icon-stroke-16: var(--primitive-dimension-1-2);
+  --icon-size-24: var(--primitive-dimension-24);
+  --icon-padding-24: var(--primitive-dimension-1-5);
+  --icon-stroke-24: var(--primitive-dimension-1-5);
+  --icon-size-32: var(--primitive-dimension-32);
+  --icon-padding-32: var(--primitive-dimension-2);
+  --icon-stroke-32: var(--primitive-dimension-1-8);
+  --icon-size-48: var(--primitive-dimension-48);
+  --icon-padding-48: var(--primitive-dimension-3);
+  --icon-stroke-48: var(--primitive-dimension-2-1);
+  --icon-size-64: var(--primitive-dimension-64);
+  --icon-padding-64: var(--primitive-dimension-4);
+  --icon-stroke-64: var(--primitive-dimension-2-4);
   --button-primary-text-default: var(--color-text-inverse);
-  --button-lg-height: 48px;
-  --button-lg-width: 248px;
-  --button-icon-gap: 8px;
-  --button-arrow-gap: 4px;
-  --button-arrow-size: 16px;
+  --button-lg-height: var(--primitive-dimension-48);
+  --button-lg-width: var(--primitive-dimension-248);
+  --button-icon-gap: var(--primitive-dimension-8);
+  --button-arrow-gap: var(--primitive-dimension-4);
+  --button-arrow-size: var(--primitive-dimension-16);
   --button-lg-max-chars: 22;
   --button-sm-max-chars: 10;
-  --button-sm-height: 36px;
-  --button-sm-width: 120px;
+  --button-sm-height: var(--primitive-dimension-36);
+  --button-sm-width: var(--primitive-dimension-120);
   --button-primary-inverse-bg: var(--color-bg-surface);
   --button-primary-inverse-text: var(--color-text-brand-default);
   --button-secondary-inverse-border: var(--color-text-inverse);
@@ -273,11 +329,11 @@
   --buttonicon-tertiary-icon: var(--color-icon-secondary);
   --buttonicon-bg-disabled: var(--color-bg-brand-disabled);
   --buttonicon-label-text: var(--color-text-primary);
-  --buttonicon-label-gap: 8px;
-  --buttonicon-label-font-size: 16px;
-  --buttonicon-label-line-height: 20px;
-  --buttonicon-label-size: 56px;
-  --buttonicon-label-icon-size: 32px;
+  --buttonicon-label-gap: var(--primitive-dimension-8);
+  --buttonicon-label-font-size: var(--primitive-dimension-16);
+  --buttonicon-label-line-height: var(--primitive-dimension-20);
+  --buttonicon-label-size: var(--primitive-dimension-56);
+  --buttonicon-label-icon-size: var(--primitive-dimension-32);
   --buttonicon-label-bg: var(--color-bg-surface);
   --buttonicon-label-shadow: var(--shadow-elevated);
 
@@ -297,7 +353,7 @@
   --field-error-text: var(--color-text-status-danger);
   --field-error-radius: var(--primitive-dimension-4);
   --field-error-padding: var(--primitive-dimension-16);
-  --field-error-font-size: 14px;
+  --field-error-font-size: var(--primitive-dimension-14);
   --field-error-tip-width: var(--primitive-dimension-16);
   --field-error-tip-height: var(--primitive-dimension-8);
   --field-error-tip-offset: var(--primitive-dimension-32);
@@ -306,17 +362,17 @@
   --field-info-icon: var(--color-icon-secondary);
   --field-info-bg: var(--tooltip-bg-default);
   --field-info-text: var(--tooltip-body-text);
-  --field-info-size: 24px;
-  --field-info-icon-size: 16px;
-  --field-info-width: 265px;
+  --field-info-size: var(--primitive-dimension-24);
+  --field-info-icon-size: var(--primitive-dimension-16);
+  --field-info-width: var(--primitive-dimension-265);
   --field-info-padding: var(--primitive-dimension-16);
   --field-info-radius: var(--primitive-dimension-8);
-  --field-info-font-size: 14px;
-  --field-info-focus-width: 2px;
-  --field-info-focus-offset: 2px;
+  --field-info-font-size: var(--primitive-dimension-14);
+  --field-info-focus-width: var(--primitive-dimension-2);
+  --field-info-focus-offset: var(--primitive-dimension-2);
   --input-label-text: var(--color-text-primary);
-  --input-label-font-size: 16px;
-  --input-label-font-weight: 400; /* Regular : libellé de champ en 16 pt */
+  --input-label-font-size: var(--primitive-dimension-16);
+  --input-label-font-weight: var(--primitive-font-weight-400); /* Regular : libellé de champ en 16 pt */
   --input-bg-default: var(--color-bg-status-neutral);
   --input-border-default: var(--primitive-color-blue-950);
   --input-border-error: var(--color-border-status-danger);
@@ -336,14 +392,14 @@
   --searchbar-action-bg-default: var(--color-bg-brand-default);
   --searchbar-action-bg-disabled: var(--color-bg-brand-disabled);
   --searchbar-action-icon: var(--color-icon-inverse);
-  --searchbar-action-size: 32px;
+  --searchbar-action-size: var(--primitive-dimension-32);
   --searchbar-action-gap: var(--primitive-dimension-8);
   --searchbar-action-inset: var(--primitive-dimension-8);
   --searchbar-clear-bg: var(--primitive-color-grey-100);
   --searchbar-clear-icon: var(--color-icon-primary);
-  --searchbar-clear-icon-size: 16px;
+  --searchbar-clear-icon-size: var(--primitive-dimension-16);
   --searchbar-radius: var(--primitive-dimension-pill);
-  --searchbar-height: 48px;
+  --searchbar-height: var(--primitive-dimension-48);
 
   /* LibApp_Drawer */
   --drawer-overlay-bg: var(--primitive-color-black-alpha-40);
@@ -371,11 +427,11 @@
   --carouseldot-border-inactive: var(--color-text-secondary);
   --carouseldot-focus-ring: var(--color-border-brand-default);
   --carouseldot-touch-size: var(--primitive-dimension-32);
-  --carouseldot-visual-size-default: 14px;
-  --carouseldot-visual-size-active: 23px;
-  --carouseldot-active-fill: 15px;
-  --carouseldot-ring-width: 2px;
-  --carouseldot-gap: 6px;
+  --carouseldot-visual-size-default: var(--primitive-dimension-14);
+  --carouseldot-visual-size-active: var(--primitive-dimension-23);
+  --carouseldot-active-fill: var(--primitive-dimension-15);
+  --carouseldot-ring-width: var(--primitive-dimension-2);
+  --carouseldot-gap: var(--primitive-dimension-6);
 
   /* Libapp_ProgressBar */
   --progressbar-percentage-text: var(--color-text-primary);
@@ -386,7 +442,7 @@
   /* Libapp_ProgressStep */
   --progressstep-fill-active: var(--primitive-color-plum-700);
   --progressstep-track-default: var(--primitive-color-grey-100);
-  --progressstep-badge-size: 32px;
+  --progressstep-badge-size: var(--primitive-dimension-32);
   --progressstep-badge-bg: var(--primitive-color-plum-700);
   --progressstep-badge-text: var(--color-text-inverse);
   --progressstep-counter-text: var(--color-text-secondary);
@@ -396,11 +452,11 @@
   --quickaccess-bg-default: var(--color-bg-brand-light);
   --quickaccess-icon-default: var(--color-icon-primary);
   --quickaccess-text-default: var(--color-text-primary);
-  --quickaccess-size: 56px;
-  --quickaccess-icon-size: 32px;
-  --quickaccess-label-font-size: 16px;
-  --quickaccess-label-line-height: 20px;
-  --quickaccess-label-gap: 8px;
+  --quickaccess-size: var(--primitive-dimension-56);
+  --quickaccess-icon-size: var(--primitive-dimension-32);
+  --quickaccess-label-font-size: var(--primitive-dimension-16);
+  --quickaccess-label-line-height: var(--primitive-dimension-20);
+  --quickaccess-label-gap: var(--primitive-dimension-8);
   --quickaccess-shadow: var(--shadow-elevated);
 
   /* Libapp_Secretcode */
@@ -408,26 +464,24 @@
   --secretcode-dot-filled-text: var(--color-text-inverse);
   --secretcode-dot-empty-border: var(--color-border-primary);
   --secretcode-delete-icon: var(--color-icon-primary);
-  --secretcode-dot-size: 32px;
-  --secretcode-gap: 8px;
-  --secretcode-dot-border-width: 1.5px;
-  --secretcode-star-size: 16px;
+  --secretcode-dot-size: var(--primitive-dimension-32);
+  --secretcode-gap: var(--primitive-dimension-8);
+  --secretcode-dot-border-width: var(--primitive-dimension-1-5);
+  --secretcode-star-size: var(--primitive-dimension-16);
   --secretcode-error-bg: var(--color-bg-status-danger);
   --secretcode-error-border: var(--color-border-status-danger);
   --secretcode-delete-error-icon: var(--color-icon-status-danger);
-  --secretcode-message-bg: var(--color-bg-status-danger-light);
-  --secretcode-message-text: var(--color-text-status-danger);
 
   /* Tag (WIP_Tag) */
   --tag-highlight-bg: var(--primitive-color-plum-700);
   --tag-highlight-text: var(--color-text-inverse);
   --tag-neutral-bg: var(--primitive-color-grey-100);
   --tag-neutral-text: var(--color-text-secondary);
-  --tag-radius: 6px;
+  --tag-radius: var(--primitive-dimension-6);
   --tag-padding-x: var(--primitive-dimension-8);
-  --tag-padding-y: 2px;
-  --tag-font-size: 16px;
-  --tag-line-height: 22px;
+  --tag-padding-y: var(--primitive-dimension-2);
+  --tag-font-size: var(--primitive-dimension-16);
+  --tag-line-height: var(--primitive-dimension-22);
 
   /* Libapp_AmountTile */
   --amounttile-title-text: var(--color-text-primary);
@@ -436,38 +490,38 @@
   --amounttile-divider-color: var(--color-border-disabled);
 
   /* Libapp_GroupTile */
-  --grouptile-width: 350px;
-  --grouptile-padding: 16px;
-  --grouptile-radius: 8px;
+  --grouptile-width: var(--primitive-dimension-350);
+  --grouptile-padding: var(--primitive-dimension-16);
+  --grouptile-radius: var(--primitive-dimension-8);
   --grouptile-bg: var(--color-bg-surface);
   --grouptile-shadow: var(--shadow-elevated);
-  --grouptile-visual-size: 49px;
-  --grouptile-gap: 12px;
-  --grouptile-font-size: 14px;
-  --tile-simple-height: 54px;
+  --grouptile-visual-size: var(--primitive-dimension-49);
+  --grouptile-gap: var(--primitive-dimension-12);
+  --grouptile-font-size: var(--primitive-dimension-14);
+  --tile-simple-height: var(--primitive-dimension-54);
   --tile-padding: var(--primitive-dimension-16);
-  --tile-gap: 12px;
-  --tile-font-size: 14px;
-  --tile-width: 358px;
-  --tile-account-height: 76px;
-  --tile-assistant-height: 80px;
-  --tile-avatar-height: 96px;
-  --tile-radius: 8px;
+  --tile-gap: var(--primitive-dimension-12);
+  --tile-font-size: var(--primitive-dimension-14);
+  --tile-width: var(--primitive-dimension-358);
+  --tile-account-height: var(--primitive-dimension-76);
+  --tile-assistant-height: var(--primitive-dimension-80);
+  --tile-avatar-height: var(--primitive-dimension-96);
+  --tile-radius: var(--primitive-dimension-8);
   --tile-amount-positive: var(--color-text-status-success);
-  --revivehome-width: 316px;
-  --revivehome-height: 136px;
+  --revivehome-width: var(--primitive-dimension-316);
+  --revivehome-height: var(--primitive-dimension-136);
   --revivehome-padding-left: var(--primitive-dimension-16);
-  --revivehome-padding-right: 28px;
-  --revivehome-radius: 8px;
-  --revivehome-padding-y: 8px;
-  --revivehome-font-size: 14px;
-  --revivehome-line-height: 20px;
-  --revivehome-title-line-height: 22px;
-  --revivehome-text-gap: 4px;
-  --revivehome-close-size: 24px;
-  --revivehome-close-offset: 16px;
+  --revivehome-padding-right: var(--primitive-dimension-28);
+  --revivehome-radius: var(--primitive-dimension-8);
+  --revivehome-padding-y: var(--primitive-dimension-8);
+  --revivehome-font-size: var(--primitive-dimension-14);
+  --revivehome-line-height: var(--primitive-dimension-20);
+  --revivehome-title-line-height: var(--primitive-dimension-22);
+  --revivehome-text-gap: var(--primitive-dimension-4);
+  --revivehome-close-size: var(--primitive-dimension-24);
+  --revivehome-close-offset: var(--primitive-dimension-16);
   --revivehome-gap: var(--primitive-dimension-16);
-  --revivehome-visual-size: 48px;
+  --revivehome-visual-size: var(--primitive-dimension-48);
   --revivehome-visual-bg: var(--grouptile-visual-bg);
   --revivehome-shadow: var(--shadow-elevated);
   --tile-shadow: var(--shadow-elevated);
@@ -479,9 +533,9 @@
   --grouptile-chevron-color: var(--color-icon-secondary);
   --grouptile-focus-ring: var(--color-border-status-info);
   /* Libapp_Widget */
-  --widget-gap: 12px;
-  --widget-padding: 16px;
-  --widget-radius: 12px;
+  --widget-gap: var(--primitive-dimension-12);
+  --widget-padding: var(--primitive-dimension-16);
+  --widget-radius: var(--primitive-dimension-12);
   --widget-bg: var(--color-bg-surface);
   --widget-border: var(--color-border-disabled);
   --widget-divider: var(--primitive-color-grey-300);
@@ -493,13 +547,13 @@
   --widget-card-visual-from: var(--primitive-color-yellow-800);
   --widget-card-visual-to: var(--primitive-color-orange-800);
   --widget-focus-ring: var(--color-border-brand-default);
-  --widget-wero-radius: 8px;
-  --widget-wero-visual-size: 49px;
+  --widget-wero-radius: var(--primitive-dimension-8);
+  --widget-wero-visual-size: var(--primitive-dimension-49);
   --widget-wero-visual-bg: var(--primitive-color-yellow-800);
   --widget-wero-chevron: var(--color-icon-secondary);
-  --widget-wero-service-gap: 24px;
-  --widget-wero-service-padding-y: 8px;
-  --widget-wero-actions-padding-top: 12px;
+  --widget-wero-service-gap: var(--primitive-dimension-24);
+  --widget-wero-service-padding-y: var(--primitive-dimension-8);
+  --widget-wero-actions-padding-top: var(--primitive-dimension-12);
 
   /* Libapp_AppTour */
   --apptour-overlay-bg: var(--primitive-color-blue-950-alpha-60);
@@ -511,21 +565,21 @@
   --cbdetail-action-bg: var(--color-bg-surface);
 
   /* Platform controls: OS reference colors, not SG action colors. */
-  --switch-ios-track-on: #34C759;
-  --switch-ios-track-off: #E9E9EB;
+  --switch-ios-track-on: var(--primitive-color-system-ios-green);
+  --switch-ios-track-off: var(--primitive-color-system-ios-grey);
   --switch-ios-thumb: var(--primitive-color-white-00);
-  --switch-android-track-on: #80CBC4;
-  --switch-android-track-off: #BDBDBD;
-  --switch-android-thumb-on: #009688;
-  --switch-android-thumb-off: #FAFAFA;
+  --switch-android-track-on: var(--primitive-color-system-android-teal-light);
+  --switch-android-track-off: var(--primitive-color-system-android-grey);
+  --switch-android-thumb-on: var(--primitive-color-system-android-teal);
+  --switch-android-thumb-off: var(--primitive-color-system-android-grey-light);
   --switch-thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
   --switch-focus-ring: var(--color-border-status-info);
 
   /* Libapp_ReviveHomeOffers */
   --reviveoffers-bg: var(--color-bg-brand-light);
-  --reviveoffers-border: transparent;
-  --reviveoffers-height: 76px;
-  --reviveoffers-max-content: 398px;
+  --reviveoffers-border: var(--primitive-color-black-alpha-0);
+  --reviveoffers-height: var(--primitive-dimension-76);
+  --reviveoffers-max-content: var(--primitive-dimension-398);
   --reviveoffers-cta-bg: var(--color-text-brand-default);
   --reviveoffers-cta-text: var(--color-text-inverse);
 
@@ -539,16 +593,16 @@
   --messageinfo-text: var(--color-text-secondary);
   --messageinfo-title-text: var(--color-text-primary);
   --messageinfo-font-size: var(--primitive-dimension-16);
-  --messageinfo-line-height: 22px;
-  --messageinfo-title-weight: 700;
-  --messageinfo-body-weight: 400;
-  --messageinfo-radius: 12px;
+  --messageinfo-line-height: var(--primitive-dimension-22);
+  --messageinfo-title-weight: var(--primitive-font-weight-700);
+  --messageinfo-body-weight: var(--primitive-font-weight-400);
+  --messageinfo-radius: var(--primitive-dimension-12);
   --messageinfo-padding: var(--primitive-dimension-16);
   --messageinfo-gap: var(--primitive-dimension-16);
-  --messageinfo-close-size: 24px;
+  --messageinfo-close-size: var(--primitive-dimension-24);
   --messageinfo-close-artwork-size: var(--primitive-dimension-16);
-  --messageinfo-link-font-size: 14px;
-  --messageinfo-link-line-height: 20px;
+  --messageinfo-link-font-size: var(--primitive-dimension-14);
+  --messageinfo-link-line-height: var(--primitive-dimension-20);
   --messageinfo-close-icon: var(--color-icon-primary);
 
   /* Libapp_Toaster */
@@ -563,50 +617,50 @@
   --tooltip-bg-default: var(--color-bg-status-neutral);
   --tooltip-title-text: var(--color-text-primary);
   --tooltip-body-text: var(--color-text-secondary);
-  --tooltip-width: 265px;
+  --tooltip-width: var(--primitive-dimension-265);
   --tooltip-arrow-size: var(--primitive-dimension-8);
-  --tooltip-radius: 12px;
+  --tooltip-radius: var(--primitive-dimension-12);
   --tooltip-padding: var(--primitive-dimension-16);
   --tooltip-shadow: var(--shadow-elevated);
-  --tooltip-title-font-size: 16px;
-  --tooltip-title-line-height: 22px;
-  --tooltip-body-font-size: 16px;
-  --tooltip-body-line-height: 22px;
-  --tooltip-close-size: 24px;
+  --tooltip-title-font-size: var(--primitive-dimension-16);
+  --tooltip-title-line-height: var(--primitive-dimension-22);
+  --tooltip-body-font-size: var(--primitive-dimension-16);
+  --tooltip-body-line-height: var(--primitive-dimension-22);
+  --tooltip-close-size: var(--primitive-dimension-24);
   --tooltip-header-gap: var(--primitive-dimension-16);
   --tooltip-text-gap: var(--primitive-dimension-8);
   --tooltip-footer-gap: var(--primitive-dimension-16);
   --tooltip-overlay-bg: var(--primitive-color-blue-950-alpha-60);
   --tooltip-spotlight-border: var(--color-border-inverse);
-  --tooltip-spotlight-border-width: 2px;
+  --tooltip-spotlight-border-width: var(--primitive-dimension-2);
   --tooltip-spotlight-radius: var(--tooltip-radius);
   --tooltip-spotlight-padding: var(--primitive-dimension-8);
   --tooltip-spotlight-gap: var(--primitive-dimension-16);
   --tooltip-viewport-margin: var(--primitive-dimension-16);
 
   /* Jauge (jauge avant connexion) */
-  --jauge-width: 340px;
-  --jauge-stroke: 16px;
+  --jauge-width: var(--primitive-dimension-340);
+  --jauge-stroke: var(--primitive-dimension-16);
   --jauge-fill: var(--color-bg-status-success);
   --jauge-track: var(--primitive-color-grey-100);
-  --jauge-title-size: 24px;
-  --jauge-amount-size: 32px;
+  --jauge-title-size: var(--primitive-dimension-24);
+  --jauge-amount-size: var(--primitive-dimension-32);
   --jauge-mask-offset: 0.25em;
-  --jauge-enter-duration: 900ms;
-  --jauge-fade-duration: 150ms;
-  --jauge-toggle-duration: 250ms;
-  --jauge-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --jauge-enter-duration: var(--primitive-duration-900);
+  --jauge-fade-duration: var(--primitive-duration-150);
+  --jauge-toggle-duration: var(--primitive-duration-250);
+  --jauge-easing: var(--primitive-easing-standard);
 
   /* Revive (bannière publicitaire ciblée) */
   --revive-bg: var(--color-bg-surface);
   --revive-shadow: var(--shadow-elevated);
-  --revive-radius: 12px;
-  --revive-home-width: 316px;
-  --revive-height: 136px;
-  --revive-visual-width: 87px;
-  --revive-padding: 16px;
-  --revive-close-zone: 24px;
-  --revive-close-cross: 9.5px;
+  --revive-radius: var(--primitive-dimension-12);
+  --revive-home-width: var(--primitive-dimension-316);
+  --revive-height: var(--primitive-dimension-136);
+  --revive-visual-width: var(--primitive-dimension-87);
+  --revive-padding: var(--primitive-dimension-16);
+  --revive-close-zone: var(--primitive-dimension-24);
+  --revive-close-cross: var(--primitive-dimension-9-5);
   --revive-text: var(--color-text-primary);
   --revive-subtitle-text: var(--color-text-secondary);
   --revive-highlight-text: var(--color-text-brand-default);
@@ -616,6 +670,43 @@
   --revive-title-font: var(--font-heading);
   --revive-body-font: var(--font-body);
 
+  /* Dimensions jusqu’ici écrites en dur dans les composants */
+  --button-lg-padding-x: var(--primitive-dimension-20);
+  --button-sm-padding-x: var(--primitive-dimension-16);
+  --button-border-width: var(--primitive-dimension-1);
+  --buttonicon-size: var(--primitive-dimension-32);
+  --buttonicon-padding: var(--primitive-dimension-8);
+  --buttonicon-border-width: var(--primitive-dimension-1);
+  --buttonicon-radius: var(--primitive-dimension-pill);
+  --buttonlink-min-height: var(--primitive-dimension-24);
+  --buttonlink-focus-radius: var(--primitive-dimension-4);
+  --focus-ring-width: var(--primitive-dimension-2);
+  --focus-ring-offset: var(--primitive-dimension-2);
+  --input-height: var(--primitive-dimension-48);
+  --input-height-transfer: var(--primitive-dimension-60);
+  --input-height-textarea: var(--primitive-dimension-96);
+  --input-padding-x: var(--primitive-dimension-12);
+  --input-padding-y-textarea: var(--primitive-dimension-10);
+  --input-gap: var(--primitive-dimension-8);
+  --input-radius: var(--primitive-dimension-8);
+  --input-border-width: var(--primitive-dimension-1);
+  --input-border-width-error: var(--primitive-dimension-1-5);
+  --input-icon-size: var(--primitive-dimension-20);
+  --searchbar-padding-left: var(--primitive-dimension-16);
+  --searchbar-gap: var(--primitive-dimension-6);
+  --searchbar-border-width: var(--primitive-dimension-1);
+  --searchbar-border-width-active: var(--primitive-dimension-1-5);
+  --searchbar-action-radius: var(--primitive-dimension-pill);
+  --checkbox-size: var(--primitive-dimension-24);
+  --checkbox-radius: var(--primitive-dimension-4);
+  --checkbox-gap: var(--primitive-dimension-12);
+  --checkbox-border-width: var(--primitive-dimension-1);
+  --checkbox-border-width-error: var(--primitive-dimension-1-5);
+  --checkbox-message-gap: var(--primitive-dimension-6);
+  --checkbox-focus-offset: var(--primitive-dimension-1);
+  --secretcode-delete-gap: var(--primitive-dimension-16);
+  --secretcode-message-gap: var(--primitive-dimension-8);
+  --secretcode-dot-radius: var(--primitive-dimension-pill);
 }
 
 /* Shared by inputs, search bars and checkboxes; ships with the kit theme. */

@@ -31,9 +31,9 @@ describe("Header d'accueil rétractable", () => {
     const w3c = JSON.parse(readFileSync("src/tokens.w3c.json", "utf8"));
 
     expect(css).toMatch(/--header-actions-height:\s*var\(--primitive-dimension-44\);/);
-    expect(css).toMatch(/--header-collapse-duration:\s*250ms;/);
-    expect(w3c.component.header.actionsHeight.$value).toBe("{primitive.dimension.44}");
-    expect(w3c.component.header.collapseDuration.$value).toBe("250ms");
-    expect(w3c.component.header.collapseEasing.$value).toEqual([0.22, 1, 0.36, 1]);
+    expect(css).toMatch(/--header-collapse-duration:\s*var\(--primitive-duration-250\);/);
+    expect(w3c.component.header["actions-height"].$value).toBe("{primitive.dimension.44}");
+    expect(w3c.component.header["collapse-duration"].$value).toBe("{primitive.duration.250}");
+    expect(w3c.component.header["collapse-easing"].$value).toBe("{primitive.easing.standard}");
   });
 });

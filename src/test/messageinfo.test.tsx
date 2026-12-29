@@ -13,7 +13,7 @@ describe("MessageInfo : version Info unique", () => {
     expect(src).toContain("border-[var(--messageinfo-border)]");
   });
   it("tokens : radius 12 px", () => {
-    expect(readFileSync("src/tokens.css", "utf8")).toMatch(/--messageinfo-radius:\s*12px;/);
+    expect(readFileSync("src/tokens.css", "utf8")).toMatch(/--messageinfo-radius:\s*var\(--primitive-dimension-12\);/);
   });
 });
 

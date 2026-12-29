@@ -39,7 +39,7 @@ export const LibappSecretcode = React.forwardRef<HTMLDivElement, LibappSecretcod
   const errorId = React.useId();
 
   return (
-    <div ref={ref} data-state={state} className={`flex flex-col items-center gap-4 ${className}`} {...props}>
+    <div ref={ref} data-state={state} className={`flex flex-col items-center gap-[var(--secretcode-message-gap)] ${className}`} {...props}>
       <div className="inline-flex items-center justify-center">
         <div
           role="status"
@@ -85,7 +85,7 @@ export const LibappSecretcode = React.forwardRef<HTMLDivElement, LibappSecretcod
       </div>
 
       {isError && errorMessage && (
-        <p id={errorId} role="alert" className="m-0 w-full rounded-lg p-4 text-[16px]" style={{ background: 'var(--secretcode-message-bg)', color: 'var(--secretcode-message-text)', fontFamily: 'var(--font-body)' }}>
+        <p id={errorId} role="alert" className="libapp-field-error w-full">
           {errorMessage}
         </p>
       )}

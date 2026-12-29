@@ -19,8 +19,8 @@ describe("header : zones de pictogrammes 24/24 espacées de 24 px", () => {
     expect(css).toMatch(/--header-icon-size:\s*var\(--icon-size-24\);/);
     expect(css).toMatch(/--header-icon-gap:\s*var\(--primitive-dimension-24\);/);
     expect(css).toMatch(/--header-icon-edge:\s*var\(--primitive-dimension-16\);/);
-    expect(w3c.component.header.iconSize.$value).toBe("{primitive.dimension.24}");
-    expect(w3c.component.header.iconGap.$value).toBe("{primitive.dimension.24}");
-    expect(w3c.component.header.iconEdge.$value).toBe("{primitive.dimension.16}");
+    expect(w3c.component.header["icon-size"].$value).toBe("{component.icon.size-24}");
+    expect(w3c.component.header["icon-gap"].$value).toBe("{primitive.dimension.24}");
+    expect(w3c.component.header["icon-edge"].$value).toBe("{primitive.dimension.16}");
   });
 });

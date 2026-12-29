@@ -53,12 +53,12 @@ describe("Composants du kit et tokens", () => {
   });
   it("définit l'ombre DCX Elevated/Default et l'applique aux tuiles et bannières Revive", () => {
     expect(tokensCss).toContain("--shadow-elevated: 0 2px 4px rgba(0, 0, 0, 0.12);");
-    expect(JSON.parse(read("src/tokens.w3c.json")).shadow.elevated.$value).toEqual({
-      color: "rgba(0, 0, 0, 0.12)",
-      offsetX: "0px",
-      offsetY: "2px",
-      blur: "4px",
-      spread: "0px",
+    expect(JSON.parse(read("src/tokens.w3c.json")).semantic.shadow.elevated.$value).toEqual({
+      color: { colorSpace: "srgb", components: [0, 0, 0], alpha: 0.12, hex: "#000000" },
+      offsetX: { value: 0, unit: "px" },
+      offsetY: { value: 2, unit: "px" },
+      blur: { value: 4, unit: "px" },
+      spread: { value: 0, unit: "px" },
     });
     for (const file of ["LibappReviveHome.tsx", "LibappTile.tsx", "LibappWidget.tsx"]) {
       expect(readFileSync(path.join(uiDir, file), "utf8")).toMatch(/shadow-\[var\(--(shadow-elevated|tile-shadow)\)\]/);
@@ -68,11 +68,11 @@ describe("Composants du kit et tokens", () => {
     expect(readFileSync(path.join(uiDir, "LibappReviveHomeOffers.tsx"), "utf8")).not.toContain("shadow-");
   });
   it("met les libellés de champ en Regular 16px", () => {
-    expect(tokensCss).toContain("--input-label-font-weight: 400;");
-    expect(tokensCss).toContain("--input-label-font-size: 16px;");
+    expect(tokensCss).toContain("--input-label-font-weight: var(--primitive-font-weight-400);");
+    expect(tokensCss).toContain("--input-label-font-size: var(--primitive-dimension-16);");
     const w3c = JSON.parse(read("src/tokens.w3c.json"));
-    expect(w3c.component.input.labelFontWeight.$value).toBe(400);
-    expect(w3c.component.input.labelFontSize.$value).toBe("16px");
+    expect(w3c.component.input["label-font-weight"].$value).toBe("{primitive.font-weight.400}");
+    expect(w3c.component.input["label-font-size"].$value).toBe("{primitive.dimension.16}");
     for (const file of ["LibappInput.tsx", "LibappSearchbar.tsx"]) {
       const src = readFileSync(path.join(uiDir, file), "utf8");
       expect(src).toContain("var(--input-label-font-weight)");
