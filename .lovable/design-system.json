@@ -1719,6 +1719,41 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--primitive-color-black-alpha-0",
+        "raw": "transparent",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-color-system-android-grey-light",
+        "raw": "#FAFAFA",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-color-system-android-grey",
+        "raw": "#BDBDBD",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-color-system-android-teal-light",
+        "raw": "#80CBC4",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-color-system-android-teal",
+        "raw": "#009688",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-color-system-ios-green",
+        "raw": "#34C759",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-color-system-ios-grey",
+        "raw": "#E9E9EB",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--color-bg-default",
         "raw": "#FBFBFB",
         "source": "src/tokens.css"
@@ -1976,6 +2011,11 @@
       {
         "name": "--tabbar-badge-bg",
         "raw": "#E9041E",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--tabs-neutral-indicator-active",
+        "raw": "#000000",
         "source": "src/tokens.css"
       },
       {
@@ -2279,11 +2319,6 @@
         "source": "src/tokens.css"
       },
       {
-        "name": "--secretcode-message-bg",
-        "raw": "#FDECEE",
-        "source": "src/tokens.css"
-      },
-      {
         "name": "--tag-highlight-bg",
         "raw": "#9F2D62",
         "source": "src/tokens.css"
@@ -2301,6 +2336,11 @@
       {
         "name": "--grouptile-bg",
         "raw": "#FFFFFF",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--tile-amount-positive",
+        "raw": "#29873D",
         "source": "src/tokens.css"
       },
       {
@@ -2779,6 +2819,111 @@
         "name": "--revive-padding",
         "raw": "16px",
         "source": "src/tokens.css"
+      },
+      {
+        "name": "--button-lg-padding-x",
+        "raw": "20px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--button-sm-padding-x",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--button-border-width",
+        "raw": "1px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--buttonicon-padding",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--buttonicon-border-width",
+        "raw": "1px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--focus-ring-width",
+        "raw": "2px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--input-padding-x",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--input-padding-y-textarea",
+        "raw": "10px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--input-gap",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--input-border-width",
+        "raw": "1px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--input-border-width-error",
+        "raw": "1.5px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--searchbar-padding-left",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--searchbar-gap",
+        "raw": "6px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--searchbar-border-width",
+        "raw": "1px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--searchbar-border-width-active",
+        "raw": "1.5px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--checkbox-gap",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--checkbox-border-width",
+        "raw": "1px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--checkbox-border-width-error",
+        "raw": "1.5px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--checkbox-message-gap",
+        "raw": "6px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--secretcode-delete-gap",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--secretcode-message-gap",
+        "raw": "8px",
+        "source": "src/tokens.css"
       }
     ],
     "typography": [
@@ -2790,6 +2935,21 @@
       {
         "name": "--primitive-font-source-sans",
         "raw": "'Source Sans Pro', 'Source Sans 3', sans-serif",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-font-weight-400",
+        "raw": "400",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-font-weight-600",
+        "raw": "600",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-font-weight-700",
+        "raw": "700",
         "source": "src/tokens.css"
       },
       {
@@ -2909,6 +3069,11 @@
       },
       {
         "name": "--tabbar-item-text-active",
+        "raw": "#000000",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--tabs-neutral-text-default",
         "raw": "#000000",
         "source": "src/tokens.css"
       },
@@ -3110,11 +3275,6 @@
       {
         "name": "--secretcode-dot-filled-text",
         "raw": "#FFFFFF",
-        "source": "src/tokens.css"
-      },
-      {
-        "name": "--secretcode-message-text",
-        "raw": "#DC0117",
         "source": "src/tokens.css"
       },
       {
@@ -3326,6 +3486,11 @@
         "name": "--revive-body-font",
         "raw": "'Source Sans Pro', 'Source Sans 3', sans-serif",
         "source": "src/tokens.css"
+      },
+      {
+        "name": "--input-height-textarea",
+        "raw": "96px",
+        "source": "src/tokens.css"
       }
     ],
     "radius": [
@@ -3407,6 +3572,36 @@
       {
         "name": "--revive-radius",
         "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--buttonicon-radius",
+        "raw": "9999px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--buttonlink-focus-radius",
+        "raw": "4px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--input-radius",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--searchbar-action-radius",
+        "raw": "9999px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--checkbox-radius",
+        "raw": "4px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--secretcode-dot-radius",
+        "raw": "9999px",
         "source": "src/tokens.css"
       }
     ],
@@ -3649,6 +3844,226 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--primitive-dimension-1",
+        "raw": "1px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-1-2",
+        "raw": "1.2px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-1-5",
+        "raw": "1.5px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-1-8",
+        "raw": "1.8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-2",
+        "raw": "2px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-2-1",
+        "raw": "2.1px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-2-4",
+        "raw": "2.4px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-3",
+        "raw": "3px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-5",
+        "raw": "5px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-6",
+        "raw": "6px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-9-5",
+        "raw": "9.5px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-11",
+        "raw": "11px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-12",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-13",
+        "raw": "13px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-14",
+        "raw": "14px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-15",
+        "raw": "15px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-17",
+        "raw": "17px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-19",
+        "raw": "19px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-20",
+        "raw": "20px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-22",
+        "raw": "22px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-23",
+        "raw": "23px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-28",
+        "raw": "28px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-34",
+        "raw": "34px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-36",
+        "raw": "36px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-49",
+        "raw": "49px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-52",
+        "raw": "52px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-54",
+        "raw": "54px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-60",
+        "raw": "60px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-64",
+        "raw": "64px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-68",
+        "raw": "68px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-76",
+        "raw": "76px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-80",
+        "raw": "80px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-87",
+        "raw": "87px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-96",
+        "raw": "96px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-120",
+        "raw": "120px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-134",
+        "raw": "134px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-136",
+        "raw": "136px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-248",
+        "raw": "248px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-316",
+        "raw": "316px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-398",
+        "raw": "398px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-duration-150",
+        "raw": "150ms",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-duration-250",
+        "raw": "250ms",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-duration-900",
+        "raw": "900ms",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-easing-standard",
+        "raw": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--header-width",
         "raw": "390px",
         "source": "src/tokens.css"
@@ -3746,6 +4161,16 @@
       {
         "name": "--tabbar-conversation-badge-height",
         "raw": "13px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--tabs-neutral-indicator-height",
+        "raw": "3px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--tabs-neutral-height",
+        "raw": "52px",
         "source": "src/tokens.css"
       },
       {
@@ -4039,6 +4464,11 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--tooltip-arrow-size",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--tooltip-close-size",
         "raw": "24px",
         "source": "src/tokens.css"
@@ -4111,6 +4541,46 @@
       {
         "name": "--revive-close-cross",
         "raw": "9.5px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--buttonicon-size",
+        "raw": "32px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--buttonlink-min-height",
+        "raw": "24px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--focus-ring-offset",
+        "raw": "2px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--input-height",
+        "raw": "48px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--input-height-transfer",
+        "raw": "60px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--input-icon-size",
+        "raw": "20px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--checkbox-size",
+        "raw": "24px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--checkbox-focus-offset",
+        "raw": "1px",
         "source": "src/tokens.css"
       }
     ]
@@ -4449,7 +4919,7 @@
       "examples": [
         {
           "label": "Aide contextuelle",
-          "code": "\u003cLibappFieldInfo label=\"Montant\"\u003eMontant hors frais de notaire.\u003c/LibappFieldInfo\u003e"
+          "code": "<LibappFieldInfo label=\"Montant\">Montant hors frais de notaire.</LibappFieldInfo>"
         }
       ],
       "antipatterns": [
@@ -4504,7 +4974,7 @@
       "examples": [
         {
           "label": "Solde avant connexion",
-          "code": "\u003cLibappJauge value={56} amount=\"2 345,56 €\" hidden={hidden} onToggleHidden={() =\u003e setHidden(!hidden)} /\u003e"
+          "code": "<LibappJauge value={56} amount=\"2 345,56 €\" hidden={hidden} onToggleHidden={() => setHidden(!hidden)} />"
         }
       ],
       "antipatterns": [
@@ -4550,7 +5020,7 @@
       "examples": [
         {
           "label": "Profil",
-          "code": "\u003cLibappGroupTile visualVariant=\"plain\" showText={false} items={profileItems} aria-label=\"Profil\" /\u003e"
+          "code": "<LibappGroupTile visualVariant=\"plain\" showText={false} items={profileItems} aria-label=\"Profil\" />"
         }
       ],
       "antipatterns": [
@@ -4650,15 +5120,15 @@
       "examples": [
         {
           "label": "Jauge avant connexion",
-          "code": "\u003cLibappHeader variant=\"preconnection\" /\u003e"
+          "code": "<LibappHeader variant=\"preconnection\" />"
         },
         {
           "label": "Détail avec recherche",
-          "code": "\u003cLibappHeader variant=\"search-actions\" title=\"Mes comptes\" onBack={goBack} onSearch={openSearch} onMore={openMenu} /\u003e"
+          "code": "<LibappHeader variant=\"search-actions\" title=\"Mes comptes\" onBack={goBack} onSearch={openSearch} onMore={openMenu} />"
         },
         {
           "label": "Profil avec retour seul",
-          "code": "\u003cLibappHeader variant=\"back-only\" title=\"Profil\" onBack={openMenu} /\u003e"
+          "code": "<LibappHeader variant=\"back-only\" title=\"Profil\" onBack={openMenu} />"
         }
       ],
       "antipatterns": [
@@ -4790,15 +5260,15 @@
       "examples": [
         {
           "label": "Aide contextuelle",
-          "code": "\u003cLibappInput label=\"Montant\" value=\"\" onChange={setValue} infoText=\"Montant hors frais de notaire.\" /\u003e"
+          "code": "<LibappInput label=\"Montant\" value=\"\" onChange={setValue} infoText=\"Montant hors frais de notaire.\" />"
         },
         {
           "label": "Identifiant numérique",
-          "code": "\u003cLibappInput label=\"Quel est votre identifiant ?\" labelPresentation=\"hidden\" inputMode=\"numeric\" value={identifier} onChange={setIdentifier} placeholder=\"\" /\u003e"
+          "code": "<LibappInput label=\"Quel est votre identifiant ?\" labelPresentation=\"hidden\" inputMode=\"numeric\" value={identifier} onChange={setIdentifier} placeholder=\"\" />"
         },
         {
           "label": "Saisie validée",
-          "code": "\u003cLibappInput label=\"Identifiant\" value=\"12345678\" onChange={setIdentifier} state=\"Valid\" maxLength={8} inputMode=\"numeric\" /\u003e"
+          "code": "<LibappInput label=\"Identifiant\" value=\"12345678\" onChange={setIdentifier} state=\"Valid\" maxLength={8} inputMode=\"numeric\" />"
         }
       ],
       "antipatterns": [
@@ -4840,7 +5310,7 @@
       "examples": [
         {
           "label": "Rubriques déplacées avec lien",
-          "code": "\u003cLibappMessageInfo title=\"Rubriques déplacées\" message=\"Découvrez où elles se trouvent désormais\" links={[{ label: \"Retrouver Wero\", onClick: openWero }]} onDismiss={dismissInfo} /\u003e"
+          "code": "<LibappMessageInfo title=\"Rubriques déplacées\" message=\"Découvrez où elles se trouvent désormais\" links={[{ label: \"Retrouver Wero\", onClick: openWero }]} onDismiss={dismissInfo} />"
         }
       ],
       "antipatterns": [
@@ -4986,7 +5456,7 @@
       "examples": [
         {
           "label": "Profil du Menu",
-          "code": "\u003cLibappProfileCard name=\"Camille Rosaline\" subtitle=\"Coordonnées • Identité • Résidence\" lastConnection=\"12/10/2026 à 16h56\" onClick={openProfile} /\u003e"
+          "code": "<LibappProfileCard name=\"Camille Rosaline\" subtitle=\"Coordonnées • Identité • Résidence\" lastConnection=\"12/10/2026 à 16h56\" onClick={openProfile} />"
         }
       ],
       "antipatterns": [
@@ -5057,7 +5527,7 @@
       "examples": [
         {
           "label": "Première étape",
-          "code": "\u003cLibappProgressStep totalSteps={3} currentStep={1} stepTitle=\"Projet\" /\u003e"
+          "code": "<LibappProgressStep totalSteps={3} currentStep={1} stepTitle=\"Projet\" />"
         }
       ],
       "antipatterns": [
@@ -5142,7 +5612,7 @@
       "examples": [
         {
           "label": "Virement instantané",
-          "code": "\u003cLibappReviveHome date=\"3 décembre 2026\" info=\"Compte N°0385 76543 7632\" title=\"Vous avez reçu un virement instantané\" onDismiss={dismissAlert} /\u003e"
+          "code": "<LibappReviveHome date=\"3 décembre 2026\" info=\"Compte N°0385 76543 7632\" title=\"Vous avez reçu un virement instantané\" onDismiss={dismissAlert} />"
         }
       ],
       "antipatterns": [
@@ -5262,15 +5732,15 @@
       "examples": [
         {
           "label": "Sur fond blanc, sans titre",
-          "code": "\u003cLibappSearchbar value={query} onChange={setQuery} placeholder=\"Rechercher une opération\" /\u003e"
+          "code": "<LibappSearchbar value={query} onChange={setQuery} placeholder=\"Rechercher une opération\" />"
         },
         {
           "label": "Dans un header rouge",
-          "code": "\u003cLibappSearchbar context=\"header\" label=\"Recherche\" value={query} onChange={setQuery} /\u003e"
+          "code": "<LibappSearchbar context=\"header\" label=\"Recherche\" value={query} onChange={setQuery} />"
         },
         {
           "label": "Titre et aide facultatifs",
-          "code": "\u003cLibappSearchbar label=\"Recherche\" value={query} onChange={setQuery} infoText=\"Recherche par bénéficiaire ou montant.\" /\u003e"
+          "code": "<LibappSearchbar label=\"Recherche\" value={query} onChange={setQuery} infoText=\"Recherche par bénéficiaire ou montant.\" />"
         }
       ],
       "antipatterns": [
@@ -5499,19 +5969,19 @@
       "examples": [
         {
           "label": "Opération bancaire",
-          "code": "\u003cLibappTile type=\"CompteDetail\" title=\"Cotisation annuelle\" subtitle=\"Visa Premier\" amount=\"-46,65 €\" /\u003e"
+          "code": "<LibappTile type=\"CompteDetail\" title=\"Cotisation annuelle\" subtitle=\"Visa Premier\" amount=\"-46,65 €\" />"
         },
         {
           "label": "Assistance",
-          "code": "\u003cLibappTile type=\"SoBot\" title=\"Posez-moi une question\" onClick={openAssistant} /\u003e"
+          "code": "<LibappTile type=\"SoBot\" title=\"Posez-moi une question\" onClick={openAssistant} />"
         },
         {
           "label": "Informations légales",
-          "code": "\u003cLibappTile type=\"Simple\" title=\"Informations légales\" onClick={openLegal} /\u003e"
+          "code": "<LibappTile type=\"Simple\" title=\"Informations légales\" onClick={openLegal} />"
         },
         {
           "label": "Assistant Contact",
-          "code": "\u003cLibappTile type=\"SoBot\" visualVariant=\"plain\" title=\"Posez-moi une question\" leadingIcon={\u003cAvenirIcon name=\"contact-assistant\" /\u003e} onClick={openAssistant} /\u003e"
+          "code": "<LibappTile type=\"SoBot\" visualVariant=\"plain\" title=\"Posez-moi une question\" leadingIcon={<AvenirIcon name=\"contact-assistant\" />} onClick={openAssistant} />"
         }
       ],
       "antipatterns": [
@@ -5594,7 +6064,7 @@
       "examples": [
         {
           "label": "Information",
-          "code": "\u003cLibappToaster open={visible} message=\"Documents : écran non fourni.\" onClose={close} /\u003e"
+          "code": "<LibappToaster open={visible} message=\"Documents : écran non fourni.\" onClose={close} />"
         }
       ],
       "antipatterns": [
@@ -5666,11 +6136,11 @@
       "examples": [
         {
           "label": "Paiement mobile",
-          "code": "\u003cLibappWidget type=\"Wero\" title=\"Paiement mobile\" service={{label: \"Accéder au service\", onClick: openWero}} actions={weroActions} /\u003e"
+          "code": "<LibappWidget type=\"Wero\" title=\"Paiement mobile\" service={{label: \"Accéder au service\", onClick: openWero}} actions={weroActions} />"
         },
         {
           "label": "Flèches Wero fournies",
-          "code": "\u003cLibappWidget type=\"Wero\" title=\"Paiement mobile\" service={{ label: \"Accéder au service\" }} actions={[{ label: \"Demander\", icon: \u003cAppIcon name=\"arrow-down\" size={32} /\u003e }, { label: \"QR code\", icon: \u003cAppIcon name=\"qr-code-scan\" size={32} /\u003e }, { label: \"Envoyer\", icon: \u003cAppIcon name=\"arrow-up\" size={32} /\u003e, primary: true }]} /\u003e"
+          "code": "<LibappWidget type=\"Wero\" title=\"Paiement mobile\" service={{ label: \"Accéder au service\" }} actions={[{ label: \"Demander\", icon: <AppIcon name=\"arrow-down\" size={32} /> }, { label: \"QR code\", icon: <AppIcon name=\"qr-code-scan\" size={32} /> }, { label: \"Envoyer\", icon: <AppIcon name=\"arrow-up\" size={32} />, primary: true }]} />"
         }
       ],
       "antipatterns": [
@@ -5725,7 +6195,7 @@
       "examples": [
         {
           "label": "Informations légales",
-          "code": "\u003cLibAppDrawer open={open} onClose={() =\u003e setOpen(false)} title=\"Informations légales\"\u003e\u003cp\u003eInformations et liens légaux\u003c/p\u003e\u003c/LibAppDrawer\u003e"
+          "code": "<LibAppDrawer open={open} onClose={() => setOpen(false)} title=\"Informations légales\"><p>Informations et liens légaux</p></LibAppDrawer>"
         }
       ],
       "antipatterns": [
@@ -5813,11 +6283,11 @@
       "examples": [
         {
           "label": "Étape Wero sans description",
-          "code": "\u003cTooltips title=\"Wero sur votre accueil\" step={1} totalSteps={2} onNext={next} onClose={close} /\u003e"
+          "code": "<Tooltips title=\"Wero sur votre accueil\" step={1} totalSteps={2} onNext={next} onClose={close} />"
         },
         {
           "label": "Localiser les prélèvements avec une flèche décalée",
-          "code": "\u003cTooltips title=\"Retrouvez vos prélèvements ici\" position=\"Top\" arrowOffset={85} ctaLabel=\"Fermer\" onNext={close} onClose={close} /\u003e"
+          "code": "<Tooltips title=\"Retrouvez vos prélèvements ici\" position=\"Top\" arrowOffset={85} ctaLabel=\"Fermer\" onNext={close} onClose={close} />"
         }
       ],
       "antipatterns": [
@@ -5843,7 +6313,7 @@
         },
         {
           "name": "additionalTargetRefs",
-          "type": "readonly React.RefObject\u003cHTMLElement | null\u003e[]"
+          "type": "readonly React.RefObject<HTMLElement | null>[]"
         },
         {
           "name": "spotlightMode",
@@ -5879,15 +6349,15 @@
       "examples": [
         {
           "label": "Localiser Wero dans une page longue",
-          "code": "\u003cTooltipsSpotlight open={open} targetRef={targetRef} containerRef={mobileRef} viewportBounded dismissOnBackdrop title=\"Wero sur votre accueil\" step={1} totalSteps={2} onNext={next} onClose={close} /\u003e"
+          "code": "<TooltipsSpotlight open={open} targetRef={targetRef} containerRef={mobileRef} viewportBounded dismissOnBackdrop title=\"Wero sur votre accueil\" step={1} totalSteps={2} onNext={next} onClose={close} />"
         },
         {
           "label": "Localiser deux rubriques dans Contact",
-          "code": "\u003cTooltipsSpotlight open={open} targetRef={complaintRef} additionalTargetRefs={extraTargets} spotlightMode=\"grouped\" containerRef={mobileRef} viewportBounded dismissOnBackdrop title=\"Retrouvez dans contact vos rubriques\" position=\"Bottom\" ctaLabel=\"Fermer\" onNext={close} onClose={close} /\u003e"
+          "code": "<TooltipsSpotlight open={open} targetRef={complaintRef} additionalTargetRefs={extraTargets} spotlightMode=\"grouped\" containerRef={mobileRef} viewportBounded dismissOnBackdrop title=\"Retrouvez dans contact vos rubriques\" position=\"Bottom\" ctaLabel=\"Fermer\" onNext={close} onClose={close} />"
         },
         {
           "label": "Localiser les prélèvements avec une flèche décalée",
-          "code": "\u003cTooltipsSpotlight open={open} targetRef={targetRef} containerRef={mobileRef} viewportBounded dismissOnBackdrop title=\"Retrouvez vos prélèvements ici\" position=\"Top\" ctaLabel=\"Fermer\" onNext={close} onClose={close} /\u003e"
+          "code": "<TooltipsSpotlight open={open} targetRef={targetRef} containerRef={mobileRef} viewportBounded dismissOnBackdrop title=\"Retrouvez vos prélèvements ici\" position=\"Top\" ctaLabel=\"Fermer\" onNext={close} onClose={close} />"
         }
       ],
       "antipatterns": [
@@ -5927,19 +6397,19 @@
       "examples": [
         {
           "label": "Logo Wero",
-          "code": "\u003cAppIcon name=\"wero\" size={48} label=\"Wero\" /\u003e"
+          "code": "<AppIcon name=\"wero\" size={48} label=\"Wero\" />"
         },
         {
           "label": "Pictogramme vectorisé",
-          "code": "\u003cAppIcon name=\"bell\" variant=\"flattened\" size={32} /\u003e"
+          "code": "<AppIcon name=\"bell\" variant=\"flattened\" size={32} />"
         },
         {
           "label": "Chevron des tuiles fourni",
-          "code": "\u003cAppIcon name=\"chevron-right\" variant=\"compact\" size={16} /\u003e"
+          "code": "<AppIcon name=\"chevron-right\" variant=\"compact\" size={16} />"
         },
         {
           "label": "Flèche Wero",
-          "code": "\u003cAppIcon name=\"arrow-down\" size={32} /\u003e"
+          "code": "<AppIcon name=\"arrow-down\" size={32} />"
         }
       ],
       "antipatterns": [
@@ -6031,11 +6501,11 @@
       "examples": [
         {
           "label": "Offre à l’accueil",
-          "code": "\u003cLibappRevive title=\"Protégez votre famille\" tag=\"Assurance\" legal=\"Offre soumise à conditions.\" onDismiss={dismissOffer} /\u003e"
+          "code": "<LibappRevive title=\"Protégez votre famille\" tag=\"Assurance\" legal=\"Offre soumise à conditions.\" onDismiss={dismissOffer} />"
         },
         {
           "label": "Connexion",
-          "code": "\u003cLibappRevive placement=\"connexion\" visualSrc={visualUrl} title=\"Payez avec votre mobile\" subtitle=\"Activez Apple Pay\" cta=\"Activer\" onAction={activate} /\u003e"
+          "code": "<LibappRevive placement=\"connexion\" visualSrc={visualUrl} title=\"Payez avec votre mobile\" subtitle=\"Activez Apple Pay\" cta=\"Activer\" onAction={activate} />"
         }
       ],
       "antipatterns": [
@@ -6068,11 +6538,11 @@
       "examples": [
         {
           "label": "Virement International",
-          "code": "\u003cAvenirIcon name=\"international\" size={32} /\u003e"
+          "code": "<AvenirIcon name=\"international\" size={32} />"
         },
         {
           "label": "Messagerie Contact",
-          "code": "\u003cAvenirIcon name=\"contact-message\" size={32} /\u003e"
+          "code": "<AvenirIcon name=\"contact-message\" size={32} />"
         }
       ],
       "antipatterns": [
