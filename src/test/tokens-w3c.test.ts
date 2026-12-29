@@ -61,4 +61,10 @@ describe("Tokens CSS et W3C", () => {
       && /(gap|padding|padding-[a-z-]+|radius|close-offset|icon-size)$/.test(p) && String(t.$value).startsWith("{primitive."));
     expect(raw.map(([p]) => p)).toEqual([]);
   });
+  it("passent par la sémantique pour les textes, durées, voiles et hauteurs déjà prévus", () => {
+    const system = /^component\.(icon|statusbar|home-indicator|switch)\./;
+    const raw = [...tokens].filter(([p, t]) => p.startsWith("component.") && !system.test(p) && String(t.$value).startsWith("{primitive.")
+      && (/(font-size|line-height|weight|duration|easing|overlay-bg|offset)$/.test(p) || t.$type === "fontWeight" || t.$type === "duration"));
+    expect(raw.map(([p]) => p)).toEqual([]);
+  });
 });

@@ -25,7 +25,7 @@ describe("quick access : mesures", () => {
   it("rond 56, picto 32, texte 16 px", () => {
     expect(css).toMatch(/--quickaccess-size:\s*var\(--size-control-56\);/);
     expect(css).toMatch(/--quickaccess-icon-size:\s*var\(--size-icon-32\);/);
-    expect(css).toMatch(/--quickaccess-label-font-size:\s*var\(--primitive-dimension-16\);/);
+    expect(css).toMatch(/--quickaccess-label-font-size:\s*var\(--font-size-16\);/);
     expect(component).not.toContain("truncate");
   });
 });

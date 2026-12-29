@@ -37,7 +37,7 @@ describe("Variante avec libellé du Libapp_ButtonIcon", () => {
     const css = require("node:fs").readFileSync("src/tokens.css", "utf8");
     expect(css).toContain("--buttonicon-label-size: var(--size-control-56);");
     expect(css).toContain("--buttonicon-label-icon-size: var(--size-icon-32);");
-    expect(css).toContain("--buttonicon-label-font-size: var(--primitive-dimension-16);");
+    expect(css).toContain("--buttonicon-label-font-size: var(--font-size-16);");
   });
 
   it("reste un cercle nu nommé par aria-label sans libellé", () => {

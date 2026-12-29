@@ -68,11 +68,11 @@ describe("Composants du kit et tokens", () => {
     expect(readFileSync(path.join(uiDir, "LibappReviveHomeOffers.tsx"), "utf8")).not.toContain("shadow-");
   });
   it("met les libellés de champ en Regular 16px", () => {
-    expect(tokensCss).toContain("--input-label-font-weight: var(--primitive-font-weight-400);");
-    expect(tokensCss).toContain("--input-label-font-size: var(--primitive-dimension-16);");
+    expect(tokensCss).toContain("--input-label-font-weight: var(--font-weight-regular);");
+    expect(tokensCss).toContain("--input-label-font-size: var(--font-size-16);");
     const w3c = JSON.parse(read("src/tokens.w3c.json"));
-    expect(w3c.component.input["label-font-weight"].$value).toBe("{primitive.font-weight.400}");
-    expect(w3c.component.input["label-font-size"].$value).toBe("{primitive.dimension.16}");
+    expect(w3c.component.input["label-font-weight"].$value).toBe("{semantic.font-weight.regular}");
+    expect(w3c.component.input["label-font-size"].$value).toBe("{semantic.font-size.16}");
     for (const file of ["LibappInput.tsx", "LibappSearchbar.tsx"]) {
       const src = readFileSync(path.join(uiDir, file), "utf8");
       expect(src).toContain("var(--input-label-font-weight)");
