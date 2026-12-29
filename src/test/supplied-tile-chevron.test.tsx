@@ -25,12 +25,29 @@ describe('Chevron des tuiles fourni', () => {
     for (const size of [24, 32, 48, 64] as const) {
       expect(isSuppliedTileChevron('chevron-right', size)).toBe(false);
     }
-    for (const name of ['chevron-left', 'chevron-down', 'chevron-up'] as const) {
+    for (const name of ['chevron-down', 'chevron-up'] as const) {
       expect(isSuppliedTileChevron(name, 16)).toBe(false);
     }
     const { container } = render(<AppIcon name="chevron-right" size={24} />);
     const historical = new DOMParser().parseFromString(`<svg>${getSheetArtwork('chevron-right', 'outline', 24)?.body ?? ''}</svg>`, 'image/svg+xml');
     expect(container.querySelector('path')?.getAttribute('d')).toBe(historical.querySelector('path')?.getAttribute('d'));
+  });
+  it('dessine le chevron gauche en symétrique exact du droit', () => {
+    const numbers = (name: 'chevron-left' | 'chevron-right') => {
+      const { container } = render(<AppIcon name={name} size={16} variant="compact" />);
+      return (container.querySelector('path')?.getAttribute('d')?.match(/\d+(\.\d+)?/g) ?? []).map(Number);
+    };
+    const bounds = (values: number[], axis: 0 | 1) => {
+      const axisValues = values.filter((_, i) => i % 2 === axis);
+      return [Math.min(...axisValues), Math.max(...axisValues)] as const;
+    };
+    const left = numbers('chevron-left');
+    const right = numbers('chevron-right');
+    expect(left).toHaveLength(right.length);
+    expect(bounds(left, 0)[0]).toBeCloseTo(16 - bounds(right, 0)[1], 2);
+    expect(bounds(left, 0)[1]).toBeCloseTo(16 - bounds(right, 0)[0], 2);
+    expect(bounds(left, 1)[0]).toBeCloseTo(bounds(right, 1)[0], 2);
+    expect(bounds(left, 1)[1]).toBeCloseTo(bounds(right, 1)[1], 2);
   });
   it('partage le gris des chevrons entre les sources CSS et W3C', () => {
     const css = readFileSync('src/tokens.css', 'utf8');
