@@ -769,29 +769,6 @@
           }
         }
       },
-      "burgundy": {
-        "900": {
-          "$type": "color",
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.62353,
-              0.17647,
-              0.38431
-            ],
-            "alpha": 1,
-            "hex": "#9f2d62"
-          },
-          "$description": "Valeur brute. Ne pas appliquer directement : passer par un token sémantique ou de composant.",
-          "$extensions": {
-            "com.github.sg-dcx.libapp": {
-              "css": "--primitive-color-burgundy-900",
-              "figmaCollection": "1. Primitives",
-              "figmaVariable": "color/burgundy/900"
-            }
-          }
-        }
-      },
       "yellow": {
         "800": {
           "$type": "color",
