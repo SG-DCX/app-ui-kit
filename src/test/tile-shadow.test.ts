@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs";
 const css = readFileSync("src/tokens.css", "utf8");
 describe("tuiles : radius 8 px et ombre portée, sans contour", () => {
   it("tokens à 8 px avec ombre élevée", () => {
-    expect(css).toMatch(/--grouptile-radius:\s*var\(--primitive-dimension-8\);/);
-    expect(css).toMatch(/--tile-radius:\s*var\(--primitive-dimension-8\);/);
+    expect(css).toMatch(/--grouptile-radius:\s*var\(--radius-8\);/);
+    expect(css).toMatch(/--tile-radius:\s*var\(--radius-8\);/);
     expect(css).toMatch(/--grouptile-shadow:\s*var\(--shadow-elevated\);/);
   });
   it("GroupTile utilise l'ombre et aucun contour", () => {

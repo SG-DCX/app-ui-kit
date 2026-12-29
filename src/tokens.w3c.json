@@ -2278,6 +2278,356 @@
         }
       }
     },
+    "spacing": {
+      "2": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.2}",
+        "$description": "Espacement. Entre un titre et son sous-titre.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--spacing-2",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "spacing/2"
+          }
+        }
+      },
+      "4": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.4}",
+        "$description": "Espacement. Entre deux textes liés, ou entre pictogramme et libellé.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--spacing-4",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "spacing/4"
+          }
+        }
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.8}",
+        "$description": "Espacement. Entre éléments proches : champ et message, icône et texte.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--spacing-8",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "spacing/8"
+          }
+        }
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.12}",
+        "$description": "Espacement. Entre les blocs d’une même carte.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--spacing-12",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "spacing/12"
+          }
+        }
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}",
+        "$description": "Espacement. Marge intérieure standard d’une carte ou d’une tuile.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--spacing-16",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "spacing/16"
+          }
+        }
+      },
+      "24": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.24}",
+        "$description": "Espacement. Marge intérieure d’une fenêtre, ou entre deux sections.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--spacing-24",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "spacing/24"
+          }
+        }
+      },
+      "32": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.32}",
+        "$description": "Espacement. Entre deux grands blocs de page.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--spacing-32",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "spacing/32"
+          }
+        }
+      }
+    },
+    "radius": {
+      "4": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.4}",
+        "$description": "Arrondi. Petits éléments : case à cocher, vignette.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--radius-4",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "radius/4"
+          }
+        }
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.8}",
+        "$description": "Arrondi. Tuiles, champs et boutons rectangulaires.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--radius-8",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "radius/8"
+          }
+        }
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.12}",
+        "$description": "Arrondi. Cartes, encarts et bulles.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--radius-12",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "radius/12"
+          }
+        }
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}",
+        "$description": "Arrondi. Fenêtres et panneaux.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--radius-16",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "radius/16"
+          }
+        }
+      },
+      "pill": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.pill}",
+        "$description": "Arrondi. Boutons, recherche et pastilles.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--radius-pill",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "radius/pill"
+          }
+        }
+      }
+    },
+    "border-width": {
+      "1": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.1}",
+        "$description": "Trait. Contour et filet par défaut.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--border-width-1",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "border-width/1"
+          }
+        }
+      },
+      "1-5": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.1-5}",
+        "$description": "Trait. Champ actif ou en erreur.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--border-width-1-5",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "border-width/1-5"
+          }
+        }
+      },
+      "2": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.2}",
+        "$description": "Trait. Contour de focus.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--border-width-2",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "border-width/2"
+          }
+        }
+      }
+    },
+    "size": {
+      "icon": {
+        "16": {
+          "$type": "dimension",
+          "$value": "{primitive.dimension.16}",
+          "$description": "Taille de pictogramme. Dans un texte, un bouton ou un chevron.",
+          "$extensions": {
+            "com.github.sg-dcx.libapp": {
+              "css": "--size-icon-16",
+              "figmaCollection": "2. Sémantique",
+              "figmaVariable": "size/icon/16"
+            }
+          }
+        },
+        "24": {
+          "$type": "dimension",
+          "$value": "{primitive.dimension.24}",
+          "$description": "Taille de pictogramme. Action d’en-tête et barre d’onglets.",
+          "$extensions": {
+            "com.github.sg-dcx.libapp": {
+              "css": "--size-icon-24",
+              "figmaCollection": "2. Sémantique",
+              "figmaVariable": "size/icon/24"
+            }
+          }
+        },
+        "32": {
+          "$type": "dimension",
+          "$value": "{primitive.dimension.32}",
+          "$description": "Taille de pictogramme. Accès rapide et visuel de tuile.",
+          "$extensions": {
+            "com.github.sg-dcx.libapp": {
+              "css": "--size-icon-32",
+              "figmaCollection": "2. Sémantique",
+              "figmaVariable": "size/icon/32"
+            }
+          }
+        },
+        "48": {
+          "$type": "dimension",
+          "$value": "{primitive.dimension.48}",
+          "$description": "Taille de pictogramme. Illustration de fenêtre.",
+          "$extensions": {
+            "com.github.sg-dcx.libapp": {
+              "css": "--size-icon-48",
+              "figmaCollection": "2. Sémantique",
+              "figmaVariable": "size/icon/48"
+            }
+          }
+        },
+        "64": {
+          "$type": "dimension",
+          "$value": "{primitive.dimension.64}",
+          "$description": "Taille de pictogramme. Grande illustration.",
+          "$extensions": {
+            "com.github.sg-dcx.libapp": {
+              "css": "--size-icon-64",
+              "figmaCollection": "2. Sémantique",
+              "figmaVariable": "size/icon/64"
+            }
+          }
+        }
+      },
+      "control": {
+        "24": {
+          "$type": "dimension",
+          "$value": "{primitive.dimension.24}",
+          "$description": "Taille d’élément interactif. Zone tactile minimale (RAAM 1.1).",
+          "$extensions": {
+            "com.github.sg-dcx.libapp": {
+              "css": "--size-control-24",
+              "figmaCollection": "2. Sémantique",
+              "figmaVariable": "size/control/24"
+            }
+          }
+        },
+        "32": {
+          "$type": "dimension",
+          "$value": "{primitive.dimension.32}",
+          "$description": "Taille d’élément interactif. Croix de fenêtre et action dans un champ.",
+          "$extensions": {
+            "com.github.sg-dcx.libapp": {
+              "css": "--size-control-32",
+              "figmaCollection": "2. Sémantique",
+              "figmaVariable": "size/control/32"
+            }
+          }
+        },
+        "36": {
+          "$type": "dimension",
+          "$value": "{primitive.dimension.36}",
+          "$description": "Taille d’élément interactif. Petit bouton.",
+          "$extensions": {
+            "com.github.sg-dcx.libapp": {
+              "css": "--size-control-36",
+              "figmaCollection": "2. Sémantique",
+              "figmaVariable": "size/control/36"
+            }
+          }
+        },
+        "48": {
+          "$type": "dimension",
+          "$value": "{primitive.dimension.48}",
+          "$description": "Taille d’élément interactif. Bouton principal et champ de saisie.",
+          "$extensions": {
+            "com.github.sg-dcx.libapp": {
+              "css": "--size-control-48",
+              "figmaCollection": "2. Sémantique",
+              "figmaVariable": "size/control/48"
+            }
+          }
+        },
+        "56": {
+          "$type": "dimension",
+          "$value": "{primitive.dimension.56}",
+          "$description": "Taille d’élément interactif. Bouton rond et accès rapide.",
+          "$extensions": {
+            "com.github.sg-dcx.libapp": {
+              "css": "--size-control-56",
+              "figmaCollection": "2. Sémantique",
+              "figmaVariable": "size/control/56"
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "screen-width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.390}",
+        "$description": "Mise en page. Largeur de l’écran de référence.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--layout-screen-width",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "layout/screen-width"
+          }
+        }
+      },
+      "margin": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}",
+        "$description": "Mise en page. Marge entre le contenu et le bord de l’écran.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--layout-margin",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "layout/margin"
+          }
+        }
+      },
+      "content-width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.358}",
+        "$description": "Mise en page. Largeur du contenu : écran moins les deux marges.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--layout-content-width",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "layout/content-width"
+          }
+        }
+      }
+    },
     "color": {
       "text": {
         "primary": {
@@ -3230,7 +3580,7 @@
     "header": {
       "width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.390}",
+        "$value": "{semantic.layout.screen-width}",
         "$description": "Largeur. Composant : LibappHeader.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -3339,7 +3689,7 @@
       },
       "icon-size": {
         "$type": "dimension",
-        "$value": "{component.icon.size-24}",
+        "$value": "{semantic.size.icon.24}",
         "$description": "Taille (pictogramme). Composant : LibappHeader.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -3351,7 +3701,7 @@
       },
       "icon-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.24}",
+        "$value": "{semantic.spacing.24}",
         "$description": "Espacement (pictogramme). Composant : LibappHeader.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -3375,7 +3725,7 @@
       },
       "icon-edge": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.layout.margin}",
         "$description": "Pictogramme : bord de l’écran. Composant : LibappHeader.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -3495,7 +3845,7 @@
       },
       "title-padding-x": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Marge latérale du titre. Composant : LibappHeader.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -3507,7 +3857,7 @@
       },
       "tabs-margin-bottom": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Espace sous les rubriques. Composant : LibappHeader.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -3531,7 +3881,7 @@
       },
       "overlap-radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.radius.12}",
         "$description": "Arrondi du visuel chevauchant. Composant : LibappHeader.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -3593,7 +3943,7 @@
       },
       "padding-x": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.layout.margin}",
         "$description": "Marge intérieure : horizontale. Composant : LibappStatusBar.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -3605,7 +3955,7 @@
       },
       "padding-top": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.4}",
+        "$value": "{semantic.spacing.4}",
         "$description": "Marge intérieure : haut. Composant : LibappStatusBar.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -3679,7 +4029,7 @@
       },
       "bottom": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Valeur : position basse. Composant : LibappHomeIndicator.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -3946,7 +4296,7 @@
       },
       "icon-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.24}",
+        "$value": "{semantic.size.icon.24}",
         "$description": "Pictogramme d’onglet. Composant : LibappTabbar.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -3958,7 +4308,7 @@
       },
       "item-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.4}",
+        "$value": "{semantic.spacing.4}",
         "$description": "Espace entre pictogramme et libellé. Composant : LibappTabbar.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -3970,7 +4320,7 @@
       },
       "border-width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.1}",
+        "$value": "{semantic.border-width.1}",
         "$description": "Filet haut de la barre. Composant : LibappTabbar.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -3984,7 +4334,7 @@
     "tabs": {
       "gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Espacement. Composant : LibappTabs.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4104,7 +4454,7 @@
       },
       "padding-x": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.layout.margin}",
         "$description": "Marge latérale des versions black et white. Composant : LibappTabs.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4130,7 +4480,7 @@
     "button": {
       "radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.pill}",
+        "$value": "{semantic.radius.pill}",
         "$description": "Arrondi. Composant : LibappButton.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4166,7 +4516,7 @@
       },
       "lg-height": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.48}",
+        "$value": "{semantic.size.control.48}",
         "$description": "Hauteur : grande taille. Composant : LibappButton.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4190,7 +4540,7 @@
       },
       "icon-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Espacement (pictogramme). Composant : LibappButton.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4202,7 +4552,7 @@
       },
       "arrow-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.4}",
+        "$value": "{semantic.spacing.4}",
         "$description": "Espacement : flèche. Composant : LibappButton.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4214,7 +4564,7 @@
       },
       "arrow-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.size.icon.16}",
         "$description": "Taille : flèche. Composant : LibappButton.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4252,7 +4602,7 @@
       },
       "sm-height": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.36}",
+        "$value": "{semantic.size.control.36}",
         "$description": "Hauteur : petite taille. Composant : LibappButton.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4384,7 +4734,7 @@
       },
       "sm-padding-x": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Marge intérieure horizontale, petite taille.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4396,7 +4746,7 @@
       },
       "border-width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.1}",
+        "$value": "{semantic.border-width.1}",
         "$description": "Contour du bouton secondaire.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4410,7 +4760,7 @@
     "icon": {
       "size-16": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.size.icon.16}",
         "$description": "Taille : 16. Composant : tous les pictogrammes. À confirmer : aucun usage direct repéré dans le code.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4449,7 +4799,7 @@
       },
       "size-24": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.24}",
+        "$value": "{semantic.size.icon.24}",
         "$description": "Taille : 24. Composant : tous les pictogrammes.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4487,7 +4837,7 @@
       },
       "size-32": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.32}",
+        "$value": "{semantic.size.icon.32}",
         "$description": "Taille : 32. Composant : tous les pictogrammes.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4525,7 +4875,7 @@
       },
       "size-48": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.48}",
+        "$value": "{semantic.size.icon.48}",
         "$description": "Taille : 48. Composant : tous les pictogrammes.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4563,7 +4913,7 @@
       },
       "size-64": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.64}",
+        "$value": "{semantic.size.icon.64}",
         "$description": "Taille : 64. Composant : tous les pictogrammes.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4699,7 +5049,7 @@
       },
       "label-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Espacement : libellé. Composant : LibappButtonIcon.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4735,7 +5085,7 @@
       },
       "label-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.56}",
+        "$value": "{semantic.size.control.56}",
         "$description": "Taille : libellé. Composant : LibappButtonIcon.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4747,7 +5097,7 @@
       },
       "label-icon-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.32}",
+        "$value": "{semantic.size.icon.32}",
         "$description": "Taille (pictogramme) : libellé. Composant : LibappButtonIcon.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4782,7 +5132,7 @@
       },
       "size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.32}",
+        "$value": "{semantic.size.control.32}",
         "$description": "Diamètre du bouton sans libellé.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4794,7 +5144,7 @@
       },
       "padding": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Marge autour du pictogramme.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4806,7 +5156,7 @@
       },
       "border-width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.1}",
+        "$value": "{semantic.border-width.1}",
         "$description": "Contour du style Secondary.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4818,7 +5168,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.pill}",
+        "$value": "{semantic.radius.pill}",
         "$description": "Forme ronde du bouton et de la pastille.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4856,7 +5206,7 @@
       },
       "min-height": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.24}",
+        "$value": "{semantic.size.control.24}",
         "$description": "Hauteur tactile minimale du lien.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4868,7 +5218,7 @@
       },
       "focus-radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.4}",
+        "$value": "{semantic.radius.4}",
         "$description": "Arrondi du focus.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4943,7 +5293,7 @@
       },
       "size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.24}",
+        "$value": "{semantic.size.control.24}",
         "$description": "Côté de la case.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4955,7 +5305,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.4}",
+        "$value": "{semantic.radius.4}",
         "$description": "Arrondi de la case.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4967,7 +5317,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.spacing.12}",
         "$description": "Espace entre la case et le libellé.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4979,7 +5329,7 @@
       },
       "border-width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.1}",
+        "$value": "{semantic.border-width.1}",
         "$description": "Contour.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4991,7 +5341,7 @@
       },
       "border-width-error": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.1-5}",
+        "$value": "{semantic.border-width.1-5}",
         "$description": "Contour en erreur.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5053,7 +5403,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.4}",
+        "$value": "{semantic.radius.4}",
         "$description": "Arrondi. Composant : erreurs de champ (Input, Searchbar, Checkbox).",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5065,7 +5415,7 @@
       },
       "padding": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Marge intérieure. Composant : erreurs de champ (Input, Searchbar, Checkbox).",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5163,7 +5513,7 @@
       },
       "size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.24}",
+        "$value": "{semantic.size.control.24}",
         "$description": "Taille. Composant : LibappFieldInfo.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5175,7 +5525,7 @@
       },
       "icon-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.size.icon.16}",
         "$description": "Taille (pictogramme). Composant : LibappFieldInfo.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5199,7 +5549,7 @@
       },
       "padding": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Marge intérieure. Composant : LibappFieldInfo.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5211,7 +5561,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.radius.8}",
         "$description": "Arrondi. Composant : LibappFieldInfo.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5235,7 +5585,7 @@
       },
       "focus-width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.2}",
+        "$value": "{semantic.border-width.2}",
         "$description": "Largeur : focus. Composant : LibappFieldInfo.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5369,7 +5719,7 @@
       },
       "height": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.48}",
+        "$value": "{semantic.size.control.48}",
         "$description": "Hauteur du champ.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5405,7 +5755,7 @@
       },
       "padding-x": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.spacing.12}",
         "$description": "Marge intérieure horizontale.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5429,7 +5779,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Espace entre libellé, champ et message.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5441,7 +5791,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.radius.8}",
         "$description": "Arrondi du champ.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5453,7 +5803,7 @@
       },
       "border-width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.1}",
+        "$value": "{semantic.border-width.1}",
         "$description": "Contour.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5465,7 +5815,7 @@
       },
       "border-width-error": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.1-5}",
+        "$value": "{semantic.border-width.1-5}",
         "$description": "Contour en erreur.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5623,7 +5973,7 @@
       },
       "action-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.32}",
+        "$value": "{semantic.size.control.32}",
         "$description": "Taille : bouton d’action. Composant : LibappSearchbar.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5635,7 +5985,7 @@
       },
       "action-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Espacement : bouton d’action. Composant : LibappSearchbar.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5647,7 +5997,7 @@
       },
       "action-inset": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Retrait : bouton d’action. Composant : LibappSearchbar.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5683,7 +6033,7 @@
       },
       "clear-icon-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.size.icon.16}",
         "$description": "Taille (pictogramme) : effacement. Composant : LibappSearchbar.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5695,7 +6045,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.pill}",
+        "$value": "{semantic.radius.pill}",
         "$description": "Arrondi. Composant : LibappSearchbar.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5707,7 +6057,7 @@
       },
       "height": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.48}",
+        "$value": "{semantic.size.control.48}",
         "$description": "Hauteur. Composant : LibappSearchbar.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5719,7 +6069,7 @@
       },
       "padding-left": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Retrait du texte à gauche.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5743,7 +6093,7 @@
       },
       "border-width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.1}",
+        "$value": "{semantic.border-width.1}",
         "$description": "Contour.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5755,7 +6105,7 @@
       },
       "border-width-active": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.1-5}",
+        "$value": "{semantic.border-width.1-5}",
         "$description": "Contour actif ou en erreur.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5767,7 +6117,7 @@
       },
       "action-radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.pill}",
+        "$value": "{semantic.radius.pill}",
         "$description": "Forme ronde des boutons loupe et croix.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5866,7 +6216,7 @@
       },
       "radius-top": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.radius.16}",
         "$description": "Arrondi : haut. Composant : LibAppDrawer.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5889,7 +6239,7 @@
       },
       "width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.390}",
+        "$value": "{semantic.layout.screen-width}",
         "$description": "Largeur du panneau. Composant : LibAppDrawer.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5901,7 +6251,7 @@
       },
       "padding-x": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.layout.margin}",
         "$description": "Marge latérale. Composant : LibAppDrawer.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5913,7 +6263,7 @@
       },
       "padding-top": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.spacing.12}",
         "$description": "Marge haute. Composant : LibAppDrawer.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5925,7 +6275,7 @@
       },
       "section-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.spacing.12}",
         "$description": "Espace sous la poignée et sous l’en-tête. Composant : LibAppDrawer.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5937,7 +6287,7 @@
       },
       "header-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.spacing.12}",
         "$description": "Espace entre titre et croix. Composant : LibAppDrawer.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5997,7 +6347,7 @@
       },
       "close-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.32}",
+        "$value": "{semantic.size.control.32}",
         "$description": "Zone tactile de la croix. Composant : LibAppDrawer.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6096,7 +6446,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.radius.16}",
         "$description": "Arrondi. Composant : LibappModal. À confirmer : aucun usage direct repéré dans le code.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6109,7 +6459,7 @@
       },
       "width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.358}",
+        "$value": "{semantic.layout.content-width}",
         "$description": "Largeur de la fenêtre. Composant : LibappModal.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6121,7 +6471,7 @@
       },
       "padding": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.24}",
+        "$value": "{semantic.spacing.24}",
         "$description": "Marge intérieure. Composant : LibappModal.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6133,7 +6483,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Espace entre les blocs. Composant : LibappModal.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6145,7 +6495,7 @@
       },
       "text-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Espace entre titre et description. Composant : LibappModal.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6169,7 +6519,7 @@
       },
       "actions-padding-top": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Espace au-dessus des boutons. Composant : LibappModal.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6205,7 +6555,7 @@
       },
       "close-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.32}",
+        "$value": "{semantic.size.control.32}",
         "$description": "Zone tactile de la croix. Composant : LibappModal.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6292,7 +6642,7 @@
       },
       "touch-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.32}",
+        "$value": "{semantic.size.control.32}",
         "$description": "Taille : zone tactile. Composant : LibappCarousseldot.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6340,7 +6690,7 @@
       },
       "ring-width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.2}",
+        "$value": "{semantic.border-width.2}",
         "$description": "Largeur (anneau). Composant : LibappCarousseldot.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6536,7 +6886,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Espace entre segments et entre barre et titre. Composant : LibappProgressStep.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6610,7 +6960,7 @@
       },
       "size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.56}",
+        "$value": "{semantic.size.control.56}",
         "$description": "Taille. Composant : LibappQuickaccess.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6622,7 +6972,7 @@
       },
       "icon-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.32}",
+        "$value": "{semantic.size.icon.32}",
         "$description": "Taille (pictogramme). Composant : LibappQuickaccess.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6658,7 +7008,7 @@
       },
       "label-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Espacement : libellé. Composant : LibappQuickaccess.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6743,7 +7093,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Espacement. Composant : LibappSecretcode.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6755,7 +7105,7 @@
       },
       "dot-border-width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.1-5}",
+        "$value": "{semantic.border-width.1-5}",
         "$description": "Largeur (contour) : pastille. Composant : LibappSecretcode.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6767,7 +7117,7 @@
       },
       "star-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.size.icon.16}",
         "$description": "Taille : star. Composant : LibappSecretcode.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6815,7 +7165,7 @@
       },
       "delete-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Espace avant le bouton effacer.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6827,7 +7177,7 @@
       },
       "message-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Espace entre les ronds et le message.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6839,7 +7189,7 @@
       },
       "dot-radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.pill}",
+        "$value": "{semantic.radius.pill}",
         "$description": "Forme ronde d’un chiffre.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6913,7 +7263,7 @@
       },
       "padding-x": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Marge intérieure : horizontale. Composant : Tag.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6925,7 +7275,7 @@
       },
       "padding-y": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.2}",
+        "$value": "{semantic.spacing.2}",
         "$description": "Marge intérieure : verticale. Composant : Tag.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7012,7 +7362,7 @@
       },
       "width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.358}",
+        "$value": "{semantic.layout.content-width}",
         "$description": "Largeur du composant. Composant : LibappAmountTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7024,7 +7374,7 @@
       },
       "padding-y": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Marge haute et basse. Composant : LibappAmountTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7036,7 +7386,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.spacing.12}",
         "$description": "Espace entre les blocs. Composant : LibappAmountTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7048,7 +7398,7 @@
       },
       "text-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.4}",
+        "$value": "{semantic.spacing.4}",
         "$description": "Espace entre les lignes de texte. Composant : LibappAmountTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7060,7 +7410,7 @@
       },
       "divider-width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.1}",
+        "$value": "{semantic.border-width.1}",
         "$description": "Filet bas. Composant : LibappAmountTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7074,7 +7424,7 @@
     "grouptile": {
       "width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.358}",
+        "$value": "{semantic.layout.content-width}",
         "$description": "Largeur. Composant : LibappGroupTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7086,7 +7436,7 @@
       },
       "padding": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Marge intérieure. Composant : LibappGroupTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7098,7 +7448,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.radius.8}",
         "$description": "Arrondi. Composant : LibappGroupTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7134,7 +7484,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.spacing.12}",
         "$description": "Espacement. Composant : LibappGroupTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7253,7 +7603,7 @@
       },
       "divider-width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.1}",
+        "$value": "{semantic.border-width.1}",
         "$description": "Filet entre deux tuiles. Composant : LibappGroupTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7279,7 +7629,7 @@
       },
       "padding": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Marge intérieure. Composant : LibappTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7291,7 +7641,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.spacing.12}",
         "$description": "Espacement. Composant : LibappTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7315,7 +7665,7 @@
       },
       "width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.358}",
+        "$value": "{semantic.layout.content-width}",
         "$description": "Largeur. Composant : LibappTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7363,7 +7713,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.radius.8}",
         "$description": "Arrondi. Composant : LibappTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7398,7 +7748,7 @@
       },
       "text-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.2}",
+        "$value": "{semantic.spacing.2}",
         "$description": "Espace entre titre et sous-titre. Composant : LibappTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7422,7 +7772,7 @@
       },
       "border-width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.1}",
+        "$value": "{semantic.border-width.1}",
         "$description": "Contour pointillé d’une opération à venir. Composant : LibappTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7472,7 +7822,7 @@
       },
       "padding-left": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Marge intérieure : gauche. Composant : LibappReviveHome.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7496,7 +7846,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.radius.8}",
         "$description": "Arrondi. Composant : LibappReviveHome.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7508,7 +7858,7 @@
       },
       "padding-y": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Marge intérieure : verticale. Composant : LibappReviveHome.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7556,7 +7906,7 @@
       },
       "text-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.4}",
+        "$value": "{semantic.spacing.4}",
         "$description": "Espacement (texte). Composant : LibappReviveHome.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7568,7 +7918,7 @@
       },
       "close-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.24}",
+        "$value": "{semantic.size.control.24}",
         "$description": "Taille : fermeture. Composant : LibappReviveHome.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7580,7 +7930,7 @@
       },
       "close-offset": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Décalage : fermeture. Composant : LibappReviveHome.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7592,7 +7942,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Espacement. Composant : LibappReviveHome.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7604,7 +7954,7 @@
       },
       "visual-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.48}",
+        "$value": "{semantic.size.icon.48}",
         "$description": "Taille : visuel. Composant : LibappReviveHome.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7641,7 +7991,7 @@
     "widget": {
       "gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.spacing.12}",
         "$description": "Espacement. Composant : LibappWidget.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7653,7 +8003,7 @@
       },
       "padding": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Marge intérieure. Composant : LibappWidget.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7665,7 +8015,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.radius.12}",
         "$description": "Arrondi. Composant : LibappWidget.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7811,7 +8161,7 @@
       },
       "wero-radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.radius.8}",
         "$description": "Arrondi : wero. Composant : LibappWidget.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7859,7 +8209,7 @@
       },
       "wero-service-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.24}",
+        "$value": "{semantic.spacing.24}",
         "$description": "Espacement : wero, service. Composant : LibappWidget.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7871,7 +8221,7 @@
       },
       "wero-service-padding-y": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Marge intérieure : wero, service, verticale. Composant : LibappWidget.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7883,7 +8233,7 @@
       },
       "wero-actions-padding-top": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.spacing.12}",
         "$description": "Marge intérieure : wero, actions, haut. Composant : LibappWidget.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7895,7 +8245,7 @@
       },
       "text-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.2}",
+        "$value": "{semantic.spacing.2}",
         "$description": "Espace entre titre et sous-titre. Composant : LibappWidget.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7907,7 +8257,7 @@
       },
       "tag-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Espace entre numéro et tag. Composant : LibappWidget.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7919,7 +8269,7 @@
       },
       "border-width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.1}",
+        "$value": "{semantic.border-width.1}",
         "$description": "Contour de la carte et filets. Composant : LibappWidget.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7943,7 +8293,7 @@
       },
       "visual-radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.radius.8}",
         "$description": "Arrondi du visuel de service. Composant : LibappWidget.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7979,7 +8329,7 @@
       },
       "card-visual-radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.4}",
+        "$value": "{semantic.radius.4}",
         "$description": "Arrondi de la vignette de carte bancaire. Composant : LibappWidget.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8041,7 +8391,7 @@
       },
       "width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.358}",
+        "$value": "{semantic.layout.content-width}",
         "$description": "Largeur de la carte. Composant : LibappAppTour.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8053,7 +8403,7 @@
       },
       "padding": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.24}",
+        "$value": "{semantic.spacing.24}",
         "$description": "Marge intérieure. Composant : LibappAppTour.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8065,7 +8415,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.radius.16}",
         "$description": "Arrondi. Composant : LibappAppTour.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8077,7 +8427,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Espace entre les blocs. Composant : LibappAppTour.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8089,7 +8439,7 @@
       },
       "actions-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.spacing.12}",
         "$description": "Espace entre les boutons. Composant : LibappAppTour.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8101,7 +8451,7 @@
       },
       "actions-padding-top": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Espace au-dessus des boutons. Composant : LibappAppTour.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8137,7 +8487,7 @@
       },
       "illustration-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.48}",
+        "$value": "{semantic.size.icon.48}",
         "$description": "Pictogramme par défaut. Composant : LibappAppTour.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8149,7 +8499,7 @@
       },
       "close-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.32}",
+        "$value": "{semantic.size.control.32}",
         "$description": "Zone tactile de la croix. Composant : LibappAppTour.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8211,7 +8561,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Espace entre les blocs. Composant : LibappCBDetail.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8247,7 +8597,7 @@
       },
       "visual-radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.radius.12}",
         "$description": "Arrondi de la carte. Composant : LibappCBDetail.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8259,7 +8609,7 @@
       },
       "text-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.4}",
+        "$value": "{semantic.spacing.4}",
         "$description": "Espace entre numéro et titulaire. Composant : LibappCBDetail.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8271,7 +8621,7 @@
       },
       "actions-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Espace entre les deux boutons. Composant : LibappCBDetail.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8307,7 +8657,7 @@
       },
       "action-radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.radius.8}",
         "$description": "Arrondi d’un bouton. Composant : LibappCBDetail.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8319,7 +8669,7 @@
       },
       "action-padding-x": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Marge latérale d’un bouton. Composant : LibappCBDetail.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8343,7 +8693,7 @@
       },
       "action-border-width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.1}",
+        "$value": "{semantic.border-width.1}",
         "$description": "Contour d’un bouton. Composant : LibappCBDetail.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8580,7 +8930,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Espace entre le titre et le menu. Composant : LibappTitle.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8592,7 +8942,7 @@
       },
       "icon-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.size.icon.16}",
         "$description": "Pictogramme du menu. Composant : LibappTitle.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8604,7 +8954,7 @@
       },
       "action-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.24}",
+        "$value": "{semantic.size.control.24}",
         "$description": "Zone tactile du menu. Composant : LibappTitle.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8726,7 +9076,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.radius.12}",
         "$description": "Arrondi. Composant : LibappMessageInfo.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8738,7 +9088,7 @@
       },
       "padding": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Marge intérieure. Composant : LibappMessageInfo.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8750,7 +9100,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Espacement. Composant : LibappMessageInfo.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8762,7 +9112,7 @@
       },
       "close-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.24}",
+        "$value": "{semantic.size.control.24}",
         "$description": "Taille : fermeture. Composant : LibappMessageInfo.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8774,7 +9124,7 @@
       },
       "close-artwork-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.size.icon.16}",
         "$description": "Taille : fermeture, artwork. Composant : LibappMessageInfo.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8822,7 +9172,7 @@
       },
       "border-width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.1}",
+        "$value": "{semantic.border-width.1}",
         "$description": "Contour de l’encart. Composant : LibappMessageInfo.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8912,7 +9262,7 @@
       },
       "width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.358}",
+        "$value": "{semantic.layout.content-width}",
         "$description": "Largeur du message. Composant : LibappToaster.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8936,7 +9286,7 @@
       },
       "padding-x": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Marge latérale. Composant : LibappToaster.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8948,7 +9298,7 @@
       },
       "padding-y": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.spacing.12}",
         "$description": "Marge haute et basse. Composant : LibappToaster.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8972,7 +9322,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.spacing.12}",
         "$description": "Espace entre message et croix. Composant : LibappToaster.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9020,7 +9370,7 @@
       },
       "close-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.24}",
+        "$value": "{semantic.size.control.24}",
         "$description": "Zone tactile de la croix. Composant : LibappToaster.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9032,7 +9382,7 @@
       },
       "close-icon-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.size.icon.16}",
         "$description": "Croix. Composant : LibappToaster.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9118,7 +9468,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.radius.12}",
         "$description": "Arrondi. Composant : Tooltips, TooltipsSpotlight.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9130,7 +9480,7 @@
       },
       "padding": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Marge intérieure. Composant : Tooltips, TooltipsSpotlight.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9190,7 +9540,7 @@
       },
       "close-size": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.24}",
+        "$value": "{semantic.size.control.24}",
         "$description": "Taille : fermeture. Composant : Tooltips, TooltipsSpotlight.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9202,7 +9552,7 @@
       },
       "header-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Espacement : en-tête. Composant : Tooltips, TooltipsSpotlight.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9214,7 +9564,7 @@
       },
       "text-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Espacement (texte). Composant : Tooltips, TooltipsSpotlight.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9226,7 +9576,7 @@
       },
       "footer-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Espacement : pied. Composant : Tooltips, TooltipsSpotlight.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9262,7 +9612,7 @@
       },
       "spotlight-border-width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.2}",
+        "$value": "{semantic.border-width.2}",
         "$description": "Largeur (contour) : cible mise en avant. Composant : Tooltips, TooltipsSpotlight.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9286,7 +9636,7 @@
       },
       "spotlight-padding": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Marge intérieure : cible mise en avant. Composant : Tooltips, TooltipsSpotlight.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9298,7 +9648,7 @@
       },
       "spotlight-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Espacement : cible mise en avant. Composant : Tooltips, TooltipsSpotlight.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9310,7 +9660,7 @@
       },
       "viewport-margin": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.layout.margin}",
         "$description": "Marge : viewport. Composant : Tooltips, TooltipsSpotlight.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9480,7 +9830,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.radius.12}",
         "$description": "Arrondi. Composant : LibappRevive.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9528,7 +9878,7 @@
       },
       "padding": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Marge intérieure. Composant : LibappRevive.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9540,7 +9890,7 @@
       },
       "close-zone": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.24}",
+        "$value": "{semantic.size.control.24}",
         "$description": "Valeur : fermeture, zone. Composant : LibappRevive.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9673,7 +10023,7 @@
     "focus": {
       "ring-width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.2}",
+        "$value": "{semantic.border-width.2}",
         "$description": "Épaisseur de l’anneau de focus.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9699,7 +10049,7 @@
     "optioncard": {
       "width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.390}",
+        "$value": "{semantic.layout.screen-width}",
         "$description": "Largeur du composant. Composant : LibappOptionCard.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9747,7 +10097,7 @@
       },
       "padding-y": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.12}",
+        "$value": "{semantic.spacing.12}",
         "$description": "Marge haute et basse du contenu. Composant : LibappOptionCard.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9771,7 +10121,7 @@
       },
       "divider-width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.1}",
+        "$value": "{semantic.border-width.1}",
         "$description": "Filet bas. Composant : LibappOptionCard.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9785,7 +10135,7 @@
     "profilecard": {
       "gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.16}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Espace entre avatar et texte. Composant : LibappProfileCard.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9797,7 +10147,7 @@
       },
       "name-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.4}",
+        "$value": "{semantic.spacing.4}",
         "$description": "Espace entre nom et chevron. Composant : LibappProfileCard.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9809,7 +10159,7 @@
       },
       "section-gap": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.8}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Espace au-dessus du filet. Composant : LibappProfileCard.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9821,7 +10171,7 @@
       },
       "divider-width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.1}",
+        "$value": "{semantic.border-width.1}",
         "$description": "Filet au-dessus de la dernière connexion. Composant : LibappProfileCard.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {

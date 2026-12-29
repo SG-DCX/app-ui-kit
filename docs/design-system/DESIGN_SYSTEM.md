@@ -128,6 +128,21 @@ Input, OptionCard et AmountTile ne sont peut-être pas présents dans le Storybo
 
 Source unique : `src/lib/component-status.ts`. **Actuel** = présent et développé, notamment ProgressBar confirmé en production. **À vérifier** = présence dans le Storybook non confirmée (Input, OptionCard, AmountTile). **Prochain** = bientôt développé (modèle unique ReviveHome d’alerting, Tooltips, TooltipsSpotlight et Secretcode). Le catalogue `/composants` propose les onglets Tous · Actuels · À vérifier · Prochains. Dans les maquettes, encadrer un usage À vérifier ou Prochain avec `StatusFrame` (`Gaps.tsx`) et le signaler dans la réponse.
 
+## Tokens d'espacement, d'arrondi et de taille
+
+Trois niveaux : primitives (`--primitive-dimension-16`), sémantique (`--spacing-16`), composants (`--tile-padding`). Un composant pointe vers la sémantique, jamais directement vers une primitive quand la valeur existe dans l'échelle.
+
+| Groupe | Tokens | Usage |
+|---|---|---|
+| Espacement | `--spacing-2`, `-4`, `-8`, `-12`, `-16`, `-24`, `-32` | Paddings et gaps |
+| Arrondi | `--radius-4`, `-8`, `-12`, `-16`, `-pill` | Champs, tuiles, cartes, fenêtres, boutons |
+| Trait | `--border-width-1`, `-1-5`, `-2` | Contour, champ actif, focus |
+| Pictogramme | `--size-icon-16`, `-24`, `-32`, `-48`, `-64` | Les 5 tailles officielles |
+| Élément interactif | `--size-control-24`, `-32`, `-36`, `-48`, `-56` | Zone tactile minimale (24), croix, boutons, champs |
+| Mise en page | `--layout-screen-width`, `--layout-margin`, `--layout-content-width` | 390, 16 et 358 px |
+
+Pour une maquette, utiliser ces tokens entre les composants. Ne pas créer de valeur intermédiaire (6, 10, 14 ou 20 px) sans accord DCX.
+
 ## Règles DCX en vigueur (mises à jour designers)
 
 * **Fond de page :** `#FBFBFB` (`--color-bg-default` → `--primitive-color-grey-50`), jamais le gris `#F4F5F6` des maquettes.

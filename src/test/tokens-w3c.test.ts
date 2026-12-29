@@ -46,4 +46,12 @@ describe("Tokens CSS et W3C", () => {
     const wrong = readdirSync("src/components/ui").filter((f) => /text-\[var\(--[\w-]*font-size\)\]/.test(readFileSync(`src/components/ui/${f}`, "utf8")));
     expect(wrong).toEqual([]);
   });
+  it("relient les paddings, gaps et arrondis des composants au niveau sémantique quand la valeur existe", () => {
+    const scale = (group: string) => new Set([...tokens].filter(([p]) => p.startsWith(`semantic.${group}.`)).map(([, t]) => t.$value));
+    const spacing = scale("spacing"), radius = scale("radius");
+    const direct = [...tokens].filter(([p, t]) => p.startsWith("component.") && !p.startsWith("component.icon.")
+      && ((/radius$/.test(p) && radius.has(t.$value)) || (/(gap|padding|padding-x|padding-y)$/.test(p) && spacing.has(t.$value))));
+    expect(spacing.size).toBeGreaterThan(0);
+    expect(direct.map(([p]) => p)).toEqual([]);
+  });
 });

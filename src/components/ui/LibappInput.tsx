@@ -183,7 +183,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
         )}
 
         {state === 'Valid' && (
-          <span role="status" className="ml-[var(--primitive-dimension-8)] flex h-[var(--icon-size-24)] w-[var(--icon-size-24)] shrink-0 items-center justify-center text-[var(--color-icon-status-success)]">
+          <span role="status" className="ml-[var(--spacing-8)] flex h-[var(--icon-size-24)] w-[var(--icon-size-24)] shrink-0 items-center justify-center text-[var(--color-icon-status-success)]">
             <AppIcon name="check-circle" size={24} />
             <span className="sr-only">Saisie valide</span>
           </span>
