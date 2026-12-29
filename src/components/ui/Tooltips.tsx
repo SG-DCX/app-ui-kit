@@ -38,6 +38,7 @@ export const Tooltips = React.forwardRef<HTMLDivElement, TooltipsProps>(
     const descriptionId = React.useId();
     const offset = Number.isFinite(arrowOffset) ? Math.min(100, Math.max(0, arrowOffset)) : 50;
     const arrowLocation = `clamp(calc(var(--tooltip-radius) + var(--tooltip-arrow-size)), ${offset}%, calc(100% - var(--tooltip-radius) - var(--tooltip-arrow-size)))`;
+    // `drop-shadow` et non `box-shadow` : l'ombre suit la bulle et sa pointe.
     return (
       <div
         ref={ref}
@@ -45,7 +46,7 @@ export const Tooltips = React.forwardRef<HTMLDivElement, TooltipsProps>(
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
         {...rest}
-        className={`relative flex w-[var(--tooltip-width)] flex-col rounded-[var(--tooltip-radius)] bg-[var(--tooltip-bg-default)] p-[var(--tooltip-padding)] shadow-[var(--tooltip-shadow)] ${className}`}
+        className={`relative flex w-[var(--tooltip-width)] flex-col rounded-[var(--tooltip-radius)] bg-[var(--tooltip-bg-default)] p-[var(--tooltip-padding)] [filter:drop-shadow(var(--tooltip-shadow))] ${className}`}
       >
         <span data-part="tooltip-arrow" aria-hidden="true" style={position === 'Top' || position === 'Bottom' ? { left: arrowLocation } : { top: arrowLocation }} className={`absolute h-0 w-0 ${arrowPositionClasses[position]}`} />
 
@@ -53,7 +54,7 @@ export const Tooltips = React.forwardRef<HTMLDivElement, TooltipsProps>(
           <h4
             id={titleId}
             style={{ fontFamily: 'var(--font-heading)' }}
-            className="m-0 line-clamp-2 min-w-0 text-[length:var(--tooltip-title-font-size)] font-bold leading-[var(--tooltip-title-line-height)] text-[var(--tooltip-title-text)]"
+            className="m-0 line-clamp-2 min-w-0 text-[length:var(--tooltip-title-font-size)] font-semibold leading-[var(--tooltip-title-line-height)] text-[var(--tooltip-title-text)]"
           >
             {title}
           </h4>
@@ -62,9 +63,9 @@ export const Tooltips = React.forwardRef<HTMLDivElement, TooltipsProps>(
               type="button"
               onClick={onClose}
               aria-label="Fermer l'aide"
-              className="libapp-focus-icon flex h-[var(--tooltip-close-size)] w-[var(--tooltip-close-size)] shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-4)] border-0 bg-transparent p-0 text-[var(--color-icon-primary)] "
+              className="libapp-focus-icon -mr-[var(--spacing-4)] flex h-[var(--tooltip-close-size)] w-[var(--tooltip-close-size)] shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-4)] border-0 bg-transparent p-0 text-[var(--color-icon-primary)] "
             >
-              <AppIcon name="close" size={24} aria-hidden="true" className="size-full" />
+              <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--tooltip-close-icon-size)]" />
             </button>
           )}
         </div>

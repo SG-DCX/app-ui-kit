@@ -835,6 +835,7 @@
   --tooltip-body-font-size: var(--font-size-16);
   --tooltip-body-line-height: var(--line-height-22);
   --tooltip-close-size: var(--size-control-24);
+  --tooltip-close-icon-size: var(--size-icon-16);
   --tooltip-header-gap: var(--spacing-16);
   --tooltip-text-gap: var(--spacing-8);
   --tooltip-footer-gap: var(--spacing-16);
@@ -988,7 +989,7 @@
   font-family: var(--font-body);
   font-size: var(--field-info-font-size);
   line-height: var(--line-height-22);
-  box-shadow: var(--shadow-elevated);
+  filter: drop-shadow(var(--tooltip-shadow));
   overflow-wrap: anywhere;
 }
 
