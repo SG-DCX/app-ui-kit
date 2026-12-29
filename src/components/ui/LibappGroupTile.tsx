@@ -12,7 +12,7 @@ export interface LibappGroupTileItem {
 export interface LibappGroupTileProps extends React.HTMLAttributes<HTMLUListElement> {
   /** 2 à 7 tuiles (Number Tile: 02 → 07). */
   items: LibappGroupTileItem[];
-  /** Affiche le visuel 49×49 à gauche (Show visuel). */
+  /** Affiche le visuel 48×48 à gauche (Show visuel). */
   showVisual?: boolean;
   /** Affiche le texte descriptif (Show text). */
   showText?: boolean;

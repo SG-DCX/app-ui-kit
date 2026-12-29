@@ -1927,21 +1927,6 @@
           }
         }
       },
-      "49": {
-        "$type": "dimension",
-        "$value": {
-          "value": 49,
-          "unit": "px"
-        },
-        "$description": "Valeur brute. Ne pas appliquer directement : passer par un token sémantique ou de composant.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--primitive-dimension-49",
-            "figmaCollection": "1. Primitives",
-            "figmaVariable": "dimension/49"
-          }
-        }
-      },
       "76": {
         "$type": "dimension",
         "$value": {
@@ -2572,18 +2557,6 @@
         }
       },
       "visual": {
-        "49": {
-          "$type": "dimension",
-          "$value": "{primitive.dimension.49}",
-          "$description": "Taille de visuel. Visuel carré d’une tuile.",
-          "$extensions": {
-            "com.github.sg-dcx.libapp": {
-              "css": "--size-visual-49",
-              "figmaCollection": "2. Sémantique",
-              "figmaVariable": "size/visual/49"
-            }
-          }
-        },
         "56": {
           "$type": "dimension",
           "$value": "{primitive.dimension.56}",
@@ -8357,7 +8330,7 @@
       },
       "visual-size": {
         "$type": "dimension",
-        "$value": "{semantic.size.visual.49}",
+        "$value": "{semantic.size.icon.48}",
         "$description": "Taille : visuel. Composant : LibappGroupTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9010,7 +8983,7 @@
       },
       "wero-visual-size": {
         "$type": "dimension",
-        "$value": "{semantic.size.visual.49}",
+        "$value": "{semantic.size.icon.48}",
         "$description": "Taille : wero, visuel. Composant : LibappWidget.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9118,7 +9091,7 @@
       },
       "visual-size": {
         "$type": "dimension",
-        "$value": "{semantic.size.visual.49}",
+        "$value": "{semantic.size.icon.48}",
         "$description": "Côté du visuel de service. Composant : LibappWidget.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {

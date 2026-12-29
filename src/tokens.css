@@ -125,7 +125,6 @@
   --primitive-dimension-28: 28px;
   --primitive-dimension-34: 34px;
   --primitive-dimension-36: 36px;
-  --primitive-dimension-49: 49px;
   --primitive-dimension-52: 52px;
   --primitive-dimension-54: 54px;
   --primitive-dimension-60: 60px;
@@ -217,7 +216,6 @@
   --min-height-80: var(--primitive-dimension-80);
   --min-height-96: var(--primitive-dimension-96);
   --min-height-136: var(--primitive-dimension-136);
-  --size-visual-49: var(--primitive-dimension-49);
   --size-visual-56: var(--primitive-dimension-56);
   --size-visual-64: var(--primitive-dimension-64);
   --size-badge-12: var(--primitive-dimension-12);
@@ -660,7 +658,7 @@
   --grouptile-radius: var(--radius-8);
   --grouptile-bg: var(--color-bg-surface);
   --grouptile-shadow: var(--shadow-elevated);
-  --grouptile-visual-size: var(--size-visual-49);
+  --grouptile-visual-size: var(--size-icon-48);
   --grouptile-gap: var(--spacing-12);
   --grouptile-font-size: var(--font-size-14);
   --tile-simple-height: var(--min-height-54);
@@ -714,7 +712,7 @@
   --widget-card-visual-from: var(--primitive-color-yellow-800);
   --widget-card-visual-to: var(--primitive-color-orange-800);
   --widget-wero-radius: var(--radius-8);
-  --widget-wero-visual-size: var(--size-visual-49);
+  --widget-wero-visual-size: var(--size-icon-48);
   --widget-wero-visual-bg: var(--primitive-color-yellow-800);
   --widget-wero-chevron: var(--color-icon-secondary);
   --widget-wero-service-gap: var(--spacing-24);
@@ -723,7 +721,7 @@
   --widget-text-gap: var(--spacing-2);
   --widget-tag-gap: var(--spacing-8);
   --widget-border-width: var(--border-width-1);
-  --widget-visual-size: var(--size-visual-49);
+  --widget-visual-size: var(--size-icon-48);
   --widget-visual-radius: var(--radius-8);
   --widget-card-visual-width: var(--primitive-dimension-40);
   --widget-card-visual-height: var(--primitive-dimension-26);

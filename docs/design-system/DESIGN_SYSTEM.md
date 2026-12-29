@@ -93,7 +93,7 @@
 | **Formulaires & Saisie** | `Libapp_Checkbox` | `LibappCheckbox.tsx` | `Libapp_Checkbox.md` | Case à cocher `24×24px` avec libellé et gestion d'erreur |
 | **Formulaires & Saisie** | `Libapp_Secretcode` | `LibappSecretcode.tsx` | `Libapp_Secretcode.md` | Saisie code secret 6 pastilles (`358×32px`) avec bouton `Delete` |
 | **Cartes & Tuiles Métier** | `Libapp_Tile` | `LibappTile.tsx` | `Libapp_Tile.md` | Tuile de liste `358px` (`CompteDetail` `76px`, `CompteDetail À venir`, `SoBot` `80px`, `Tile Avatar` `96px`) |
-| **Cartes & Tuiles Métier** | `Libapp_GroupTile` | `LibappGroupTile.tsx` | `Libapp_GroupTile.md` | Carte `358px` regroupant 2 à 7 tuiles navigables (visuel `49px`, label H3, texte, chevron) séparées par un filet ; options `showVisual` / `showText`. **À utiliser pour toute liste de tuiles groupées (ex. Menu).** |
+| **Cartes & Tuiles Métier** | `Libapp_GroupTile` | `LibappGroupTile.tsx` | `Libapp_GroupTile.md` | Carte `358px` regroupant 2 à 7 tuiles navigables (visuel `48px`, label H3, texte, chevron) séparées par un filet ; options `showVisual` / `showText`. **À utiliser pour toute liste de tuiles groupées (ex. Menu).** |
 | **Cartes & Tuiles Métier** | `Libapp_Widget` | `LibappWidget.tsx` | `Libapp_Widget.md` | Section de la Home : titre H2 + carte (12 types : Epargne, Compte avec cartes rattachées, Crédit, services, Cashback, Wero). |
 | **Cartes & Tuiles Métier** | `Libapp_ProfileCard` | `LibappProfileCard.tsx` | `Libapp_ProfileCard.md` | Carte profil du Menu : avatar 64 px, identité navigable, chevron 16 px et dernière connexion. |
 | **Cartes & Tuiles Métier** | `Libapp_AmountTile` | `LibappAmountTile.tsx` | `Libapp_AmountTile.md` | Tuile plafond financier (`358px`) avec ventilation ou `Libapp_ProgressBar` et CTA `Augmenter` |
@@ -208,7 +208,7 @@ Pour une maquette, utiliser ces tokens entre les composants. Ne pas utiliser de 
 - `LibappReviveCategory` est retiré du kit.
 
 ### Paiement mobile — référence du 16 décembre 2026
-Wero : carte blanche ombrée sans contour extérieur, carré jaune 49 px et chevron gris. Trois colonnes d’actions : cercles blancs Demander et QR code, cercle rouge Envoyer ; cercles 56 px, pictogrammes 32 px, libellés SemiBold 16 px à 8 px. QR : `qr-code-scan`. Logo officiel et flèches simples fournis : `wero`, `arrow-down` (Demander) et `arrow-up` (Envoyer). Les flèches sont disponibles dans la zone 32 px. Voir `Libapp_Widget.md`.
+Wero : carte blanche ombrée sans contour extérieur, carré jaune 48 px et chevron gris. Trois colonnes d’actions : cercles blancs Demander et QR code, cercle rouge Envoyer ; cercles 56 px, pictogrammes 32 px, libellés SemiBold 16 px à 8 px. QR : `qr-code-scan`. Logo officiel et flèches simples fournis : `wero`, `arrow-down` (Demander) et `arrow-up` (Envoyer). Les flèches sont disponibles dans la zone 32 px. Voir `Libapp_Widget.md`.
 
 ## Catalogue : composants superposés
 Les pages de ressources `/notice` et `/icones` utilisent un gabarit web large, cohérent avec `/kit-ui-app`, sans cadre de téléphone. La règle du cadre de 390 px reste applicable aux aperçus de l’application et aux exemples mobiles. Les pictogrammes du sommaire Kit UI App utilisent le token noir `--color-icon-primary`, pas le rouge marque.

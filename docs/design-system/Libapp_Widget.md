@@ -11,7 +11,7 @@ Bloc de section de l'accueil : un titre `Libapp_Title` H2 (avec points `⋮` 16�
 | `Epargne` | Mon épargne | Ligne compte : libellé, N° masqué, montant vert |
 | `Compte` | Mes comptes courants | Ligne compte + cartes bancaires rattachées en dessous, séparées par un filet. Débit différé : tag et montant ; débit immédiat : tag « Débit immédiat » et chevron à droite sans montant |
 | `Credit` | Crédit | Ligne crédit : libellé, N°, chevron |
-| `Assurance` | Assurance | Tuile service : visuel 49×49, « Nos solutions », « Pour vous protéger au quotidien », chevron |
+| `Assurance` | Assurance | Tuile service : visuel 48×48, « Nos solutions », « Pour vous protéger au quotidien », chevron |
 | `Carbo` | Ecologie | « Mon empreinte Carbone » / « Connaître sa consommation » |
 | `Bourse` | Bourse | « Mes investissements » / « Suivez leur évolution en temps réel » |
 | `Banxup` | Compte enfant | « Banxup, la carte des ados » / « Pilotée par les parents » |
@@ -19,7 +19,7 @@ Bloc de section de l'accueil : un titre `Libapp_Title` H2 (avec points `⋮` 16�
 | `Mandats` | Gestion déléguée | « Nos mandats » / « Expertise et accompagnement » |
 | `Patrimoine` | Patrimoine | « Mon patrimoine » / « Tableau de bord financier et patrimonial » |
 | `Cashback` | Cashback | Logo, « Cagnotte » + montant vert, « Remboursements en attente » + montant, bouton primaire « Encaisser ma cagnotte » |
-| `Wero` | Paiement mobile | Carré jaune 49×49 contenant le logo officiel, « Accéder au service », chevron gris, filet, trois boutons icônes avec libellés Demander, QR code, Envoyer (primaire rouge). Carte blanche ombrée sans contour extérieur. |
+| `Wero` | Paiement mobile | Carré jaune 48×48 contenant le logo officiel, « Accéder au service », chevron gris, filet, trois boutons icônes avec libellés Demander, QR code, Envoyer (primaire rouge). Carte blanche ombrée sans contour extérieur. |
 
 ## Props
 `type`, `title`, `onDotsClick`, `account { label, number, amount?, onClick? }`, `cards[] { label, number, amount?, variant?, tag?, cardType?, visual?, onClick? }`, `service { label, description?, visual?, onClick? }`, `cashback { logo?, amount, pending, ctaLabel?, onCta? }`, `actions[] { label, icon, primary?, onClick? }` (`label` = libellé affiché sous la pastille et nom accessible du bouton), `className`. `cardType` sélectionne l'une des sept illustrations officielles : voir [Cartes.md](./Cartes.md). Sans type, Visa ; `visual` reste prioritaire si fourni.
@@ -27,7 +27,7 @@ Bloc de section de l'accueil : un titre `Libapp_Title` H2 (avec points `⋮` 16�
 Pour une carte rattachée, `variant="deferred"` est la valeur par défaut : fournir `amount` et généralement `tag="Débit différé"`. Avec `variant="immediate"`, ne pas fournir `amount` : le composant affiche automatiquement le tag « Débit immédiat » (surchargeable par `tag`) et un chevron de 16 px à droite. `onClick` rend alors la ligne navigable et accessible au clavier.
 
 ## Mesures
-* Section : 358–390 px de large ; titre 24 px de haut ; ligne de tuile ~81 px ; visuel 49×49 ; chevron 16×16.
+* Section : 358–390 px de large ; titre 24 px de haut ; ligne de tuile ~80 px ; visuel 48×48 ; chevron 16×16.
 * Toutes les lignes avec chevron utilisent le dessin droit fourni : `AppIcon name="chevron-right" variant="compact" size={16}`, sans rotation ni réduction CSS d’un dessin de 24 px ; comptes, crédits, cartes à débit immédiat et services, Wero inclus.
 * Hauteurs de référence : Épargne 108 px, Paiement mobile (sans actions) 113 px, Crédit 113–170 px, Compte avec carte 261 px.
 * Cashback : bouton primaire `size="lg"` (248 × 48) centré, pictogramme 16 px fourni par la prop `icon` avec `iconPosition="right"` — le libellé et l'icône sont toujours sur la même ligne, jamais l'icône dans le libellé.
