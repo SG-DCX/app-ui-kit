@@ -9,7 +9,7 @@ Tuile de liste polyvalente de l'application mobile (`358px` de large), utilisée
 ## Anatomie
 1. **Conteneur tuile (`TileContainer`, `358px` de large) :** Fond blanc (`#FFFFFF`), coins arrondis (`8px`, `--tile-radius`), ombre portée (`--tile-shadow`), sans contour, `padding: 16px`.
 2. **Slot gauche (`LeadingSlot`) :**
-   * `CompteDetail` / `CompteDetail Disabled` : aucun pictogramme ni espace réservé.
+   * `CompteDetail` / `CompteDetail À venir` : aucun pictogramme ni espace réservé.
    * `Avatar` (pour `Type: Tile Avatar`) : `64px × 64px`
    * `Visual tile` (pour `Type: SoBot`) : `48px × 48px`
 3. **Slot central (`TextStack`) :**
@@ -22,7 +22,7 @@ Tuile de liste polyvalente de l'application mobile (`358px` de large), utilisée
 ## Propriétés & Variantes officielles
 * **`Type` :**
   * `Simple` (`358 × 54 px`) : entrée navigable sur une ligne, sans pictogramme ni montant, chevron officiel de 16 px. Utilisée pour Informations légales.
-  * `CompteDetail` / `CompteDetail Disabled` (`358px × 76px`) : Opération bancaire avec montant à droite (bordure pointillée / opacité réduite si opération à venir/disabled).
+  * `CompteDetail` / `CompteDetail À venir` (`358px × 76px`) : Opération bancaire avec montant à droite (opération à venir : bordure pointillée, fond blanc, sans ombre ni opacité réduite, pour garder un contraste d'au moins 4,5:1).
   * `Tile Avatar` (`358px × 96px`) : Tuile contact/bénéficiaire avec avatar `64px × 64px` et chevron.
   * `SoBot` (`358px × 80px`) : Tuile d'aide conversationnelle avec le pictogramme officiel `chat` dans un visuel `48px × 48px` et chevron. Aucun dessin générique de remplacement.
 * **`title`, `subtitle` (string) :** Textes principaux et secondaires.
@@ -38,7 +38,7 @@ Tuile de liste polyvalente de l'application mobile (`358px` de large), utilisée
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**
-  * Utiliser `Type="CompteDetail Disabled"` (contour pointillé) pour distinguer visuellement les opérations à venir / en cours de traitement des opérations comptabilisées.
+  * Utiliser `Type="CompteDetail À venir"` (contour pointillé) pour distinguer visuellement les opérations à venir / en cours de traitement des opérations comptabilisées.
 * **À éviter :**
   * Ne pas combiner un montant chiffré et un chevron sur la même ligne si cela réduit la lisibilité du libellé de l'opération.
 

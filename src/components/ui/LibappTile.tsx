@@ -2,7 +2,8 @@ import React from 'react';
 import { AppIcon } from '@/components/icons/AppIcon';
 import { cn } from '@/lib/utils';
 
-export type TileType = 'Simple' | 'CompteDetail' | 'CompteDetail Disabled' | 'Tile Avatar' | 'SoBot';
+/** `CompteDetail À venir` : opération non comptabilisée, contour en pointillé sans ombre ni opacité (contraste RAAM). */
+export type TileType = 'Simple' | 'CompteDetail' | 'CompteDetail À venir' | 'Tile Avatar' | 'SoBot';
 
 export interface LibappTileProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onClick'> {
   type?: TileType;
@@ -35,7 +36,7 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
   className = '',
   ...props
 }, ref) {
-  const isDisabled = type === 'CompteDetail Disabled';
+  const isUpcoming = type === 'CompteDetail À venir';
   const isAvatar = type === 'Tile Avatar';
   const isSoBot = type === 'SoBot';
 
@@ -46,8 +47,8 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
       {...props}
       ref={ref}
       className={cn(`w-full max-w-[var(--tile-width)] ${heightClass} rounded-[var(--tile-radius)] flex transition-colors ${
-        isDisabled
-          ? 'bg-transparent border-[length:var(--tile-border-width)] border-dashed border-[var(--color-border-tertiary)] opacity-[var(--tile-disabled-opacity)]'
+        isUpcoming
+          ? 'bg-[var(--color-bg-surface)] border-[length:var(--tile-border-width)] border-dashed border-[var(--color-border-tertiary)]'
           : 'bg-[var(--color-bg-surface)] shadow-[var(--tile-shadow)]'
       }`, className)}
     >
@@ -89,7 +90,7 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
 
       {/* Trailing slot */}
       <div className="shrink-0 flex items-center">
-        {(type === 'CompteDetail' || isDisabled) && amount ? (
+        {(type === 'CompteDetail' || isUpcoming) && amount ? (
           <span
             style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
             className={cn('text-[length:var(--tile-font-size)] font-semibold whitespace-nowrap', amountTone === 'positive' ? 'text-[var(--tile-amount-positive)]' : 'text-[var(--color-text-primary)]')}

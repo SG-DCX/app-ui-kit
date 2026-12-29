@@ -153,7 +153,6 @@
   --primitive-font-weight-700: 700;
   --primitive-opacity-40: 0.4;
   --primitive-opacity-60: 0.6;
-  --primitive-opacity-75: 0.75;
   --primitive-opacity-90: 0.9;
 
   /* === NIVEAU 2 : TOKENS SÉMANTIQUES === */
@@ -681,7 +680,6 @@
   --tile-avatar-size: var(--size-visual-64);
   --tile-border-width: var(--border-width-1);
   --tile-avatar-bg: var(--color-bg-dark);
-  --tile-disabled-opacity: var(--primitive-opacity-75);
   --grouptile-divider-color: var(--color-border-divider);
   --grouptile-title-text: var(--color-text-primary);
   --grouptile-subtitle-text: var(--color-text-secondary);

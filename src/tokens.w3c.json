@@ -2252,18 +2252,6 @@
           }
         }
       },
-      "75": {
-        "$type": "number",
-        "$value": 0.75,
-        "$description": "Valeur brute. Ne pas appliquer directement : passer par un token sémantique ou de composant.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--primitive-opacity-75",
-            "figmaCollection": "1. Primitives",
-            "figmaVariable": "opacity/75"
-          }
-        }
-      },
       "90": {
         "$type": "number",
         "$value": 0.9,
@@ -8542,18 +8530,6 @@
             "css": "--tile-avatar-bg",
             "figmaCollection": "3. Composants",
             "figmaVariable": "tile/avatar-bg"
-          }
-        }
-      },
-      "disabled-opacity": {
-        "$type": "number",
-        "$value": "{primitive.opacity.75}",
-        "$description": "Opacité de la tuile indisponible.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--tile-disabled-opacity",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "tile/disabled-opacity"
           }
         }
       }

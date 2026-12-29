@@ -302,7 +302,7 @@ function ComposantsPage() {
     { style: "Inputs price", state: "Default", value: "150", label: "Montant", extra: { currency: "€", showCurrency: true } },
     { style: "Inputs transfert", state: "Default", value: "250", label: "Montant de virement", extra: { currency: "€", showCurrency: true } },
   ];
-  const tiles: TileType[] = ["CompteDetail", "CompteDetail Disabled", "Tile Avatar", "SoBot"];
+  const tiles: TileType[] = ["CompteDetail", "CompteDetail À venir", "Tile Avatar", "SoBot"];
   const cardTypes: CardType[] = ["Visa", "Visa Evolution", "Visa Premier", "Visa Infinite", "Mastercard", "Gold Mastercard", "Service Eclair CIRRUS"];
   const toasts: ToasterStatus[] = ["info", "success", "danger"];
   const positions: TooltipPosition[] = ["Top", "Bottom", "Left", "Right"];
