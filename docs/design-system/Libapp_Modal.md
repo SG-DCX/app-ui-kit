@@ -3,7 +3,7 @@
 ## Rôle & Contexte d'usage
 Fenêtre de dialogue modale centrée à l'écran, utilisée pour capter l'attention de l'utilisateur sur une action critique, une confirmation, une alerte métier ou la présentation d'un nouveau service (ex. activation / découverte du service **WERO** visible dans les variantes du PDF).
 
-* **Différence avec `LibApp_Drawer` :** `Libapp_Modal` s'affiche au centre du viewport (`390px`) avec des marges latérales et nécessite une décision explicite (CTA principal / secondaire ou bouton `X`), tandis que `LibApp_Drawer` s'ancre en bas de l'écran pour les listes d'options ou informations secondaires.
+* **Différence avec `LibApp_Drawer` :** `Libapp_Modal` s'affiche au centre du viewport (`390px`) avec des marges latérales et nécessite une décision explicite (CTA principal / secondaire ou bouton `X`), tandis que `LibApp_Drawer` s'ancre en bas de l'écran pour une action complémentaire. **Pour une information à consulter, utiliser Modal (pop-in), jamais un Drawer.**
 * **Comportement :** Bloque toute interaction avec l'écran sous-jacent via l'overlay (`--modal-overlay-bg`) jusqu'à validation ou fermeture.
 
 ## Anatomie
@@ -25,6 +25,7 @@ Fenêtre de dialogue modale centrée à l'écran, utilisée pour capter l'attent
   * `confirmation` : Action principale + action d'annulation secondaire.
 * **`showCloseButton` (boolean, défaut `true`) :** Affiche ou masque l'icône `X` en haut à droite.
 * **`align` (`center` | `left`, défaut `center`) :** Alignement du bloc titre/description.
+* **`trapFocus` (boolean, défaut `true`) :** réservé au catalogue, où la fenêtre s'affiche ouverte dans la page. Ne pas le changer dans un écran.
 * **`primaryAction` / `secondaryAction` :** Configuration des boutons d'action (libellé + callback).
 
 ## Dimensions & Tokens appliqués
@@ -32,6 +33,8 @@ Fenêtre de dialogue modale centrée à l'écran, utilisée pour capter l'attent
 * **Padding interne :** `24px 20px` `[À confirmer]`.
 * **Arrondi (`border-radius`) :** `16px` (`--modal-radius`) `[À confirmer]`.
 * **Espacement interne (`gap`) :** `16px` entre illustration, textes et boutons `[À confirmer]`.
+* **Ombre :** `var(--modal-shadow)` (alias de `--shadow-elevated`).
+* **Titre et croix :** sans illustration, le titre garde `24px` (`--modal-title-inset`) libres du côté de la croix, et autant à gauche s'il est centré. Un titre long passe à la ligne sans jamais la toucher.
 * **Couleurs :**
   * Voile arrière : `var(--modal-overlay-bg)` (`rgba(0, 0, 0, 0.4)`)
   * Fond carte : `var(--modal-bg-default)` (`#FFFFFF`)
@@ -49,3 +52,6 @@ Fenêtre de dialogue modale centrée à l'écran, utilisée pour capter l'attent
   * Ne jamais empiler deux modales simultanément.
   * Ne pas dépasser 2 boutons d'action dans le pied de la modale.
 
+## Accessibilité
+* À l'ouverture, le focus entre dans la fenêtre et le lecteur d'écran annonce son titre. Il y reste, puis revient au bouton d'origine à la fermeture.
+* Échap ferme la fenêtre. La croix fait 32 px.

@@ -43,8 +43,8 @@ export const LibappMessageInfo = React.forwardRef<HTMLDivElement, LibappMessageI
         </div>
         {title && <p className="m-0 font-[family-name:var(--font-body)] text-[length:var(--messageinfo-font-size)] leading-[var(--messageinfo-line-height)] font-[number:var(--messageinfo-body-weight)] text-[var(--messageinfo-text)]">{message}</p>}
         {links && links.length > 0 && (
-          <div className="flex min-w-0 flex-col items-start gap-[var(--messageinfo-gap)]">
-            {links.map(link => <LibappButtonLink key={link.label} label={link.label} onClick={link.onClick} className="whitespace-normal! justify-start text-left text-[length:var(--messageinfo-link-font-size)]! leading-[var(--messageinfo-link-line-height)]" />)}
+          <div className="flex min-w-0 flex-col items-start gap-[var(--messageinfo-link-gap)]">
+            {links.map(link => <LibappButtonLink key={link.label} label={link.label} onClick={link.onClick} className="min-h-[var(--messageinfo-link-min-height)]! whitespace-normal! justify-start text-left text-[length:var(--messageinfo-link-font-size)]! leading-[var(--messageinfo-link-line-height)]" />)}
           </div>
         )}
       </div>

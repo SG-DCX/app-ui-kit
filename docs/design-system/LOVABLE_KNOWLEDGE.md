@@ -1,6 +1,6 @@
 # DESIGN SYSTEM — SOCIÉTÉ GÉNÉRALE MOBILE (DS App)
 > **Instructions maîtres pour Lovable (React + TypeScript + Tailwind CSS + Design Tokens W3C DTCG)**
-> Ce document constitue la référence unique d'architecture mobile (`390px`), d'assemblage des écrans et d'utilisation des **32 composants du kit** de l'application mobile Société Générale (DS App).
+> Ce document constitue la référence unique d'architecture mobile (`390px`), d'assemblage des écrans et d'utilisation des **34 composants du kit** de l'application mobile Société Générale (DS App).
 
 ---
 
@@ -23,6 +23,7 @@
         * `libapp-focus-text` : texte ou élément sans fond, à 4 px (Button tertiaire, ButtonLink, Quickaccess, lignes de GroupTile).
         * `libapp-focus-icon` : pictogramme seul, anneau rond à 4 px du dessin (Header, croix de fermeture, œil).
         * `libapp-focus-inset` : éléments collés les uns aux autres, anneau à l'intérieur (Tabs, Tabbar, lignes de Widget).
+    * Panneaux et fenêtres (Drawer, Modal, AppTour) : le focus entre à l'ouverture, y reste, revient au bouton d'origine à la fermeture ; Échap ferme. Règle commune : `src/hooks/use-dialog-focus.ts`.
         * Exceptions : l'interrupteur système garde l'anneau bleu ; un champ de saisie signale le focus par son contour.
     * Texte agrandi : un élément qui contient du texte a une hauteur **minimale** (`min-h`), jamais fixe. Le texte passe à la ligne plutôt que d'être coupé. Exceptions : `LibappButton` (taille fixe DCX) et la famille Revive (refonte en cours).
     * Les points de carrousel (`Libapp_Carousseldot`) doivent être de vrais `<button>` avec `aria-label` explicite et différenciation de taille/forme (pas uniquement de couleur).
@@ -63,13 +64,13 @@
 ### D. Gestion des Cartes (`Cartes`)
 1. **Visuel carte (`Libapp_CB Detail`) :** Carte bancaire (`286×176px`) + 2 boutons d'action côte à côte (`Changer ma carte`, `Ajouter une option`).
 2. **Plafonds (`Libapp_AmountTile`) :** Tuiles de plafond de paiement/retrait (`type="details"` ou `type="progress"` avec `Libapp_ProgressBar` intégrée) + bouton `"Augmenter"`.
-3. **Options carte (`Libapp_OptionCard`) :** Cartes pleine largeur (`390×112px`) indiquant le statut (`Non souscrit` + lien `"Découvrir"` rouge, ou `Actif` vert `#29873D` + chevron).
+3. **Options carte (`Libapp_OptionCard`) :** Cartes pleine largeur (`390×112px`) indiquant le statut (`Non souscrit` + `Libapp_ButtonLink` « Découvrir », ou `Actif` vert `#29873D` + chevron).
 
 ### E. Pré-connexion (`Jauge`) & Overlays
 1. **Écran pré-connexion (`Jauge`) :** En-tête blanc `Libapp_Header` `variant="preconnection"` avec barre de statut noire et logo officiel SG « L’avenir c’est vous » (référence `div.pdf`), sans titre ni actions ; solde masqué/visible, jauge de seuil, bouton inversé `Libapp_Button` `variant="primary-alt"` (`"Accéder à mes comptes"`), liens `Libapp_ButtonLink` avec chevron à droite (`"Aides & urgences"`), tuile `Libapp_Tile` `type="SoBot"`, et ouverture des mentions légales dans un `LibApp_Drawer`.
 2. **Modales & Visites guidées :**
    * `Libapp_Modal` : Fenêtre centrée (`max-w-[358px]`, rayon `16px`) pour confirmations et mises en avant de services (ex. `WERO`).
-   * `LibApp_Drawer` : Panneau coulissant depuis le bas (*Bottom Sheet*) pour listes d'options et informations légales.
+   * `LibApp_Drawer` : Panneau coulissant depuis le bas (*Bottom Sheet*) pour une action complémentaire (choix, réglage, liste de liens). Information seule : `Libapp_Modal`. Contenu long ou essentiel : page dédiée.
    * `Libapp_AppTour` & `Tooltips` : Parcours de découverte fonctionnelle (plein écran `#010035` à 60% ou bulle fléchée `265×180px` avec compteur `"1/2"` composant `Tag` neutral). `TooltipsSpotlight` ajoute à la bulle le voile #010035 à 60 %, une découpe réellement cliquable autour de la cible et les barres système blanches au-dessus du voile.
    * `Libapp_Toaster` : Notification flottante temporaire (`bottom-[92px]`, au-dessus de la `Libapp_Tabbar`).
 
@@ -85,6 +86,7 @@
 | **Navigation & Structure** | `Libapp_ProgressStep` | `LibappProgressStep.tsx` | `Libapp_ProgressStep.md` | Stepper multi-étapes (`3`, `4` ou `5` segments `8px` + titre étape, hauteur `72px`) |
 | **Navigation & Structure** | `Libapp_Title` | `LibappTitle.tsx` | `Libapp_Title.md` | Titre de section (`H1` `Montserrat Bold 20px`, `H2` `Montserrat Bold 16px` + `Dots`) |
 | **Actions & Boutons** | `Libapp_Button` | `LibappButton.tsx` | `Libapp_Button.md` | Bouton pilule `9999px` (`primary`, `secondary`, `tertiary` ; tons rouge/gris foncé ou blanc ; tailles 240×48 et 120×36 ; `240×48`, `240×40`, `120×34`, `Hug×24`) |
+| **Actions & Boutons** | `Libapp_ButtonAction` | `LibappButtonAction.tsx` | `Libapp_ButtonAction.md` | Bouton compact blanc avec pictogramme (`36px` de haut), posé par deux sous un objet (carte bancaire) |
 | **Actions & Boutons** | `Libapp_ButtonIcon` | `LibappButtonIcon.tsx` | `Libapp_ButtonIcon.md` | Bouton rond icône seule (`32×32px`, `Primary`, `Secondary`, `Tertiary`) |
 | **Actions & Boutons** | `Libapp_ButtonLink` | `LibappButtonLink.tsx` | `Libapp_ButtonLink.md` | Lien d'action textuel (`min-h: 24px`, icône `Left`/`Right`/`Inactive`, thème `Default`/`Dark`) |
 | **Actions & Boutons** | `Libapp_Quickaccess` | `LibappQuickaccess.tsx` | `Libapp_Quickaccess.md` | Raccourci circulaire (`56 × 84 px`) avec libellé court |
@@ -97,12 +99,12 @@
 | **Cartes & Tuiles Métier** | `Libapp_Widget` | `LibappWidget.tsx` | `Libapp_Widget.md` | Section de la Home : titre H2 + carte (12 types : Epargne, Compte avec cartes rattachées, Crédit, services, Cashback, Wero). |
 | **Cartes & Tuiles Métier** | `Libapp_ProfileCard` | `LibappProfileCard.tsx` | `Libapp_ProfileCard.md` | Carte profil du Menu : avatar 64 px, identité navigable, chevron 16 px et dernière connexion. |
 | **Cartes & Tuiles Métier** | `Libapp_AmountTile` | `LibappAmountTile.tsx` | `Libapp_AmountTile.md` | Tuile plafond financier (`358px`) avec ventilation ou `Libapp_ProgressBar` et CTA `Augmenter` |
-| **Cartes & Tuiles Métier** | `Libapp_CB Detail` | `LibappCBDetail.tsx` | `LibappCBDetail.md` | Visuel carte bancaire (`286×176px`) + 2 actions (`Changer ma carte`, `Ajouter une option`) |
-| **Cartes & Tuiles Métier** | `Libapp_OptionCard` | `LibappOptionCard.tsx` | `Libapp_OptionCard.md` | Carte option carte pleine largeur (`390×112px`) avec visuel gauche et statut `Actif` / `Non souscrit` |
+| **Cartes & Tuiles Métier** | `Libapp_CB Detail` | `LibappCBDetail.tsx` | `Libapp_CBDetail.md` | Visuel carte bancaire (`286×176px`) + 2 `Libapp_ButtonAction` (`Changer ma carte`, `Ajouter une option`) |
+| **Cartes & Tuiles Métier** | `Libapp_OptionCard` | `LibappOptionCard.tsx` | `Libapp_OptionCard.md` | Carte option carte pleine largeur (`390×112px`) avec photo à gauche et statut `Actif` / `Non souscrit` |
 | **Cartes & Tuiles Métier** | `Libapp_ReviveHome` | `LibappReviveHome.tsx` | `Libapp_ReviveHome.md` | Modèle unique d’alerting (316 × 136 px), date et croix en haut, pictogramme carré, compte et titre |
 | **Cartes & Tuiles Métier** | `Libapp_ReviveHomeOffers` | `LibappReviveHomeOffers.tsx` | `Libapp_ReviveHomeOffers.md` | `"Les offres du moment"` : bandeau pleine largeur avec bouton (`banner`) ou carte avec cadeau et chevron (`offer`) |
 | **Feedback & Progression** | `Libapp_Jauge` | `LibappJauge.tsx` | `Libapp_Jauge.md` | Jauge de seuil en arc à extrémités arrondies pour la pré-connexion |
-| **Feedback & Progression** | `Libapp_ProgressBar` | `LibappProgressBar.tsx` | `Libapp_ProgressBar.md` | Barre de progression linéaire (`288×56px`) avec `%` en `Montserrat Bold 14px` et piste verte `#29873D` |
+| **Feedback & Progression** | `Libapp_ProgressBar` | `LibappProgressBar.tsx` | `Libapp_ProgressBar.md` | Barre de progression linéaire (`288px`, 56 px au minimum) avec `%` en `Montserrat Bold 14px` et piste verte `#29873D` |
 | **Feedback & Progression** | `Libapp_Carousseldot` | `LibappCarousseldot.tsx` | `Libapp_Carousseldot.md` | Pagination interactive accessible (`212×33px`, boutons tactiles `32×32px`) |
 | **Feedback & Progression** | `Libapp_MessageInfo` | `LibappMessageInfo.tsx` | `Libapp_MessageInfo.md` | Encart d'information contextuelle, version Info unique (fond bleu clair, contour bleu, titre et liens facultatifs) |
 | **Feedback & Progression** | `Libapp_Toaster` | `LibappToaster.tsx` | `Libapp_Toaster.md` | Notification flottante temporaire (`358px`, `bottom: 92px`, bouton fermeture RGAA `24×24px`) |
@@ -110,7 +112,7 @@
 | **Modales & Onboarding** | `Libapp_Modal` | `LibappModal.tsx` | `Libapp_Modal.md` | Modale centrée (`max-w-[358px]`, rayon `16px`, overlay `rgba(0,0,0,0.4)`) |
 | **Modales & Onboarding** | `LibApp_Drawer` | `LibAppDrawer.tsx` | `LibApp_Drawer.md` | Panneau coulissant inférieur (*Bottom Sheet*, rayon supérieur `16px`, Safe Area iOS) |
 | **Modales & Onboarding** | `Libapp_AppTour` | `LibappAppTour.tsx` | `LibappAppTour.md` | Écran d'accueil tour guidé plein écran (`#010035` à 60%) avec carte centrée et 2 CTA |
-| **Modales & Onboarding** | `Tooltips` | `Tooltips.tsx` | `Tooltips.md` | Bulle d'aide fléchée (`265×180px`) avec compteur d'étapes (`1/2`) dessiné dans la bulle, croix `24×24px` et bouton `Suivant` |
+| **Modales & Onboarding** | `Tooltips` | `Tooltips.tsx` | `Tooltips.md` | Bulle d'aide fléchée (`265px` de large) avec compteur d'étapes (`1/2`) dessiné dans la bulle, croix `24×24px` et bouton `Suivant` |
 
 ---
 
@@ -133,13 +135,24 @@ Lors de la création d'un nouveau prototype dans Lovable :
 
 # Composant : LibApp_Drawer
 
-**Ombre DCX :** dans les états ouverts et repliés, utiliser `--drawer-shadow` (alias de `--shadow-drawer`) : X `2px`, Y `-2px`, flou `13,8px`, étalement `-3px`, noir à `20%`. Ne pas réutiliser l’ombre des tuiles et bannières ; ne pas rogner l’ombre du panneau avec un conteneur intermédiaire.
-
 ## Rôle & Contexte d'usage
 Panneau modale coulissant depuis le bas de l'écran (*Bottom Sheet*), superposé à l'écran actif avec un voile d'assombrissement (`--drawer-overlay-bg`).
 
-* **Écrans types identifiés :** Utilisé pour afficher des menus contextuels secondaires, des sélecteurs d'options (ex. note DPE dans le *Simulateur de financement*), des aides contextuelles (`i`) ou la modale `Informations légales` (`Mentions légales`, `Cookies`, `Déclaration d'accessibilité`) accessible depuis l'écran pré-connexion `Jauge`.
-* **Comportement :** Bloque l'interaction avec l'arrière-plan tant qu'il est ouvert. Se ferme via le bouton `X` en haut à droite, par glissement vers le bas (*swipe down*) ou par clic sur le voile sombre.
+**Utiliser un drawer quand** une action complémentaire au contexte de la page est attendue de l'utilisateur, sans le faire quitter sa page. Il propose un choix, un paramétrage ou une action ponctuelle, et le contexte reste visible.
+
+**Ne pas utiliser un drawer quand :**
+* il n'y a que de l'information à afficher : utiliser une pop-in (`Libapp_Modal`) ;
+* l'action est essentielle au parcours, demande beaucoup de contenu, plusieurs actions, un défilement important ou une saisie complexe : utiliser une page dédiée (avec `Libapp_Header`).
+
+| Besoin | Format |
+| :--- | :--- |
+| Une action complémentaire à réaliser sans perdre le contexte | **Drawer** |
+| Une information à consulter | **Pop-in** (`Libapp_Modal`) |
+| Une action ou un contenu essentiel, long ou complexe | **Page dédiée** |
+
+* **Écrans types identifiés :** choix d'une valeur (ex. note DPE dans le *Simulateur de financement*), menu de liens `Informations légales` (`Mentions légales`, `Cookies`, `Déclaration d'accessibilité`) ouvert depuis l'écran pré-connexion `Jauge`. Le texte légal lui-même s'ouvre dans une page.
+* **Accueil avant connexion :** la tuile « Posez-moi une question » ouvre ce panneau bas, distinct des informations légales ; le contenu actuel est une maquette d'assistance, sans service conversationnel connecté.
+* **Comportement :** Bloque l'interaction avec l'arrière-plan tant qu'il est ouvert. Se ferme via le bouton `X` en haut à droite, par glissement vers le bas, par appui sur le voile sombre ou avec la touche Échap.
 
 ## Anatomie
 1. **Voile d'arrière-plan (`Overlay` / `Backdrop`) :** Couvre l'intégralité du viewport `390px` (`--drawer-overlay-bg`).
@@ -148,23 +161,26 @@ Panneau modale coulissant depuis le bas de l'écran (*Bottom Sheet*), superposé
 4. **En-tête du Drawer (`DrawerHeader`) :**
    * **Titre (`Title`) :** Libellé principal aligné à gauche (`--drawer-title-text`).
    * **Bouton de fermeture (`CloseButton`) :** Icône croix `X` (`--drawer-close-icon`) alignée à droite, le dessin à 16 px du bord : la zone tactile de 32 px dépasse de 8 px dans la marge.
-5. **Zone de contenu (`BodySlot`) :** Contenu libre défilable si nécessaire (liste d'items navigables avec chevrons `>`, texte informatif, options radio ou boutons d'action).
+5. **Zone de contenu (`BodySlot`) :** Contenu libre défilable si nécessaire (liste d'items navigables avec chevrons `>`, options radio ou boutons d'action).
 6. **Zone de sécurité iOS (`SafeArea`) :** Marge inférieure réservée à la barre système mobile.
 
 ## Propriétés & Variantes officielles
 *(Planche Figma complète à confirmer — déduit des usages de l'application)*
 * **`open` (boolean) :** Contrôle l'affichage du drawer.
-* **`title` (string, optionnel) :** Titre affiché dans l'en-tête du panneau (ex. `"Informations légales"`).
+* **`collapsedContent` (ReactNode, optionnel) :** aperçu fixe en bas lorsque le panneau est fermé ; la jauge utilise ce volet replié pour « Posez-moi une question ». Le contenu fournit l'action d'ouverture. Sans cette propriété, le panneau fermé reste invisible.
+* **`title` (string, obligatoire) :** Titre du panneau (ex. `"Informations légales"`), annoncé par le lecteur d'écran à l'ouverture.
+* **`showTitle` (boolean, défaut `true`) :** `false` masque le titre à l'écran ; il reste lu par le lecteur d'écran.
 * **`showHandle` (boolean, défaut `true`) :** Affiche ou masque la poignée supérieure de glissement.
-* **`showCloseButton` (boolean, défaut `true`) :** Affiche le bouton `X` en haut à droite.
-* **`height` (`hug` | `half` | `full`, défaut `hug`) :** Hauteur adaptative au contenu (jusqu'à `90vh` max avec scroll interne).
-* **`children` (ReactNode) :** Contenu injecté (liste d'options, formulaire court, texte légal, etc.).
+* **`showCloseButton` (boolean, défaut `true`) :** Affiche le bouton `X` en haut à droite. Ne le masquer que si le contenu offre un bouton qui ferme le panneau : le geste seul ne suffit pas.
+* **`trapFocus` (boolean, défaut `true`) :** réservé au catalogue, où le panneau s'affiche ouvert dans la page. Ne pas le changer dans un écran.
+* **`children` (ReactNode) :** Contenu injecté (liste d'options, réglage court, etc.).
 
 ## Dimensions & Tokens appliqués
 * **Largeur :** `390px` (100% du viewport mobile).
-* **Hauteur :** Dynamique selon le contenu (`min-height: 160px`, `max-height: 85vh`) `[À confirmer]`.
+* **Ombre :** `var(--drawer-shadow)` → `--shadow-drawer` dans les états replié et ouvert : X `2px`, Y `-2px`, flou `13,8px`, étalement `-3px`, noir à `20%`. Cette ombre dédiée ne remplace pas `--shadow-elevated` des tuiles et bannières. Ne pas rogner l’ombre avec un conteneur intermédiaire masquant les débordements.
+* **Hauteur :** celle du contenu, sans hauteur fixe ni minimale. Au plus `85vh`, pour garder la page visible derrière ; au-delà (texte agrandi, petit écran), le contenu défile. Un contenu qui défile beaucoup en taille normale relève d'une page dédiée.
 * **Arrondis supérieurs :** `16px 16px 0px 0px` (`--drawer-radius-top`) `[À confirmer]`.
-* **Padding interne :** `20px 16px calc(20px + env(safe-area-inset-bottom)) 16px` `[À confirmer]`.
+* **Padding interne :** `12px` en haut (`--drawer-padding-top`), `16px` sur les côtés (`--drawer-padding-x`), barre système en bas.
 * **Poignée (`Handle`) :** `36px × 4px`, rayon `9999px` `[À confirmer]`.
 * **Couleurs :**
   * Voile arrière : `var(--drawer-overlay-bg)` (`rgba(0, 0, 0, 0.4)`)
@@ -176,12 +192,24 @@ Panneau modale coulissant depuis le bas de l'écran (*Bottom Sheet*), superposé
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**
   * Toujours fournir un moyen explicite de fermer le drawer (bouton `X` en haut à droite et clic sur l'overlay).
-  * Limiter le contenu à une tâche ciblée (liste de liens, choix d'une valeur, explication contextuelle courte).
-  * Prévoir un défilement interne (`overflow-y: auto`) si le contenu dépasse `85%` de la hauteur d'écran.
+  * Limiter le contenu à une tâche ciblée (liste de liens, choix d'une valeur, réglage court).
 * **À éviter :**
   * Ne jamais superposer un deuxième `LibApp_Drawer` par-dessus un drawer déjà ouvert.
   * Ne pas afficher `Libapp_Tabbar` par-dessus un drawer ouvert (le drawer doit couvrir la barre de navigation).
   * Éviter les tunnels multi-étapes complets dans un drawer (privilégier une page dédiée avec `Libapp_Header`).
+  * Afficher seulement de l'information : utiliser `Libapp_Modal`.
+
+## Geste de fermeture
+* Glisser la poignée ou l'en-tête vers le bas : le panneau suit le doigt. Il se ferme au-delà d'un quart de sa hauteur, ou si le geste est rapide ; sinon il revient en place.
+* Le contenu garde son propre défilement : le geste ne part pas de lui.
+* Le geste double toujours la croix, il ne la remplace pas (RAAM : toute action par geste a une alternative simple).
+
+## Accessibilité
+* À l'ouverture, le focus entre dans le panneau et le lecteur d'écran annonce son titre. Il y reste, puis revient au bouton d'origine à la fermeture, ou à l'aperçu replié.
+* Échap ferme le panneau. La croix fait `32px`.
+* Le retour en place est immédiat si l'utilisateur a réduit les animations.
+
+
 
 
 ---
@@ -236,7 +264,7 @@ Tuile financière détaillée permettant d'afficher un plafond ou un montant de 
 Écran/modale plein écran d'accueil ou de découverte fonctionnelle (*App Tour / Onboarding*), superposé à l'interface mobile (`390px`) avec un voile sombre teinté bleu nuit (`#010035` à 60% d'opacité).
 
 ## Anatomie
-1. **`StatusBar` (INSTANCE) :** Barre système iOS (`9:41`, icônes blanches) sur l'overlay sombre.
+1. **`LibappStatusBar` `tone="light"` :** la barre d'état commune à tous les écrans, en blanc sur le voile.
 2. **Voile d'arrière-plan (`Overlay`) :** Fond `#010035` à `60%` d'opacité (`--apptour-overlay-bg`).
 3. **Carte centrale (`DialogCard`) :** Conteneur blanc (`#FFFFFF`) aux coins arrondis (`16px`) avec padding `16px` / `24px`, contenant :
    * **`Libapp_Icon` (INSTANCE) :** Bouton fermeture `X` en haut à droite.
@@ -244,7 +272,7 @@ Tuile financière détaillée permettant d'afficher un plafond ou un montant de 
    * **`Label` (TEXT) :** Titre principal centré, `Heading` (`Montserrat Bold 20px`), `#000000`.
    * **`Paragraph` (TEXT) :** Texte explicatif centré (`Source Sans Pro Regular 14px`–`16px`), `#545454`.
    * **`Libapp_Button` (INSTANCE × 2) :** Empilement vertical du bouton `Primary` rouge et du bouton `Secondary` contour noir (espacement vertical `16px`).
-4. **`HomeIndicator` (INSTANCE) :** Barre inférieure système iOS.
+4. **`LibappHomeIndicator` `tone="light"` :** la barre inférieure commune.
 
 ## Propriétés & Variantes officielles
 * **`Type` :** `Start` *(défaut)* — écran d'amorce du tour guidé.
@@ -258,6 +286,7 @@ Tuile financière détaillée permettant d'afficher un plafond ou un montant de 
 * **Typographie :**
   * `Label` : `Montserrat Bold 20px`, `var(--apptour-title-text)` (`#000000`)
   * `Paragraph` : `Source Sans Pro Regular 14px`, `var(--apptour-body-text)` (`#545454`)
+* **Ombre de la carte :** `var(--apptour-shadow)` (alias de `--shadow-elevated`).
 * **Couleurs :**
   * Overlay : `var(--apptour-overlay-bg)` (`rgba(1, 0, 53, 0.6)`)
   * Carte : `var(--apptour-card-bg)` (`#FFFFFF`)
@@ -267,6 +296,11 @@ Tuile financière détaillée permettant d'afficher un plafond ou un montant de 
   * Proposer systématiquement une action de fermeture (`X`) ou de report (`Secondary`) dès la première étape du tour guidé.
 * **À éviter :**
   * Ne pas afficher la `Libapp_Tabbar` par-dessus `Libapp_AppTour`.
+
+## Accessibilité
+* À l'ouverture, le focus entre dans la carte et le lecteur d'écran annonce son titre. Il y reste, puis revient au point de départ à la fermeture.
+* Échap ferme la visite. La croix fait `32px` et se nomme « Fermer la visite guidée ».
+* `trapFocus` (défaut `true`) est réservé au catalogue.
 
 
 ---
@@ -315,6 +349,43 @@ Bouton d'action principal de l'application mobile Société Générale (DS App) 
   * Ne jamais afficher un bouton `Tertiary` sous forme de texte seul sans icône.
   * Ne pas juxtaposer deux boutons `Primary` rouges côte à côte.
 
+
+---
+
+# Composant : Libapp_ButtonAction
+
+## Rôle & Contexte d'usage
+Bouton compact blanc, avec pictogramme et libellé court, pour agir sur l'objet affiché juste au-dessus. Extrait de `Libapp_CB Detail` (« Changer ma carte », « Ajouter une option »).
+
+## Anatomie
+1. **Conteneur :** fond blanc, contour gris 1 px, arrondi `8px`, ombre `--buttonaction-shadow`, `36px` de haut au minimum.
+2. **Pictogramme :** AppIcon officiel, `16px`, décoratif.
+3. **Libellé :** `Source Sans Pro SemiBold 14/20px`. Il passe à la ligne si le texte est agrandi.
+
+## Propriétés
+`label` (string), `icon` (AppIcon 16 px), `onClick` et attributs de bouton.
+
+## Tokens
+`--buttonaction-bg`, `-text`, `-border`, `-border-width`, `-height`, `-padding-x`, `-gap`, `-radius`, `-icon-size`, `-font-size`, `-line-height`, `-shadow`.
+
+## Règles d'usage (À faire / À éviter)
+* **À faire :**
+  * Les poser par deux, espacés de `8px` : ils se partagent la largeur à parts égales.
+  * Commencer le libellé par un verbe.
+* **À éviter :**
+  * L'action principale d'un écran : utiliser `Libapp_Button`.
+  * Plus de deux par rangée.
+  * Un lien vers une autre page dans un texte : utiliser `Libapp_ButtonLink`.
+
+## Accessibilité
+Zone tactile de `36px`, focus commun `libapp-focus` (rouge, 2 px).
+
+```tsx
+<div className="flex gap-[var(--cbdetail-actions-gap)]">
+  <LibappButtonAction label="Changer ma carte" icon={<AppIcon name="sync" size={16} />} onClick={change} />
+  <LibappButtonAction label="Ajouter une option" icon={<AppIcon name="plus" size={16} />} onClick={add} />
+</div>
+```
 
 ---
 
@@ -421,32 +492,35 @@ Bloc visuel principal de l'écran `Cartes` affichant le visuel réaliste de la c
 ## Anatomie
 1. **`CB_base` / `CB` (INSTANCE, `286px × 176px`) :** Visuel de la carte bancaire aux coins arrondis (`12px`), affichant :
    * Logo Société Générale et réseau `CB` en haut.
-   * Numéro masqué (`**** **** **** 6773`, `Text/Regular 16px`).
-   * Nom du porteur (`Dominique FAVRE`, `Text/Regular 16px`) et logo `VISA`.
-2. **`Buttons CB_base` (INSTANCE × 2, `143px × 39px` chacun) :** Deux boutons côte à côte espacés de `8px` en dessous de la carte (marge supérieure `16px`), fond blanc `--cbdetail-action-bg` (`#FFFFFF`), ombre légère, contenant chacun une icône `16px × 16px` (`rafraichir`, `Plus`) et un libellé `Caption/Regular 14px`.
+   * Numéro masqué (`**** **** **** 6773`).
+   * Nom du porteur (`Dominique FAVRE`) et logo `VISA`.
+2. **Actions :** deux `Libapp_ButtonAction` de largeur égale, espacés de `8px`, à `16px` sous la carte.
 
 ## Propriétés & Variantes officielles
 * **`Component` :** `Default`
 * **`lastFourDigits` (string) :** 4 derniers chiffres de la carte (ex. `"6773"`).
 * **`holderName` (string) :** Nom et prénom du porteur (ex. `"Dominique FAVRE"`).
-* **`cardType` (`CardType`) :** sélectionne l'une des sept images officielles de `Cartes.md`. Le numéro masqué et le titulaire sont affichés sous l'image, sans recouvrir les marques.
+* **`cardType` (`CardType`) :** l'une des sept illustrations officielles de [Cartes.md](./Cartes.md), sans reconstitution. Le numéro masqué et le titulaire restent sous l’image, sans recouvrir les marques.
 * **`network` (`VISA` | `Mastercard`) :** compatibilité : sans `cardType`, sélectionne Visa ou Mastercard.
 * **`onChangeCard` & `onAddOption` :** Callbacks des deux boutons inférieurs.
 
 ## Dimensions & Tokens appliqués
-* **Dimensions globales (`Libapp_CB Detail`) :** largeur `308px`, hauteur adaptative avec les informations sous l'image.
+* **Dimensions globales (`Libapp_CB Detail`) :** largeur `308px`, hauteur adaptative avec les informations sous l’illustration.
 * **Visuel carte (`CB_base`) :** `286px × 176px`
-* **Boutons inférieurs (`2× Buttons CB_base`) :** `143px × 39px` chacun, espacement `8px`, icônes `16px × 16px`
-* **Typographie :**
-  * Numéro masqué & Titulaire : `Text/Regular 16px`
-  * Libellés boutons actions : `Caption/Regular 14px`
+* **Actions :** `36px` de haut au minimum, voir [Libapp_ButtonAction.md](./Libapp_ButtonAction.md).
+* **Typographie :** tous les textes à `14/20px` (Caption) : numéro et titulaire en Regular, actions en SemiBold.
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**
   * Masquer systématiquement les 12 premiers chiffres de la carte (`**** **** **** XXXX`).
-  * Conserver l'alignement centré de la carte (`286px`) au-dessus des deux boutons (`2 × 143px + 8px = 294px`).
+  * Conserver l'alignement centré de la carte (`286px`) au-dessus des deux actions.
 * **À éviter :**
   * Ne jamais afficher le cryptogramme CVV directement sur ce visuel sans authentification forte.
+
+## Accessibilité
+Le lecteur d'écran lit « Carte se terminant par 6773 » au lieu des astérisques.
+
+
 
 
 ---
@@ -672,22 +746,34 @@ Encart d'information contextuelle. **Une seule version : Info.** Il n'existe ni 
 
 ## Anatomie
 * Icône info officielle (`AppIcon name="info"`, 24 px, `--messageinfo-icon`), alignée en haut à gauche.
-* Titre facultatif Montserrat Bold 16/22 px et liens facultatifs ButtonLink gris SemiBold soulignés en 14 pt (14 px dans l’aperçu mobile), dans la même colonne à droite de l’icône et à l’intérieur de l’encart.
+* Titre facultatif Montserrat Bold 16/22 px (`--messageinfo-title-text`), dans la même colonne que le texte et les liens.
 * Texte Source Sans Pro Regular 16/22 px, couleur `--messageinfo-text` (texte secondaire).
-* Croix officielle de 16 px dans une cible 24 px, réservée à la première rangée pour libérer la largeur des contenus dessous. Les trois liens du Menu tiennent chacun sur une ligne à 390 px ; sur écran plus étroit ou texte agrandi, ils se replient sans troncature. La fermeture optionnelle masque tout le contenu.
+* Liens facultatifs `links` : libellé et callback `onClick`, affichés par ButtonLink en gris SemiBold souligné 14 pt (14 px dans l’aperçu mobile), interligne 20 px, dans une zone tactile d'au moins 24 px de haut, espacés de 12 px et inclus dans le fond bleu. Les trois liens du Menu tiennent chacun sur une ligne à 390 px. Sur écran plus étroit ou texte agrandi, les libellés peuvent se replier sans troncature.
+* Croix officielle `AppIcon name="close" size={16}`, centrée dans une cible de fermeture facultative 24 × 24 px en haut à droite (`--messageinfo-close-icon`), affichée seulement si `onDismiss` est fourni ; nom accessible « Fermer l'information » (`dismissLabel`).
 
 ## Tokens
-`--messageinfo-bg` (bleu très clair), `--messageinfo-border` (contour bleu 1 px), `--messageinfo-radius` (12 px), `--messageinfo-padding` (16 px), `--messageinfo-gap` (16 px entre icône et texte).
+`--messageinfo-bg` (bleu très clair), `--messageinfo-border` (contour bleu 1 px), `--messageinfo-radius` (12 px), `--messageinfo-padding` (16 px), `--messageinfo-gap` (16 px entre icône et texte, et entre les contenus), `--messageinfo-font-size`, `--messageinfo-line-height`, `--messageinfo-title-weight`, `--messageinfo-body-weight`, `--messageinfo-title-text`, `--messageinfo-link-font-size`, `--messageinfo-link-line-height`, `--messageinfo-link-min-height` (24 px), `--messageinfo-link-gap` (12 px), `--messageinfo-close-artwork-size`.
 
 ## Usage
 ```tsx
 <LibappMessageInfo message="Ce nom vous sera rappelé lors de la validation de vos prochaines opérations." />
+<LibappMessageInfo message="…" onDismiss={() => setVisible(false)} />
+<LibappMessageInfo
+  title="Rubriques déplacées"
+  message="Découvrez où elles se trouvent désormais"
+  links={[{ label: "Retrouver Wero", onClick: openWero }]}
+  onDismiss={() => setVisible(false)}
+/>
 ```
 Largeur adaptée à l'écran, posé dans le contenu avec 16 px de marge latérale. `role="note"`.
+
+Le Menu réutilise ce composant pour « Rubriques déplacées », avec `onDismiss` et un nom de fermeture explicite. Le titre, le texte et les trois liens sont portés par MessageInfo à l’intérieur du même fond et contour bleus ; ne pas signaler ce composant comme manquant.
 
 ## À éviter
 * Réintroduire des statuts colorés ou placer les liens hors de l’encart.
 * Utiliser MessageInfo pour une erreur de champ (voir bulles d'erreur) ou une confirmation (voir Toaster).
+
+La fermeture est dans la première rangée uniquement ; elle ne réduit pas la largeur du texte ni des liens situés dessous.
 
 
 # Composant : Libapp_Modal
@@ -695,7 +781,7 @@ Largeur adaptée à l'écran, posé dans le contenu avec 16 px de marge latéral
 ## Rôle & Contexte d'usage
 Fenêtre de dialogue modale centrée à l'écran, utilisée pour capter l'attention de l'utilisateur sur une action critique, une confirmation, une alerte métier ou la présentation d'un nouveau service (ex. activation / découverte du service **WERO** visible dans les variantes du PDF).
 
-* **Différence avec `LibApp_Drawer` :** `Libapp_Modal` s'affiche au centre du viewport (`390px`) avec des marges latérales et nécessite une décision explicite (CTA principal / secondaire ou bouton `X`), tandis que `LibApp_Drawer` s'ancre en bas de l'écran pour les listes d'options ou informations secondaires.
+* **Différence avec `LibApp_Drawer` :** `Libapp_Modal` s'affiche au centre du viewport (`390px`) avec des marges latérales et nécessite une décision explicite (CTA principal / secondaire ou bouton `X`), tandis que `LibApp_Drawer` s'ancre en bas de l'écran pour une action complémentaire. **Pour une information à consulter, utiliser Modal (pop-in), jamais un Drawer.**
 * **Comportement :** Bloque toute interaction avec l'écran sous-jacent via l'overlay (`--modal-overlay-bg`) jusqu'à validation ou fermeture.
 
 ## Anatomie
@@ -717,6 +803,7 @@ Fenêtre de dialogue modale centrée à l'écran, utilisée pour capter l'attent
   * `confirmation` : Action principale + action d'annulation secondaire.
 * **`showCloseButton` (boolean, défaut `true`) :** Affiche ou masque l'icône `X` en haut à droite.
 * **`align` (`center` | `left`, défaut `center`) :** Alignement du bloc titre/description.
+* **`trapFocus` (boolean, défaut `true`) :** réservé au catalogue, où la fenêtre s'affiche ouverte dans la page. Ne pas le changer dans un écran.
 * **`primaryAction` / `secondaryAction` :** Configuration des boutons d'action (libellé + callback).
 
 ## Dimensions & Tokens appliqués
@@ -724,6 +811,8 @@ Fenêtre de dialogue modale centrée à l'écran, utilisée pour capter l'attent
 * **Padding interne :** `24px 20px` `[À confirmer]`.
 * **Arrondi (`border-radius`) :** `16px` (`--modal-radius`) `[À confirmer]`.
 * **Espacement interne (`gap`) :** `16px` entre illustration, textes et boutons `[À confirmer]`.
+* **Ombre :** `var(--modal-shadow)` (alias de `--shadow-elevated`).
+* **Titre et croix :** sans illustration, le titre garde `24px` (`--modal-title-inset`) libres du côté de la croix, et autant à gauche s'il est centré. Un titre long passe à la ligne sans jamais la toucher.
 * **Couleurs :**
   * Voile arrière : `var(--modal-overlay-bg)` (`rgba(0, 0, 0, 0.4)`)
   * Fond carte : `var(--modal-bg-default)` (`#FFFFFF`)
@@ -741,48 +830,58 @@ Fenêtre de dialogue modale centrée à l'écran, utilisée pour capter l'attent
   * Ne jamais empiler deux modales simultanément.
   * Ne pas dépasser 2 boutons d'action dans le pied de la modale.
 
+## Accessibilité
+* À l'ouverture, le focus entre dans la fenêtre et le lecteur d'écran annonce son titre. Il y reste, puis revient au bouton d'origine à la fermeture.
+* Échap ferme la fenêtre. La croix fait 32 px.
+
+
+
 
 ---
 
 # Composant : Libapp_OptionCard
 
+> ⚠️ **À vérifier :** la présence de ce composant dans le Storybook officiel n'est pas confirmée. Avant de l'utiliser, vérifier qu'il existe vraiment ; dans les maquettes, l'envelopper dans `<ToVerify name>`.
+
+
 ## Rôle & Contexte d'usage
 Carte horizontale pleine largeur (`390px × 112px`) présentant une option ou fonctionnalité de carte bancaire (ex. *Options Crédit*, *Options e-Carte Bleue*, *Paiement sans contact*), son état de souscription (*Non souscrit* / *Actif*), un visuel illustratif à gauche et une action ou flèche à droite.
 
 ## Anatomie
-1. **`Card_base` (INSTANCE, `390px × 112px`) :** Conteneur surface blanc (`#FFFFFF`).
-2. **`Image base` (INSTANCE, `128px × 112px`) :** Visuel illustratif ancré à gauche de la carte.
-3. **Zone centrale :**
-   * **`Option` (TEXT) :** Titre de l'option (ex. `"Options Crédit"`, `"Paiement sans contact"`), `Heading/H4 14px` (`Montserrat SemiBold 14px`), `#000000`.
-   * **`Information` (INSTANCE, `16px × 16px` — optionnel) :** Icône d'aide `i` à côté du titre.
-   * **`Status` (TEXT) :** État (`"Non souscrit"` ou `"Actif"`), `Caption/Regular 14px`, `#545454` ou `#29873D`.
-   * **`Bullets base` (`47px × 22px`) :** Badge ou indicateur de statut.
-4. **Action droite :** Bouton lien `"Découvrir"` (`Text/SemiBold 16px`, `99px × 24px`) ou icône chevron/flèche `Libapp_icon` (`24px × 24px`).
+1. **Conteneur :** largeur `390px`, hauteur `112px` au minimum, fond blanc.
+2. **Photo (`imageSrc`) :** à gauche, `128px` de large, sur toute la hauteur de la carte et recadrée au centre. Décorative, donc ignorée par le lecteur d'écran. Ce n'est jamais un pictogramme ; sans photo, un fond gris neutre la remplace.
+3. **Titre (`title`) :** `Montserrat SemiBold 14/20px`, deux lignes au maximum.
+4. **Information (`showInfo`, optionnelle) :** « i » de `16px` dans une zone tactile de `24px`.
+5. **Statut (`status`) :** `Source Sans Pro 14/20px`, gris pour « Non souscrit », vert pour « Actif ».
+6. **Action :** « Non souscrit » affiche `Libapp_ButtonLink` « Découvrir » avec chevron à droite ; « Actif » affiche un chevron.
 
-## Propriétés & Variantes officielles
-* **`Type` :** `Crédit` | `eCarte Bleue` | `Sans Contact`
-* **`Status` :** `Non souscrit` (affiche CTA `"Découvrir"`) | `Active` / `Actif` (affiche badge/statut actif + chevron).
-* **`title` (string) :** Nom de l'option.
-* **`onAction` (callback) :** Action au clic sur `"Découvrir"` ou sur la carte.
+## Propriétés
+* **`title` (string)**, **`status` (`Non souscrit` | `Actif`)**, **`imageSrc` (string, optionnel)**.
+* **`showInfo` (boolean)** et **`onInfoClick`** ; **`onAction`** : action de « Découvrir » ou du chevron.
 
-## Dimensions & Tokens appliqués
-* **Dimensions globales :** `390px × 112px`
-* **Zone image gauche (`Image base`) :** `128px × 112px`
-* **Typographie :**
-  * Titre : `Heading/H4` — `Montserrat SemiBold 14px`
-  * Statut : `Caption/Regular` — `Source Sans Pro Regular 14px`
-  * Action `"Découvrir"` : `Text/SemiBold 16px`
+## Tokens
+`--optioncard-*` pour les dimensions, `--color-bg-muted` pour le fond sans photo, `--buttonlink-*` pour « Découvrir ».
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**
-  * Distinguer clairement l'état `Non souscrit` (avec CTA `Découvrir` en rouge marque) de l'état `Actif` (vert succès `#29873D`).
+  * Choisir une photo sans texte, d'au moins `256 × 224px`.
+  * Garder un titre court : au-delà de deux lignes, il est coupé.
 * **À éviter :**
-  * Ne pas tronquer le titre de l'option sur plus de 2 lignes.
+  * Remplacer la photo par un pictogramme.
+  * Mettre « Découvrir » en rouge ou refaire le lien à la main.
+
+## Accessibilité
+Le lecteur d'écran lit « Découvrir » suivi du titre de l'option : plusieurs cartes se suivent sans lien ambigu.
+
+
 
 
 ---
 
 # Composant : Libapp_ProgressBar
+
+> **Statut : Actuel — en production**, confirmé par le designer. Aucune mention « À vérifier » n'est nécessaire.
+
 
 ## Rôle & Contexte d'usage
 Indicateur linéaire de progression permettant de communiquer visuellement à l'utilisateur l'avancement ou le temps d'attente estimé avant l'exécution d'une tâche, la finalisation d'un traitement (génération de document, téléchargement d'avis de faisabilité, synchronisation) ou le chargement d'un écran.
@@ -798,7 +897,7 @@ Selon la planche officielle *Anatomy* :
 
 ## Propriétés & Variantes officielles
 * **`Devices` (Variant) :**
-  * `Mobile` *(défaut)* : Largeur fixe de `288px`, hauteur totale `56px`.
+  * `Mobile` *(défaut)* : Largeur fixe de `288px`, hauteur `56px` au minimum, plus si le libellé prend plusieurs lignes.
 * **`value` (number, `0` à `100`) :** Pourcentage d'avancement affiché en tête (`50 %`) et pilotant le remplissage de l'instance `progressbar` (par paliers de `10%` dans la spec Figma : `10%`, `20%`, ..., `100%`).
 * **`label` (string, défaut `"Label"`) :** Texte explicatif affiché sous la barre (`Titre`).
 * **`showPercentage` (boolean, défaut `true`) :** Affiche ou masque l'indicateur chiffré `%` au-dessus de la barre.
@@ -806,7 +905,8 @@ Selon la planche officielle *Anatomy* :
 ## Dimensions & Tokens appliqués
 * **Dimensions globales (`Devices: Mobile`) :**
   * **Largeur totale :** `288px`
-  * **Hauteur totale :** `56px`
+  * **Hauteur :** `56px` au minimum (`--progressbar-height`)
+  * **Espacement minimal :** `4px` entre pourcentage, barre et libellé (`--progressbar-gap`)
 * **Sous-éléments :**
   * **`progressbar` (INSTANCE) :** `288px × 4px` (composée de 10 segments unitaires `10%` à `100%` de `29px × 4px` chacun)
   * **Typographie `%` :** `Heading/H3` — `Montserrat Bold 14px`, couleur `var(--progressbar-percentage-text)` (`#000000`)
@@ -822,10 +922,13 @@ Selon la planche officielle *Anatomy* :
   * Toujours accompagner la barre d'un libellé clair (`Titre`) précisant l'action en cours (ex. *"Chargement de vos documents..."*).
   * Renseigner les attributs ARIA natifs (`role="progressbar"`, `aria-valuenow`, `aria-valuemin={0}`, `aria-valuemax={100}`, `aria-label`) pour la restitution par les lecteurs d'écran.
   * Conserver la largeur standard de `288px` centrée dans le viewport mobile `390px`.
+* **Texte agrandi :** le libellé passe à la ligne et la hauteur suit. Il n'est jamais coupé. La barre rétrécit si son conteneur fait moins de `288px`.
 * **À éviter :**
   * Ne jamais afficher une barre de progression figée indéfiniment sans retour d'état ou message explicatif.
   * Ne pas utiliser `Libapp_ProgressBar` pour afficher une jauge financière de solde ou de plafond de carte (utiliser le composant Jauge dédié).
   * Ne pas remplacer la police `Montserrat Bold 14px` du pourcentage par un style léger : la hiérarchie visuelle repose sur le contraste entre `Montserrat Bold` (`%`) et `Source Sans Pro Regular` (`Titre`).
+
+
 
 
 ---
@@ -1252,14 +1355,14 @@ Notification temporaire flottante (*Toast / Snackbar*) affichée en superpositio
 
 ## Anatomie
 *(Planche PDF `Libapp_Toaster` — détails complémentaires `[À confirmer]`)*
-1. **Conteneur flottant (`ToastContainer`) :** Bandeau arrondi (`8px`–`12px`), fond contrasté selon le statut (`success`, `info`, `warning`, `danger`, `neutral`), ombre portée élevée (`z-index: 60`).
-2. **Icône de statut (`StatusIcon`, `20px × 20px`) :** Pictogramme cohérent avec le niveau d'alerte.
+1. **Conteneur flottant (`ToastContainer`) :** Bandeau arrondi (`12px`), fond contrasté selon le statut (`success`, `info`, `warning`, `danger`, `neutral`), ombre portée élevée (`z-index: 60`).
+2. **Icône de statut (`StatusIcon`, `24px × 24px`) :** Pictogramme cohérent avec le niveau d'alerte.
 3. **Message (`Label`) :** Texte court sur 1 à 2 lignes (`Source Sans Pro Regular/SemiBold 14px`).
 4. **Bouton de fermeture (`CloseButton`, `24px × 24px` minimum RGAA) :** Icône `X` permettant de fermer manuellement la notification.
 
 ## Propriétés & Variantes officielles
 * **`open` (boolean) :** Contrôle la visibilité du toaster.
-* **`status` :** `info` | `success` | `warning` | `danger` | `neutral`
+* **`status` :** `info` par défaut, comme le catalogue ; `success` et `danger` sont les deux autres exemples actuels. Les anciens statuts explicites restent compatibles, sans être utilisés par défaut.
 * **`message` (string) :** Texte de la notification.
 * **`duration` (number, défaut `5000` ms, `0` pour persistant) :** Délai d'auto-fermeture (désactivable pour conformité accessibilité).
 * **`onClose` (callback) :** Fermeture manuelle ou automatique.
@@ -1272,6 +1375,8 @@ Notification temporaire flottante (*Toast / Snackbar*) affichée en superpositio
   * `success` : fond `var(--color-bg-status-success)` (`#29873D`), texte `#FFFFFF`
   * `danger` : fond `var(--color-bg-status-danger)` (`#DC0117`), texte `#FFFFFF`
   * `info` : fond `var(--color-bg-status-info)` (`#0072B9`), texte `#FFFFFF`
+  * `warning` : fond `var(--toaster-bg-warning)` (`#D77C09`), texte et pictogrammes **noirs** `var(--toaster-text-on-warning)` : contraste 6,8:1. Ne pas les remettre en blanc (3,1:1).
+* **Ombre :** `var(--toaster-shadow)` (alias de `--shadow-elevated`).
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**
@@ -1279,6 +1384,8 @@ Notification temporaire flottante (*Toast / Snackbar*) affichée en superpositio
   * Utiliser `role="status"` (ou `role="alert"` pour `danger`) afin que la notification soit vocalisée par les lecteurs d'écran.
 * **À éviter :**
   * Ne pas masquer la `Libapp_Tabbar` de manière permanente : positionner le toaster au-dessus de la barre de navigation (`bottom: 92px`) ou en haut sous le header.
+
+
 
 
 ---
@@ -1318,38 +1425,30 @@ Notification temporaire flottante (*Toast / Snackbar*) affichée en superpositio
 
 # Composant : Tooltips (App tour)
 
+**Statut : Prochain — bientôt développé.** Cette classification concerne la bulle `Tooltips` et sa version avec voile `TooltipsSpotlight`.
+
 ## Rôle & Contexte d'usage
-Bulle d'aide contextuelle ou d'étape de visite guidée (*App tour*) pointant vers un élément précis de l'interface grâce à une flèche directionnelle (`Arrow`), affichant un compteur d'étapes (ex. `"1/2"`, composant `Tag` neutral), un titre, un texte explicatif et un bouton d'action (`Libapp_Button` ex. `"Suivant"`).
+Bulle d'aide contextuelle ou d'étape de visite guidée (*App tour*) pointant vers un élément précis de l'interface grâce à une flèche directionnelle (`Arrow`), affichant un compteur d'étapes (ex. `"1/2"`, composant `Tag` `neutral`), un titre, un texte explicatif facultatif et un bouton d'action (`Libapp_Button` ex. `"Suivant"`).
 
 ## Anatomie
-Selon la planche officielle *Anatomy* :
-1. **`Arrow` (FRAME) :** Pointe triangulaire orientée vers l'élément cible (haut, bas, gauche ou droite selon `Position`).
-2. **Compteur d'étapes (`36px × 20px`) :** progression d'étape (ex. `"1/2"`), composant `Tag` `neutral`.
-3. **`Libapp_Icon` (INSTANCE, `24px × 24px` — `Cross`) :** Bouton de fermeture `X` en haut à droite.
-4. **`Title` (TEXT) :** Titre sur 1 à 2 lignes max (`"Le titre peut passer sur deux lignes"`), `Heading/H4` (`Montserrat SemiBold 14px`), `#000000`.
-5. **`Label` (TEXT) :** Texte d'accompagnement sur 2 lignes max (`"Un texte d'accompagnement qui peut passer sur deux lignes"`), `Caption/Regular` (`Source Sans Pro Regular 14px`), `#545454`.
-6. **`Libapp_Button` (INSTANCE, `120px × 36px`) :** Bouton `Primary` rouge (`"Suivant"`, `Text/SemiBold 16px`).
+1. **`Arrow` :** pointe triangulaire sur le bord indiqué par `position` (`Top` | `Bottom` | `Left` | `Right`). `arrowOffset` règle sa position en pourcentage le long du bord (0–100, défaut 50). Le placement protège les coins arrondis ; sa demi-largeur et sa hauteur utilisent `--tooltip-arrow-size`.
+2. **Rangée du haut :** titre à gauche (Montserrat Bold 16/22 px, 2 lignes max, `--tooltip-title-text`) et croix de fermeture 24 × 24 px à droite (« Fermer l'aide »).
+3. **Texte d'accompagnement :** Source Sans Pro Regular 16/22 px, 2 lignes max, `--tooltip-body-text`, 8 px sous le titre.
+4. **Rangée du bas (16 px sous le texte) :** compteur d'étapes à gauche, avec le composant `Tag` `neutral` (ex. « 1/3 »), annoncé « Étape 1 sur 3 », et bouton `LibappButton` primary `sm` 120 × 36 à droite : « Suivant », puis « Terminer » à la dernière étape.
 
-## Propriétés & Variantes officielles
-* **`Position` :** Orientation de la flèche `Arrow` (`Top` | `Bottom` | `Left` | `Right`).
-* **`step` / `totalSteps` :** compteur affiché dans la bulle (ex. `"1/2"`).
-* **`title` (string) :** Titre en `Montserrat SemiBold 14px`.
-* **`description` (string) :** Texte explicatif en `Source Sans Pro Regular 14px`.
-* **`ctaLabel` (string, défaut `"Suivant"`) :** Libellé du bouton `120px × 36px`.
-* **`onNext` & `onClose` :** Callbacks de navigation et de fermeture.
+## Propriétés
+* `title` (2 lignes max), `description` (facultative, 2 lignes max), `step` (défaut 1), `totalSteps` (compteur masqué sans valeur), `ctaLabel` (défaut « Suivant », ou « Terminer » quand `step` atteint `totalSteps`), `position`, `arrowOffset`, `onNext`, `onClose` (affiche la croix).
 
-## Dimensions & Tokens appliqués
-* **Dimensions globales :** `265px × 180px`
-* **Sous-instances :**
-  * `Libapp_Icon` (`Cross`) : `24px × 24px`
-  * Compteur d'étapes : `36px × 20px`
-  * `Libapp_Button` : `120px × 36px`
-* **Typographie :**
-  * Titre : `Heading/H4` — `Montserrat SemiBold 14px`, `var(--tooltip-title-text)` (`#000000`)
-  * Description : `Caption/Regular` — `Source Sans Pro Regular 14px`, `var(--tooltip-body-text)` (`#545454`)
-  * Bouton : `Text/SemiBold 16px`
-* **Couleurs :**
-  * Fond bulle & flèche : `var(--tooltip-bg-default)` (`var(--color-bg-status-neutral)` / `#FBFBFB`)
+## Dimensions & Tokens
+* Largeur `--tooltip-width` (265 px), coins `--tooltip-radius` (12 px), marges `--tooltip-padding` (16 px), ombre `--tooltip-shadow` (= `--shadow-elevated`), sans contour.
+* Fond bulle et flèche : `--tooltip-bg-default` (= `--color-bg-surface`, blanc, comme Modal et Drawer).
+* Typographie : `--tooltip-title-font-size` / `--tooltip-title-line-height`, `--tooltip-body-font-size` / `--tooltip-body-line-height`.
+* Espacements : `--tooltip-text-gap` (8 px), `--tooltip-footer-gap` (16 px), `--tooltip-close-size` (24 px).
+
+## Usage
+```tsx
+<Tooltips title="Le titre peut passer sur deux lignes" description="Un texte d'accompagnement qui peut passer sur deux lignes" step={1} totalSteps={3} position="Top" onNext={next} onClose={close} />
+```
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**
@@ -1358,16 +1457,38 @@ Selon la planche officielle *Anatomy* :
 * **À éviter :**
   * Ne pas afficher plusieurs tooltips simultanément sur le même écran.
 
-### `TooltipsSpotlight` — voile et cible interactive
-* Compose `Tooltips` avec le voile `--tooltip-overlay-bg` (#010035 à 60 %) et une découpe SVG arrondie autour de `targetRef`.
-* Seule la cible reste visible et cliquable dans la découpe ; les autres interactions pointeur sont bloquées. Le contour utilise `--tooltip-spotlight-border`.
-* `LibappStatusBar` et `LibappHomeIndicator` sont rendus en variante claire au-dessus du voile et restent illustratifs.
-* `containerRef` limite le voile au cadre mobile ; sans cette référence, il couvre le viewport. La géométrie suit redimensionnement et défilement.
-* Échap ferme le tour, Tab parcourt uniquement la cible et les actions de la bulle, et la fermeture restitue le focus au déclencheur.
+## Visite guidée avec voile (`TooltipsSpotlight`)
+La flèche s’aligne automatiquement vers le centre de la cible après ajustement de la bulle aux limites du cadre. Pour plusieurs cibles, elle pointe vers le centre de leur ensemble. Un `arrowOffset` explicite permet un placement manuel. Sur Compte bancaire, `position="Top"` place la bulle sous « Prélèv. » avec la flèche décalée vers la droite, conformément à la capture. Ne pas déplacer la bulle avec une surcharge de page pour corriger la flèche.
+
+`TooltipsSpotlight` compose la bulle avec un voile `--tooltip-overlay-bg` (#010035 à 60 %) et une découpe arrondie autour de `targetRef`. La cible reste visible et cliquable ; les autres interactions pointeur sont bloquées. `dismissOnBackdrop` (défaut `false`) ferme au clic sur le voile sans déclencher une action sous-jacente. `viewportBounded` (défaut `false`) limite le cadre à sa partie visible après défilement ; à utiliser pour les parcours sur des pages longues. Sans description, aucun paragraphe ni espace associé n’est rendu. Le contour utilise `--tooltip-spotlight-border` et les barres système sont les composants `LibappStatusBar` / `LibappHomeIndicator` en variante claire, au-dessus du voile.
 
 ```tsx
-<TooltipsSpotlight open={open} targetRef={targetRef} containerRef={mobileFrameRef} title="RIB sur votre accueil" description="Retrouvez votre RIB directement depuis vos raccourcis." step={1} totalSteps={2} position="Bottom" onNext={next} onClose={close} />
+<TooltipsSpotlight
+  open={open}
+  targetRef={targetRef}
+  containerRef={mobileFrameRef}
+  title="RIB sur votre accueil"
+  description="Retrouvez votre RIB directement depuis vos raccourcis."
+  step={1}
+  totalSteps={2}
+  position="Bottom"
+  onNext={next}
+  onClose={close}
+/>
 ```
+
+`containerRef` limite le voile au cadre mobile ; sans cette référence, il couvre le viewport. La découpe suit les redimensionnements et le défilement. La bulle est nommée par son titre, Échap ferme le tour, Tab parcourt uniquement la cible et les actions de la bulle, puis le focus revient au déclencheur. Ne pas placer une seconde couche interactive au-dessus de la découpe.
+
+### Plusieurs rubriques dans une même étape
+`additionalTargetRefs` accepte une liste facultative de références supplémentaires distinctes, sans superposition des zones découpées. Chaque cible conserve sa propre découpe et son contour ; la bulle se positionne par rapport aux limites de leur ensemble. La navigation Tab inclut toutes les cibles, puis les actions de la bulle. Stabiliser la liste de références pour éviter de réinitialiser le focus lors des rendus.
+
+`spotlightMode="grouped"` réunit les cibles dans une seule grande découpe arrondie, espace entre les éléments compris, avec un contour unique. Contact utilise ce mode pour réunir contestation et résiliation. Le défaut `separate` conserve une découpe par cible. N’utiliser le mode groupé que si aucun élément interactif non concerné ne se trouve entre les cibles.
+
+```tsx
+<TooltipsSpotlight open={open} targetRef={complaintRef} additionalTargetRefs={extraTargets} spotlightMode="grouped" containerRef={mobileRef} viewportBounded dismissOnBackdrop title="Retrouvez dans contact vos rubriques" position="Bottom" ctaLabel="Fermer" onNext={close} onClose={close} />
+```
+
+Ne pas découper tout un groupe si seules certaines entrées sont concernées. Sans `additionalTargetRefs`, le comportement à une seule cible est inchangé.
 
 ## Composants à vérifier
 

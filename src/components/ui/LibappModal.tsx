@@ -1,6 +1,7 @@
 import { LibappButton } from './LibappButton';
-import React, { useEffect } from 'react';
+import React, { useId, useRef } from 'react';
 import { AppIcon } from '@/components/icons/AppIcon';
+import { useDialogFocus } from '@/hooks/use-dialog-focus';
 
 export interface ModalAction {
   label: string;
@@ -19,6 +20,8 @@ export interface LibappModalProps {
   secondaryAction?: ModalAction;
   children?: React.ReactNode;
   className?: string;
+  /** Réservé au catalogue, où la fenêtre s'affiche ouverte dans la page. Toujours `true` dans un écran. */
+  trapFocus?: boolean;
 }
 
 export const LibappModal: React.FC<LibappModalProps> = ({
@@ -33,24 +36,20 @@ export const LibappModal: React.FC<LibappModalProps> = ({
   secondaryAction,
   children,
   className = '',
+  trapFocus = true,
 }) => {
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && open) onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [open, onClose]);
+  const titleId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+  useDialogFocus({ open, onClose, panelRef, trapFocus });
 
   if (!open) return null;
 
   const isCentered = align === 'center';
+  // Sans illustration, le titre est à la hauteur de la croix : il s'en écarte, des deux côtés s'il est centré.
+  const titleInset = !showCloseButton || illustration ? '' : isCentered ? 'px-[var(--modal-title-inset)]' : 'pr-[var(--modal-title-inset)]';
 
   return (
     <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="libapp-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center px-[var(--layout-margin)]"
     >
       <div
@@ -60,7 +59,12 @@ export const LibappModal: React.FC<LibappModalProps> = ({
       />
 
       <div
-        className={`relative z-10 w-full max-w-[var(--modal-width)] bg-[var(--modal-bg-default)] rounded-[var(--modal-radius)] shadow-[var(--shadow-elevated)] p-[var(--modal-padding)] flex flex-col gap-[var(--modal-gap)] ${
+        ref={panelRef}
+        role="dialog"
+        aria-modal={trapFocus}
+        aria-labelledby={titleId}
+        tabIndex={-1}
+        className={`relative z-10 w-full max-w-[var(--modal-width)] bg-[var(--modal-bg-default)] rounded-[var(--modal-radius)] shadow-[var(--modal-shadow)] focus:outline-none p-[var(--modal-padding)] flex flex-col gap-[var(--modal-gap)] ${
           isCentered ? 'items-center text-center' : 'items-start text-left'
         } ${className}`}
       >
@@ -83,8 +87,8 @@ export const LibappModal: React.FC<LibappModalProps> = ({
 
         <div className="flex flex-col gap-[var(--modal-text-gap)] w-full">
           <h2
-            id="libapp-modal-title"
-            className="text-[length:var(--modal-title-font-size)] font-bold leading-[var(--line-height-24)] text-[var(--modal-title-text)] m-0"
+            id={titleId}
+            className={`text-[length:var(--modal-title-font-size)] font-bold leading-[var(--line-height-24)] text-[var(--modal-title-text)] m-0 ${titleInset}`}
           >
             {title}
           </h2>

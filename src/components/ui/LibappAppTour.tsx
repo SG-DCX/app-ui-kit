@@ -1,7 +1,10 @@
-import React from 'react';
+import React, { useId, useRef } from 'react';
 import { Image as ImageIcon } from 'lucide-react';
 import { AppIcon } from '@/components/icons/AppIcon';
+import { useDialogFocus } from '@/hooks/use-dialog-focus';
 import { LibappButton } from './LibappButton';
+import { LibappHomeIndicator } from './LibappHomeIndicator';
+import { LibappStatusBar } from './LibappStatusBar';
 
 export interface LibappAppTourProps {
   open: boolean;
@@ -14,6 +17,8 @@ export interface LibappAppTourProps {
   onSecondaryClick?: () => void;
   onClose: () => void;
   className?: string;
+  /** Réservé au catalogue, où la fenêtre s'affiche ouverte dans la page. Toujours `true` dans un écran. */
+  trapFocus?: boolean;
 }
 
 export const LibappAppTour: React.FC<LibappAppTourProps> = ({
@@ -27,26 +32,29 @@ export const LibappAppTour: React.FC<LibappAppTourProps> = ({
   onSecondaryClick,
   onClose,
   className = '',
+  trapFocus = true,
 }) => {
+  const titleId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+  useDialogFocus({ open, onClose, panelRef, trapFocus });
+
   if (!open) return null;
 
   return (
     <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="apptour-title"
       className="fixed inset-0 z-50 flex flex-col justify-between bg-[var(--apptour-overlay-bg)] text-[var(--color-text-inverse)]"
     >
-      {/* StatusBar simulée */}
-      <div className="flex items-center justify-between px-[var(--layout-margin)] pt-[var(--spacing-8)] text-[length:var(--font-size-12)] font-semibold">
-        <span>09:41</span>
-        <span>5G • 100%</span>
-      </div>
+      <LibappStatusBar tone="light" className="mx-auto w-full max-w-[var(--layout-screen-width)]" />
 
       {/* Carte centrale */}
       <div className="px-[var(--layout-margin)] my-auto flex justify-center">
         <div
-          className={`relative w-full max-w-[var(--apptour-width)] bg-[var(--apptour-card-bg)] rounded-[var(--apptour-radius)] p-[var(--apptour-padding)] flex flex-col items-center text-center gap-[var(--apptour-gap)] shadow-2xl ${className}`}
+          ref={panelRef}
+          role="dialog"
+          aria-modal={trapFocus}
+          aria-labelledby={titleId}
+          tabIndex={-1}
+          className={`relative w-full max-w-[var(--apptour-width)] bg-[var(--apptour-card-bg)] rounded-[var(--apptour-radius)] p-[var(--apptour-padding)] flex flex-col items-center text-center gap-[var(--apptour-gap)] shadow-[var(--apptour-shadow)] focus:outline-none ${className}`}
         >
           <button
             type="button"
@@ -62,9 +70,9 @@ export const LibappAppTour: React.FC<LibappAppTourProps> = ({
           </div>
 
           <h2
-            id="apptour-title"
+            id={titleId}
             style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
-            className="text-[length:var(--apptour-title-font-size)] font-bold text-[var(--apptour-title-text)] m-0"
+            className="text-[length:var(--apptour-title-font-size)] leading-[var(--line-height-28)] font-bold text-[var(--apptour-title-text)] m-0"
           >
             {title}
           </h2>
@@ -89,10 +97,7 @@ export const LibappAppTour: React.FC<LibappAppTourProps> = ({
         </div>
       </div>
 
-      {/* HomeIndicator */}
-      <div className="flex justify-center pb-[var(--spacing-8)]">
-        <span className="w-[var(--home-indicator-bar-width)] h-[var(--home-indicator-bar-height)] rounded-[var(--radius-pill)] bg-[var(--color-bg-surface)]" />
-      </div>
+      <LibappHomeIndicator tone="light" />
     </div>
   );
 };

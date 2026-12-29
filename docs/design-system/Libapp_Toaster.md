@@ -27,6 +27,8 @@ Notification temporaire flottante (*Toast / Snackbar*) affichée en superpositio
   * `success` : fond `var(--color-bg-status-success)` (`#29873D`), texte `#FFFFFF`
   * `danger` : fond `var(--color-bg-status-danger)` (`#DC0117`), texte `#FFFFFF`
   * `info` : fond `var(--color-bg-status-info)` (`#0072B9`), texte `#FFFFFF`
+  * `warning` : fond `var(--toaster-bg-warning)` (`#D77C09`), texte et pictogrammes **noirs** `var(--toaster-text-on-warning)` : contraste 6,8:1. Ne pas les remettre en blanc (3,1:1).
+* **Ombre :** `var(--toaster-shadow)` (alias de `--shadow-elevated`).
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**

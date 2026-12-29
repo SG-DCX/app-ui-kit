@@ -575,6 +575,8 @@
   --modal-close-size: var(--size-control-32);
   --modal-close-icon-size: var(--size-icon-16);
   --modal-close-offset: var(--spacing-8);
+  --modal-title-inset: var(--spacing-24);
+  --modal-shadow: var(--shadow-elevated);
 
   /* Libapp_Carousseldot */
   --carouseldot-bg-active: var(--color-bg-brand-default);
@@ -595,6 +597,7 @@
   --progressbar-width: var(--primitive-dimension-288);
   --progressbar-height: var(--min-height-56);
   --progressbar-bar-height: var(--size-bar-4);
+  --progressbar-gap: var(--spacing-4);
 
   /* Libapp_ProgressStep */
   --progressstep-fill-active: var(--color-bg-highlight);
@@ -748,6 +751,7 @@
   --apptour-close-size: var(--size-control-32);
   --apptour-close-icon-size: var(--size-icon-16);
   --apptour-close-offset: var(--spacing-8);
+  --apptour-shadow: var(--shadow-elevated);
 
   /* Libapp_CB Detail */
   --cbdetail-width: var(--primitive-dimension-308);
@@ -800,6 +804,8 @@
   --messageinfo-close-artwork-size: var(--size-icon-16);
   --messageinfo-link-font-size: var(--font-size-14);
   --messageinfo-link-line-height: var(--line-height-20);
+  --messageinfo-link-min-height: var(--size-control-24);
+  --messageinfo-link-gap: var(--spacing-12);
   --messageinfo-close-icon: var(--color-icon-primary);
   --messageinfo-border-width: var(--border-width-1);
 
@@ -810,6 +816,7 @@
   --toaster-bg-info: var(--color-bg-status-info);
   --toaster-bg-warning: var(--color-bg-status-warning);
   --toaster-text-inverse: var(--color-text-inverse);
+  --toaster-text-on-warning: var(--color-text-primary);
   --toaster-width: var(--layout-content-width);
   --toaster-min-height: var(--min-height-48);
   --toaster-padding-x: var(--spacing-16);
@@ -822,9 +829,10 @@
   --toaster-close-size: var(--size-control-24);
   --toaster-close-icon-size: var(--size-icon-16);
   --toaster-offset-bottom: var(--offset-above-tabbar);
+  --toaster-shadow: var(--shadow-elevated);
 
   /* Tooltips */
-  --tooltip-bg-default: var(--color-bg-status-neutral);
+  --tooltip-bg-default: var(--color-bg-surface);
   --tooltip-title-text: var(--color-text-primary);
   --tooltip-body-text: var(--color-text-secondary);
   --tooltip-width: var(--layout-bubble-width);

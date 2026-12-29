@@ -10,7 +10,7 @@ Le fichier `LogoWero_-_Maj_4_Juillet.svg` est conservé intact sous `src/assets/
 
 Les **70 pictogrammes** de cette bibliothèque sont extraits en vectoriel de la planche officielle `icones_app.pdf` (export Figma du 8 décembre 2026). Les tracés d’origine sont conservés dans `src/components/icons/svg/`. Le composant d’accès est `src/components/icons/AppIcon.tsx` et la galerie visible dans le projet est `/icones`.
 
-Cette bibliothèque est un **primitive du kit** : elle ne modifie pas le nombre de 32 composants LibApp documentés.
+Cette bibliothèque est un **primitive du kit** : elle ne modifie pas le nombre de 34 composants LibApp documentés.
 
 ## Utilisation obligatoire
 

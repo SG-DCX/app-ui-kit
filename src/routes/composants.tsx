@@ -252,27 +252,31 @@ function ToasterDemo({ status }: { status: ToasterStatus }) {
 
 function ModalDemo() {
   const { open, close, reopenAfter } = useReplay();
+  const [replayed, setReplayed] = useState(false);
   return (
-    <OverlayStage height={620} replayLabel="Rejouer l'ouverture de la fenêtre" onReplay={() => { close(); reopenAfter(300); }}>
-      <LibappModal open={open} onClose={close} title="Titre de la fenêtre" description="Description de la fenêtre." primaryAction={{ label: "Valider", onClick: close }} secondaryAction={{ label: "Annuler", onClick: close }} />
+    <OverlayStage height={620} replayLabel="Rejouer l'ouverture de la fenêtre" onReplay={() => { close(); reopenAfter(300, () => setReplayed(true)); }}>
+      <LibappModal open={open} onClose={close} trapFocus={replayed} title="Titre de la fenêtre assez long pour tenir sur deux lignes" description="Description de la fenêtre." primaryAction={{ label: "Valider", onClick: close }} secondaryAction={{ label: "Annuler", onClick: close }} />
     </OverlayStage>
   );
 }
 
 function AppTourDemo() {
   const { open, close, reopenAfter } = useReplay();
+  const [replayed, setReplayed] = useState(false);
   return (
-    <OverlayStage height={620} replayLabel="Rejouer la visite guidée" onReplay={() => { close(); reopenAfter(300); }}>
-      <LibappAppTour open={open} title="Bienvenue" description="Découvrez votre nouvelle application." primaryLabel="Commencer" secondaryLabel="Plus tard" onPrimaryClick={close} onSecondaryClick={close} onClose={close} />
+    <OverlayStage height={620} replayLabel="Rejouer la visite guidée" onReplay={() => { close(); reopenAfter(300, () => setReplayed(true)); }}>
+      <LibappAppTour open={open} trapFocus={replayed} title="Bienvenue" description="Découvrez votre nouvelle application." primaryLabel="Commencer" secondaryLabel="Plus tard" onPrimaryClick={close} onSecondaryClick={close} onClose={close} />
     </OverlayStage>
   );
 }
 
 function DrawerDemo() {
   const { open, close, reopenAfter } = useReplay();
+  // Au chargement du catalogue, le panneau ne prend pas le focus de la page ; « Rejouer » montre le vrai comportement.
+  const [replayed, setReplayed] = useState(false);
   return (
-    <OverlayStage height={620} replayLabel="Rejouer l'ouverture du panneau bas" onReplay={() => { close(); reopenAfter(300); }}>
-      <LibAppDrawer open={open} onClose={close} title="Panneau bas" showHandle showCloseButton>
+    <OverlayStage height={620} replayLabel="Rejouer l'ouverture du panneau bas" onReplay={() => { close(); reopenAfter(300, () => setReplayed(true)); }}>
+      <LibAppDrawer open={open} onClose={close} trapFocus={replayed} title="Panneau bas" showHandle showCloseButton>
         <p className="m-0 text-[16px]">Contenu du panneau.</p>
       </LibAppDrawer>
     </OverlayStage>
@@ -592,6 +596,7 @@ function ComposantsPage() {
 
         <Section name="ProgressBar">
           {[0, 40, 100].map((v) => <Case key={v} label={`${v} %`}><LibappProgressBar value={v} label="Progression" showPercentage /></Case>)}
+          <Case label="Libellé long"><LibappProgressBar value={60} label="Chargement de vos documents de souscription en cours" /></Case>
         </Section>
 
         <Section name="ProgressStep">
@@ -615,6 +620,7 @@ function ComposantsPage() {
         <Section name="Tooltips">
           {positions.map((p) => <Case key={p} label={`Flèche ${p}`} status="next"><div className="p-4"><Tooltips title="Le titre peut passer sur deux lignes" description="Un texte d’accompagnement qui peut passer sur deux lignes" step={1} totalSteps={3} ctaLabel="Suivant" position={p} onNext={noop} onClose={noop} /></div></Case>)}
           {positions.map((p) => <Case key={`offset-${p}`} label={`Flèche ${p} décalée`} status="next"><div className="p-4"><Tooltips title="Retrouvez vos prélèvements ici" position={p} arrowOffset={85} ctaLabel="Fermer" onNext={noop} onClose={noop} /></div></Case>)}
+          <Case label="Dernière étape : « Terminer »" status="next"><div className="p-4"><Tooltips title="Wero dans virements" step={3} totalSteps={3} position="Top" onNext={noop} onClose={noop} /></div></Case>
           <Case label="Localisation Wero — sans description" status="next"><div className="p-4"><Tooltips title="Wero sur votre accueil" step={1} totalSteps={2} onNext={noop} onClose={noop} /></div></Case>
           <Case label="Voile et cible interactive" status="next" fullWidth><TooltipSpotlightDemo /></Case>
           <Case label="Voile et deux cibles distinctes" status="next" fullWidth><TooltipSpotlightDemo multiple /></Case>

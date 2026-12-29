@@ -14,7 +14,7 @@ export interface TooltipsProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   step?: number;
   /** Nombre total d'étapes ; sans valeur, le compteur est masqué. */
   totalSteps?: number;
-  /** Libellé du bouton primaire 120 × 36. */
+  /** Libellé du bouton primaire 120 × 36. Par défaut « Suivant », puis « Terminer » à la dernière étape. */
   ctaLabel?: string;
   /** Côté où pointe la flèche. */
   position?: TooltipPosition;
@@ -31,9 +31,9 @@ const arrowPositionClasses: Record<TooltipPosition, string> = {
   Right: 'right-[calc(-1*var(--tooltip-arrow-size))] -translate-y-1/2 border-l-[var(--tooltip-bg-default)] border-l-[length:var(--tooltip-arrow-size)] border-y-transparent border-y-[length:var(--tooltip-arrow-size)] border-r-0',
 };
 
-/** Tooltips (App tour) : titre + croix, texte d'accompagnement, puis compteur et bouton « Suivant ». */
+/** Tooltips (App tour) : titre + croix, texte d'accompagnement, puis compteur et bouton « Suivant », ou « Terminer » à la dernière étape. */
 export const Tooltips = React.forwardRef<HTMLDivElement, TooltipsProps>(
-  ({ title, description, step = 1, totalSteps, ctaLabel = 'Suivant', position = 'Bottom', arrowOffset = 50, onNext, onClose, className = '', ...rest }, ref) => {
+  ({ title, description, step = 1, totalSteps, ctaLabel, position = 'Bottom', arrowOffset = 50, onNext, onClose, className = '', ...rest }, ref) => {
     const titleId = React.useId();
     const descriptionId = React.useId();
     const offset = Number.isFinite(arrowOffset) ? Math.min(100, Math.max(0, arrowOffset)) : 50;
@@ -84,7 +84,7 @@ export const Tooltips = React.forwardRef<HTMLDivElement, TooltipsProps>(
             <span />
           )}
           <LibappButton variant="primary" size="sm" onClick={onNext}>
-            {ctaLabel}
+            {ctaLabel ?? (totalSteps && step >= totalSteps ? 'Terminer' : 'Suivant')}
           </LibappButton>
         </div>
       </div>

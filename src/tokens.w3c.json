@@ -7496,6 +7496,29 @@
             "figmaVariable": "modal/close-offset"
           }
         }
+      },
+      "title-inset": {
+        "$type": "dimension",
+        "$value": "{semantic.spacing.24}",
+        "$description": "Retrait du titre à côté de la croix. Composant : LibappModal.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--modal-title-inset",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "modal/title-inset"
+          }
+        }
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{semantic.shadow.elevated}",
+        "$description": "Ombre du composant.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--modal-shadow",
+            "figmaEffectStyle": "Shadow/Elevated"
+          }
+        }
       }
     },
     "carouseldot": {
@@ -7691,6 +7714,18 @@
             "css": "--progressbar-bar-height",
             "figmaCollection": "3. Composants",
             "figmaVariable": "progressbar/bar-height"
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{semantic.spacing.4}",
+        "$description": "Espacement minimal entre pourcentage, barre et libellé. Composant : LibappProgressBar.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--progressbar-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "progressbar/gap"
           }
         }
       }
@@ -9404,6 +9439,17 @@
             "figmaVariable": "apptour/close-offset"
           }
         }
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{semantic.shadow.elevated}",
+        "$description": "Ombre du composant.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--apptour-shadow",
+            "figmaEffectStyle": "Shadow/Elevated"
+          }
+        }
       }
     },
     "cbdetail": {
@@ -9969,6 +10015,30 @@
             "figmaVariable": "messageinfo/border-width"
           }
         }
+      },
+      "link-min-height": {
+        "$type": "dimension",
+        "$value": "{semantic.size.control.24}",
+        "$description": "Hauteur minimale de la zone tactile des liens. Composant : LibappMessageInfo.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--messageinfo-link-min-height",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "messageinfo/link-min-height"
+          }
+        }
+      },
+      "link-gap": {
+        "$type": "dimension",
+        "$value": "{semantic.spacing.12}",
+        "$description": "Espacement entre deux liens. Composant : LibappMessageInfo.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--messageinfo-link-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "messageinfo/link-gap"
+          }
+        }
       }
     },
     "toaster": {
@@ -10191,12 +10261,35 @@
             "figmaVariable": "toaster/offset-bottom"
           }
         }
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{semantic.shadow.elevated}",
+        "$description": "Ombre du composant.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--toaster-shadow",
+            "figmaEffectStyle": "Shadow/Elevated"
+          }
+        }
+      },
+      "text-on-warning": {
+        "$type": "color",
+        "$value": "{semantic.color.text.primary}",
+        "$description": "Texte et pictogrammes sur fond orange. Composant : LibappToaster.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--toaster-text-on-warning",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "toaster/text-on-warning"
+          }
+        }
       }
     },
     "tooltip": {
       "bg-default": {
         "$type": "color",
-        "$value": "{semantic.color.bg.status.neutral}",
+        "$value": "{semantic.color.bg.surface}",
         "$description": "Fond : par défaut. Composant : Tooltips, TooltipsSpotlight.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {

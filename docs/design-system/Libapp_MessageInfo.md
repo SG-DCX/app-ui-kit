@@ -1,4 +1,4 @@
-# Libapp_MessageInfo
+# Composant : Libapp_MessageInfo
 
 ## Rôle
 Encart d'information contextuelle. **Une seule version : Info.** Il n'existe ni succès, ni avertissement, ni danger, ni neutre, ni variante sans icône. Le titre, les liens et la fermeture sont facultatifs.
@@ -7,11 +7,11 @@ Encart d'information contextuelle. **Une seule version : Info.** Il n'existe ni 
 * Icône info officielle (`AppIcon name="info"`, 24 px, `--messageinfo-icon`), alignée en haut à gauche.
 * Titre facultatif Montserrat Bold 16/22 px (`--messageinfo-title-text`), dans la même colonne que le texte et les liens.
 * Texte Source Sans Pro Regular 16/22 px, couleur `--messageinfo-text` (texte secondaire).
-* Liens facultatifs `links` : libellé et callback `onClick`, affichés par ButtonLink en gris SemiBold souligné 14 pt (14 px dans l’aperçu mobile), interligne 20 px, empilés à 16 px et inclus dans le fond bleu. Les trois liens du Menu tiennent chacun sur une ligne à 390 px. Sur écran plus étroit ou texte agrandi, les libellés peuvent se replier sans troncature.
+* Liens facultatifs `links` : libellé et callback `onClick`, affichés par ButtonLink en gris SemiBold souligné 14 pt (14 px dans l’aperçu mobile), interligne 20 px, dans une zone tactile d'au moins 24 px de haut, espacés de 12 px et inclus dans le fond bleu. Les trois liens du Menu tiennent chacun sur une ligne à 390 px. Sur écran plus étroit ou texte agrandi, les libellés peuvent se replier sans troncature.
 * Croix officielle `AppIcon name="close" size={16}`, centrée dans une cible de fermeture facultative 24 × 24 px en haut à droite (`--messageinfo-close-icon`), affichée seulement si `onDismiss` est fourni ; nom accessible « Fermer l'information » (`dismissLabel`).
 
 ## Tokens
-`--messageinfo-bg` (bleu très clair), `--messageinfo-border` (contour bleu 1 px), `--messageinfo-radius` (12 px), `--messageinfo-padding` (16 px), `--messageinfo-gap` (16 px entre icône et texte, entre les contenus et entre les liens), `--messageinfo-font-size`, `--messageinfo-line-height`, `--messageinfo-title-weight`, `--messageinfo-body-weight`, `--messageinfo-title-text`, `--messageinfo-link-font-size`, `--messageinfo-link-line-height`, `--messageinfo-close-artwork-size`.
+`--messageinfo-bg` (bleu très clair), `--messageinfo-border` (contour bleu 1 px), `--messageinfo-radius` (12 px), `--messageinfo-padding` (16 px), `--messageinfo-gap` (16 px entre icône et texte, et entre les contenus), `--messageinfo-font-size`, `--messageinfo-line-height`, `--messageinfo-title-weight`, `--messageinfo-body-weight`, `--messageinfo-title-text`, `--messageinfo-link-font-size`, `--messageinfo-link-line-height`, `--messageinfo-link-min-height` (24 px), `--messageinfo-link-gap` (12 px), `--messageinfo-close-artwork-size`.
 
 ## Usage
 ```tsx

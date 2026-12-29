@@ -35,16 +35,17 @@ export const LibappToaster = React.forwardRef<HTMLDivElement, LibappToasterProps
 
   const statusConfig: Record<
     ToasterStatus,
-    { bg: string; Icon: React.ComponentType<{ className?: string }> }
+    { bg: string; text?: string; Icon: React.ComponentType<{ className?: string }> }
   > = {
     neutral: { bg: 'bg-[var(--toaster-bg-default)]', Icon: Info },
-    info: { bg: 'bg-[var(--color-bg-status-info)]', Icon: Info },
-    success: { bg: 'bg-[var(--color-bg-status-success)]', Icon: CheckCircle2 },
-    warning: { bg: 'bg-[var(--color-bg-status-warning)]', Icon: AlertTriangle },
-    danger: { bg: 'bg-[var(--color-bg-status-danger)]', Icon: AlertCircle },
+    info: { bg: 'bg-[var(--toaster-bg-info)]', Icon: Info },
+    success: { bg: 'bg-[var(--toaster-bg-success)]', Icon: CheckCircle2 },
+    // Noir sur orange : 6,8:1. Le blanc n'atteint que 3,1:1, sous le minimum de 4,5:1.
+    warning: { bg: 'bg-[var(--toaster-bg-warning)]', text: 'text-[var(--toaster-text-on-warning)]', Icon: AlertTriangle },
+    danger: { bg: 'bg-[var(--toaster-bg-danger)]', Icon: AlertCircle },
   };
 
-  const { bg, Icon } = statusConfig[status];
+  const { bg, text = 'text-[var(--toaster-text-inverse)]', Icon } = statusConfig[status];
 
   return (
     <div
@@ -52,7 +53,7 @@ export const LibappToaster = React.forwardRef<HTMLDivElement, LibappToasterProps
       ref={ref}
       role={status === 'danger' ? 'alert' : 'status'}
       aria-live={status === 'danger' ? 'assertive' : 'polite'}
-      className={`fixed bottom-[var(--toaster-offset-bottom)] left-1/2 -translate-x-1/2 z-50 w-full max-w-[var(--toaster-width)] min-h-[var(--toaster-min-height)] px-[var(--toaster-padding-x)] py-[var(--toaster-padding-y)] rounded-[var(--toaster-radius)] shadow-[var(--shadow-elevated)] flex items-center justify-between gap-[var(--toaster-gap)] text-[var(--toaster-text-inverse)] ${bg} ${className}`}
+      className={`fixed bottom-[var(--toaster-offset-bottom)] left-1/2 -translate-x-1/2 z-50 w-full max-w-[var(--toaster-width)] min-h-[var(--toaster-min-height)] px-[var(--toaster-padding-x)] py-[var(--toaster-padding-y)] rounded-[var(--toaster-radius)] shadow-[var(--toaster-shadow)] flex items-center justify-between gap-[var(--toaster-gap)] ${text} ${bg} ${className}`}
     >
       <div className="flex items-center gap-[var(--toaster-icon-gap)] min-w-0">
         <Icon className="size-[var(--toaster-icon-size)] shrink-0" />
