@@ -5893,7 +5893,7 @@
       },
       "focus-radius": {
         "$type": "dimension",
-        "$value": "{semantic.radius.4}",
+        "$value": "{semantic.radius.pill}",
         "$description": "Arrondi du focus.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {

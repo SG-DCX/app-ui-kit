@@ -374,7 +374,7 @@ Lien d'action textuel inline ou autonome permettant de naviguer vers une vue sec
 * **Espacement icône-texte :** `8px`
 * **Icône :** `24px × 24px`
 * **Typographie :** `Text/SemiBold 16px`
-* **Focus :** anneau de 2 px, de la couleur du lien, à 4 px du texte (`--focus-ring-width`, `--offset-focus-text`).
+* **Focus :** anneau en pilule de 2 px, de la couleur du lien, à 4 px du texte (`--focus-ring-width`, `--offset-focus-text`, `--buttonlink-focus-radius`).
 * **Couleurs :**
   * `Theme="Default"` : `var(--buttonlink-default-text)` (`--color-text-secondary`)
   * `Theme="Dark"` : `var(--buttonlink-dark-text)` (`#FFFFFF`)

@@ -877,7 +877,7 @@
   --buttonicon-border-width: var(--border-width-1);
   --buttonicon-radius: var(--radius-pill);
   --buttonlink-min-height: var(--size-control-24);
-  --buttonlink-focus-radius: var(--radius-4);
+  --buttonlink-focus-radius: var(--radius-pill);
   --focus-ring-width: var(--border-width-2);
   --focus-ring-offset: var(--offset-focus);
   --input-height: var(--size-control-48);

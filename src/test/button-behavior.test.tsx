@@ -56,6 +56,8 @@ describe("boutons sans troncature", () => {
     const { className } = screen.getByRole("button", { name: "Voir le détail" });
     expect(className).toContain("outline-offset-[var(--offset-focus-text)]");
     expect(className).toContain("focus-visible:outline-current");
+    expect(className).toContain("rounded-[var(--buttonlink-focus-radius)]");
+    expect(readFileSync("src/tokens.css", "utf8")).toContain("--buttonlink-focus-radius: var(--radius-pill);");
     expect(className).not.toMatch(/focus-visible:ring|outline-none/);
   });
   it("affiche le pictogramme obligatoire du bouton tertiaire en blanc", () => {
