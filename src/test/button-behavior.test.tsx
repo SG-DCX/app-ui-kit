@@ -30,9 +30,9 @@ describe("boutons sans troncature", () => {
   });
   it("ne propose que deux tailles : 248×48 et 36px (120px)", () => {
     const css = readFileSync("src/tokens.css", "utf8");
-    expect(css).toContain("--button-lg-height: var(--primitive-dimension-48);");
+    expect(css).toContain("--button-lg-height: var(--size-control-48);");
     expect(css).toContain("--button-lg-width: var(--primitive-dimension-248);");
-    expect(css).toContain("--button-sm-height: var(--primitive-dimension-36);");
+    expect(css).toContain("--button-sm-height: var(--size-control-36);");
     expect(css).toContain("--button-sm-width: var(--primitive-dimension-120);");
     expect(css).not.toMatch(/--button-[a-z-]*disabled/);
   });

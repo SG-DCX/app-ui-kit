@@ -26,6 +26,6 @@ describe("kit conforme RAAM 1.1", () => {
     expect(screen.getByRole("checkbox", { name: "Conditions" })).toHaveAccessibleDescription("Acceptez les conditions");
   });
   it("donne au texte d'exemple un gris contrasté", () => {
-    expect(readFileSync("src/tokens.css", "utf8")).toMatch(/--input-text-placeholder: var\(--primitive-color-grey-800\)/);
+    expect(readFileSync("src/tokens.css", "utf8")).toMatch(/--input-text-placeholder: var\(--color-text-tertiary\)/);
   });
 });

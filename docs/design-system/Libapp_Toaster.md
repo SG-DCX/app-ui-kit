@@ -7,8 +7,8 @@ Notification temporaire flottante (*Toast / Snackbar*) affichée en superpositio
 
 ## Anatomie
 *(Planche PDF `Libapp_Toaster` — détails complémentaires `[À confirmer]`)*
-1. **Conteneur flottant (`ToastContainer`) :** Bandeau arrondi (`8px`–`12px`), fond contrasté selon le statut (`success`, `info`, `warning`, `danger`, `neutral`), ombre portée élevée (`z-index: 60`).
-2. **Icône de statut (`StatusIcon`, `20px × 20px`) :** Pictogramme cohérent avec le niveau d'alerte.
+1. **Conteneur flottant (`ToastContainer`) :** Bandeau arrondi (`12px`), fond contrasté selon le statut (`success`, `info`, `warning`, `danger`, `neutral`), ombre portée élevée (`z-index: 60`).
+2. **Icône de statut (`StatusIcon`, `24px × 24px`) :** Pictogramme cohérent avec le niveau d'alerte.
 3. **Message (`Label`) :** Texte court sur 1 à 2 lignes (`Source Sans Pro Regular/SemiBold 14px`).
 4. **Bouton de fermeture (`CloseButton`, `24px × 24px` minimum RGAA) :** Icône `X` permettant de fermer manuellement la notification.
 

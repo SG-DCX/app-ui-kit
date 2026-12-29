@@ -63,9 +63,9 @@ export const LibappSearchbar = React.forwardRef<HTMLDivElement, LibappSearchbarP
   })();
 
   return (
-    <div {...props} ref={ref} className={`flex flex-col gap-1.5 w-full ${className}`}>
+    <div {...props} ref={ref} className={`flex flex-col gap-[var(--searchbar-gap)] w-full ${className}`}>
       {context === 'standalone' && label && (
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-[var(--searchbar-gap)]">
         <label
           htmlFor={fieldId}
           className="text-[var(--input-label-text)]"

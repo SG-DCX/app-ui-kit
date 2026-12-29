@@ -35,8 +35,8 @@ export const BUTTON_MAX_CHARS: Record<ButtonSize, number> = { lg: 22, sm: 10 };
 export type LibappButtonProps = FilledButtonProps | TertiaryButtonProps;
 
 const sizeClasses: Record<ButtonSize, string> = {
-  lg: 'h-[var(--button-lg-height)] px-5 text-[16px]',
-  sm: 'h-[var(--button-sm-height)] px-4 text-[16px]',
+  lg: 'h-[var(--button-lg-height)] px-[var(--button-lg-padding-x)] text-[16px]',
+  sm: 'h-[var(--button-sm-height)] px-[var(--button-sm-padding-x)] text-[16px]',
 };
 
 const variantClasses: Record<ButtonVariant, Record<ButtonTone, string>> = {

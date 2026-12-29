@@ -1,4 +1,5 @@
 import React from 'react';
+import { AppIcon } from '@/components/icons/AppIcon';
 import { formatFrenchSpacing } from '@/lib/revive-rules';
 
 export interface LibappReviveHomeOffersProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -44,7 +45,7 @@ export const LibappReviveHomeOffers = React.forwardRef<HTMLDivElement, LibappRev
       <button
         type="button"
         onClick={onAction}
-        className="shrink-0 whitespace-nowrap rounded-full bg-[var(--reviveoffers-cta-bg)] px-5 py-2 font-[family-name:var(--revive-body-font)] text-[16px] font-semibold leading-[24px] text-[var(--reviveoffers-cta-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--reviveoffers-cta-bg)]"
+        className="shrink-0 whitespace-nowrap rounded-full bg-[var(--reviveoffers-cta-bg)] px-[var(--spacing-16)] py-2 font-[family-name:var(--revive-body-font)] text-[16px] font-semibold leading-[24px] text-[var(--reviveoffers-cta-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--reviveoffers-cta-bg)]"
       >
         {formatFrenchSpacing(ctaLabel)}
       </button>
@@ -56,7 +57,7 @@ export const LibappReviveHomeOffers = React.forwardRef<HTMLDivElement, LibappRev
         onClick={onDismiss}
         className="absolute right-2 top-2 flex h-[var(--revive-close-zone)] w-[var(--revive-close-zone)] items-center justify-center rounded-full text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--color-text-primary)]"
       >
-        <svg aria-hidden viewBox="0 0 10 10" className="h-[var(--revive-close-cross)] w-[var(--revive-close-cross)]" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round"><path d="M1 1l8 8M9 1l-8 8" /></svg>
+        <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--revive-close-cross)]" />
       </button>
     )}
   </div>

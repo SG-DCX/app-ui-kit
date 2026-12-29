@@ -46,4 +46,25 @@ describe("Tokens CSS et W3C", () => {
     const wrong = readdirSync("src/components/ui").filter((f) => /text-\[var\(--[\w-]*font-size\)\]/.test(readFileSync(`src/components/ui/${f}`, "utf8")));
     expect(wrong).toEqual([]);
   });
+  it("relient les paddings, gaps et arrondis des composants au niveau sémantique quand la valeur existe", () => {
+    const scale = (group: string) => new Set([...tokens].filter(([p]) => p.startsWith(`semantic.${group}.`)).map(([, t]) => t.$value));
+    const spacing = scale("spacing"), radius = scale("radius");
+    const direct = [...tokens].filter(([p, t]) => p.startsWith("component.") && !p.startsWith("component.icon.")
+      && ((/radius$/.test(p) && radius.has(t.$value)) || (/(gap|padding|padding-x|padding-y)$/.test(p) && spacing.has(t.$value))));
+    expect(spacing.size).toBeGreaterThan(0);
+    expect(direct.map(([p]) => p)).toEqual([]);
+  });
+  it("n'ont plus de padding, gap, arrondi ou taille de pictogramme hors échelle", () => {
+    // Exceptions : positions calculées, et non des espacements.
+    const exceptions = ["component.header.overlap-padding-bottom", "component.toaster.offset-bottom"];
+    const raw = [...tokens].filter(([p, t]) => p.startsWith("component.") && !p.startsWith("component.icon.") && !exceptions.includes(p)
+      && /(gap|padding|padding-[a-z-]+|radius|close-offset|icon-size)$/.test(p) && String(t.$value).startsWith("{primitive."));
+    expect(raw.map(([p]) => p)).toEqual([]);
+  });
+  it("passent par la sémantique pour les textes, durées, voiles et hauteurs déjà prévus", () => {
+    const system = /^component\.(icon|statusbar|home-indicator|switch)\./;
+    const raw = [...tokens].filter(([p, t]) => p.startsWith("component.") && !system.test(p) && String(t.$value).startsWith("{primitive.")
+      && (/(font-size|line-height|weight|duration|easing|overlay-bg|offset)$/.test(p) || t.$type === "fontWeight" || t.$type === "duration"));
+    expect(raw.map(([p]) => p)).toEqual([]);
+  });
 });

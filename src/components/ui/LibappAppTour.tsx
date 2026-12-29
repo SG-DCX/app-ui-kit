@@ -1,5 +1,6 @@
 import React from 'react';
-import { X, Image as ImageIcon } from 'lucide-react';
+import { Image as ImageIcon } from 'lucide-react';
+import { AppIcon } from '@/components/icons/AppIcon';
 import { LibappButton } from './LibappButton';
 
 export interface LibappAppTourProps {
@@ -37,7 +38,7 @@ export const LibappAppTour: React.FC<LibappAppTourProps> = ({
       className="fixed inset-0 z-50 flex flex-col justify-between bg-[var(--apptour-overlay-bg)] text-[var(--color-text-inverse)]"
     >
       {/* StatusBar simulée */}
-      <div className="flex items-center justify-between px-5 pt-2.5 text-[12px] font-semibold">
+      <div className="flex items-center justify-between px-[var(--layout-margin)] pt-[var(--spacing-8)] text-[12px] font-semibold">
         <span>09:41</span>
         <span>5G • 100%</span>
       </div>
@@ -53,7 +54,7 @@ export const LibappAppTour: React.FC<LibappAppTourProps> = ({
             aria-label="Fermer la visite guidée"
             className="absolute top-[var(--apptour-close-offset)] right-[var(--apptour-close-offset)] size-[var(--apptour-close-size)] flex items-center justify-center rounded-full bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
           >
-            <X className="size-[var(--apptour-close-icon-size)]" />
+            <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--apptour-close-icon-size)]" />
           </button>
 
           <div className="mt-2 flex items-center justify-center text-[var(--color-icon-primary)]">

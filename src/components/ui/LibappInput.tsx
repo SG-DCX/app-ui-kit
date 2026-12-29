@@ -92,7 +92,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
   return (
     <div {...props} ref={ref} className={`flex flex-col gap-2 w-full ${className}`}>
       {/* Atoms/Label */}
-      <div className={labelPresentation === 'hidden' ? 'sr-only' : 'flex items-center gap-1.5'}>
+      <div className={labelPresentation === 'hidden' ? 'sr-only' : 'flex items-center gap-[var(--spacing-8)]'}>
         <label
           htmlFor={fieldId}
           className="text-[var(--input-label-text)]"
@@ -112,7 +112,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
       {/* Conteneur de saisie */}
       <div
         className={`flex items-center rounded-[8px] border transition-colors ${isSearch ? "pl-3 pr-0" : "px-3"} ${
-          isTextarea ? 'min-h-[96px] py-2.5 items-start' : isTransfer ? 'h-[60px]' : 'h-[48px]'
+          isTextarea ? 'min-h-[96px] py-[var(--input-padding-y-textarea)] items-start' : isTransfer ? 'h-[60px]' : 'h-[48px]'
         } ${
           isDisabled
             ? 'bg-[var(--color-bg-default)] border-[var(--color-border-disabled)]'
@@ -139,7 +139,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
             aria-label="Diminuer"
             className="p-1 bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer mr-2"
           >
-            <Minus className="w-5 h-5" />
+            <Minus className="size-[var(--input-icon-size)]" />
           </button>
         )}
 
@@ -183,7 +183,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
         )}
 
         {state === 'Valid' && (
-          <span role="status" className="ml-[var(--primitive-dimension-8)] flex h-[var(--icon-size-24)] w-[var(--icon-size-24)] shrink-0 items-center justify-center text-[var(--color-icon-status-success)]">
+          <span role="status" className="ml-[var(--spacing-8)] flex h-[var(--icon-size-24)] w-[var(--icon-size-24)] shrink-0 items-center justify-center text-[var(--color-icon-status-success)]">
             <AppIcon name="check-circle" size={24} />
             <span className="sr-only">Saisie valide</span>
           </span>
@@ -208,7 +208,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
             aria-label="Augmenter"
             className="p-1 bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer ml-2"
           >
-            <AppIcon name="plus" className="w-5 h-5" />
+            <AppIcon name="plus" className="size-[var(--input-icon-size)]" />
           </button>
         )}
 
@@ -219,7 +219,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
             aria-label={passwordVisible ? 'Masquer' : 'Afficher'}
             className="p-1 bg-transparent border-0 text-[var(--color-icon-secondary)] cursor-pointer ml-2"
           >
-            {passwordVisible ? <AppIcon name="eye-off" className="w-5 h-5" /> : <AppIcon name="eye" className="w-5 h-5" />}
+            {passwordVisible ? <AppIcon name="eye-off" className="size-[var(--input-icon-size)]" /> : <AppIcon name="eye" className="size-[var(--input-icon-size)]" />}
           </button>
         )}
 
@@ -227,7 +227,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
           <button
             type="button"
             onClick={onSearchAction}
-            className="ml-2 inline-flex self-stretch items-center justify-center gap-1.5 px-3 py-0 rounded-r-[inherit] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--color-text-inverse)] bg-[var(--color-bg-brand-default)] text-[var(--color-text-inverse)] text-[14px] font-semibold border-0 cursor-pointer shrink-0"
+            className="ml-2 inline-flex self-stretch items-center justify-center gap-[var(--spacing-8)] px-3 py-0 rounded-r-[inherit] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--color-text-inverse)] bg-[var(--color-bg-brand-default)] text-[var(--color-text-inverse)] text-[14px] font-semibold border-0 cursor-pointer shrink-0"
           >
             <AppIcon name="search" className="w-4 h-4" />
             <span>Rechercher</span>

@@ -1366,6 +1366,29 @@ Input, OptionCard et AmountTile ne sont peut-être pas présents dans le Storybo
 
 Source unique : `src/lib/component-status.ts`. **Actuel** = présent et développé, notamment ProgressBar confirmé en production. **À vérifier** = présence dans le Storybook non confirmée (Input, OptionCard, AmountTile). **Prochain** = bientôt développé (modèle unique ReviveHome d’alerting, Tooltips, TooltipsSpotlight et Secretcode). Le catalogue `/composants` propose les onglets Tous · Actuels · À vérifier · Prochains. Dans les maquettes, encadrer un usage À vérifier ou Prochain avec `StatusFrame` (`Gaps.tsx`) et le signaler dans la réponse.
 
+## Tokens sémantiques : espacements, tailles, textes et mouvement
+
+Trois niveaux : primitives (`--primitive-dimension-16`), sémantique (`--spacing-16`), composants (`--tile-padding`). Un composant pointe vers la sémantique, jamais directement vers une primitive quand la valeur existe dans l'échelle.
+
+| Groupe | Tokens | Usage |
+|---|---|---|
+| Espacement | `--spacing-2`, `-4`, `-8`, `-12`, `-16`, `-24`, `-32` | Paddings et gaps |
+| Arrondi | `--radius-4`, `-8`, `-12`, `-16`, `-pill` | Champs, tuiles, cartes, fenêtres, boutons |
+| Trait | `--border-width-1`, `-1-5`, `-2`, `-3` | Contour, champ actif, focus, rubrique active |
+| Pictogramme | `--size-icon-16`, `-24`, `-32`, `-48`, `-64` | Les 5 tailles officielles |
+| Élément interactif | `--size-control-24`, `-32`, `-36`, `-48`, `-56` | Zone tactile minimale (24), croix, boutons, champs |
+| Mise en page | `--layout-screen-width`, `--layout-margin`, `--layout-content-width`, `--layout-bubble-width`, `--layout-banner-width` | 390, 16, 358, 265 et 316 px |
+| Texte | `--font-size-11` à `-32`, `--line-height-12` à `-40`, `--font-weight-regular`, `-semibold`, `-bold` | Police, interligne et graisse, si aucun style de texte ne convient |
+| Hauteur minimale | `--min-height-44`, `-48`, `-54`, `-56`, `-76`, `-80`, `-96`, `-136` | Rangées, tuiles, bannières : la hauteur grandit avec le texte |
+| Petits éléments | `--size-visual-*`, `--size-badge-*`, `--size-bar-*`, `--size-pointer-*` | Visuels, pastilles, barres, flèches de bulle |
+| Décalage | `--offset-focus`, `--offset-focus-inner`, `--offset-overlap`, `--offset-above-tabbar` | Positions, jamais des espacements |
+| Mouvement | `--motion-duration-fast`, `-standard`, `-slow`, `--motion-easing-standard` | 150, 250 et 900 ms |
+| Fonds, filets, voiles | `--color-bg-subtle`, `-muted`, `-dark`, `-highlight`, `--color-border-divider`, `--color-overlay-default`, `-tour` | Pistes, tags, séparateurs, fenêtres |
+
+Seules les dimensions propres à un seul dessin restent reliées à une primitive : carte bancaire, jauge, éléments du téléphone, interrupteurs système.
+
+Pour une maquette, utiliser ces tokens entre les composants. Ne pas utiliser de valeur intermédiaire (6, 10, 14 ou 20 px) : prendre le token le plus proche. Les croix de fermeture de Drawer, Modal, AppTour et Revive utilisent `AppIcon name="close" size={16}`.
+
 ## Règles DCX en vigueur (mises à jour designers)
 
 * **Fond de page :** `#FBFBFB` (`--color-bg-default` → `--primitive-color-grey-50`), jamais le gris `#F4F5F6` des maquettes.

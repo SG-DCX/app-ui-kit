@@ -26,7 +26,7 @@ export const LibappCheckbox: React.FC<LibappCheckboxProps> = ({
   const isError = Boolean(errorMessage);
 
   return (
-    <div className={`flex flex-col gap-1.5 ${className}`}>
+    <div className={`flex flex-col gap-[var(--checkbox-message-gap)] ${className}`}>
       <label
         htmlFor={fieldId}
         className={`inline-flex items-start gap-3 select-none ${
