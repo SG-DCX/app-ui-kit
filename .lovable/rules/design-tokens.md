@@ -52,6 +52,7 @@ Apply with any color utility: `bg-<name>`, `text-<name>`, `border-<name>`, `ring
 | `bg-subtle` | `--color-bg-subtle` |
 | `bg-muted` | `--color-bg-muted` |
 | `bg-dark` | `--color-bg-dark` |
+| `bg-strong` | `--color-bg-strong` |
 | `bg-highlight` | `--color-bg-highlight` |
 | `border-divider` | `--color-border-divider` |
 | `overlay-default` | `--color-overlay-default` |
@@ -125,6 +126,7 @@ Apply with any color utility: `bg-<name>`, `text-<name>`, `border-<name>`, `ring
 | `buttonaction-bg` | `--buttonaction-bg` |
 | `buttonaction-border` | `--buttonaction-border` |
 | `checkbox-bg-checked` | `--checkbox-bg-checked` |
+| `checkbox-bg-checked-error` | `--checkbox-bg-checked-error` |
 | `checkbox-border-default` | `--checkbox-border-default` |
 | `checkbox-border-error` | `--checkbox-border-error` |
 | `field-error-bg` | `--field-error-bg` |
@@ -335,6 +337,7 @@ Typography classes (`font-*` for families, `text-*` for sizes):
 | — | `--amounttile-detail-text` |
 | — | `--grouptile-font-size` |
 | — | `--tile-font-size` |
+| — | `--tile-subtitle-text` |
 | — | `--revivehome-font-size` |
 | — | `--revivehome-line-height` |
 | — | `--revivehome-title-line-height` |
@@ -836,6 +839,7 @@ Reference via `var(--name)` in inline styles or CSS.
 | `--tooltip-width` |
 | `--tooltip-arrow-size` |
 | `--tooltip-close-size` |
+| `--tooltip-close-icon-size` |
 | `--jauge-width` |
 | `--jauge-stroke` |
 | `--jauge-title-size` |

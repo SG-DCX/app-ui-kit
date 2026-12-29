@@ -2,7 +2,7 @@
   "meta": {
     "name": "App-UI-kit",
     "package": "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-baeb-31eebee1f8ff",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "framework": "react",
     "css_framework": "tailwind",
     "starter_template": "custom_design_system",
@@ -11,7 +11,7 @@
     ],
     "source_type": "local",
     "source_manifest": {
-      "#enrichment": "bee056baa0dcd5881a2ee027226671041f751144231bd7498d6def141989448c",
+      "#enrichment": "9750df171d8247d2de5cdedbfa44a412350e7f516ffa9c7170d24a73937824c3",
       ".agents/skills/ctx-app-mobile/SKILL.md": "405985fbeccf88ba8e000c3fb665a09c",
       ".agents/skills/handoff-dev-mobile/SKILL.md": "c90d0bcb91815d35f4b937d43a76c02e",
       ".cursorrules": "e95bdb08e4be22d8d75679dd41fbb670",
@@ -72,10 +72,10 @@
       ".lovable/plan/écran-de-connexion-saisie-de-l-identifiant-2026-12-21.md": "b981e9076e30617e4f3335bb0ba93e80",
       ".lovable/project.json": "0da9fa3cb3fd7e5bd4e7ab4a8e280f50",
       ".lovable/sources.yaml": "be9aae363f366c73f932f3fbe7d8ea11",
-      ".lovable/system.md": "00cb7b1e2cd5c6ea6e14f4121ab01bb8",
+      ".lovable/system.md": "a0006939d60e204cde2a8fae4a860b18",
       ".prettierignore": "7279a476f196a2da5f7edd18db568dc6",
       ".prettierrc": "185ef0234746ab738ac1ab6cec5e2bd9",
-      "AGENTS.md": "ffb678ee23a50212ffdd728c50215099",
+      "AGENTS.md": "5ef82d0cebbb2ac39639ff2faf1fae4c",
       "CLAUDE.md": "53b52b0f7b7a38af9b7d2a4978c80e42",
       "README.md": "d18de43d00aa003302b1a2282d825221",
       "bunfig.toml": "02c11aa7752f7340eb381baf51963668",
@@ -84,47 +84,47 @@
       "docs/design-system/Connexion_Layout.md": "4138eba3467bf0195200b8ac29d1f920",
       "docs/design-system/Contact_Layout.md": "e81591cb55f88d8a2d21493243f2526d",
       "docs/design-system/Controles_Systeme.md": "db71ef5e5ef66ced243b4cd2bd3d766c",
-      "docs/design-system/DESIGN_SYSTEM.md": "5aeb636df9fc3efdb8ace5b0827825e8",
+      "docs/design-system/DESIGN_SYSTEM.md": "097c775e404a98d327258bc4670493ad",
       "docs/design-system/HomePage_Layout.md": "3fb1d35d5b69b80fad42b3415d1fd617",
       "docs/design-system/Icones_App.md": "425b91baf55e505cd39f2a9f561b878a",
-      "docs/design-system/LOVABLE_KNOWLEDGE.md": "87f726e26d17fb15503655c3692027cc",
-      "docs/design-system/LibApp_Drawer.md": "84550e84c4ce8429a30a92dc6b03b403",
+      "docs/design-system/LOVABLE_KNOWLEDGE.md": "337730c081fa37a51a4fd8f518a6c967",
+      "docs/design-system/LibApp_Drawer.md": "24aa183f7b775f562e2bcd2602cada77",
       "docs/design-system/Libapp_AmountTile.md": "06e60d19a775bfb6338e2dcaa5d37bd5",
-      "docs/design-system/Libapp_AppTour.md": "1a6f8e0f23e0c69bdd6cf56bded3f4b2",
-      "docs/design-system/Libapp_Button.md": "a92fd73a22fe14b7faf1f07db365f90b",
+      "docs/design-system/Libapp_AppTour.md": "b28bb2e99a0741d0bedadc3a8d16736d",
+      "docs/design-system/Libapp_Button.md": "64fe0c93e6ad759a0cba88cc2cad1f40",
       "docs/design-system/Libapp_ButtonAction.md": "dbbc6d62cb556b00d3b8e9c036c15508",
       "docs/design-system/Libapp_ButtonIcon.md": "56520663c9e7cd9dbd40cd1175dfef83",
       "docs/design-system/Libapp_ButtonLink.md": "9a98b5b5dbb8d8086575dca5ecf99557",
       "docs/design-system/Libapp_CBDetail.md": "897f2dcf784c98cde6ec305936dae2e8",
       "docs/design-system/Libapp_Carousseldot.md": "77fd6ca55e73c87c0eadc6ad0e5b2c68",
-      "docs/design-system/Libapp_Checkbox.md": "915efc57be5e9a7e86eca3d7dc11a6c3",
+      "docs/design-system/Libapp_Checkbox.md": "48a062393fbe8c97b089336ed445ca44",
       "docs/design-system/Libapp_FieldInfo.md": "5e3da14b83ecbfa96dc0f38a0528f4a5",
-      "docs/design-system/Libapp_GroupTile.md": "7fe6e5f053a91959de3987ab424918f5",
+      "docs/design-system/Libapp_GroupTile.md": "03b47634c0ebf16d8df561776519b60a",
       "docs/design-system/Libapp_Header.md": "55263b5693ab60094e09e1e9894c62b6",
-      "docs/design-system/Libapp_Input.md": "ef2810d80db3f9d3dda987b52ebebe17",
+      "docs/design-system/Libapp_Input.md": "9ee1b3f552729966b09009b6b507bca0",
       "docs/design-system/Libapp_Jauge.md": "e7aa335ab8e5f686d9dd6f016ff55040",
       "docs/design-system/Libapp_MessageInfo.md": "d3d2e2a1dd67628149de2a4f64ac9cc0",
-      "docs/design-system/Libapp_Modal.md": "5dd05b38ee6594382c9714d6b6d7df32",
+      "docs/design-system/Libapp_Modal.md": "571659d41e53d9867c8a43fc8ab4b8b5",
       "docs/design-system/Libapp_OptionCard.md": "4a25123dd7bf1b9510197ba8cab5d468",
       "docs/design-system/Libapp_ProfileCard.md": "7278201f90feaf72be0be9b54b97dc19",
       "docs/design-system/Libapp_ProgressBar.md": "67549147c35d3f5e9f21a64d8845d2e3",
-      "docs/design-system/Libapp_ProgressStep.md": "1fdc3ae7dbb0a8fd46c43296b0a65c2c",
+      "docs/design-system/Libapp_ProgressStep.md": "ee400710ee1f6cb18e66a918a35d88f7",
       "docs/design-system/Libapp_Quickaccess.md": "deb5631cd3ae87f44f6bd10abdcb06a9",
       "docs/design-system/Libapp_Revive.md": "25464f8ac78cd33167c87189bd07b53f",
       "docs/design-system/Libapp_ReviveHome.md": "dc1eb9524065346f075fb948f054d9d6",
       "docs/design-system/Libapp_ReviveHomeOffers.md": "a5241767365479fa64ba4e36cb27ced2",
-      "docs/design-system/Libapp_Searchbar.md": "3f14f33aefd6c676e6a89b56f545d263",
+      "docs/design-system/Libapp_Searchbar.md": "b3bb748a74530edda519c2e5e6095a16",
       "docs/design-system/Libapp_Secretcode.md": "9f745e0b35753c07c26faa3a586759b3",
       "docs/design-system/Libapp_Tabbar.md": "7a5599c5bd373e10847c5451dc226e51",
-      "docs/design-system/Libapp_Tabs.md": "8a78df0e66eb1b9b9b0be28a9edf8fc8",
-      "docs/design-system/Libapp_Tile.md": "5c4c7c4bb400f82a66836e20c2d7cdb4",
+      "docs/design-system/Libapp_Tabs.md": "40c4a2b29a302b498ae901352720195c",
+      "docs/design-system/Libapp_Tile.md": "db54f8a0a69c50eb9f102a35026163b6",
       "docs/design-system/Libapp_Title.md": "c17e0d26768313b0c95e2a00e3d24238",
-      "docs/design-system/Libapp_Toaster.md": "e6878ef03da8a5988feefd556ebd71a2",
-      "docs/design-system/Libapp_Widget.md": "bc18e83560e927698d7142c77ea8dbe7",
+      "docs/design-system/Libapp_Toaster.md": "b9ba30fbd33e0bdacbf4c7eb851a3721",
+      "docs/design-system/Libapp_Widget.md": "e88b42f85d0714a301cee782f89c3779",
       "docs/design-system/Menu_Layout.md": "9702598c5aaf922a6ad6956b938f697d",
       "docs/design-system/Profil_Layout.md": "c7d01e09bbae7aba5cbca4439c556e43",
-      "docs/design-system/Tag.md": "f791ffada86e3f5264e68f71799752fd",
-      "docs/design-system/Tooltips.md": "2f52ba2c5a923b3072a7e12629e3b756",
+      "docs/design-system/Tag.md": "828a96c52ad2c34f558c50129ee9a50a",
+      "docs/design-system/Tooltips.md": "e8aef46da04adb5f403019cdd9edb2c2",
       "docs/design-system/Virements_Layout.md": "4ba2b08c01ff27312e50607b9548a214",
       "eslint.config.js": "653b9933038bf5dcf6fcfd0889774f99",
       "lovable.toml": "9636c1bf32f9901bfba4eabb92981217",
@@ -1385,7 +1385,7 @@
       "src/components/screens/native-navigation.ts": "0e7ad2da729c00e650016db0f071f136",
       "src/components/screens/switch-platform.ts": "dfbe9716ceef62da0e108cacadd5f0a8",
       "src/components/screens/use-wero-tour.ts": "4b1b334e6b76ba719809f13c9223c236",
-      "src/components/ui/LibAppDrawer.tsx": "9d74e30124286a4c13f47ce1bd323119",
+      "src/components/ui/LibAppDrawer.tsx": "570abf5b880a15f523afa37bcbb12143",
       "src/components/ui/LibappAmountTile.tsx": "997e9389e9baffd0c69c7dc629253725",
       "src/components/ui/LibappAppTour.tsx": "b8ed4a84025a66b560eea0f98d577809",
       "src/components/ui/LibappButton.tsx": "3da238516440bf1125ceee892b29ec03",
@@ -1394,7 +1394,7 @@
       "src/components/ui/LibappButtonLink.tsx": "288530bf7a7835a7afb32eac4e3f0b97",
       "src/components/ui/LibappCBDetail.tsx": "6b410f9282ab39c2109d16abccba3c3c",
       "src/components/ui/LibappCarousseldot.tsx": "5b0a03f96ca38bd39e6f39ceecb03d91",
-      "src/components/ui/LibappCheckbox.tsx": "c99f3e7ea560e4d83ed607ca981cbc00",
+      "src/components/ui/LibappCheckbox.tsx": "886b6a995b8eb7e5180d37f569bbc07a",
       "src/components/ui/LibappFieldInfo.tsx": "2bcd198d02939d2a93a6804c1f2b6a2e",
       "src/components/ui/LibappGroupTile.tsx": "67d3d449796780f49bae191e711bd495",
       "src/components/ui/LibappHeader.tsx": "79732377920df2ef2fa75283883af6fe",
@@ -1402,7 +1402,7 @@
       "src/components/ui/LibappInput.tsx": "e639063612c3f62300e6062059705d1a",
       "src/components/ui/LibappJauge.tsx": "dad45527f86666aafd702da8722206ac",
       "src/components/ui/LibappMessageInfo.tsx": "af1dfa50301a7aadfb34cafb8e36d302",
-      "src/components/ui/LibappModal.tsx": "97180c6e8337d842b71b93b8c79b2b24",
+      "src/components/ui/LibappModal.tsx": "e3332ea0fa153f4ba9cfbe863b22f566",
       "src/components/ui/LibappOptionCard.tsx": "d79ce4dcf4289267c5743c5a35b3bbfb",
       "src/components/ui/LibappProfileCard.tsx": "d427aed308e4682bac222e78e2f1442b",
       "src/components/ui/LibappProgressBar.tsx": "5d0a7bfa266624124fe60ec2224d8be5",
@@ -1411,17 +1411,17 @@
       "src/components/ui/LibappRevive.tsx": "ba3433f08f5db2f24101ac62fc3c2851",
       "src/components/ui/LibappReviveHome.tsx": "a6d76d7c5ea3eabdbf344895a6d033b2",
       "src/components/ui/LibappReviveHomeOffers.tsx": "f7988dcf9f7ddb0b57e21d922bbc8e4f",
-      "src/components/ui/LibappSearchbar.tsx": "0b7bdc99972ff5ff8619bf21a6a99f6c",
+      "src/components/ui/LibappSearchbar.tsx": "6cb09f9747e34a5ce05099caa9a8cad3",
       "src/components/ui/LibappSecretcode.tsx": "cbed9402b8635eb8a69c26dbf4581f69",
       "src/components/ui/LibappStatusBar.tsx": "467d4bfafcc86b172bd2cb1230a78e78",
       "src/components/ui/LibappTabbar.tsx": "a92e42ed29bf29b4ff2f90460a0fb678",
-      "src/components/ui/LibappTabs.tsx": "ad8cff7aa518a0c260ac70018bb0989f",
-      "src/components/ui/LibappTile.tsx": "2521937a9bb189c086d20f0015ae260d",
+      "src/components/ui/LibappTabs.tsx": "0963204a5415405c7f06c28d417b7dfb",
+      "src/components/ui/LibappTile.tsx": "1a2d064f02c5e3f63e0865c8d4295961",
       "src/components/ui/LibappTitle.tsx": "102e2a5172e95fc3fb89ce7b7968ec18",
-      "src/components/ui/LibappToaster.tsx": "2c532b0dd3182cfa6455237bcac74cab",
+      "src/components/ui/LibappToaster.tsx": "72e04713c66117e8ee20085d68585250",
       "src/components/ui/LibappWidget.tsx": "769529e3e9d39834a48c2c16de619462",
-      "src/components/ui/Tag.tsx": "936d7616d8f404d2a7f5001f175557ad",
-      "src/components/ui/Tooltips.tsx": "41e21464315e681783382ca27ea2d758",
+      "src/components/ui/Tag.tsx": "855633474f850479f00fd03eb47dbc19",
+      "src/components/ui/Tooltips.tsx": "ea8d0db99d3aa99ac2c053b019111a13",
       "src/components/ui/TooltipsSpotlight.tsx": "f2be7c28f11cd0432c913b53481f0429",
       "src/components/ui/accordion.tsx": "55f9dda62b4e3913c9b23e5015a86aef",
       "src/components/ui/alert-dialog.tsx": "96350e949e9b7b674545430a410ab89c",
@@ -1493,7 +1493,7 @@
       "src/routes/maquettes/accueil.tsx": "0e41e7b2ea9d2c1479d4645eb11ec001",
       "src/routes/maquettes/beneficiaire.tsx": "c923b2b8ab823991d8e29ece008a5091",
       "src/routes/maquettes/code-secret.tsx": "a24cbd5377f46b73d22994b2cc717ddf",
-      "src/routes/maquettes/compte.tsx": "45722f7c14d01640a9ad98a63799c06e",
+      "src/routes/maquettes/compte.tsx": "dd412f3efe89459bf2804b51b2a60a76",
       "src/routes/maquettes/connexion-inspecteur.tsx": "a4e43f3c40219557b58c2a70b673376d",
       "src/routes/maquettes/connexion.tsx": "7ea1e501cbd0167b8b7a43fdaad1a4b1",
       "src/routes/maquettes/contact.tsx": "3ccac73c0e7aaa0e4cdcb3b228bc39e2",
@@ -1539,6 +1539,7 @@
       "src/test/menu-actions.test.tsx": "2b86744444765c8c298b30874d04eb59",
       "src/test/messageinfo.test.tsx": "698bbd9d40f36549542ab4a9e6ccb024",
       "src/test/no-hardcoded-values.test.ts": "3a40271c5d0d429de2643df3adfd1c92",
+      "src/test/official-alignment.test.tsx": "3f5214446c3ab8334552534cf1e8de8d",
       "src/test/option-card.test.tsx": "5fd7c032efba45515984345b83f7e7f1",
       "src/test/portal-navigation.test.ts": "32acdb6ab3f4ae7a9b1049a3d4317034",
       "src/test/preconnection-header.test.tsx": "84b4942bcbd0d75f27719ddc7e533823",
@@ -1559,12 +1560,12 @@
       "src/test/tabbar-conversation.test.tsx": "b09a1808fcdd819b399469d1f2b2fbb1",
       "src/test/tabbar-icons.test.ts": "2fbeac921d14ee5395a9ec3150e9fb04",
       "src/test/tabs.test.tsx": "c9cc0783eadb838c52ad63fd993a56e4",
-      "src/test/tag-native.test.tsx": "24f50b65f034accad52b8dd7292db545",
+      "src/test/tag-native.test.tsx": "43026134e97e9d8ca4c11b185bc57aae",
       "src/test/tile-shadow.test.ts": "c1db3c3311e357bf86b5e78d5089ef20",
-      "src/test/tile-upcoming.test.tsx": "fbe7de28e49cf9cb6be2f1bfaa0da844",
+      "src/test/tile-upcoming.test.tsx": "74926a5ee77887f8285790cf40673f60",
       "src/test/tokens-w3c.test.ts": "694591dfd511600a89d9baf04d96502c",
       "src/test/tooltip-arrow.test.ts": "6a8334217146cd60fa10cb4ddb9f4d5a",
-      "src/test/tooltips-layout.test.tsx": "1840b91490d2c3dab6189c10d9d898e5",
+      "src/test/tooltips-layout.test.tsx": "a467807b150237406223e32b712980bf",
       "src/test/tooltips-spotlight.test.tsx": "fa04d4f0c6f1cbc0589f956f320e3869",
       "src/test/unverified-components.test.ts": "ccfeffb7816d49500bb6981d29d0158e",
       "src/test/wero-arrows.test.tsx": "7b22e70d18348681bae15b4a79feb5b5",
@@ -1572,8 +1573,8 @@
       "src/test/wero-widget-actions.test.tsx": "ecbfd9a564d549ab3f8433827528e52d",
       "src/test/widget-card-variant.test.tsx": "efaa7aeaf79caf2c2749105e4989144f",
       "src/theme.css": "2f4a8295dbeb4180d8e961dbd54db3d0",
-      "src/tokens.css": "143f0dc4302a81f6a181e4d35da4cd52",
-      "src/tokens.w3c.json": "d8b4ef27b0c4139caf8830bc94a959db",
+      "src/tokens.css": "44e84e2faba632dade2c3307d371abcc",
+      "src/tokens.w3c.json": "a02ea19caeaf27e14dd7dbb723ce0165",
       "tsconfig.json": "3d34aff71739a382bec105bad1c6948f",
       "vite.config.ts": "180b60beec140d99f0bb7ed91fbaa4b4",
       "vitest.config.ts": "cdf9aff9538e6bc3eb92842264b030a9"
@@ -1803,6 +1804,11 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--color-bg-strong",
+        "raw": "#333333",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--color-bg-highlight",
         "raw": "#9F2D62",
         "source": "src/tokens.css"
@@ -1814,7 +1820,7 @@
       },
       {
         "name": "--color-overlay-default",
-        "raw": "rgba(0, 0, 0, 0.4)",
+        "raw": "rgba(1, 0, 53, 0.6)",
         "source": "src/tokens.css"
       },
       {
@@ -2109,7 +2115,7 @@
       },
       {
         "name": "--button-secondary-border-default",
-        "raw": "#000000",
+        "raw": "#545454",
         "source": "src/tokens.css"
       },
       {
@@ -2164,7 +2170,12 @@
       },
       {
         "name": "--checkbox-bg-checked",
-        "raw": "#E9041E",
+        "raw": "#29873D",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--checkbox-bg-checked-error",
+        "raw": "#DC0117",
         "source": "src/tokens.css"
       },
       {
@@ -2264,12 +2275,12 @@
       },
       {
         "name": "--drawer-overlay-bg",
-        "raw": "rgba(0, 0, 0, 0.4)",
+        "raw": "rgba(1, 0, 53, 0.6)",
         "source": "src/tokens.css"
       },
       {
         "name": "--drawer-bg-default",
-        "raw": "#FFFFFF",
+        "raw": "#FBFBFB",
         "source": "src/tokens.css"
       },
       {
@@ -2289,7 +2300,7 @@
       },
       {
         "name": "--modal-overlay-bg",
-        "raw": "rgba(0, 0, 0, 0.4)",
+        "raw": "rgba(1, 0, 53, 0.6)",
         "source": "src/tokens.css"
       },
       {
@@ -2414,7 +2425,7 @@
       },
       {
         "name": "--tile-avatar-bg",
-        "raw": "#15262D",
+        "raw": "#333333",
         "source": "src/tokens.css"
       },
       {
@@ -2971,7 +2982,7 @@
       },
       {
         "name": "--grouptile-gap",
-        "raw": "12px",
+        "raw": "16px",
         "source": "src/tokens.css"
       },
       {
@@ -2981,7 +2992,7 @@
       },
       {
         "name": "--tile-gap",
-        "raw": "12px",
+        "raw": "16px",
         "source": "src/tokens.css"
       },
       {
@@ -3121,7 +3132,7 @@
       },
       {
         "name": "--toaster-padding-x",
-        "raw": "16px",
+        "raw": "12px",
         "source": "src/tokens.css"
       },
       {
@@ -3131,12 +3142,12 @@
       },
       {
         "name": "--toaster-gap",
-        "raw": "12px",
+        "raw": "16px",
         "source": "src/tokens.css"
       },
       {
         "name": "--toaster-icon-gap",
-        "raw": "8px",
+        "raw": "16px",
         "source": "src/tokens.css"
       },
       {
@@ -3196,7 +3207,7 @@
       },
       {
         "name": "--button-border-width",
-        "raw": "1px",
+        "raw": "2px",
         "source": "src/tokens.css"
       },
       {
@@ -3236,7 +3247,7 @@
       },
       {
         "name": "--input-border-width-error",
-        "raw": "1.5px",
+        "raw": "2px",
         "source": "src/tokens.css"
       },
       {
@@ -3261,17 +3272,17 @@
       },
       {
         "name": "--checkbox-gap",
-        "raw": "12px",
+        "raw": "8px",
         "source": "src/tokens.css"
       },
       {
         "name": "--checkbox-border-width",
-        "raw": "1px",
+        "raw": "2px",
         "source": "src/tokens.css"
       },
       {
         "name": "--checkbox-border-width-error",
-        "raw": "1.5px",
+        "raw": "2px",
         "source": "src/tokens.css"
       },
       {
@@ -3608,7 +3619,7 @@
       },
       {
         "name": "--button-secondary-text-default",
-        "raw": "#000000",
+        "raw": "#545454",
         "source": "src/tokens.css"
       },
       {
@@ -3738,12 +3749,12 @@
       },
       {
         "name": "--drawer-title-font-size",
-        "raw": "18px",
+        "raw": "20px",
         "source": "src/tokens.css"
       },
       {
         "name": "--drawer-body-font-size",
-        "raw": "14px",
+        "raw": "16px",
         "source": "src/tokens.css"
       },
       {
@@ -3758,12 +3769,12 @@
       },
       {
         "name": "--modal-title-font-size",
-        "raw": "18px",
+        "raw": "20px",
         "source": "src/tokens.css"
       },
       {
         "name": "--modal-body-font-size",
-        "raw": "14px",
+        "raw": "16px",
         "source": "src/tokens.css"
       },
       {
@@ -3828,7 +3839,7 @@
       },
       {
         "name": "--tag-font-size",
-        "raw": "16px",
+        "raw": "14px",
         "source": "src/tokens.css"
       },
       {
@@ -3862,6 +3873,11 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--tile-subtitle-text",
+        "raw": "#000000",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--revivehome-font-size",
         "raw": "14px",
         "source": "src/tokens.css"
@@ -3883,7 +3899,7 @@
       },
       {
         "name": "--grouptile-subtitle-text",
-        "raw": "#545454",
+        "raw": "#000000",
         "source": "src/tokens.css"
       },
       {
@@ -3973,7 +3989,7 @@
       },
       {
         "name": "--toaster-font-size",
-        "raw": "14px",
+        "raw": "16px",
         "source": "src/tokens.css"
       },
       {
@@ -4105,7 +4121,7 @@
       },
       {
         "name": "--modal-radius",
-        "raw": "16px",
+        "raw": "8px",
         "source": "src/tokens.css"
       },
       {
@@ -4130,7 +4146,7 @@
       },
       {
         "name": "--widget-radius",
-        "raw": "12px",
+        "raw": "8px",
         "source": "src/tokens.css"
       },
       {
@@ -4165,7 +4181,7 @@
       },
       {
         "name": "--toaster-radius",
-        "raw": "12px",
+        "raw": "8px",
         "source": "src/tokens.css"
       },
       {
@@ -4195,7 +4211,7 @@
       },
       {
         "name": "--input-radius",
-        "raw": "8px",
+        "raw": "4px",
         "source": "src/tokens.css"
       },
       {
@@ -5084,7 +5100,7 @@
       },
       {
         "name": "--tabs-indicator-height",
-        "raw": "3px",
+        "raw": "2px",
         "source": "src/tokens.css"
       },
       {
@@ -5519,7 +5535,7 @@
       },
       {
         "name": "--toaster-min-height",
-        "raw": "48px",
+        "raw": "56px",
         "source": "src/tokens.css"
       },
       {
@@ -5529,7 +5545,7 @@
       },
       {
         "name": "--toaster-close-size",
-        "raw": "24px",
+        "raw": "32px",
         "source": "src/tokens.css"
       },
       {
@@ -5555,6 +5571,11 @@
       {
         "name": "--tooltip-close-size",
         "raw": "24px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--tooltip-close-icon-size",
+        "raw": "16px",
         "source": "src/tokens.css"
       },
       {
