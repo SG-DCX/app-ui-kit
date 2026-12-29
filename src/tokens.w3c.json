@@ -3118,6 +3118,18 @@
               "figmaVariable": "color/bg/highlight"
             }
           }
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{primitive.color.grey.950}",
+          "$description": "Couleur de fond : gris foncé des avatars à initiales.",
+          "$extensions": {
+            "com.github.sg-dcx.libapp": {
+              "css": "--color-bg-strong",
+              "figmaCollection": "2. Sémantique",
+              "figmaVariable": "color/bg/strong"
+            }
+          }
         }
       },
       "border": {
@@ -3411,7 +3423,7 @@
       "overlay": {
         "default": {
           "$type": "color",
-          "$value": "{primitive.color.black.alpha-40}",
+          "$value": "{primitive.color.blue.950-alpha-60}",
           "$description": "Couleur de voile. Derrière une fenêtre ou un panneau.",
           "$extensions": {
             "com.github.sg-dcx.libapp": {
@@ -5181,7 +5193,7 @@
       },
       "indicator-height": {
         "$type": "dimension",
-        "$value": "{semantic.border-width.3}",
+        "$value": "{semantic.border-width.2}",
         "$description": "Épaisseur du trait actif, versions black et white. Composant : LibappTabs.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5401,7 +5413,7 @@
       },
       "secondary-border-default": {
         "$type": "color",
-        "$value": "{semantic.color.border.primary}",
+        "$value": "{semantic.color.border.secondary}",
         "$description": "Contour : secondaire, par défaut. Composant : LibappButton.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5413,7 +5425,7 @@
       },
       "secondary-text-default": {
         "$type": "color",
-        "$value": "{semantic.color.text.primary}",
+        "$value": "{semantic.color.text.secondary}",
         "$description": "Texte : secondaire, par défaut. Composant : LibappButton.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -5461,7 +5473,7 @@
       },
       "border-width": {
         "$type": "dimension",
-        "$value": "{semantic.border-width.1}",
+        "$value": "{semantic.border-width.2}",
         "$description": "Contour du bouton secondaire.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6092,7 +6104,7 @@
     "checkbox": {
       "bg-checked": {
         "$type": "color",
-        "$value": "{semantic.color.bg.brand.default}",
+        "$value": "{semantic.color.bg.status.success}",
         "$description": "Fond : coché. Composant : LibappCheckbox.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6177,7 +6189,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{semantic.spacing.12}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Espace entre la case et le libellé.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6189,7 +6201,7 @@
       },
       "border-width": {
         "$type": "dimension",
-        "$value": "{semantic.border-width.1}",
+        "$value": "{semantic.border-width.2}",
         "$description": "Contour.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6201,7 +6213,7 @@
       },
       "border-width-error": {
         "$type": "dimension",
-        "$value": "{semantic.border-width.1-5}",
+        "$value": "{semantic.border-width.2}",
         "$description": "Contour en erreur.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6220,6 +6232,18 @@
             "css": "--checkbox-message-gap",
             "figmaCollection": "3. Composants",
             "figmaVariable": "checkbox/message-gap"
+          }
+        }
+      },
+      "bg-checked-error": {
+        "$type": "color",
+        "$value": "{semantic.color.bg.status.danger}",
+        "$description": "Fond : coché, en erreur. Composant : LibappCheckbox.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--checkbox-bg-checked-error",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "checkbox/bg-checked-error"
           }
         }
       }
@@ -6615,7 +6639,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{semantic.radius.8}",
+        "$value": "{semantic.radius.4}",
         "$description": "Arrondi du champ.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6639,7 +6663,7 @@
       },
       "border-width-error": {
         "$type": "dimension",
-        "$value": "{semantic.border-width.1-5}",
+        "$value": "{semantic.border-width.2}",
         "$description": "Contour en erreur.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6967,7 +6991,7 @@
       },
       "bg-default": {
         "$type": "color",
-        "$value": "{semantic.color.bg.surface}",
+        "$value": "{semantic.color.bg.default}",
         "$description": "Fond : par défaut. Composant : LibAppDrawer.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7147,7 +7171,7 @@
       },
       "title-font-size": {
         "$type": "dimension",
-        "$value": "{semantic.font-size.18}",
+        "$value": "{semantic.font-size.20}",
         "$description": "Taille du titre. Composant : LibAppDrawer.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7159,7 +7183,7 @@
       },
       "body-font-size": {
         "$type": "dimension",
-        "$value": "{semantic.font-size.14}",
+        "$value": "{semantic.font-size.16}",
         "$description": "Taille du texte. Composant : LibAppDrawer.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7282,7 +7306,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{semantic.radius.16}",
+        "$value": "{semantic.radius.8}",
         "$description": "Arrondi. Composant : LibappModal. À confirmer : aucun usage direct repéré dans le code.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7367,7 +7391,7 @@
       },
       "title-font-size": {
         "$type": "dimension",
-        "$value": "{semantic.font-size.18}",
+        "$value": "{semantic.font-size.20}",
         "$description": "Taille du titre. Composant : LibappModal.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -7379,7 +7403,7 @@
       },
       "body-font-size": {
         "$type": "dimension",
-        "$value": "{semantic.font-size.14}",
+        "$value": "{semantic.font-size.16}",
         "$description": "Taille du texte. Composant : LibappModal.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8145,7 +8169,7 @@
       },
       "font-size": {
         "$type": "dimension",
-        "$value": "{semantic.font-size.16}",
+        "$value": "{semantic.font-size.14}",
         "$description": "Taille (police). Composant : Tag.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8342,7 +8366,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{semantic.spacing.12}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Espacement. Composant : LibappGroupTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8390,7 +8414,7 @@
       },
       "subtitle-text": {
         "$type": "color",
-        "$value": "{semantic.color.text.secondary}",
+        "$value": "{semantic.color.text.primary}",
         "$description": "Texte : sous-titre. Composant : LibappGroupTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8487,7 +8511,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{semantic.spacing.12}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Espacement. Composant : LibappTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8630,13 +8654,25 @@
       },
       "avatar-bg": {
         "$type": "color",
-        "$value": "{semantic.color.bg.dark}",
+        "$value": "{semantic.color.bg.strong}",
         "$description": "Fond de l’avatar. Composant : LibappTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
             "css": "--tile-avatar-bg",
             "figmaCollection": "3. Composants",
             "figmaVariable": "tile/avatar-bg"
+          }
+        }
+      },
+      "subtitle-text": {
+        "$type": "color",
+        "$value": "{semantic.color.text.primary}",
+        "$description": "Texte : sous-titre. Composant : LibappTile.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--tile-subtitle-text",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "tile/subtitle-text"
           }
         }
       }
@@ -8837,7 +8873,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{semantic.radius.12}",
+        "$value": "{semantic.radius.8}",
         "$description": "Arrondi. Composant : LibappWidget.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9999,7 +10035,7 @@
       },
       "min-height": {
         "$type": "dimension",
-        "$value": "{semantic.min-height.48}",
+        "$value": "{semantic.min-height.56}",
         "$description": "Hauteur minimale. Composant : LibappToaster.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -10011,7 +10047,7 @@
       },
       "padding-x": {
         "$type": "dimension",
-        "$value": "{semantic.spacing.16}",
+        "$value": "{semantic.spacing.12}",
         "$description": "Marge latérale. Composant : LibappToaster.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -10035,7 +10071,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{semantic.radius.12}",
+        "$value": "{semantic.radius.8}",
         "$description": "Arrondi. Composant : LibappToaster.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -10047,7 +10083,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": "{semantic.spacing.12}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Espace entre message et croix. Composant : LibappToaster.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -10059,7 +10095,7 @@
       },
       "icon-gap": {
         "$type": "dimension",
-        "$value": "{semantic.spacing.8}",
+        "$value": "{semantic.spacing.16}",
         "$description": "Espace entre pictogramme et message. Composant : LibappToaster.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -10083,7 +10119,7 @@
       },
       "font-size": {
         "$type": "dimension",
-        "$value": "{semantic.font-size.14}",
+        "$value": "{semantic.font-size.16}",
         "$description": "Taille du texte. Composant : LibappToaster.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -10095,7 +10131,7 @@
       },
       "close-size": {
         "$type": "dimension",
-        "$value": "{semantic.size.control.24}",
+        "$value": "{semantic.size.control.32}",
         "$description": "Zone tactile de la croix. Composant : LibappToaster.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {

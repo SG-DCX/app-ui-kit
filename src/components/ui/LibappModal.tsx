@@ -88,13 +88,13 @@ export const LibappModal: React.FC<LibappModalProps> = ({
         <div className="flex flex-col gap-[var(--modal-text-gap)] w-full">
           <h2
             id={titleId}
-            className={`text-[length:var(--modal-title-font-size)] font-bold leading-[var(--line-height-24)] text-[var(--modal-title-text)] m-0 ${titleInset}`}
+            className={`font-[family-name:var(--font-heading)] text-[length:var(--modal-title-font-size)] font-bold leading-[var(--line-height-28)] text-[var(--modal-title-text)] m-0 ${titleInset}`}
           >
             {title}
           </h2>
 
           {description && (
-            <p className="text-[length:var(--modal-body-font-size)] leading-[var(--line-height-22)] text-[var(--modal-body-text)] m-0">
+            <p className="text-[length:var(--modal-body-font-size)] leading-[var(--line-height-24)] text-[var(--modal-body-text)] m-0">
               {description}
             </p>
           )}

@@ -8,11 +8,11 @@ Champ de saisie universel de l'application Société Générale (DS App — `50 
 
 ## Anatomie
 1. **`Atoms/Label` (INSTANCE, `69px × 24px`) :** Libellé supérieur en `Source Sans Pro Regular 16px` (`--input-label-font-weight` = `400`, `--input-label-font-size` = `16px`, couleur `--input-label-text`), accompagné optionnellement de `Etats/Information` (`24px × 24px`).
-2. **Conteneur de saisie (`Frame 74`) :** Fond `--input-bg-default` (`#FBFBFB`), bordure `--input-border-default` (`#010035` ou `#545454`), coins arrondis (`8px`), contenant selon le style :
+2. **Conteneur de saisie (`Frame 74`) :** Fond `--input-bg-default` (`#FBFBFB`), bordure `--input-border-default` (`#010035` ou `#545454`), coins arrondis (`4px`), contenant selon le style :
    * **`Préfixe` (optionnel) :** Texte ou icône avant la valeur.
    * **Champ de saisie (`Value` / `Placeholder`) :** `Source Sans Pro SemiBold 16px` (standard) ou `32px` (`Inputs transfert`).
    * **Sufffixe / Devise (`Atoms/Devise`, `Show €`) :** Symbole `€` (`Montserrat Regular 24px` ou `40px`) ou code devise (`SAR`).
-   * **Contrôles intégrés :** Boutons `Navigations/Plus` & `Navigations/Moins` (`24px × 24px`), bouton d'action rouge (`Frame 6`, `#EE3B45` / `#E9041E` avec `Services/Loupe_recherche`), ou icône visibilité `Fonctionnel/Oeil`.
+   * **Contrôles intégrés :** Boutons `Navigations/Plus` & `Navigations/Moins` (`24px × 24px`), bouton d'action rouge (`Frame 6`, `#E9041E` avec `Services/Loupe_recherche`), ou icône visibilité `Fonctionnel/Oeil`.
 3. **Zone inférieure (conditionnelle) :**
    * **`Helper` (`Source Sans Pro Regular 12px`) :** Texte d'aide sous le champ.
    * **Compteur (`1/100`) :** Pour la variante `Textarea`.
@@ -34,7 +34,7 @@ Champ de saisie universel de l'application Société Générale (DS App — `50 
   * Texte saisi : `var(--input-text-filled)` (`#545454` ou `#000000`)
   * Placeholder : `var(--input-text-placeholder)` (`#999999`)
   * Disabled : `var(--input-text-disabled)` (`#DCDCDC`)
-  * Erreur : `var(--input-border-error)` (`#DC0117`)
+  * Erreur : `var(--input-border-error)` (`#DC0117`), contour de `2px` (`--input-border-width-error`)
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**

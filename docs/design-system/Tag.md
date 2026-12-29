@@ -4,8 +4,8 @@ Seuls **deux tags** existent dans l'app native.
 
 | Variante | Exemple | Rendu |
 |---|---|---|
-| `variant="highlight"` | « Découvrir » (tuile Wero) | fond prune `--tag-highlight-bg` (#9F2D62), texte blanc, Source Sans Pro Regular 16/22 |
-| `variant="neutral"` (défaut) | « Débit différé » | fond gris très clair `--tag-neutral-bg`, texte gris foncé, Source Sans Pro SemiBold 16/22 |
+| `variant="highlight"` | « Découvrir » (tuile Wero) | fond prune `--tag-highlight-bg` (#9F2D62), texte blanc, Source Sans Pro Regular 14/22 |
+| `variant="neutral"` (défaut) | « Débit différé » | fond gris très clair `--tag-neutral-bg`, texte gris foncé, Source Sans Pro Regular 14/22 |
 
 Radius `--tag-radius` (4 px), padding 2 px × 8 px.
 

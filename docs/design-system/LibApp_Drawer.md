@@ -21,7 +21,7 @@ Panneau modale coulissant depuis le bas de l'écran (*Bottom Sheet*), superposé
 
 ## Anatomie
 1. **Voile d'arrière-plan (`Overlay` / `Backdrop`) :** Couvre l'intégralité du viewport `390px` (`--drawer-overlay-bg`).
-2. **Conteneur panneau (`SheetContainer`) :** Carte blanche (`--drawer-bg-default`) ancrée en bas, aux coins supérieurs arrondis (`border-top-left-radius` / `border-top-right-radius`).
+2. **Conteneur panneau (`SheetContainer`) :** Panneau gris très clair (`--drawer-bg-default`) ancrée en bas, aux coins supérieurs arrondis (`border-top-left-radius` / `border-top-right-radius`).
 3. **Indicateur de glissement (`Handle` — optionnel) :** Pilule horizontale centrée en haut du panneau.
 4. **En-tête du Drawer (`DrawerHeader`) :**
    * **Titre (`Title`) :** Libellé principal aligné à gauche (`--drawer-title-text`).
@@ -44,12 +44,13 @@ Panneau modale coulissant depuis le bas de l'écran (*Bottom Sheet*), superposé
 * **Largeur :** `390px` (100% du viewport mobile).
 * **Ombre :** `var(--drawer-shadow)` → `--shadow-drawer` dans les états replié et ouvert : X `2px`, Y `-2px`, flou `13,8px`, étalement `-3px`, noir à `20%`. Cette ombre dédiée ne remplace pas `--shadow-elevated` des tuiles et bannières. Ne pas rogner l’ombre avec un conteneur intermédiaire masquant les débordements.
 * **Hauteur :** celle du contenu, sans hauteur fixe ni minimale. Au plus `85vh`, pour garder la page visible derrière ; au-delà (texte agrandi, petit écran), le contenu défile. Un contenu qui défile beaucoup en taille normale relève d'une page dédiée.
-* **Arrondis supérieurs :** `16px 16px 0px 0px` (`--drawer-radius-top`) `[À confirmer]`.
+* **Arrondis supérieurs :** `16px 16px 0px 0px` (`--drawer-radius-top`).
+* **Typographie :** titre Montserrat Bold 20/28 (`--drawer-title-font-size`), texte Source Sans Pro Regular 16/24 (`--drawer-body-font-size`).
 * **Padding interne :** `12px` en haut (`--drawer-padding-top`), `16px` sur les côtés (`--drawer-padding-x`), barre système en bas.
 * **Poignée (`Handle`) :** `36px × 4px`, rayon `9999px` `[À confirmer]`.
 * **Couleurs :**
-  * Voile arrière : `var(--drawer-overlay-bg)` (`rgba(0, 0, 0, 0.4)`)
-  * Fond panneau : `var(--drawer-bg-default)` (`#FFFFFF`)
+  * Voile arrière : `var(--drawer-overlay-bg)` (bleu nuit à 60 %, `rgba(1, 0, 53, 0.6)`)
+  * Fond panneau : `var(--drawer-bg-default)` (`#FBFBFB`) : les tuiles blanches s’y détachent
   * Titre : `var(--drawer-title-text)` (`#000000`)
   * Texte courant : `var(--drawer-body-text)` (`#545454`)
   * Icône fermeture : `var(--drawer-close-icon)` (`#000000`)

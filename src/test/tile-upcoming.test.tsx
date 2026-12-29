@@ -33,7 +33,7 @@ describe("Tile : opération à venir", () => {
     expect(screen.getByText("- 46,65 €")).toBeInTheDocument();
   });
   it("respecte 4,5:1 pour le titre, le sous-titre et un montant reçu", () => {
-    for (const text of ["--color-text-primary", "--color-text-secondary", "--tile-amount-positive"]) {
+    for (const text of ["--color-text-primary", "--tile-subtitle-text", "--tile-amount-positive"]) {
       expect(contrast(text, "--color-bg-surface"), text).toBeGreaterThanOrEqual(4.5);
     }
   });

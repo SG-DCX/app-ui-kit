@@ -12,7 +12,7 @@ Onglets horizontaux pour basculer entre 2 à 4 rubriques d'un même écran (ex. 
 * L'espace se partage automatiquement à parts égales entre les rubriques : le trait actif a la largeur de sa rubrique (long à 2 rubriques, plus court à 4).
 * Un espace de **16 px** (`--tabs-gap`) sépare toujours deux rubriques, pour que le trait actif ne touche jamais la rubrique voisine.
 * **4 rubriques maximum.**
-* Source Sans Pro 16/24 comme le reste du kit : libellé actif SemiBold, inactifs Regular ; hauteur 42 px ; trait 3 px.
+* Source Sans Pro 16/24 comme le reste du kit : libellé actif SemiBold, inactifs Regular ; hauteur 42 px ; trait 2 px, sans arrondi.
 
 ## Usage
 ```tsx

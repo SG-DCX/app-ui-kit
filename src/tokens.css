@@ -250,9 +250,10 @@
   --color-bg-subtle: var(--primitive-color-grey-100);
   --color-bg-muted: var(--primitive-color-grey-300);
   --color-bg-dark: var(--primitive-color-blue-900);
+  --color-bg-strong: var(--primitive-color-grey-950);
   --color-bg-highlight: var(--primitive-color-plum-700);
   --color-border-divider: var(--primitive-color-grey-300);
-  --color-overlay-default: var(--primitive-color-black-alpha-40);
+  --color-overlay-default: var(--primitive-color-blue-950-alpha-60);
   --color-overlay-tour: var(--primitive-color-blue-950-alpha-60);
 
   /* Text */
@@ -395,7 +396,7 @@
   --tabs-black-indicator-active: var(--color-border-brand-default);
   --tabs-height: var(--primitive-dimension-42);
   --tabs-padding-x: var(--layout-margin);
-  --tabs-indicator-height: var(--border-width-3);
+  --tabs-indicator-height: var(--border-width-2);
 
   /* Libapp_Button */
   --button-radius: var(--radius-pill);
@@ -431,8 +432,8 @@
   --button-secondary-inverse-border: var(--color-text-inverse);
   --button-secondary-inverse-text: var(--color-text-inverse);
   --button-tertiary-inverse-text: var(--color-text-inverse);
-  --button-secondary-border-default: var(--color-border-primary);
-  --button-secondary-text-default: var(--color-text-primary);
+  --button-secondary-border-default: var(--color-border-secondary);
+  --button-secondary-text-default: var(--color-text-secondary);
   --button-tertiary-text-default: var(--color-text-brand-default);
 
   /* Libapp_ButtonIcon */
@@ -471,7 +472,8 @@
   --buttonlink-dark-text: var(--color-text-inverse);
 
   /* Libapp_Checkbox */
-  --checkbox-bg-checked: var(--color-bg-brand-default);
+  --checkbox-bg-checked: var(--color-bg-status-success);
+  --checkbox-bg-checked-error: var(--color-bg-status-danger);
   --checkbox-border-default: var(--color-border-secondary);
   --checkbox-border-error: var(--color-border-status-danger);
   --checkbox-label-text: var(--color-text-secondary);
@@ -530,7 +532,7 @@
 
   /* LibApp_Drawer */
   --drawer-overlay-bg: var(--color-overlay-default);
-  --drawer-bg-default: var(--color-bg-surface);
+  --drawer-bg-default: var(--color-bg-default);
   --drawer-handle-bg: var(--color-border-tertiary);
   --drawer-title-text: var(--color-text-primary);
   --drawer-body-text: var(--color-text-secondary);
@@ -545,8 +547,8 @@
   --drawer-header-gap: var(--spacing-12);
   --drawer-handle-width: var(--primitive-dimension-36);
   --drawer-handle-height: var(--size-bar-4);
-  --drawer-title-font-size: var(--font-size-18);
-  --drawer-body-font-size: var(--font-size-14);
+  --drawer-title-font-size: var(--font-size-20);
+  --drawer-body-font-size: var(--font-size-16);
   --drawer-close-size: var(--size-control-32);
   --drawer-close-icon-size: var(--size-icon-16);
   --drawer-handle-opacity: var(--primitive-opacity-40);
@@ -558,15 +560,15 @@
   --modal-body-text: var(--color-text-secondary);
   --modal-close-icon: var(--color-icon-primary);
   --modal-illustration-bg: var(--color-bg-brand-light);
-  --modal-radius: var(--radius-16);
+  --modal-radius: var(--radius-8);
   --modal-width: var(--layout-content-width);
   --modal-padding: var(--spacing-24);
   --modal-gap: var(--spacing-16);
   --modal-text-gap: var(--spacing-8);
   --modal-actions-gap: var(--spacing-12);
   --modal-actions-padding-top: var(--spacing-8);
-  --modal-title-font-size: var(--font-size-18);
-  --modal-body-font-size: var(--font-size-14);
+  --modal-title-font-size: var(--font-size-20);
+  --modal-body-font-size: var(--font-size-16);
   --modal-close-size: var(--size-control-32);
   --modal-close-icon-size: var(--size-icon-16);
   --modal-close-offset: var(--spacing-8);
@@ -638,7 +640,7 @@
   --tag-radius: var(--radius-4);
   --tag-padding-x: var(--spacing-8);
   --tag-padding-y: var(--spacing-2);
-  --tag-font-size: var(--font-size-16);
+  --tag-font-size: var(--font-size-14);
   --tag-line-height: var(--line-height-22);
 
   /* Libapp_AmountTile */
@@ -659,11 +661,11 @@
   --grouptile-bg: var(--color-bg-surface);
   --grouptile-shadow: var(--shadow-elevated);
   --grouptile-visual-size: var(--size-icon-48);
-  --grouptile-gap: var(--spacing-12);
+  --grouptile-gap: var(--spacing-16);
   --grouptile-font-size: var(--font-size-14);
   --tile-simple-height: var(--min-height-54);
   --tile-padding: var(--spacing-16);
-  --tile-gap: var(--spacing-12);
+  --tile-gap: var(--spacing-16);
   --tile-font-size: var(--font-size-14);
   --tile-width: var(--layout-content-width);
   --tile-account-height: var(--min-height-76);
@@ -671,6 +673,7 @@
   --tile-avatar-height: var(--min-height-96);
   --tile-radius: var(--radius-8);
   --tile-amount-positive: var(--color-text-status-success);
+  --tile-subtitle-text: var(--color-text-primary);
   --revivehome-width: var(--layout-banner-width);
   --revivehome-height: var(--min-height-136);
   --revivehome-padding-left: var(--spacing-16);
@@ -689,10 +692,10 @@
   --tile-text-gap: var(--spacing-2);
   --tile-avatar-size: var(--size-visual-64);
   --tile-border-width: var(--border-width-1);
-  --tile-avatar-bg: var(--color-bg-dark);
+  --tile-avatar-bg: var(--color-bg-strong);
   --grouptile-divider-color: var(--color-border-divider);
   --grouptile-title-text: var(--color-text-primary);
-  --grouptile-subtitle-text: var(--color-text-secondary);
+  --grouptile-subtitle-text: var(--color-text-primary);
   --grouptile-visual-bg: var(--color-bg-brand-light);
   --grouptile-visual-icon: var(--color-icon-primary);
   --grouptile-chevron-color: var(--color-icon-secondary);
@@ -700,7 +703,7 @@
   /* Libapp_Widget */
   --widget-gap: var(--spacing-12);
   --widget-padding: var(--spacing-16);
-  --widget-radius: var(--radius-12);
+  --widget-radius: var(--radius-8);
   --widget-bg: var(--color-bg-surface);
   --widget-border: var(--color-border-disabled);
   --widget-divider: var(--color-border-divider);
@@ -808,15 +811,15 @@
   --toaster-text-inverse: var(--color-text-inverse);
   --toaster-text-on-warning: var(--color-text-primary);
   --toaster-width: var(--layout-content-width);
-  --toaster-min-height: var(--min-height-48);
-  --toaster-padding-x: var(--spacing-16);
+  --toaster-min-height: var(--min-height-56);
+  --toaster-padding-x: var(--spacing-12);
   --toaster-padding-y: var(--spacing-12);
-  --toaster-radius: var(--radius-12);
-  --toaster-gap: var(--spacing-12);
-  --toaster-icon-gap: var(--spacing-8);
+  --toaster-radius: var(--radius-8);
+  --toaster-gap: var(--spacing-16);
+  --toaster-icon-gap: var(--spacing-16);
   --toaster-icon-size: var(--size-icon-24);
-  --toaster-font-size: var(--font-size-14);
-  --toaster-close-size: var(--size-control-24);
+  --toaster-font-size: var(--font-size-16);
+  --toaster-close-size: var(--size-control-32);
   --toaster-close-icon-size: var(--size-icon-16);
   --toaster-offset-bottom: var(--offset-above-tabbar);
   --toaster-shadow: var(--shadow-elevated);
@@ -880,7 +883,7 @@
   /* Dimensions jusqu’ici écrites en dur dans les composants */
   --button-lg-padding-x: var(--spacing-16);
   --button-sm-padding-x: var(--spacing-16);
-  --button-border-width: var(--border-width-1);
+  --button-border-width: var(--border-width-2);
   --buttonicon-size: var(--size-control-32);
   --buttonicon-padding: var(--spacing-8);
   --buttonicon-border-width: var(--border-width-1);
@@ -898,9 +901,9 @@
   --input-padding-x: var(--spacing-12);
   --input-padding-y-textarea: var(--spacing-12);
   --input-gap: var(--spacing-8);
-  --input-radius: var(--radius-8);
+  --input-radius: var(--radius-4);
   --input-border-width: var(--border-width-1);
-  --input-border-width-error: var(--border-width-1-5);
+  --input-border-width-error: var(--border-width-2);
   --input-icon-size: var(--size-icon-24);
   --searchbar-padding-left: var(--spacing-16);
   --searchbar-gap: var(--spacing-8);
@@ -909,9 +912,9 @@
   --searchbar-action-radius: var(--radius-pill);
   --checkbox-size: var(--size-control-24);
   --checkbox-radius: var(--radius-4);
-  --checkbox-gap: var(--spacing-12);
-  --checkbox-border-width: var(--border-width-1);
-  --checkbox-border-width-error: var(--border-width-1-5);
+  --checkbox-gap: var(--spacing-8);
+  --checkbox-border-width: var(--border-width-2);
+  --checkbox-border-width-error: var(--border-width-2);
   --checkbox-message-gap: var(--spacing-8);
   --secretcode-delete-gap: var(--spacing-16);
   --secretcode-message-gap: var(--spacing-8);

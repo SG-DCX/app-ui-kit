@@ -17,6 +17,7 @@ Les deux versions sont présentées côte à côte dans le catalogue `/composant
 - **Effacement** : bouton circulaire de `32 × 32px`, visible seulement lorsqu’une valeur est saisie. Fond gris clair `--searchbar-clear-bg`, croix foncée de `16 × 16px`, aucun contour.
 - **Espacements** : `8px` entre les boutons (`--searchbar-action-gap`) et `8px` de retrait à droite (`--searchbar-action-inset`). Le centrage dans la pilule de 48 px laisse 8 px au-dessus et au-dessous des boutons.
 - **Retrait gauche du texte** : `16px`.
+- **Texte saisi et exemple** : Source Sans Pro Regular 16/24.
 
 La règle du bouton d’action pleine hauteur et affleurant le bord droit concerne les styles **Search / Inputs Action de LibappInput**, pas les boutons circulaires de Searchbar.
 

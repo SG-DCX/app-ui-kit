@@ -4,7 +4,7 @@
 Case à cocher permettant à l'utilisateur de sélectionner une ou plusieurs options indépendantes ou d'attester d'une condition obligatoire dans un formulaire (ex. *"Je possède un justificatif de domicile à mes nom et prénom"* sur l'écran `Ouverture de compte`).
 
 ## Anatomie
-1. **`Libapp_Check` (INSTANCE) :** Carré interactif de `24px × 24px` aux coins légèrement arrondis (`4px`), contenant une coche blanche lorsqu'il est coché.
+1. **`Libapp_Check` (INSTANCE) :** Carré interactif de `24px × 24px` aux coins légèrement arrondis (`4px`), contenant une coche blanche sur fond **vert** lorsqu'il est coché.
 2. **`Checkbox label` (TEXT) :** Libellé descriptif en `Text/Regular` (`Source Sans Pro Regular 16px`), couleur `--checkbox-label-text` (`#545454`).
 3. **Message d'erreur (`Show Error Message` — conditionnel) :** Texte d'alerte en rouge danger (`--checkbox-error-text` / `#DC0117`).
 
@@ -16,15 +16,17 @@ Case à cocher permettant à l'utilisateur de sélectionner une ou plusieurs opt
 
 ## Dimensions & Tokens appliqués
 * **Taille de `Libapp_Check` :** `24px × 24px` (`border-radius: 4px`)
-* **Espacement case-libellé :** `12px` `[À confirmer]`
-* **Typographie du libellé :** `Text/Regular` — `Source Sans Pro Regular 16px`
+* **Espacement case-libellé :** `8px` (`--checkbox-gap`)
+* **Contour :** `2px` (`--checkbox-border-width`, `--checkbox-border-width-error`)
+* **Typographie du libellé :** `Text/Regular` — `Source Sans Pro Regular 16/24`
 * **Focus :** anneau rouge de 2 px, à 2 px de la case, comme les boutons (`libapp-focus-peer`).
 * **Couleurs :**
-  * Fond coché : `var(--checkbox-bg-checked)` (`#E9041E`)
+  * Fond coché : `var(--checkbox-bg-checked)` (`#29873D`). Le rouge est réservé à l’erreur.
+  * Fond coché en erreur : `var(--checkbox-bg-checked-error)` (`#DC0117`)
   * Bordure décochée : `var(--checkbox-border-default)` (`#545454`)
   * Bordure erreur : `var(--checkbox-border-error)` (`#DC0117`)
   * Texte libellé : `var(--checkbox-label-text)` (`#545454`)
-  * Texte erreur : `var(--checkbox-error-text)` (`#DC0117`)
+  * Libellé en erreur : `var(--checkbox-error-text)` (`#DC0117`), avec le message sous la case : jamais la couleur seule.
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**

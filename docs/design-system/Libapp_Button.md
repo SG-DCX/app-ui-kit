@@ -4,7 +4,7 @@
 Bouton d'action principal de l'application mobile Société Générale (DS App) permettant de déclencher une action primaire, secondaire ou tertiaire.
 
 * **Écrans types identifiés :**
-  * **En bas de formulaire / tunnel :** Empilement vertical, en taille fixe 248 × 48 avec le bouton `Primary` rouge plein (`Continuer`, `Suivant`), suivi du `Secondary` contour noir (`Retour`) et du `Tertiary` rouge sans fond avec icône (`Abandonner ma simulation`, `Terminer plus tard`).
+  * **En bas de formulaire / tunnel :** Empilement vertical, en taille fixe 248 × 48 avec le bouton `Primary` rouge plein (`Continuer`, `Suivant`), suivi du `Secondary` contour gris foncé (`Retour`) et du `Tertiary` rouge sans fond avec icône (`Abandonner ma simulation`, `Terminer plus tard`).
   * **Dans les cartes et en-têtes :** Petite taille `sm` (`120x36`), en `tone="inverse"` blanc sur fond rouge (`J'en profite`) ou dans les modales.
 * **Accessibilité (RGAA / WCAG) :** Zone tactile minimale de `24px` de hauteur (en particulier sur `Tertiary`), focus clavier visible (`3:1`), et icône obligatoire sur la variante `Tertiary` pour signifier l'interactivité sans fond ni bordure.
 
@@ -16,7 +16,7 @@ Bouton d'action principal de l'application mobile Société Générale (DS App) 
 ## Propriétés & Variantes officielles
 * **`variant` :** trois types seulement.
   * `primary` *(défaut)* : bouton plein. `tone="default"` rouge marque, texte blanc ; `tone="inverse"` blanc, texte rouge (sur fond sombre ou rouge).
-  * `secondary` : bouton à contour. `tone="default"` contour et texte gris foncé ; `tone="inverse"` contour et texte blancs.
+  * `secondary` : bouton à contour. `tone="default"` contour et texte gris foncé (`#545454`), contour de 2 px (`--button-border-width`) ; `tone="inverse"` contour et texte blancs.
   * `tertiary` : texte seul, sans fond ni contour, rouge (`default`) ou blanc (`inverse`), avec **pictogramme obligatoire** à gauche ou à droite (exigé par le typage).
 * **`size` (primary / secondary) :** deux tailles seulement.
   * `lg` *(défaut)* : `48px` de haut, `248px` de large, fixe.

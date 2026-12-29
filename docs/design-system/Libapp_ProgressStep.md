@@ -19,7 +19,7 @@ Indicateur d'avancement multi-étapes (Stepper) affiché immédiatement sous `Li
 * **Hauteur des segments `progress_bar` :** `8px` (ex. `3x progress_bar` = `172px × 8px`)
 * **Typographie `Title step_base` :** `Text/Semibold 16px`
 * **Couleurs :**
-  * Segment complété / actif : `var(--progressstep-fill-active)` (`#E9041E`)
+  * Segment complété / actif : `var(--progressstep-fill-active)` (`#9F2D62`, prune)
   * Segment à venir : `var(--progressstep-track-default)` (`#F1F1FA` / `#E0E0E0`)
   * Titre étape : `var(--progressstep-title-text)` (`#000000`)
 
