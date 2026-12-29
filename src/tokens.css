@@ -852,7 +852,7 @@
   /* Revive (bannière publicitaire ciblée) */
   --revive-bg: var(--color-bg-surface);
   --revive-shadow: var(--shadow-elevated);
-  --revive-radius: var(--radius-12);
+  --revive-radius: var(--radius-8);
   --revive-home-width: var(--layout-banner-width);
   --revive-height: var(--min-height-136);
   --revive-visual-width: var(--primitive-dimension-87);

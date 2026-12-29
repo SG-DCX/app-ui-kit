@@ -62,6 +62,7 @@ export const appIconNames = [
   "file-rib",
   "fingerprint",
   "folder",
+  "gift",
   "globe-cursor",
   "hand-check",
   "hand-money-bag",

@@ -64,8 +64,10 @@ describe("Composants du kit et tokens", () => {
       expect(readFileSync(path.join(uiDir, file), "utf8")).toMatch(/shadow-\[var\(--(shadow-elevated|tile-shadow)\)\]/);
     }
     expect(tokensCss).toContain("--revive-shadow: var(--shadow-elevated);");
-    // « Les offres du moment » n'a pas d'ombre portée.
-    expect(readFileSync(path.join(uiDir, "LibappReviveHomeOffers.tsx"), "utf8")).not.toContain("shadow-");
+    // « Les offres du moment » : ombre sur la carte (offer), jamais sur le bandeau (banner).
+    const offers = readFileSync(path.join(uiDir, "LibappReviveHomeOffers.tsx"), "utf8");
+    expect(offers.match(/shadow-/g)).toHaveLength(1);
+    expect(offers.slice(offers.indexOf('data-variant="banner"'))).not.toContain("shadow-");
   });
   it("met les libellés de champ en Regular 16px", () => {
     expect(tokensCss).toContain("--input-label-font-weight: var(--font-weight-regular);");

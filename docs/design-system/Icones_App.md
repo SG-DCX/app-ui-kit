@@ -139,7 +139,7 @@ Les tracés filaires héritent de `currentColor`. Les variantes sélectionnées 
 
 ### Autres exceptions
 
-La planche ne fournit pas tous les pictogrammes nécessaires. Les composants conservent donc provisoirement les icônes suivantes : horloge « Terminer plus tard », cadeau des offres, contact « HeartHandshake », croix de fermeture, alertes, coche simple, moins, étincelles hors tabbar, bouclier coché, aide SoBot hors tabbar, image et signaux de la barre d’état iOS. Elles ne doivent pas être remplacées par une icône officielle au sens différent.
+La planche ne fournit pas tous les pictogrammes nécessaires. Les composants conservent donc provisoirement les icônes suivantes : horloge « Terminer plus tard », contact « HeartHandshake », croix de fermeture, alertes, coche simple, moins, étincelles hors tabbar, bouclier coché, aide SoBot hors tabbar, image et signaux de la barre d’état iOS. Elles ne doivent pas être remplacées par une icône officielle au sens différent.
 
 ## Tailles, marges et traits (règle DCX)
 

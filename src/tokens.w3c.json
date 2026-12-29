@@ -10505,7 +10505,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{semantic.radius.12}",
+        "$value": "{semantic.radius.8}",
         "$description": "Arrondi. Composant : LibappRevive.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
