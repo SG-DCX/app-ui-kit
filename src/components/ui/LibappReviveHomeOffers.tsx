@@ -5,7 +5,7 @@ import { formatFrenchSpacing } from '@/lib/revive-rules';
 export type ReviveHomeOffersVariant = 'banner' | 'offer';
 
 export interface LibappReviveHomeOffersProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
-  /** banner : bandeau bord à bord de l'accueil, empilé sous 340 px ; offer : carte cliquable avec cadeau et chevron. */
+  /** banner : bandeau bord à bord de l'accueil, empilé sous 340 px ; offer : version compacte (56 px), carte cliquable dans les marges. */
   variant?: ReviveHomeOffersVariant;
   /** 28 caractères max, obligatoire. */
   title?: string;
