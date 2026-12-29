@@ -862,6 +862,7 @@ Indicateur d'avancement multi-étapes (Stepper) affiché immédiatement sous `Li
 * **À faire :**
   * Placer `Libapp_ProgressStep` directement sous le header blanc des tunnels de souscription ou de simulation.
   * Indiquer le numéro et le nom court de l'étape (`"3 Profil"`).
+  * Barre seule (`showTitleStep={false}`) : le composant annonce « Étape n sur total » au lecteur d'écran, et de nouveau à chaque changement d'étape. Ne pas l'ajouter à la main.
 * **À éviter :**
   * Ne pas dépasser 5 segments visibles dans `Libapp_ProgressStep`.
 

@@ -9,7 +9,7 @@ export interface LibappProgressStepProps extends React.HTMLAttributes<HTMLDivEle
   currentStepProgress?: number;
   /** Titre de l'étape en cours. */
   stepTitle?: string;
-  /** Affiche la ligne pastille + titre + compteur. */
+  /** Affiche la ligne pastille + titre + compteur. Sans elle, « Étape n sur total » reste lu par le lecteur d'écran. */
   showTitleStep?: boolean;
 }
 
@@ -28,6 +28,8 @@ export const LibappProgressStep = React.forwardRef<HTMLDivElement, LibappProgres
           );
         })}
       </div>
+      {/* Barre seule : l'étape est annoncée, et de nouveau à chaque changement. */}
+      {!showTitleStep && <span role="status" className="sr-only">{`Étape ${currentStep} sur ${totalSteps}`}</span>}
       {showTitleStep && (
         <div className="flex items-end justify-between gap-[var(--progressstep-gap)]">
           <div className="flex items-center gap-[var(--progressstep-gap)] min-w-0">

@@ -395,10 +395,6 @@
 
   /* Libapp_Tabs */
   --tabs-gap: var(--spacing-16);
-  --tabs-neutral-text-default: var(--color-text-primary);
-  --tabs-neutral-indicator-active: var(--color-border-primary);
-  --tabs-neutral-indicator-height: var(--border-width-3);
-  --tabs-neutral-height: var(--primitive-dimension-52);
   --tabs-white-text-default: var(--color-text-inverse);
   --tabs-white-indicator-active: var(--color-border-inverse);
   --tabs-black-text-default: var(--color-text-primary);

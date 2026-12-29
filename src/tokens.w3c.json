@@ -5191,54 +5191,6 @@
           }
         }
       },
-      "neutral-text-default": {
-        "$type": "color",
-        "$value": "{semantic.color.text.primary}",
-        "$description": "Texte : neutre, par défaut. Composant : LibappTabs.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--tabs-neutral-text-default",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "tabs/neutral-text-default"
-          }
-        }
-      },
-      "neutral-indicator-active": {
-        "$type": "color",
-        "$value": "{semantic.color.border.primary}",
-        "$description": "Indicateur : neutre, actif. Composant : LibappTabs.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--tabs-neutral-indicator-active",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "tabs/neutral-indicator-active"
-          }
-        }
-      },
-      "neutral-indicator-height": {
-        "$type": "dimension",
-        "$value": "{semantic.border-width.3}",
-        "$description": "Hauteur (indicateur) : neutre. Composant : LibappTabs.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--tabs-neutral-indicator-height",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "tabs/neutral-indicator-height"
-          }
-        }
-      },
-      "neutral-height": {
-        "$type": "dimension",
-        "$value": "{primitive.dimension.52}",
-        "$description": "Hauteur : neutre. Composant : LibappTabs.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--tabs-neutral-height",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "tabs/neutral-height"
-          }
-        }
-      },
       "white-text-default": {
         "$type": "color",
         "$value": "{semantic.color.text.inverse}",

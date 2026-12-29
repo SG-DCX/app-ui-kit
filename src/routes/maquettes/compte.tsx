@@ -42,9 +42,7 @@ function Page() {
       <div className="flex-1 pb-[92px]">
         <LibappHeader variant="search-actions" title="Compte bancaire" onBack={() => navigate({ to: "/maquettes/accueil" })} />
         <div className="pt-4">
-          <StatusFrame status="next" name="Tabs à trait rouge" layout="outline">
-            <LibappTabs color="black" tabs={[{ id: "indicatif", label: "Solde indicatif" }, { id: "avenir", label: "À venir" }]} activeTab={tab} onTabChange={setTab} />
-          </StatusFrame>
+          <LibappTabs color="black" tabs={[{ id: "indicatif", label: "Solde indicatif" }, { id: "avenir", label: "À venir" }]} activeTab={tab} onTabChange={setTab} />
           <div className="px-4">
             <p className="mt-6 flex items-center justify-center gap-3 text-[32px] leading-tight font-bold" style={{ color: "var(--color-text-status-success)", fontFamily: "var(--font-heading)" }}>578,76&nbsp;€ <AppIcon name="info" size={16} className="text-[var(--color-icon-primary)]" /></p>
             <p className="mt-2 text-center text-[14px]" style={s}>Autorisation de découvert&nbsp;: <u>500,00&nbsp;€</u></p>
