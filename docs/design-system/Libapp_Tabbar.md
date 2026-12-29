@@ -39,7 +39,7 @@ Barre de navigation principale ancrée en bas de l'écran (`bottom: 0`) permetta
   * Toujours fixer le composant en bas du viewport (`position: fixed` ou `sticky` dans le shell mobile `390px`) et réserver un `padding-bottom` suffisant sur le conteneur défilant de la page pour éviter de masquer le dernier élément.
   * Utiliser les libellés de la planche (`Accueil`, `Virements`, `Cartes`, `SG IA`, `Menu`).
   * Basculer vers le tracé plein officiel lorsque l'onglet est sélectionné ; ne pas remplir artificiellement le tracé filaire ni recolorer toute l'icône en rouge.
-  * Contact a une version pleine (`contact-filled`, proposée par le kit, à valider par DCX). Autres garde l'icône de la bibliothèque App dans les deux états.
+  * Contact a une version pleine (`contact-filled` : téléphone noir, bouton rouge ; dessinée pour le kit, à valider par DCX). Autres garde l'icône de la bibliothèque App dans les deux états.
 * **À éviter :**
   * Ne jamais afficher plus ou moins de 5 onglets dans `Libapp_Tabbar`.
   * Ne jamais afficher `Libapp_Tabbar` dans un tunnel d'acquisition bloquant (`Ouverture de compte`) ou par-dessus une modale plein écran.
