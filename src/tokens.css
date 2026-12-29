@@ -683,8 +683,6 @@
   --revivehome-line-height: var(--line-height-20);
   --revivehome-title-line-height: var(--line-height-22);
   --revivehome-text-gap: var(--spacing-4);
-  --revivehome-close-size: var(--size-control-24);
-  --revivehome-close-offset: var(--spacing-16);
   --revivehome-gap: var(--spacing-16);
   --revivehome-visual-size: var(--size-icon-48);
   --revivehome-visual-bg: var(--grouptile-visual-bg);
@@ -774,8 +772,6 @@
   --reviveoffers-bg: var(--color-bg-brand-light);
   --reviveoffers-border: var(--primitive-color-black-alpha-0);
   --reviveoffers-height: var(--min-height-76);
-  --reviveoffers-cta-bg: var(--color-text-brand-default);
-  --reviveoffers-cta-text: var(--color-text-inverse);
 
   /* Libapp_Title */
   --title-text-default: var(--color-text-primary);
@@ -874,11 +870,9 @@
   --revive-visual-width: var(--primitive-dimension-87);
   --revive-padding: var(--spacing-16);
   --revive-close-zone: var(--size-control-24);
-  --revive-close-cross: var(--size-icon-16);
   --revive-text: var(--color-text-primary);
   --revive-subtitle-text: var(--color-text-secondary);
   --revive-highlight-text: var(--color-text-brand-default);
-  --revive-cta-text: var(--color-text-brand-default);
   --revive-tag-bg: var(--color-text-primary);
   --revive-tag-text: var(--color-text-inverse);
   --revive-title-font: var(--font-heading);

@@ -18,7 +18,7 @@ Titre obligatoire ; une partie (`highlight`) peut être en rouge en reprenant de
 - `carte` : pleine largeur et 136 px de haut au minimum, avec croix, sous la carte, avant le bloc d'activation.
 
 ## Typographie
-Tag Source Sans Pro SemiBold 14/20 · Titre Montserrat Bold 14/22 · Sous-titre et mention Regular 14/22 · Bouton (lien rouge + chevron officiel 16 px) SemiBold 16/24. Marges 16 px, arrondi 8 px comme les tuiles, croix 24 × 24 (dessin 9,5 px), ombre `--shadow-elevated`.
+Tag Source Sans Pro SemiBold 14/20 · Titre Montserrat Bold 14/22 · Sous-titre et mention Regular 14/22 · Bouton : `LibappButton` `tertiary` avec chevron à droite. Marges 16 px, arrondi 8 px comme les tuiles, croix : `LibappButtonIcon` `Tertiary` (32 × 32, pictogramme 16 px), ombre `--shadow-elevated`.
 
 ## Caractères max
 Tag 20 (avec visuel) / 30 (sans) · Titre 45 avec sous-titre, 65 sans, 38 sans visuel · Sous-titre 30 · Mention 85 · Bouton 12. Vérifiés par `validateRevive` (`src/lib/revive-rules.ts`).

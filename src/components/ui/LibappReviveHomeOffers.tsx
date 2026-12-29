@@ -1,5 +1,7 @@
 import React from 'react';
 import { AppIcon } from '@/components/icons/AppIcon';
+import { LibappButton } from './LibappButton';
+import { LibappButtonIcon } from './LibappButtonIcon';
 import { formatFrenchSpacing } from '@/lib/revive-rules';
 
 export type ReviveHomeOffersVariant = 'banner' | 'offer';
@@ -77,23 +79,18 @@ export const LibappReviveHomeOffers = React.forwardRef<HTMLDivElement, LibappRev
             </p>
           )}
         </div>
-        <button
-          type="button"
-          onClick={onAction}
-          className={`libapp-focus min-h-[var(--button-sm-height)] min-w-[var(--button-sm-width)] shrink-0 cursor-pointer whitespace-nowrap rounded-[var(--button-radius)] border-0 bg-[var(--reviveoffers-cta-bg)] px-[var(--button-sm-padding-x)] font-[family-name:var(--revive-body-font)] text-[length:var(--font-size-16)] font-semibold leading-[var(--line-height-24)] text-[var(--reviveoffers-cta-text)]`}
-        >
+        <LibappButton variant="primary" size="sm" onClick={onAction}>
           {formatFrenchSpacing(ctaLabel)}
-        </button>
+        </LibappButton>
       </div>
       {onDismiss && (
-        <button
-          type="button"
+        <LibappButtonIcon
+          variantStyle="Tertiary"
+          icon={<AppIcon name="close" size={16} aria-hidden="true" />}
           aria-label={dismissLabel}
           onClick={onDismiss}
-          className="libapp-focus-icon absolute right-[var(--spacing-8)] top-[var(--spacing-8)] flex h-[var(--revive-close-zone)] w-[var(--revive-close-zone)] items-center justify-center rounded-[var(--radius-pill)] text-[var(--color-text-primary)]"
-        >
-          <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--revive-close-cross)]" />
-        </button>
+          className="absolute right-[var(--spacing-4)] top-[var(--spacing-4)]"
+        />
       )}
     </div>
   );

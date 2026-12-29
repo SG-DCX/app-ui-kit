@@ -4,7 +4,7 @@
 Notification d’alerting uniquement. Un seul modèle, conforme à la capture du 16 décembre 2026. Elle partage le carrousel horizontal de l’accueil avec les bannières `LibappRevive` : 5 tuiles maximum, balayage, fermeture individuelle, aucune pastille.
 
 ## Anatomie
-- Première ligne : date grise à gauche, croix noire à droite (zone cliquable 24 px).
+- Première ligne : date grise à gauche, croix à droite (`LibappButtonIcon` `Tertiary`, 32 × 32).
 - Contenu : pictogramme officiel `AppIcon` de 32 px dans un carré de 48 px sur fond `--revivehome-visual-bg` ; à droite, ligne de compte grise puis titre Montserrat Bold 14/22.
 - Carte blanche, radius 8 px, ombre Elevated, sans contour. Largeur 316 px, hauteur 136 px **au minimum** : elle grandit avec un titre long ou un texte agrandi, sans rien couper. Dans le carrousel, toutes les tuiles prennent la hauteur de la plus grande. Padding gauche 16 px, droit 24 px, écart 16 px.
 

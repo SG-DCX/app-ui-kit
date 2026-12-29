@@ -18,7 +18,7 @@ Mène aux offres : « Les offres du moment ». Deux versions dans le code, trois
 - `onAction` : appui sur le bouton (`banner`) ou sur toute la carte (`offer`).
 
 ## Tokens
-Montserrat Bold 14/22, Source Sans Pro Regular 14/22. Bouton aux dimensions `--button-sm-*` (120 × 36, minimum). Pictogrammes officiels `gift` 24, `chevron-right` 16 et `close` 16.
+Montserrat Bold 14/22, Source Sans Pro Regular 14/22. Bouton : `LibappButton` `primary` `sm` (120 × 36). Croix : `LibappButtonIcon` `Tertiary`. Pictogrammes officiels `gift` 24, `chevron-right` 16 et `close` 16.
 
 ## À faire
 - Placer `banner` hors des conteneurs à marges, entre le carrousel et les comptes.

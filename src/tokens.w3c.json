@@ -8789,30 +8789,6 @@
           }
         }
       },
-      "close-size": {
-        "$type": "dimension",
-        "$value": "{semantic.size.control.24}",
-        "$description": "Taille : fermeture. Composant : LibappReviveHome.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--revivehome-close-size",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "revivehome/close-size"
-          }
-        }
-      },
-      "close-offset": {
-        "$type": "dimension",
-        "$value": "{semantic.spacing.16}",
-        "$description": "Décalage : fermeture. Composant : LibappReviveHome.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--revivehome-close-offset",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "revivehome/close-offset"
-          }
-        }
-      },
       "gap": {
         "$type": "dimension",
         "$value": "{semantic.spacing.16}",
@@ -9663,30 +9639,6 @@
             "css": "--reviveoffers-height",
             "figmaCollection": "3. Composants",
             "figmaVariable": "reviveoffers/height"
-          }
-        }
-      },
-      "cta-bg": {
-        "$type": "color",
-        "$value": "{semantic.color.text.brand.default}",
-        "$description": "Fond : bouton. Composant : LibappReviveHomeOffers.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--reviveoffers-cta-bg",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "reviveoffers/cta-bg"
-          }
-        }
-      },
-      "cta-text": {
-        "$type": "color",
-        "$value": "{semantic.color.text.inverse}",
-        "$description": "Texte : bouton. Composant : LibappReviveHomeOffers.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--reviveoffers-cta-text",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "reviveoffers/cta-text"
           }
         }
       }
@@ -10723,18 +10675,6 @@
           }
         }
       },
-      "close-cross": {
-        "$type": "dimension",
-        "$value": "{semantic.size.icon.16}",
-        "$description": "Valeur : fermeture, croix. Composant : LibappRevive.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--revive-close-cross",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "revive/close-cross"
-          }
-        }
-      },
       "text": {
         "$type": "color",
         "$value": "{semantic.color.text.primary}",
@@ -10768,18 +10708,6 @@
             "css": "--revive-highlight-text",
             "figmaCollection": "3. Composants",
             "figmaVariable": "revive/highlight-text"
-          }
-        }
-      },
-      "cta-text": {
-        "$type": "color",
-        "$value": "{semantic.color.text.brand.default}",
-        "$description": "Texte : bouton. Composant : LibappRevive.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--revive-cta-text",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "revive/cta-text"
           }
         }
       },

@@ -1,5 +1,7 @@
 import React from 'react';
 import { AppIcon } from '@/components/icons/AppIcon';
+import { LibappButton } from './LibappButton';
+import { LibappButtonIcon } from './LibappButtonIcon';
 import {
   REVIVE_PLACEMENTS,
   resolveRevive,
@@ -84,25 +86,25 @@ export const LibappRevive = React.forwardRef<HTMLElement, LibappReviveProps>(
           {shown.subtitle && <p className={`w-full text-[var(--revive-subtitle-text)] ${body} ${home ? 'line-clamp-1' : ''}`}>{shown.subtitle}</p>}
           {shown.legal && <p className={`w-full text-[var(--revive-subtitle-text)] ${body} ${home ? 'line-clamp-2' : ''}`}>{shown.legal}</p>}
           {shown.cta && (
-            <button
-              type="button"
+            <LibappButton
+              variant="tertiary"
+              iconPosition="right"
+              iconType="arrow"
+              icon={<AppIcon name="chevron-right" variant="compact" size={16} />}
               onClick={onAction}
-              className="libapp-focus-text flex items-center gap-[var(--spacing-4)] whitespace-nowrap rounded-[var(--radius-pill)] font-[family-name:var(--revive-body-font)] text-[length:var(--font-size-16)] font-semibold leading-[var(--line-height-24)] text-[var(--revive-cta-text)] "
             >
               {shown.cta}
-              <AppIcon name="chevron-right" variant="compact" size={16} aria-hidden="true" className="shrink-0" />
-            </button>
+            </LibappButton>
           )}
         </div>
         {closable && (
-          <button
-            type="button"
+          <LibappButtonIcon
+            variantStyle="Tertiary"
+            icon={<AppIcon name="close" size={16} aria-hidden="true" />}
             aria-label={dismissLabel ?? `Fermer : ${shown.title}`}
             onClick={onDismiss}
-            className="libapp-focus-icon absolute right-[var(--spacing-8)] top-[var(--spacing-8)] flex h-[var(--revive-close-zone)] w-[var(--revive-close-zone)] items-center justify-center rounded-[var(--radius-pill)] text-[var(--revive-text)] "
-          >
-            <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--revive-close-cross)]" />
-          </button>
+            className="absolute right-[var(--spacing-4)] top-[var(--spacing-4)]"
+          />
         )}
       </article>
     );

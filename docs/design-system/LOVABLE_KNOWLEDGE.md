@@ -1018,7 +1018,7 @@ Bouton d'accès rapide circulaire surmontant un libellé court, affiché en rang
 Notification d’alerting uniquement. Un seul modèle, conforme à la capture du 16 décembre 2026. Elle partage le carrousel horizontal de l’accueil avec les bannières `LibappRevive` : 5 tuiles maximum, balayage, fermeture individuelle, aucune pastille.
 
 ## Anatomie
-- Première ligne : date grise à gauche, croix noire à droite (zone cliquable 24 px).
+- Première ligne : date grise à gauche, croix à droite (`LibappButtonIcon` `Tertiary`, 32 × 32).
 - Contenu : pictogramme officiel `AppIcon` de 32 px dans un carré de 48 px sur fond `--revivehome-visual-bg` ; à droite, ligne de compte grise puis titre Montserrat Bold 14/22.
 - Carte blanche, radius 8 px, ombre Elevated, sans contour. Largeur 316 px, hauteur 136 px **au minimum** : elle grandit avec un titre long ou un texte agrandi, sans rien couper. Dans le carrousel, toutes les tuiles prennent la hauteur de la plus grande. Padding gauche 16 px, droit 24 px, écart 16 px.
 
@@ -1059,7 +1059,7 @@ Mène aux offres : « Les offres du moment ». Deux versions dans le code, trois
 - `onAction` : appui sur le bouton (`banner`) ou sur toute la carte (`offer`).
 
 ## Tokens
-Montserrat Bold 14/22, Source Sans Pro Regular 14/22. Bouton aux dimensions `--button-sm-*` (120 × 36, minimum). Pictogrammes officiels `gift` 24, `chevron-right` 16 et `close` 16.
+Montserrat Bold 14/22, Source Sans Pro Regular 14/22. Bouton : `LibappButton` `primary` `sm` (120 × 36). Croix : `LibappButtonIcon` `Tertiary`. Pictogrammes officiels `gift` 24, `chevron-right` 16 et `close` 16.
 
 ## À faire
 - Placer `banner` hors des conteneurs à marges, entre le carrousel et les comptes.
