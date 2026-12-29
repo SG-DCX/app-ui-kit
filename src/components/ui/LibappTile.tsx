@@ -39,7 +39,7 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
   const isAvatar = type === 'Tile Avatar';
   const isSoBot = type === 'SoBot';
 
-  const heightClass = type === 'Simple' ? 'h-[var(--tile-simple-height)]' : isAvatar ? 'min-h-[var(--tile-avatar-height)]' : isSoBot ? visualVariant === 'plain' ? 'min-h-[calc(var(--icon-size-32)+var(--tile-padding)*2)]' : 'min-h-[var(--tile-assistant-height)]' : 'min-h-[var(--tile-account-height)]';
+  const heightClass = type === 'Simple' ? 'min-h-[var(--tile-simple-height)]' : isAvatar ? 'min-h-[var(--tile-avatar-height)]' : isSoBot ? visualVariant === 'plain' ? 'min-h-[calc(var(--icon-size-32)+var(--tile-padding)*2)]' : 'min-h-[var(--tile-assistant-height)]' : 'min-h-[var(--tile-account-height)]';
 
   return (
     <div

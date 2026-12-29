@@ -81,7 +81,7 @@ export const LibappReviveHomeOffers = React.forwardRef<HTMLDivElement, LibappRev
         <button
           type="button"
           onClick={onAction}
-          className={`min-h-[var(--button-sm-height)] min-w-[var(--button-sm-width)] shrink-0 cursor-pointer whitespace-nowrap rounded-[var(--button-radius)] border-0 bg-[var(--reviveoffers-cta-bg)] px-[var(--spacing-12)] font-[family-name:var(--revive-body-font)] text-[length:var(--font-size-16)] font-semibold leading-[var(--line-height-24)] text-[var(--reviveoffers-cta-text)] ${focus} focus-visible:outline-[var(--reviveoffers-cta-bg)]`}
+          className={`min-h-[var(--button-sm-height)] min-w-[var(--button-sm-width)] shrink-0 cursor-pointer whitespace-nowrap rounded-[var(--button-radius)] border-0 bg-[var(--reviveoffers-cta-bg)] px-[var(--button-sm-padding-x)] font-[family-name:var(--revive-body-font)] text-[length:var(--font-size-16)] font-semibold leading-[var(--line-height-24)] text-[var(--reviveoffers-cta-text)] ${focus} focus-visible:outline-[var(--reviveoffers-cta-bg)]`}
         >
           {formatFrenchSpacing(ctaLabel)}
         </button>

@@ -17,6 +17,7 @@
     * Zone cliquable minimale de `24px × 24px` partout (notamment sur `Libapp_Button` `tertiary` et `Libapp_ButtonLink`) ; règles transverses dans le skill `ctx-app-mobile`.
     * Le bouton `Libapp_Button` `tertiary` doit **toujours** comporter une icône.
     * Focus clavier visible obligatoire (`focus-visible:ring-2`) sur tous les éléments interactifs.
+    * Texte agrandi : un élément qui contient du texte a une hauteur **minimale** (`min-h`), jamais fixe. Le texte passe à la ligne plutôt que d'être coupé. Exceptions : `LibappButton` (taille fixe DCX) et la famille Revive (refonte en cours).
     * Les points de carrousel (`Libapp_Carousseldot`) doivent être de vrais `<button>` avec `aria-label` explicite et différenciation de taille/forme (pas uniquement de couleur).
 
 ---
@@ -62,7 +63,7 @@
 2. **Modales & Visites guidées :**
    * `Libapp_Modal` : Fenêtre centrée (`max-w-[358px]`, rayon `16px`) pour confirmations et mises en avant de services (ex. `WERO`).
    * `LibApp_Drawer` : Panneau coulissant depuis le bas (*Bottom Sheet*) pour listes d'options et informations légales.
-   * `Libapp_AppTour` & `Tooltips` : Parcours de découverte fonctionnelle (plein écran `#010035` à 60% ou bulle fléchée `265×180px` avec compteur `"1/2"` dessiné dans la bulle). `TooltipsSpotlight` ajoute à la bulle le voile #010035 à 60 %, une découpe réellement cliquable autour de la cible et les barres système blanches au-dessus du voile.
+   * `Libapp_AppTour` & `Tooltips` : Parcours de découverte fonctionnelle (plein écran `#010035` à 60% ou bulle fléchée `265×180px` avec compteur `"1/2"` composant `Tag` neutral). `TooltipsSpotlight` ajoute à la bulle le voile #010035 à 60 %, une découpe réellement cliquable autour de la cible et les barres système blanches au-dessus du voile.
    * `Libapp_Toaster` : Notification flottante temporaire (`bottom-[92px]`, au-dessus de la `Libapp_Tabbar`).
 
 ---
@@ -143,7 +144,7 @@ Trois niveaux : primitives (`--primitive-dimension-16`), sémantique (`--spacing
 | Texte | `--font-size-11` à `-32`, `--line-height-12` à `-40`, `--font-weight-regular`, `-semibold`, `-bold` | Police, interligne et graisse, si aucun style de texte ne convient |
 | Hauteur minimale | `--min-height-44`, `-48`, `-54`, `-56`, `-76`, `-80`, `-96`, `-136` | Rangées, tuiles, bannières : la hauteur grandit avec le texte |
 | Petits éléments | `--size-visual-*`, `--size-badge-*`, `--size-bar-*`, `--size-pointer-*` | Visuels, pastilles, barres, flèches de bulle |
-| Décalage | `--offset-focus`, `--offset-focus-inner`, `--offset-focus-text`, `--offset-overlap`, `--offset-above-tabbar` | Positions, jamais des espacements |
+| Décalage | `--offset-focus`, `--offset-focus-text`, `--offset-overlap`, `--offset-above-tabbar` | Positions, jamais des espacements |
 | Mouvement | `--motion-duration-fast`, `-standard`, `-slow`, `--motion-easing-standard` | 150, 250 et 900 ms |
 | Fonds, filets, voiles | `--color-bg-subtle`, `-muted`, `-dark`, `-highlight`, `--color-border-divider`, `--color-overlay-default`, `-tour` | Pistes, tags, séparateurs, fenêtres |
 

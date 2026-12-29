@@ -19,6 +19,7 @@
     * Zone cliquable minimale de `24px × 24px` partout (notamment sur `Libapp_Button` `tertiary` et `Libapp_ButtonLink`) ; règles transverses dans le skill `ctx-app-mobile`.
     * Le bouton `Libapp_Button` `tertiary` doit **toujours** comporter une icône.
     * Focus clavier visible obligatoire (`focus-visible:ring-2`) sur tous les éléments interactifs.
+    * Texte agrandi : un élément qui contient du texte a une hauteur **minimale** (`min-h`), jamais fixe. Le texte passe à la ligne plutôt que d'être coupé. Exceptions : `LibappButton` (taille fixe DCX) et la famille Revive (refonte en cours).
     * Les points de carrousel (`Libapp_Carousseldot`) doivent être de vrais `<button>` avec `aria-label` explicite et différenciation de taille/forme (pas uniquement de couleur).
 
 ---
@@ -64,7 +65,7 @@
 2. **Modales & Visites guidées :**
    * `Libapp_Modal` : Fenêtre centrée (`max-w-[358px]`, rayon `16px`) pour confirmations et mises en avant de services (ex. `WERO`).
    * `LibApp_Drawer` : Panneau coulissant depuis le bas (*Bottom Sheet*) pour listes d'options et informations légales.
-   * `Libapp_AppTour` & `Tooltips` : Parcours de découverte fonctionnelle (plein écran `#010035` à 60% ou bulle fléchée `265×180px` avec compteur `"1/2"` dessiné dans la bulle). `TooltipsSpotlight` ajoute à la bulle le voile #010035 à 60 %, une découpe réellement cliquable autour de la cible et les barres système blanches au-dessus du voile.
+   * `Libapp_AppTour` & `Tooltips` : Parcours de découverte fonctionnelle (plein écran `#010035` à 60% ou bulle fléchée `265×180px` avec compteur `"1/2"` composant `Tag` neutral). `TooltipsSpotlight` ajoute à la bulle le voile #010035 à 60 %, une découpe réellement cliquable autour de la cible et les barres système blanches au-dessus du voile.
    * `Libapp_Toaster` : Notification flottante temporaire (`bottom-[92px]`, au-dessus de la `Libapp_Tabbar`).
 
 ---
@@ -141,7 +142,7 @@ Panneau modale coulissant depuis le bas de l'écran (*Bottom Sheet*), superposé
 3. **Indicateur de glissement (`Handle` — optionnel) :** Pilule horizontale centrée en haut du panneau.
 4. **En-tête du Drawer (`DrawerHeader`) :**
    * **Titre (`Title`) :** Libellé principal aligné à gauche (`--drawer-title-text`).
-   * **Bouton de fermeture (`CloseButton`) :** Icône croix `X` (`--drawer-close-icon`) alignée à droite.
+   * **Bouton de fermeture (`CloseButton`) :** Icône croix `X` (`--drawer-close-icon`) alignée à droite, le dessin à 16 px du bord : la zone tactile de 32 px dépasse de 8 px dans la marge.
 5. **Zone de contenu (`BodySlot`) :** Contenu libre défilable si nécessaire (liste d'items navigables avec chevrons `>`, texte informatif, options radio ou boutons d'action).
 6. **Zone de sécurité iOS (`SafeArea`) :** Marge inférieure réservée à la barre système mobile.
 
@@ -295,6 +296,7 @@ Bouton d'action principal de l'application mobile Société Générale (DS App) 
 ## Dimensions & Tokens appliqués
 * **Rayon :** `--button-radius` (pilule).
 * **Tailles :** `--button-lg-height` / `--button-lg-width` (248 × 48, fixe), `--button-sm-height` / `--button-sm-width` (36 × 120).
+* **Marges intérieures :** `--button-lg-padding-x` et `--button-sm-padding-x`, 16 px dans les deux tailles.
 * **Typographie :** `Text/SemiBold 16px`.
 * **Focus :** anneau de 2 px à 2 px du bouton (`--focus-ring-width`, `--focus-ring-offset`), à 4 px du `tertiary` (`--offset-focus-text`). Rouge (`--color-border-brand-default`) sur fond clair ; **blanc** (`--color-border-inverse`) avec `tone="inverse"`, sur fond rouge ou sombre.
 * **Couleurs :** `--button-primary-bg-default` / `--button-primary-text-default`, `--button-primary-inverse-bg` / `--button-primary-inverse-text`, `--button-secondary-border-default` / `--button-secondary-text-default`, `--button-secondary-inverse-border` / `--button-secondary-inverse-text`, `--button-tertiary-text-default`, `--button-tertiary-inverse-text`.
@@ -374,6 +376,7 @@ Lien d'action textuel inline ou autonome permettant de naviguer vers une vue sec
 * **Espacement icône-texte :** `8px`
 * **Icône :** `24px × 24px`
 * **Typographie :** `Text/SemiBold 16px`
+* **Focus :** anneau en pilule de 2 px, de la couleur du lien, à 4 px du texte (`--focus-ring-width`, `--offset-focus-text`, `--buttonlink-focus-radius`).
 * **Couleurs :**
   * `Theme="Default"` : `var(--buttonlink-default-text)` (`--color-text-secondary`)
   * `Theme="Dark"` : `var(--buttonlink-dark-text)` (`#FFFFFF`)
@@ -511,6 +514,7 @@ Case à cocher permettant à l'utilisateur de sélectionner une ou plusieurs opt
 * **Taille de `Libapp_Check` :** `24px × 24px` (`border-radius: 4px`)
 * **Espacement case-libellé :** `12px` `[À confirmer]`
 * **Typographie du libellé :** `Text/Regular` — `Source Sans Pro Regular 16px`
+* **Focus :** anneau rouge de 2 px, à 2 px de la case, comme les boutons (`--focus-ring-width`, `--checkbox-focus-offset`).
 * **Couleurs :**
   * Fond coché : `var(--checkbox-bg-checked)` (`#E9041E`)
   * Bordure décochée : `var(--checkbox-border-default)` (`#545454`)
@@ -692,7 +696,7 @@ Fenêtre de dialogue modale centrée à l'écran, utilisée pour capter l'attent
 ## Anatomie
 1. **Voile d'arrière-plan (`Overlay`) :** Calque sombre plein écran (`--modal-overlay-bg`).
 2. **Conteneur de dialogue (`DialogBox`) :** Carte blanche (`--modal-bg-default`) centrée horizontalement et verticalement avec coins arrondis (`16px`).
-3. **Bouton de fermeture (`CloseButton` — optionnel) :** Icône croix `X` (`--modal-close-icon`) positionnée en haut à droite.
+3. **Bouton de fermeture (`CloseButton` — optionnel) :** Icône croix `X` (`--modal-close-icon`) positionnée en haut à droite, le dessin à 16 px des bords (zone tactile de 32 px à 8 px, `--modal-close-offset`).
 4. **Zone visuelle (`MediaSlot` — optionnelle) :** Illustration, pictogramme ou logo partenaire/service centré en haut de la modale (ex. logo `WERO`).
 5. **Bloc textuel (`Content`) :**
    * **Titre (`Title`) :** Libellé court et impactant (`--modal-title-text`), centré ou aligné à gauche selon la variante.
@@ -1313,12 +1317,12 @@ Notification temporaire flottante (*Toast / Snackbar*) affichée en superpositio
 # Composant : Tooltips (App tour)
 
 ## Rôle & Contexte d'usage
-Bulle d'aide contextuelle ou d'étape de visite guidée (*App tour*) pointant vers un élément précis de l'interface grâce à une flèche directionnelle (`Arrow`), affichant un compteur d'étapes (ex. `"1/2"`, dessiné dans la bulle), un titre, un texte explicatif et un bouton d'action (`Libapp_Button` ex. `"Suivant"`).
+Bulle d'aide contextuelle ou d'étape de visite guidée (*App tour*) pointant vers un élément précis de l'interface grâce à une flèche directionnelle (`Arrow`), affichant un compteur d'étapes (ex. `"1/2"`, composant `Tag` neutral), un titre, un texte explicatif et un bouton d'action (`Libapp_Button` ex. `"Suivant"`).
 
 ## Anatomie
 Selon la planche officielle *Anatomy* :
 1. **`Arrow` (FRAME) :** Pointe triangulaire orientée vers l'élément cible (haut, bas, gauche ou droite selon `Position`).
-2. **Compteur d'étapes (`36px × 20px`) :** progression d'étape (ex. `"1/2"`), numéro courant en gras, dessiné dans la bulle avec les couleurs et la typographie du tag neutre.
+2. **Compteur d'étapes (`36px × 20px`) :** progression d'étape (ex. `"1/2"`), composant `Tag` `neutral`.
 3. **`Libapp_Icon` (INSTANCE, `24px × 24px` — `Cross`) :** Bouton de fermeture `X` en haut à droite.
 4. **`Title` (TEXT) :** Titre sur 1 à 2 lignes max (`"Le titre peut passer sur deux lignes"`), `Heading/H4` (`Montserrat SemiBold 14px`), `#000000`.
 5. **`Label` (TEXT) :** Texte d'accompagnement sur 2 lignes max (`"Un texte d'accompagnement qui peut passer sur deux lignes"`), `Caption/Regular` (`Source Sans Pro Regular 14px`), `#545454`.
@@ -1386,7 +1390,7 @@ Trois niveaux : primitives (`--primitive-dimension-16`), sémantique (`--spacing
 | Texte | `--font-size-11` à `-32`, `--line-height-12` à `-40`, `--font-weight-regular`, `-semibold`, `-bold` | Police, interligne et graisse, si aucun style de texte ne convient |
 | Hauteur minimale | `--min-height-44`, `-48`, `-54`, `-56`, `-76`, `-80`, `-96`, `-136` | Rangées, tuiles, bannières : la hauteur grandit avec le texte |
 | Petits éléments | `--size-visual-*`, `--size-badge-*`, `--size-bar-*`, `--size-pointer-*` | Visuels, pastilles, barres, flèches de bulle |
-| Décalage | `--offset-focus`, `--offset-focus-inner`, `--offset-focus-text`, `--offset-overlap`, `--offset-above-tabbar` | Positions, jamais des espacements |
+| Décalage | `--offset-focus`, `--offset-focus-text`, `--offset-overlap`, `--offset-above-tabbar` | Positions, jamais des espacements |
 | Mouvement | `--motion-duration-fast`, `-standard`, `-slow`, `--motion-easing-standard` | 150, 250 et 900 ms |
 | Fonds, filets, voiles | `--color-bg-subtle`, `-muted`, `-dark`, `-highlight`, `--color-border-divider`, `--color-overlay-default`, `-tour` | Pistes, tags, séparateurs, fenêtres |
 

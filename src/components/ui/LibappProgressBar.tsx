@@ -25,7 +25,7 @@ export const LibappProgressBar: React.FC<LibappProgressBarProps> = ({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-label={label}
-      className={`w-[var(--progressbar-width)] h-[var(--progressbar-height)] flex flex-col items-center justify-between select-none ${className}`}
+      className={`w-[var(--progressbar-width)] min-h-[var(--progressbar-height)] flex flex-col items-center justify-between select-none ${className}`}
     >
       {/* 1. % (TEXT) - Heading/H3 Montserrat Bold 14px */}
       {showPercentage ? (

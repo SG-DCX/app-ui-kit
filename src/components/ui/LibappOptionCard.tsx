@@ -26,20 +26,20 @@ export const LibappOptionCard: React.FC<LibappOptionCardProps> = ({
 
   return (
     <div
-      className={`w-full max-w-[var(--optioncard-width)] h-[var(--optioncard-height)] bg-[var(--color-bg-surface)] flex items-center overflow-hidden border-b-[length:var(--optioncard-divider-width)] border-[var(--color-border-disabled)] ${className}`}
+      className={`w-full max-w-[var(--optioncard-width)] min-h-[var(--optioncard-height)] bg-[var(--color-bg-surface)] flex items-stretch overflow-hidden border-b-[length:var(--optioncard-divider-width)] border-[var(--color-border-disabled)] ${className}`}
     >
       {/* Image base (128px x 112px) */}
-      <div className="w-[var(--optioncard-visual-width)] h-[var(--optioncard-height)] bg-[var(--color-bg-brand-light)] flex items-center justify-center shrink-0 text-[var(--color-icon-primary)]">
+      <div className="w-[var(--optioncard-visual-width)] min-h-[var(--optioncard-height)] bg-[var(--color-bg-brand-light)] flex items-center justify-center shrink-0 text-[var(--color-icon-primary)]">
         {illustration ?? <AppIcon name="credit-card" className="size-[var(--size-icon-32)]" />}
       </div>
 
       {/* Contenu */}
-      <div className="flex-1 min-w-0 px-[var(--optioncard-padding-x)] py-[var(--optioncard-padding-y)] flex flex-col justify-between h-full">
+      <div className="flex-1 min-w-0 px-[var(--optioncard-padding-x)] py-[var(--optioncard-padding-y)] flex flex-col justify-between">
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-[var(--optioncard-title-gap)] min-w-0">
             <h4
               style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
-              className="text-[14px] font-semibold text-[var(--color-text-primary)] m-0 truncate"
+              className="text-[14px] font-semibold text-[var(--color-text-primary)] m-0"
             >
               {title}
             </h4>

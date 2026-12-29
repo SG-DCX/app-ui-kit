@@ -6,7 +6,7 @@ Bouton circulaire compact contenant uniquement une icône (`32px × 32px`), util
 ## Anatomie
 1. **Conteneur circulaire (`CircleButton`) :** `32px × 32px`, `border-radius: 9999px`, `padding: 8px`.
 2. **`Icon` (INSTANCE, ex. `Search`) :** Pictogramme centré de `16px × 16px`.
-3. **Anneau de focus (`FocusRing` — propriété `Show focus`) :** Contour externe visible pour la navigation clavier.
+3. **Anneau de focus (`FocusRing` — propriété `Show focus`) :** Contour externe visible pour la navigation clavier. Rond sur le bouton seul ; avec libellé, contour arrondi autour de la pastille et du texte, à 4 px (`--offset-focus-text`).
 4. **`Label` (TEXT — propriété `label`, optionnelle) :** Libellé centré sous la pastille, espacé de `8px`, SemiBold `16px` ; pastille 56 × 56 à ombre portée `--shadow-elevated`, sans contour, picto 32 × 32 (mêmes mesures que les quickaccess).
 
 ## Propriétés & Variantes officielles
@@ -21,7 +21,7 @@ Bouton circulaire compact contenant uniquement une icône (`32px × 32px`), util
 
 ## Dimensions & Tokens appliqués
 * **Dimensions globales :** `32px × 32px` (rayon `9999px`)
-* **Padding interne :** `8px 8px 8px 8px`
+* **Marge intérieure :** `--buttonicon-padding` (8 px), taille `--buttonicon-size` (32 px)
 * **Taille de l'icône imbriquée :** `16px × 16px`
 * **Couleurs :**
   * `Primary` : `var(--buttonicon-primary-bg)` (`#E9041E`), icône `var(--buttonicon-primary-icon)` (`#FFFFFF`)

@@ -72,7 +72,7 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
       aria-label="Navigation principale"
       className={`w-full max-w-[390px] bg-[var(--tabbar-bg-default)] border-t-[length:var(--tabbar-border-width)] border-[var(--tabbar-border-top)] shadow-[var(--tabbar-shadow)] ${className}`}
     >
-      <ul className="grid grid-cols-5 h-[var(--tabbar-row-height)] m-0 p-0 list-none">
+      <ul className="grid grid-cols-5 min-h-[var(--tabbar-row-height)] m-0 p-0 list-none">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           const badge = badges[tab.id];

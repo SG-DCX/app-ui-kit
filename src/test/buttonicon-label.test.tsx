@@ -7,6 +7,12 @@ afterEach(cleanup);
 const icon = <svg />;
 
 describe("Variante avec libellé du Libapp_ButtonIcon", () => {
+  it("arrondit l'anneau de focus autour de la pastille et du libellé", () => {
+    render(<LibappButtonIcon icon={icon} label="Envoyer" />);
+    const { className } = screen.getByRole("button", { name: "Envoyer" });
+    expect(className).toContain("rounded-[var(--radius-12)]");
+    expect(className).toContain("focus-visible:outline-offset-[var(--offset-focus-text)]");
+  });
   it("affiche le texte sous la pastille et en fait le nom accessible", () => {
     render(<LibappButtonIcon icon={icon} variantStyle="Primary" label="Envoyer" />);
 
@@ -28,7 +34,7 @@ describe("Variante avec libellé du Libapp_ButtonIcon", () => {
     expect(circle?.className).toContain("w-[var(--buttonicon-label-size)]");
     expect(circle?.className).toContain("shadow-[var(--buttonicon-label-shadow)]");
     expect(circle?.className).toContain("border-0");
-    expect(circle?.className).toContain("rounded-[9999px]");
+    expect(circle?.className).toContain("rounded-[var(--buttonicon-radius)]");
     expect(button.className).toContain("var(--buttonicon-label-gap)");
     expect(button.className).toContain("flex-col");
   });
@@ -45,7 +51,7 @@ describe("Variante avec libellé du Libapp_ButtonIcon", () => {
 
     const button = screen.getByRole("button", { name: "Fermer" });
 
-    expect(button.className).toContain("w-[32px]");
+    expect(button.className).toContain("size-[var(--buttonicon-size)]");
     expect(button.textContent).toBe("");
   });
 });

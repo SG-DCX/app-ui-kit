@@ -1,6 +1,7 @@
 import React from 'react';
 import { X } from 'lucide-react';
 import { LibappButton } from './LibappButton';
+import { Tag } from './Tag';
 
 export type TooltipPosition = 'Top' | 'Bottom' | 'Left' | 'Right';
 
@@ -9,7 +10,7 @@ export interface TooltipsProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   title: string;
   /** Texte d'accompagnement, 2 lignes maximum. */
   description?: string | undefined;
-  /** Étape en cours, affichée en gras dans le compteur en bas à gauche. */
+  /** Étape en cours, affichée dans le compteur (Tag neutral) en bas à gauche. */
   step?: number;
   /** Nombre total d'étapes ; sans valeur, le compteur est masqué. */
   totalSteps?: number;
@@ -78,15 +79,7 @@ export const Tooltips = React.forwardRef<HTMLDivElement, TooltipsProps>(
 
         <div data-part="footer" className="mt-[var(--tooltip-footer-gap)] flex items-center justify-between">
           {totalSteps ? (
-            <span
-              aria-label={`Étape ${step} sur ${totalSteps}`}
-              style={{ fontFamily: 'var(--font-body)' }}
-              className="inline-flex items-center whitespace-nowrap rounded-[var(--tag-radius)] bg-[var(--tag-neutral-bg)] px-[var(--tag-padding-x)] py-[var(--tag-padding-y)] text-[length:var(--tag-font-size)] leading-[var(--tag-line-height)] font-normal text-[var(--tag-neutral-text)]"
-            >
-              <span aria-hidden="true">
-                <strong data-part="current-step" className="font-bold">{step}</strong>/{totalSteps}
-              </span>
-            </span>
+            <Tag variant="neutral" role="img" aria-label={`Étape ${step} sur ${totalSteps}`} label={`${step}/${totalSteps}`} />
           ) : (
             <span />
           )}

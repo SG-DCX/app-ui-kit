@@ -59,7 +59,7 @@ describe("Actions du widget Wero", () => {
 
     const pastille = demander.querySelector("span[aria-hidden]");
     expect(pastille?.className).toContain("w-[var(--buttonicon-label-size)]");
-    expect(pastille?.className).toContain("rounded-[9999px]");
+    expect(pastille?.className).toContain("rounded-[var(--buttonicon-radius)]");
     expect(pastille?.className).toContain("var(--buttonicon-label-bg)");
     expect(envoyer.querySelector("span[aria-hidden]")?.className).toContain("var(--buttonicon-primary-bg)");
   });
