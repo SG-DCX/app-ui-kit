@@ -13,12 +13,12 @@ Bannière publicitaire ciblée selon le profil (source : guide « Règles Revive
 Titre obligatoire ; une partie (`highlight`) peut être en rouge en reprenant des mots du titre. Avec un tag ou une mention légale : jamais de bouton.
 
 ## Formats (`placement`)
-- `accueil` : 316 × 136 px fixes, dans le carrousel ; visuel 87 px de large (fichier 261 × 414, sans texte) ; croix.
-- `connexion` : pleine largeur entre 16 px de marge, hauteur fixe 136 px, sans croix, sous « Bienvenue ».
-- `carte` : pleine largeur et hauteur fixe 136 px, avec croix, sous la carte, avant le bloc d'activation.
+- `accueil` : 316 px de large, 136 px de haut au minimum, dans le carrousel ; visuel 87 px de large (fichier 261 × 414, sans texte) ; croix.
+- `connexion` : pleine largeur entre 16 px de marge, 136 px de haut au minimum, sans croix, sous « Bienvenue ».
+- `carte` : pleine largeur et 136 px de haut au minimum, avec croix, sous la carte, avant le bloc d'activation.
 
 ## Typographie
-Tag Source Sans Pro SemiBold 14/20 · Titre Montserrat Bold 14/22 · Sous-titre et mention Regular 14/22 · Bouton (lien rouge + chevron officiel 16 px) SemiBold 16/24. Marges 16 px, arrondi 8 px comme les tuiles, croix 24 × 24 (dessin 9,5 px), ombre `--shadow-elevated`.
+Tag Source Sans Pro SemiBold 14/22 · Titre Montserrat Bold 14/22 · Sous-titre et mention Regular 14/22 · Bouton : `LibappButton` `tertiary` avec chevron à droite. Marges 16 px, arrondi 8 px comme les tuiles, croix : `LibappButtonIcon` `Tertiary` (32 × 32, pictogramme 16 px), ombre `--shadow-elevated`.
 
 ## Caractères max
 Tag 20 (avec visuel) / 30 (sans) · Titre 45 avec sous-titre, 65 sans, 38 sans visuel · Sous-titre 30 · Mention 85 · Bouton 12. Vérifiés par `validateRevive` (`src/lib/revive-rules.ts`).

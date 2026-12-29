@@ -39,6 +39,6 @@ describe('Profil et ajustements du Menu', () => {
   });
   it('utilise Info par défaut comme le catalogue', () => {
     render(<LibappToaster open message="Documents : écran non fourni." duration={0} onClose={() => {}} />);
-    expect(screen.getByRole('status')).toHaveClass('bg-[var(--color-bg-status-info)]');
+    expect(screen.getByRole('status')).toHaveClass('bg-[var(--toaster-bg-info)]');
   });
 });

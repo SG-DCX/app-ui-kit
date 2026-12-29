@@ -30,7 +30,7 @@ export const LibappCheckbox: React.FC<LibappCheckboxProps> = ({
       <label
         htmlFor={fieldId}
         className={`inline-flex items-start gap-[var(--checkbox-gap)] select-none ${
-          disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'
+          disabled ? 'cursor-not-allowed opacity-[var(--opacity-disabled)]' : 'cursor-pointer'
         }`}
       >
         <input
@@ -45,7 +45,7 @@ export const LibappCheckbox: React.FC<LibappCheckboxProps> = ({
         />
         <span
           aria-hidden="true"
-          className={`flex items-center justify-center size-[var(--checkbox-size)] rounded-[var(--checkbox-radius)] shrink-0 transition-colors peer-focus-visible:outline-[length:var(--focus-ring-width)] peer-focus-visible:outline-offset-[var(--checkbox-focus-offset)] peer-focus-visible:outline-[var(--color-border-brand-default)] ${isError && !checked ? 'border-[length:var(--checkbox-border-width-error)]' : 'border-[length:var(--checkbox-border-width)]'} ${
+          className={`flex items-center justify-center size-[var(--checkbox-size)] rounded-[var(--checkbox-radius)] shrink-0 transition-colors libapp-focus-peer ${isError && !checked ? 'border-[length:var(--checkbox-border-width-error)]' : 'border-[length:var(--checkbox-border-width)]'} ${
             checked
               ? 'bg-[var(--checkbox-bg-checked)] border-[var(--checkbox-bg-checked)] text-[var(--color-text-inverse)]'
               : isError
@@ -53,12 +53,12 @@ export const LibappCheckbox: React.FC<LibappCheckboxProps> = ({
               : 'bg-[var(--color-bg-surface)] border-[var(--checkbox-border-default)]'
           }`}
         >
-          {checked && <Check className="w-4 h-4" strokeWidth={2.5} />}
+          {checked && <Check className="size-[var(--size-icon-16)]" strokeWidth={2.5} />}
         </span>
 
         <span
           style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-          className={`text-[length:var(--font-size-16)] leading-[var(--line-height-22)] font-normal ${
+          className={`text-[length:var(--font-size-16)] leading-[var(--line-height-22)] font-[number:var(--font-weight-regular)] ${
             disabled
               ? 'text-[var(--color-text-disabled)]'
               : 'text-[var(--checkbox-label-text)]'

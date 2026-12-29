@@ -9,7 +9,7 @@ export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantClasses: Record<TagVariant, string> = {
-  highlight: 'bg-[var(--tag-highlight-bg)] text-[var(--tag-highlight-text)] font-normal',
+  highlight: 'bg-[var(--tag-highlight-bg)] text-[var(--tag-highlight-text)] font-[number:var(--font-weight-regular)]',
   neutral: 'bg-[var(--tag-neutral-bg)] text-[var(--tag-neutral-text)] font-semibold',
 };
 

@@ -125,8 +125,6 @@
   --primitive-dimension-28: 28px;
   --primitive-dimension-34: 34px;
   --primitive-dimension-36: 36px;
-  --primitive-dimension-39: 39px;
-  --primitive-dimension-49: 49px;
   --primitive-dimension-52: 52px;
   --primitive-dimension-54: 54px;
   --primitive-dimension-60: 60px;
@@ -140,10 +138,8 @@
   --primitive-dimension-128: 128px;
   --primitive-dimension-134: 134px;
   --primitive-dimension-136: 136px;
-  --primitive-dimension-143: 143px;
   --primitive-dimension-248: 248px;
   --primitive-dimension-316: 316px;
-  --primitive-dimension-398: 398px;
   --primitive-duration-150: 150ms;
   --primitive-duration-250: 250ms;
   --primitive-duration-900: 900ms;
@@ -151,6 +147,9 @@
   --primitive-font-weight-400: 400;
   --primitive-font-weight-600: 600;
   --primitive-font-weight-700: 700;
+  --primitive-opacity-40: 0.4;
+  --primitive-opacity-60: 0.6;
+  --primitive-opacity-90: 0.9;
 
   /* === NIVEAU 2 : TOKENS SÉMANTIQUES === */
   /* Typography */
@@ -203,6 +202,7 @@
   --line-height-22: var(--primitive-dimension-22);
   --line-height-24: var(--primitive-dimension-24);
   --line-height-28: var(--primitive-dimension-28);
+  --line-height-32: var(--primitive-dimension-32);
   --line-height-40: var(--primitive-dimension-40);
   --font-weight-regular: var(--primitive-font-weight-400);
   --font-weight-semibold: var(--primitive-font-weight-600);
@@ -216,7 +216,6 @@
   --min-height-80: var(--primitive-dimension-80);
   --min-height-96: var(--primitive-dimension-96);
   --min-height-136: var(--primitive-dimension-136);
-  --size-visual-49: var(--primitive-dimension-49);
   --size-visual-56: var(--primitive-dimension-56);
   --size-visual-64: var(--primitive-dimension-64);
   --size-badge-12: var(--primitive-dimension-12);
@@ -236,6 +235,8 @@
   --motion-duration-standard: var(--primitive-duration-250);
   --motion-duration-slow: var(--primitive-duration-900);
   --motion-easing-standard: var(--primitive-easing-standard);
+  --opacity-hover: var(--primitive-opacity-90);
+  --opacity-disabled: var(--primitive-opacity-60);
 
   /* Shadows */
   --shadow-tabbar: 0 -2px 8px rgba(0, 0, 0, 0.06);
@@ -351,6 +352,11 @@
   --statusbar-text-light: var(--color-text-inverse);
   --statusbar-text-dark: var(--color-text-primary);
   --statusbar-icon-gap: var(--spacing-4);
+  --statusbar-time-width: var(--primitive-dimension-54);
+  --statusbar-icon-height: var(--primitive-dimension-14);
+  --statusbar-signal-width: var(--primitive-dimension-17);
+  --statusbar-wifi-width: var(--size-icon-16);
+  --statusbar-battery-width: var(--primitive-dimension-26);
   --home-indicator-height: var(--primitive-dimension-34);
   --home-indicator-bottom: var(--spacing-8);
   --home-indicator-bar-width: var(--primitive-dimension-134);
@@ -360,8 +366,8 @@
   --tabbar-row-height: var(--min-height-56);
   --tabbar-row-padding-top: var(--spacing-8);
   --tabbar-badge-size: var(--size-badge-12);
-  --tabbar-label-font-size: var(--font-size-13);
-  --tabbar-label-line-height: var(--line-height-16);
+  --tabbar-label-font-size: var(--font-size-14);
+  --tabbar-label-line-height: var(--line-height-22);
   --tabbar-label-weight-default: var(--font-weight-regular);
   --tabbar-label-weight-active: var(--font-weight-semibold);
   --tabbar-bg-default: var(--color-bg-surface);
@@ -377,13 +383,12 @@
   --tabbar-icon-size: var(--size-icon-24);
   --tabbar-item-gap: var(--spacing-4);
   --tabbar-border-width: var(--border-width-1);
+  --tabbar-badge-offset-x: var(--primitive-dimension-6);
+  --tabbar-badge-offset-y: var(--primitive-dimension-1);
+  --tabbar-conversation-offset-x: var(--primitive-dimension-14);
 
   /* Libapp_Tabs */
   --tabs-gap: var(--spacing-16);
-  --tabs-neutral-text-default: var(--color-text-primary);
-  --tabs-neutral-indicator-active: var(--color-border-primary);
-  --tabs-neutral-indicator-height: var(--border-width-3);
-  --tabs-neutral-height: var(--primitive-dimension-52);
   --tabs-white-text-default: var(--color-text-inverse);
   --tabs-white-indicator-active: var(--color-border-inverse);
   --tabs-black-text-default: var(--color-text-primary);
@@ -447,6 +452,20 @@
   --buttonicon-label-bg: var(--color-bg-surface);
   --buttonicon-label-shadow: var(--shadow-elevated);
 
+  /* Libapp_ButtonAction */
+  --buttonaction-bg: var(--color-bg-surface);
+  --buttonaction-text: var(--color-text-primary);
+  --buttonaction-border: var(--color-border-disabled);
+  --buttonaction-height: var(--size-control-36);
+  --buttonaction-padding-x: var(--spacing-8);
+  --buttonaction-gap: var(--spacing-4);
+  --buttonaction-radius: var(--radius-8);
+  --buttonaction-border-width: var(--border-width-1);
+  --buttonaction-icon-size: var(--size-icon-16);
+  --buttonaction-font-size: var(--font-size-14);
+  --buttonaction-line-height: var(--line-height-22);
+  --buttonaction-shadow: var(--shadow-elevated);
+
   /* Libapp_ButtonLink */
   --buttonlink-default-text: var(--color-text-secondary);
   --buttonlink-dark-text: var(--color-text-inverse);
@@ -478,8 +497,6 @@
   --field-info-padding: var(--spacing-16);
   --field-info-radius: var(--radius-8);
   --field-info-font-size: var(--font-size-14);
-  --field-info-focus-width: var(--border-width-2);
-  --field-info-focus-offset: var(--offset-focus);
   --input-label-text: var(--color-text-primary);
   --input-label-font-size: var(--font-size-16);
   --input-label-font-weight: var(--font-weight-regular); /* Regular : libellé de champ en 16 pt */
@@ -532,6 +549,7 @@
   --drawer-body-font-size: var(--font-size-14);
   --drawer-close-size: var(--size-control-32);
   --drawer-close-icon-size: var(--size-icon-16);
+  --drawer-handle-opacity: var(--primitive-opacity-40);
 
   /* Libapp_Modal */
   --modal-overlay-bg: var(--color-overlay-default);
@@ -552,13 +570,14 @@
   --modal-close-size: var(--size-control-32);
   --modal-close-icon-size: var(--size-icon-16);
   --modal-close-offset: var(--spacing-8);
+  --modal-title-inset: var(--spacing-24);
+  --modal-shadow: var(--shadow-elevated);
 
   /* Libapp_Carousseldot */
   --carouseldot-bg-active: var(--color-bg-brand-default);
-  --carouseldot-bg-inactive: var(--color-border-tertiary);
   --carouseldot-border-inactive: var(--color-text-secondary);
-  --carouseldot-focus-ring: var(--color-border-brand-default);
   --carouseldot-touch-size: var(--size-control-32);
+  --carouseldot-touch-size-min: var(--size-control-24);
   --carouseldot-visual-size-default: var(--primitive-dimension-14);
   --carouseldot-visual-size-active: var(--primitive-dimension-23);
   --carouseldot-active-fill: var(--primitive-dimension-15);
@@ -573,6 +592,7 @@
   --progressbar-width: var(--primitive-dimension-288);
   --progressbar-height: var(--min-height-56);
   --progressbar-bar-height: var(--size-bar-4);
+  --progressbar-gap: var(--spacing-4);
 
   /* Libapp_ProgressStep */
   --progressstep-fill-active: var(--color-bg-highlight);
@@ -638,7 +658,7 @@
   --grouptile-radius: var(--radius-8);
   --grouptile-bg: var(--color-bg-surface);
   --grouptile-shadow: var(--shadow-elevated);
-  --grouptile-visual-size: var(--size-visual-49);
+  --grouptile-visual-size: var(--size-icon-48);
   --grouptile-gap: var(--spacing-12);
   --grouptile-font-size: var(--font-size-14);
   --tile-simple-height: var(--min-height-54);
@@ -658,11 +678,9 @@
   --revivehome-radius: var(--radius-8);
   --revivehome-padding-y: var(--spacing-8);
   --revivehome-font-size: var(--font-size-14);
-  --revivehome-line-height: var(--line-height-20);
+  --revivehome-line-height: var(--line-height-22);
   --revivehome-title-line-height: var(--line-height-22);
   --revivehome-text-gap: var(--spacing-4);
-  --revivehome-close-size: var(--size-control-24);
-  --revivehome-close-offset: var(--spacing-16);
   --revivehome-gap: var(--spacing-16);
   --revivehome-visual-size: var(--size-icon-48);
   --revivehome-visual-bg: var(--grouptile-visual-bg);
@@ -678,7 +696,6 @@
   --grouptile-visual-bg: var(--color-bg-brand-light);
   --grouptile-visual-icon: var(--color-icon-primary);
   --grouptile-chevron-color: var(--color-icon-secondary);
-  --grouptile-focus-ring: var(--color-border-status-info);
   --grouptile-divider-width: var(--border-width-1);
   /* Libapp_Widget */
   --widget-gap: var(--spacing-12);
@@ -694,9 +711,8 @@
   --widget-visual-bg: var(--color-bg-brand-light);
   --widget-card-visual-from: var(--primitive-color-yellow-800);
   --widget-card-visual-to: var(--primitive-color-orange-800);
-  --widget-focus-ring: var(--color-border-brand-default);
   --widget-wero-radius: var(--radius-8);
-  --widget-wero-visual-size: var(--size-visual-49);
+  --widget-wero-visual-size: var(--size-icon-48);
   --widget-wero-visual-bg: var(--primitive-color-yellow-800);
   --widget-wero-chevron: var(--color-icon-secondary);
   --widget-wero-service-gap: var(--spacing-24);
@@ -705,7 +721,7 @@
   --widget-text-gap: var(--spacing-2);
   --widget-tag-gap: var(--spacing-8);
   --widget-border-width: var(--border-width-1);
-  --widget-visual-size: var(--size-visual-49);
+  --widget-visual-size: var(--size-icon-48);
   --widget-visual-radius: var(--radius-8);
   --widget-card-visual-width: var(--primitive-dimension-40);
   --widget-card-visual-height: var(--primitive-dimension-26);
@@ -728,9 +744,9 @@
   --apptour-close-size: var(--size-control-32);
   --apptour-close-icon-size: var(--size-icon-16);
   --apptour-close-offset: var(--spacing-8);
+  --apptour-shadow: var(--shadow-elevated);
 
   /* Libapp_CB Detail */
-  --cbdetail-action-bg: var(--color-bg-surface);
   --cbdetail-width: var(--primitive-dimension-308);
   --cbdetail-gap: var(--spacing-16);
   --cbdetail-visual-width: var(--primitive-dimension-286);
@@ -738,12 +754,6 @@
   --cbdetail-visual-radius: var(--radius-12);
   --cbdetail-text-gap: var(--spacing-4);
   --cbdetail-actions-gap: var(--spacing-8);
-  --cbdetail-action-width: var(--primitive-dimension-143);
-  --cbdetail-action-height: var(--primitive-dimension-39);
-  --cbdetail-action-radius: var(--radius-8);
-  --cbdetail-action-padding-x: var(--spacing-8);
-  --cbdetail-action-gap: var(--spacing-4);
-  --cbdetail-action-border-width: var(--border-width-1);
 
   /* Platform controls: OS reference colors, not SG action colors. */
   --switch-ios-track-on: var(--primitive-color-system-ios-green);
@@ -760,9 +770,6 @@
   --reviveoffers-bg: var(--color-bg-brand-light);
   --reviveoffers-border: var(--primitive-color-black-alpha-0);
   --reviveoffers-height: var(--min-height-76);
-  --reviveoffers-max-content: var(--primitive-dimension-398);
-  --reviveoffers-cta-bg: var(--color-text-brand-default);
-  --reviveoffers-cta-text: var(--color-text-inverse);
 
   /* Libapp_Title */
   --title-text-default: var(--color-text-primary);
@@ -786,7 +793,9 @@
   --messageinfo-close-size: var(--size-control-24);
   --messageinfo-close-artwork-size: var(--size-icon-16);
   --messageinfo-link-font-size: var(--font-size-14);
-  --messageinfo-link-line-height: var(--line-height-20);
+  --messageinfo-link-line-height: var(--line-height-22);
+  --messageinfo-link-min-height: var(--size-control-24);
+  --messageinfo-link-gap: var(--spacing-12);
   --messageinfo-close-icon: var(--color-icon-primary);
   --messageinfo-border-width: var(--border-width-1);
 
@@ -797,6 +806,7 @@
   --toaster-bg-info: var(--color-bg-status-info);
   --toaster-bg-warning: var(--color-bg-status-warning);
   --toaster-text-inverse: var(--color-text-inverse);
+  --toaster-text-on-warning: var(--color-text-primary);
   --toaster-width: var(--layout-content-width);
   --toaster-min-height: var(--min-height-48);
   --toaster-padding-x: var(--spacing-16);
@@ -809,9 +819,10 @@
   --toaster-close-size: var(--size-control-24);
   --toaster-close-icon-size: var(--size-icon-16);
   --toaster-offset-bottom: var(--offset-above-tabbar);
+  --toaster-shadow: var(--shadow-elevated);
 
   /* Tooltips */
-  --tooltip-bg-default: var(--color-bg-status-neutral);
+  --tooltip-bg-default: var(--color-bg-surface);
   --tooltip-title-text: var(--color-text-primary);
   --tooltip-body-text: var(--color-text-secondary);
   --tooltip-width: var(--layout-bubble-width);
@@ -857,11 +868,9 @@
   --revive-visual-width: var(--primitive-dimension-87);
   --revive-padding: var(--spacing-16);
   --revive-close-zone: var(--size-control-24);
-  --revive-close-cross: var(--size-icon-16);
   --revive-text: var(--color-text-primary);
   --revive-subtitle-text: var(--color-text-secondary);
   --revive-highlight-text: var(--color-text-brand-default);
-  --revive-cta-text: var(--color-text-brand-default);
   --revive-tag-bg: var(--color-text-primary);
   --revive-tag-text: var(--color-text-inverse);
   --revive-title-font: var(--font-heading);
@@ -879,6 +888,9 @@
   --buttonlink-focus-radius: var(--radius-pill);
   --focus-ring-width: var(--border-width-2);
   --focus-ring-offset: var(--offset-focus);
+  --focus-ring-offset-text: var(--offset-focus-text);
+  --focus-ring-color: var(--color-border-brand-default);
+  --focus-ring-color-inverse: var(--color-border-inverse);
   --input-height: var(--size-control-48);
   --input-height-transfer: var(--primitive-dimension-60);
   --input-height-textarea: var(--min-height-96);
@@ -900,7 +912,6 @@
   --checkbox-border-width: var(--border-width-1);
   --checkbox-border-width-error: var(--border-width-1-5);
   --checkbox-message-gap: var(--spacing-8);
-  --checkbox-focus-offset: var(--offset-focus);
   --secretcode-delete-gap: var(--spacing-16);
   --secretcode-message-gap: var(--spacing-8);
   --secretcode-dot-radius: var(--radius-pill);
@@ -912,6 +923,7 @@
   --optioncard-padding-x: var(--spacing-16);
   --optioncard-padding-y: var(--spacing-12);
   --optioncard-title-gap: var(--spacing-8);
+  --optioncard-text-gap: var(--spacing-4);
   --optioncard-divider-width: var(--border-width-1);
 
   /* Libapp_ProfileCard */
@@ -932,6 +944,7 @@
   color: var(--field-error-text);
   font-family: var(--font-body);
   font-size: var(--field-error-font-size);
+  line-height: var(--line-height-22);
   overflow-wrap: anywhere;
 }
 .libapp-field-error::before {
@@ -960,10 +973,6 @@
   cursor: pointer;
   border-radius: var(--field-info-radius);
 }
-.libapp-field-info-trigger:focus-visible {
-  outline: var(--field-info-focus-width) solid var(--field-info-icon);
-  outline-offset: var(--field-info-focus-offset);
-}
 .libapp-field-info-trigger svg {
   width: var(--field-info-icon-size);
   height: var(--field-info-icon-size);
@@ -978,6 +987,37 @@
   color: var(--field-info-text);
   font-family: var(--font-body);
   font-size: var(--field-info-font-size);
+  line-height: var(--line-height-22);
   box-shadow: var(--shadow-elevated);
   overflow-wrap: anywhere;
 }
+
+/* Anneau de focus : une seule règle pour tout le kit.
+   libapp-focus        élément plein ou à contour, anneau à 2 px
+   libapp-focus-text   texte ou élément sans fond, anneau à 4 px
+   libapp-focus-icon   pictogramme seul, anneau rond à 4 px du dessin
+   libapp-focus-inset  éléments collés les uns aux autres, anneau à l'intérieur
+   libapp-focus-inverse  à ajouter sur fond rouge ou foncé : anneau blanc */
+.libapp-focus:focus-visible,
+.libapp-focus[data-focus],
+:focus-visible + .libapp-focus-peer {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+.libapp-focus-text:focus-visible,
+.libapp-focus-text[data-focus] {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset-text);
+}
+.libapp-focus-inset:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+.libapp-focus-icon:focus-visible { outline: none; }
+.libapp-focus-icon:focus-visible > svg {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset-text);
+  border-radius: var(--radius-pill);
+}
+.libapp-focus-inverse:focus-visible,
+.libapp-focus-inverse:focus-visible > svg { outline-color: var(--focus-ring-color-inverse); }

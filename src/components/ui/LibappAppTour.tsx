@@ -1,7 +1,9 @@
-import React from 'react';
-import { Image as ImageIcon } from 'lucide-react';
+import React, { useId, useRef } from 'react';
 import { AppIcon } from '@/components/icons/AppIcon';
+import { useDialogFocus } from '@/hooks/use-dialog-focus';
 import { LibappButton } from './LibappButton';
+import { LibappHomeIndicator } from './LibappHomeIndicator';
+import { LibappStatusBar } from './LibappStatusBar';
 
 export interface LibappAppTourProps {
   open: boolean;
@@ -14,6 +16,8 @@ export interface LibappAppTourProps {
   onSecondaryClick?: () => void;
   onClose: () => void;
   className?: string;
+  /** Réservé au catalogue, où la fenêtre s'affiche ouverte dans la page. Toujours `true` dans un écran. */
+  trapFocus?: boolean;
 }
 
 export const LibappAppTour: React.FC<LibappAppTourProps> = ({
@@ -27,51 +31,54 @@ export const LibappAppTour: React.FC<LibappAppTourProps> = ({
   onSecondaryClick,
   onClose,
   className = '',
+  trapFocus = true,
 }) => {
+  const titleId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+  useDialogFocus({ open, onClose, panelRef, trapFocus });
+
   if (!open) return null;
 
   return (
     <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="apptour-title"
       className="fixed inset-0 z-50 flex flex-col justify-between bg-[var(--apptour-overlay-bg)] text-[var(--color-text-inverse)]"
     >
-      {/* StatusBar simulée */}
-      <div className="flex items-center justify-between px-[var(--layout-margin)] pt-[var(--spacing-8)] text-[12px] font-semibold">
-        <span>09:41</span>
-        <span>5G • 100%</span>
-      </div>
+      <LibappStatusBar tone="light" className="mx-auto w-full max-w-[var(--layout-screen-width)]" />
 
       {/* Carte centrale */}
-      <div className="px-4 my-auto flex justify-center">
+      <div className="px-[var(--layout-margin)] my-auto flex justify-center">
         <div
-          className={`relative w-full max-w-[var(--apptour-width)] bg-[var(--apptour-card-bg)] rounded-[var(--apptour-radius)] p-[var(--apptour-padding)] flex flex-col items-center text-center gap-[var(--apptour-gap)] shadow-2xl ${className}`}
+          ref={panelRef}
+          role="dialog"
+          aria-modal={trapFocus}
+          aria-labelledby={titleId}
+          tabIndex={-1}
+          className={`relative w-full max-w-[var(--apptour-width)] bg-[var(--apptour-card-bg)] rounded-[var(--apptour-radius)] p-[var(--apptour-padding)] flex flex-col items-center text-center gap-[var(--apptour-gap)] shadow-[var(--apptour-shadow)] focus:outline-none ${className}`}
         >
           <button
             type="button"
             onClick={onClose}
             aria-label="Fermer la visite guidée"
-            className="absolute top-[var(--apptour-close-offset)] right-[var(--apptour-close-offset)] size-[var(--apptour-close-size)] flex items-center justify-center rounded-full bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
+            className="libapp-focus-icon absolute top-[var(--apptour-close-offset)] right-[var(--apptour-close-offset)] size-[var(--apptour-close-size)] flex items-center justify-center rounded-[var(--radius-pill)] bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
           >
             <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--apptour-close-icon-size)]" />
           </button>
 
-          <div className="mt-2 flex items-center justify-center text-[var(--color-icon-primary)]">
-            {illustration ?? <ImageIcon className="size-[var(--apptour-illustration-size)] stroke-[1.5]" />}
+          <div className="mt-[var(--spacing-8)] flex items-center justify-center text-[var(--color-icon-primary)]">
+            {illustration ?? <AppIcon name="hand-wave" size={48} aria-hidden="true" className="size-[var(--apptour-illustration-size)]" />}
           </div>
 
           <h2
-            id="apptour-title"
+            id={titleId}
             style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
-            className="text-[length:var(--apptour-title-font-size)] font-bold text-[var(--apptour-title-text)] m-0"
+            className="text-[length:var(--apptour-title-font-size)] leading-[var(--line-height-28)] font-bold text-[var(--apptour-title-text)] m-0"
           >
             {title}
           </h2>
 
           <p
             style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-            className="text-[length:var(--apptour-body-font-size)] leading-relaxed text-[var(--apptour-body-text)] m-0"
+            className="text-[length:var(--apptour-body-font-size)] leading-[var(--line-height-22)] text-[var(--apptour-body-text)] m-0"
           >
             {description}
           </p>
@@ -89,10 +96,7 @@ export const LibappAppTour: React.FC<LibappAppTourProps> = ({
         </div>
       </div>
 
-      {/* HomeIndicator */}
-      <div className="flex justify-center pb-2">
-        <span className="w-32 h-1 rounded-full bg-white/80" />
-      </div>
+      <LibappHomeIndicator tone="light" />
     </div>
   );
 };

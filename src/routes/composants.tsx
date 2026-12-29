@@ -9,6 +9,7 @@ import { LibappAppTour } from "@/components/ui/LibappAppTour";
 import { LibappButton, type ButtonSize, type ButtonTone } from "@/components/ui/LibappButton";
 import { LibappButtonIcon } from "@/components/ui/LibappButtonIcon";
 import { LibappButtonLink } from "@/components/ui/LibappButtonLink";
+import { LibappButtonAction } from "@/components/ui/LibappButtonAction";
 import { LibappCBDetail } from "@/components/ui/LibappCBDetail";
 import { LibappCarousseldot } from "@/components/ui/LibappCarousseldot";
 import { LibappCheckbox } from "@/components/ui/LibappCheckbox";
@@ -59,7 +60,7 @@ export const Route = createFileRoute("/composants")({
 const noop = () => {};
 
 const GROUPS = [
-  { name: "Actions", items: ["Button", "ButtonIcon", "ButtonLink"] },
+  { name: "Actions", items: ["Button", "ButtonAction", "ButtonIcon", "ButtonLink"] },
   { name: "Saisie", items: ["Input", "Searchbar", "Checkbox", "Interrupteur système", "Secretcode"] },
   { name: "Navigation", items: ["Header", "Tabs", "Tabbar", "Carousseldot", "ProgressStep", "ProgressBar"] },
   { name: "Contenus", items: ["Title", "Tile", "GroupTile", "ProfileCard", "Widget", "CBDetail", "AmountTile", "OptionCard", "Quickaccess", "Jauge"] },
@@ -251,27 +252,31 @@ function ToasterDemo({ status }: { status: ToasterStatus }) {
 
 function ModalDemo() {
   const { open, close, reopenAfter } = useReplay();
+  const [replayed, setReplayed] = useState(false);
   return (
-    <OverlayStage height={620} replayLabel="Rejouer l'ouverture de la fenêtre" onReplay={() => { close(); reopenAfter(300); }}>
-      <LibappModal open={open} onClose={close} title="Titre de la fenêtre" description="Description de la fenêtre." primaryAction={{ label: "Valider", onClick: close }} secondaryAction={{ label: "Annuler", onClick: close }} />
+    <OverlayStage height={620} replayLabel="Rejouer l'ouverture de la fenêtre" onReplay={() => { close(); reopenAfter(300, () => setReplayed(true)); }}>
+      <LibappModal open={open} onClose={close} trapFocus={replayed} title="Titre de la fenêtre assez long pour tenir sur deux lignes" description="Description de la fenêtre." primaryAction={{ label: "Valider", onClick: close }} secondaryAction={{ label: "Annuler", onClick: close }} />
     </OverlayStage>
   );
 }
 
 function AppTourDemo() {
   const { open, close, reopenAfter } = useReplay();
+  const [replayed, setReplayed] = useState(false);
   return (
-    <OverlayStage height={620} replayLabel="Rejouer la visite guidée" onReplay={() => { close(); reopenAfter(300); }}>
-      <LibappAppTour open={open} title="Bienvenue" description="Découvrez votre nouvelle application." primaryLabel="Commencer" secondaryLabel="Plus tard" onPrimaryClick={close} onSecondaryClick={close} onClose={close} />
+    <OverlayStage height={620} replayLabel="Rejouer la visite guidée" onReplay={() => { close(); reopenAfter(300, () => setReplayed(true)); }}>
+      <LibappAppTour open={open} trapFocus={replayed} title="Bienvenue" description="Découvrez votre nouvelle application." primaryLabel="Commencer" secondaryLabel="Plus tard" onPrimaryClick={close} onSecondaryClick={close} onClose={close} />
     </OverlayStage>
   );
 }
 
 function DrawerDemo() {
   const { open, close, reopenAfter } = useReplay();
+  // Au chargement du catalogue, le panneau ne prend pas le focus de la page ; « Rejouer » montre le vrai comportement.
+  const [replayed, setReplayed] = useState(false);
   return (
-    <OverlayStage height={620} replayLabel="Rejouer l'ouverture du panneau bas" onReplay={() => { close(); reopenAfter(300); }}>
-      <LibAppDrawer open={open} onClose={close} title="Panneau bas" showHandle showCloseButton>
+    <OverlayStage height={620} replayLabel="Rejouer l'ouverture du panneau bas" onReplay={() => { close(); reopenAfter(300, () => setReplayed(true)); }}>
+      <LibAppDrawer open={open} onClose={close} trapFocus={replayed} title="Panneau bas" showHandle showCloseButton>
         <p className="m-0 text-[16px]">Contenu du panneau.</p>
       </LibAppDrawer>
     </OverlayStage>
@@ -302,11 +307,11 @@ function ComposantsPage() {
     { style: "Inputs price", state: "Default", value: "150", label: "Montant", extra: { currency: "€", showCurrency: true } },
     { style: "Inputs transfert", state: "Default", value: "250", label: "Montant de virement", extra: { currency: "€", showCurrency: true } },
   ];
-  const tiles: TileType[] = ["CompteDetail", "CompteDetail Disabled", "Tile Avatar", "SoBot"];
+  const tiles: TileType[] = ["CompteDetail", "CompteDetail À venir", "Tile Avatar", "SoBot"];
   const cardTypes: CardType[] = ["Visa", "Visa Evolution", "Visa Premier", "Visa Infinite", "Mastercard", "Gold Mastercard", "Service Eclair CIRRUS"];
   const toasts: ToasterStatus[] = ["info", "success", "danger"];
   const positions: TooltipPosition[] = ["Top", "Bottom", "Left", "Right"];
-  const headers: HeaderVariant[] = ["home-tabs", "search-actions", "logout-only", "back-only", "overlap", "preconnection"];
+  const headers: HeaderVariant[] = ["home-tabs", "search-actions", "logout-only", "back-only", "overlap", "surface", "preconnection"];
   const tabIds: TabId[] = ["accueil", "virements", "cartes", "sobot", "menu"];
   const icon = <AppIcon name="chevron-down" size={16} className="-rotate-90" />;
 
@@ -338,7 +343,7 @@ function ComposantsPage() {
         <p className="m-0 max-w-[720px] text-[16px] text-[var(--color-text-secondary)]">Chaque composant est posé à l'échelle réelle sur une planche de la largeur d'un écran mobile (390 px de référence). Changez la largeur pour voir le rendu sur un petit (320 px) ou un grand téléphone (430 px).</p>
         <div className="sticky top-0 z-10 -mx-6 bg-[var(--color-bg-default)] px-6 py-2 lg:-mx-10 lg:px-10">
           <div className="w-[390px] max-w-full">
-            <LibappTabs color="neutral" activeTab={view} onTabChange={(v) => setView(v as ViewMode)} tabs={[{ id: "320", label: "320 px" }, { id: "390", label: "390 px" }, { id: "430", label: "430 px" }]} />
+            <LibappTabs color="black" activeTab={view} onTabChange={(v) => setView(v as ViewMode)} tabs={[{ id: "320", label: "320 px" }, { id: "390", label: "390 px" }, { id: "430", label: "430 px" }]} />
           </div>
         </div>
 
@@ -359,6 +364,10 @@ function ComposantsPage() {
               </div>
             </Case>
           ))}
+        </Section>
+
+        <Section name="ButtonAction">
+          <Case label="Deux actions de largeur égale"><div className="flex w-[308px] gap-2"><LibappButtonAction label="Changer ma carte" icon={<AppIcon name="sync" size={16} />} onClick={noop} /><LibappButtonAction label="Ajouter une option" icon={<AppIcon name="plus" size={16} />} onClick={noop} /></div></Case>
         </Section>
 
         <Section name="ButtonIcon">
@@ -457,10 +466,8 @@ function ComposantsPage() {
         </Section>
 
         <Section name="Tabs">
-          <Case label="Neutre, 2 rubriques — en production" fullWidth><LibappTabs color="neutral" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Solde indicatif" }, { id: "budget", label: "À venir" }]} /></Case>
-          <Case label="Neutre, 4 rubriques — en production" fullWidth><LibappTabs color="neutral" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Comptes" }, { id: "budget", label: "Emprunter" }, { id: "e", label: "Épargner" }, { id: "a", label: "Assurer" }]} /></Case>
-          <Case label="Noir, 2 rubriques (trait rouge)" status="next" fullWidth><LibappTabs color="black" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Opérations" }, { id: "budget", label: "À venir" }]} /></Case>
-          <Case label="Noir, 4 rubriques" status="next" fullWidth><LibappTabs color="black" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Comptes" }, { id: "budget", label: "Emprunter" }, { id: "e", label: "Épargner" }, { id: "a", label: "Assurer" }]} /></Case>
+          <Case label="Noir, 2 rubriques (trait rouge)" fullWidth><LibappTabs color="black" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Opérations" }, { id: "budget", label: "À venir" }]} /></Case>
+          <Case label="Noir, 4 rubriques" fullWidth><LibappTabs color="black" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Comptes" }, { id: "budget", label: "Emprunter" }, { id: "e", label: "Épargner" }, { id: "a", label: "Assurer" }]} /></Case>
           <Case label="Blanc, 2 rubriques (trait blanc)" dark fullWidth><div className="pt-4 pb-12"><LibappTabs color="white" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Opérations" }, { id: "budget", label: "À venir" }]} /></div></Case>
           <Case label="Blanc, 4 rubriques" dark fullWidth><div className="pt-4 pb-12"><LibappTabs color="white" activeTab={tab} onTabChange={setTab} tabs={[{ id: "comptes", label: "Comptes" }, { id: "budget", label: "Emprunter" }, { id: "e", label: "Épargner" }, { id: "a", label: "Assurer" }]} /></div></Case>
         </Section>
@@ -545,16 +552,15 @@ function ComposantsPage() {
         </Section>
 
         <Section name="OptionCard">
-          <Case label="Non souscrit"><LibappOptionCard title="Assurance moyens de paiement" status="Non souscrit" showInfo onInfoClick={noop} onAction={noop} /></Case>
-          <Case label="Actif"><LibappOptionCard title="Assurance moyens de paiement" status="Actif" onAction={noop} /></Case>
+          <Case label="Non souscrit, titre sur deux lignes"><LibappOptionCard imageSrc={reviveVisual.url} title="Assurance moyens de paiement et achats en ligne" status="Non souscrit" showInfo onInfoClick={noop} onAction={noop} /></Case>
+          <Case label="Actif"><LibappOptionCard imageSrc={reviveVisual.url} title="Assurance moyens de paiement" status="Actif" onAction={noop} /></Case>
         </Section>
 
         <Section name="Quickaccess">
-          <Case label="Secondary / Tertiary — rond 56, picto 32, texte 16">
+          <Case label="Secondary, seul style — rond 56, picto 32, texte 16">
             <div className="flex flex-wrap gap-4">
-              {(["Secondary", "Tertiary"] as const).map((v) => (
-                <LibappQuickaccess key={v} label={v} icon={<AppIcon name="transfer-euro" size={32} />} variantStyle={v} onClick={noop} />
-              ))}
+              <LibappQuickaccess label="RIB" icon={<AppIcon name="file-rib" size={32} />} onClick={noop} />
+              <LibappQuickaccess label="Budget" icon={<AppIcon name="donut-chart" size={32} />} onClick={noop} />
             </div>
           </Case>
         </Section>
@@ -590,6 +596,7 @@ function ComposantsPage() {
 
         <Section name="ProgressBar">
           {[0, 40, 100].map((v) => <Case key={v} label={`${v} %`}><LibappProgressBar value={v} label="Progression" showPercentage /></Case>)}
+          <Case label="Libellé long"><LibappProgressBar value={60} label="Chargement de vos documents de souscription en cours" /></Case>
         </Section>
 
         <Section name="ProgressStep">
@@ -613,6 +620,7 @@ function ComposantsPage() {
         <Section name="Tooltips">
           {positions.map((p) => <Case key={p} label={`Flèche ${p}`} status="next"><div className="p-4"><Tooltips title="Le titre peut passer sur deux lignes" description="Un texte d’accompagnement qui peut passer sur deux lignes" step={1} totalSteps={3} ctaLabel="Suivant" position={p} onNext={noop} onClose={noop} /></div></Case>)}
           {positions.map((p) => <Case key={`offset-${p}`} label={`Flèche ${p} décalée`} status="next"><div className="p-4"><Tooltips title="Retrouvez vos prélèvements ici" position={p} arrowOffset={85} ctaLabel="Fermer" onNext={noop} onClose={noop} /></div></Case>)}
+          <Case label="Dernière étape : « Terminer »" status="next"><div className="p-4"><Tooltips title="Wero dans virements" step={3} totalSteps={3} position="Top" onNext={noop} onClose={noop} /></div></Case>
           <Case label="Localisation Wero — sans description" status="next"><div className="p-4"><Tooltips title="Wero sur votre accueil" step={1} totalSteps={2} onNext={noop} onClose={noop} /></div></Case>
           <Case label="Voile et cible interactive" status="next" fullWidth><TooltipSpotlightDemo /></Case>
           <Case label="Voile et deux cibles distinctes" status="next" fullWidth><TooltipSpotlightDemo multiple /></Case>

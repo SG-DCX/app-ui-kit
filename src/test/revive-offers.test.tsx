@@ -29,6 +29,14 @@ describe("Les offres du moment", () => {
     expect(src).toContain("min-h-[var(--reviveoffers-height)]");
     expect(readFileSync("src/tokens.css", "utf8")).toContain("--revive-radius: var(--radius-8);");
   });
+  it("prend ses boutons et ses croix dans le design system", () => {
+    const read = (f: string) => readFileSync(`src/components/ui/${f}.tsx`, "utf8");
+    expect(read("LibappRevive")).not.toMatch(/<button/);
+    expect(read("LibappRevive")).toContain('variant="tertiary"');
+    // Seule la carte `offer` est un bouton entier.
+    expect(read("LibappReviveHomeOffers").match(/<button/g)).toHaveLength(1);
+    for (const f of ["LibappRevive", "LibappReviveHome", "LibappReviveHomeOffers"]) expect(read(f)).toContain("<LibappButtonIcon");
+  });
   it("n'utilise que des pictogrammes officiels dans la famille Revive", () => {
     for (const f of ["LibappRevive", "LibappReviveHome", "LibappReviveHomeOffers"]) {
       expect(readFileSync(`src/components/ui/${f}.tsx`, "utf8")).not.toContain("lucide-react");

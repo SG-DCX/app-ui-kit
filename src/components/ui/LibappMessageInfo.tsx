@@ -36,15 +36,15 @@ export const LibappMessageInfo = React.forwardRef<HTMLDivElement, LibappMessageI
         <div className="flex min-w-0 items-start gap-[var(--messageinfo-gap)]">
           {title ? <p className="m-0 min-w-0 flex-1 font-[family-name:var(--font-heading)] text-[length:var(--messageinfo-font-size)] leading-[var(--messageinfo-line-height)] font-[number:var(--messageinfo-title-weight)] text-[var(--messageinfo-title-text)]">{title}</p> : <p className="m-0 min-w-0 flex-1 font-[family-name:var(--font-body)] text-[length:var(--messageinfo-font-size)] leading-[var(--messageinfo-line-height)] font-[number:var(--messageinfo-body-weight)] text-[var(--messageinfo-text)]">{message}</p>}
           {onDismiss && (
-            <button type="button" onClick={onDismiss} aria-label={dismissLabel} className="flex h-[var(--messageinfo-close-size)] w-[var(--messageinfo-close-size)] shrink-0 cursor-pointer items-center justify-center rounded border-0 bg-transparent p-0 text-[var(--messageinfo-close-icon)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)]">
+            <button type="button" onClick={onDismiss} aria-label={dismissLabel} className="libapp-focus-icon flex h-[var(--messageinfo-close-size)] w-[var(--messageinfo-close-size)] shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-4)] border-0 bg-transparent p-0 text-[var(--messageinfo-close-icon)] ">
               <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--messageinfo-close-artwork-size)]" />
             </button>
           )}
         </div>
         {title && <p className="m-0 font-[family-name:var(--font-body)] text-[length:var(--messageinfo-font-size)] leading-[var(--messageinfo-line-height)] font-[number:var(--messageinfo-body-weight)] text-[var(--messageinfo-text)]">{message}</p>}
         {links && links.length > 0 && (
-          <div className="flex min-w-0 flex-col items-start gap-[var(--messageinfo-gap)]">
-            {links.map(link => <LibappButtonLink key={link.label} label={link.label} onClick={link.onClick} className="whitespace-normal! justify-start text-left text-[length:var(--messageinfo-link-font-size)]! leading-[var(--messageinfo-link-line-height)]" />)}
+          <div className="flex min-w-0 flex-col items-start gap-[var(--messageinfo-link-gap)]">
+            {links.map(link => <LibappButtonLink key={link.label} label={link.label} onClick={link.onClick} className="min-h-[var(--messageinfo-link-min-height)]! whitespace-normal! justify-start text-left text-[length:var(--messageinfo-link-font-size)]! leading-[var(--messageinfo-link-line-height)]" />)}
           </div>
         )}
       </div>

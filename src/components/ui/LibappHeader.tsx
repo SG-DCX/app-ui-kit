@@ -2,9 +2,9 @@ import React from 'react';
 import { LibappStatusBar } from './LibappStatusBar';
 import { AppIcon } from '@/components/icons/AppIcon';
 import { LibappTabs } from './LibappTabs';
-import preconnectionHeader from '@/assets/logos/header-preconnection.svg';
+import sgSignature from '@/assets/logos/sg-signature.svg';
 
-export type HeaderVariant = 'home-tabs' | 'search-actions' | 'logout-only' | 'back-only' | 'overlap' | 'preconnection' | 'preconnection-actions';
+export type HeaderVariant = 'home-tabs' | 'search-actions' | 'logout-only' | 'back-only' | 'overlap' | 'surface' | 'preconnection' | 'preconnection-actions';
 
 export interface LibappHeaderProps extends React.HTMLAttributes<HTMLElement> {
   variant?: HeaderVariant;
@@ -32,15 +32,15 @@ export interface LibappHeaderProps extends React.HTMLAttributes<HTMLElement> {
 
 /** Zone de pictogramme du header : 24 × 24, espacée de 24 px, à 16 px du bord. */
 const headerIconButtonClass =
-  'flex h-[var(--header-actions-height)] w-[var(--header-icon-size)] shrink-0 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-current';
+  'libapp-focus-icon libapp-focus-inverse flex h-[var(--header-actions-height)] w-[var(--header-icon-size)] shrink-0 items-center justify-center text-[var(--header-brand-icon)] bg-transparent border-0 cursor-pointer ';
 
-const surfaceIconButtonClass = headerIconButtonClass.replace('text-[var(--header-brand-icon)]', 'text-[var(--header-surface-icon)]');
+const surfaceIconButtonClass = headerIconButtonClass.replace('libapp-focus-inverse ', '').replace('text-[var(--header-brand-icon)]', 'text-[var(--header-surface-icon)]');
 
-/** En-tête mobile, fixe en haut de l’écran par défaut (seul home-tabs se replie au scroll) ; preconnection conserve le dessin officiel de la jauge avant connexion. */
+/** En-tête mobile, fixe en haut de l’écran par défaut (seul home-tabs se replie au scroll) ; surface, preconnection et preconnection-actions sont sur fond blanc. */
 export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
   variant = 'search-actions',
   title = 'Titre',
-  tabs = ['Comptes', 'Emprunter', 'Epargner', 'Assurer'],
+  tabs = ['Comptes', 'Emprunter', 'Épargner', 'Assurer'],
   activeTab = 'Comptes',
   collapsed = false,
   onTabChange,
@@ -64,14 +64,10 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
         ref={ref}
         className={`sticky top-0 z-20 w-full max-w-[var(--header-width)] bg-[var(--header-surface-bg)] text-[var(--header-surface-text-default)] ${className}`}
       >
-        <img
-          src={preconnectionHeader}
-          alt="SG — L’avenir c’est vous"
-          width={390}
-          height={82.583252}
-          fetchPriority="high"
-          className="block w-full h-auto"
-        />
+        <LibappStatusBar tone="dark" />
+        <div className="flex justify-center">
+          <img src={sgSignature} alt="SG — L’avenir c’est vous" width={136} height={29.02} fetchPriority="high" className="block" />
+        </div>
       </header>
     );
   }
@@ -100,7 +96,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
                 <span
                   aria-hidden="true"
                   data-part="notification-badge"
-                  className="absolute left-1/2 top-1/2 flex h-[var(--header-badge-size)] min-w-[var(--header-badge-size)] -translate-y-[calc(100%-2px)] items-center justify-center rounded-full bg-[var(--header-badge-bg)] px-[var(--header-badge-padding-x)] text-[length:var(--header-badge-font-size)] font-bold leading-none text-[var(--header-badge-text)]"
+                  className="absolute left-1/2 top-1/2 flex h-[var(--header-badge-size)] min-w-[var(--header-badge-size)] -translate-y-[calc(100%-var(--spacing-2))] items-center justify-center rounded-[var(--radius-pill)] bg-[var(--header-badge-bg)] px-[var(--header-badge-padding-x)] text-[length:var(--header-badge-font-size)] font-bold leading-[var(--line-height-12)] text-[var(--header-badge-text)]"
                 >
                   {notificationCount}
                 </span>
@@ -111,15 +107,20 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
       </header>
     );
   }
+  // `surface` : même mise en page que les pages internes, sur fond blanc (parcours, étapes).
+  const isSurface = variant === 'surface';
+  const iconButtonClass = isSurface ? surfaceIconButtonClass : headerIconButtonClass;
+
   return (
     <header
       {...props}
       ref={ref}
-      className={`sticky top-0 z-20 w-full max-w-[390px] bg-[var(--header-brand-bg)] text-[var(--header-brand-text-default)] ${
+      data-variant={variant}
+      className={`sticky top-0 z-20 w-full max-w-[var(--header-width)] ${isSurface ? 'bg-[var(--header-surface-bg)] text-[var(--header-surface-text-default)]' : 'bg-[var(--header-brand-bg)] text-[var(--header-brand-text-default)]'} ${
         variant === 'overlap' ? 'pb-[var(--header-overlap-padding-bottom)]' : ''
       } ${className}`}
     >
-      <LibappStatusBar tone="light" />
+      <LibappStatusBar tone={isSurface ? 'dark' : 'light'} />
 
       {variant === 'home-tabs' && (
         <div className="flex flex-col">
@@ -178,36 +179,36 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
                 type="button"
                 onClick={onBack}
                 aria-label="Retour"
-                className={headerIconButtonClass}
+                className={iconButtonClass}
               >
                 <AppIcon name="chevron-down" size={24} className="rotate-90" />
               </button>
             )}
           </div>
 
-          <h1 className="flex-1 text-center text-[16px] font-bold leading-tight line-clamp-2 px-[var(--header-title-padding-x)] text-[var(--header-brand-text-default)]">
+          <h1 className="flex-1 text-center text-[length:var(--font-size-16)] font-bold leading-[var(--line-height-20)] line-clamp-2 px-[var(--header-title-padding-x)]">
             {title}
           </h1>
 
           <div className="w-[var(--header-side-width)] flex items-center justify-end gap-[var(--header-icon-gap)]">
-            {variant === 'search-actions' && (
+            {(variant === 'search-actions' || isSurface) && (
               <>
-                <button
+                {(!isSurface || onSearch) && <button
                   type="button"
                   onClick={onSearch}
                   aria-label="Rechercher"
-                  className={headerIconButtonClass}
+                  className={iconButtonClass}
                 >
                   <AppIcon name="search" size={24} />
-                </button>
-                <button
+                </button>}
+                {(!isSurface || onMore) && <button
                   type="button"
                   onClick={onMore}
                   aria-label="Plus d'options"
-                  className={headerIconButtonClass}
+                  className={iconButtonClass}
                 >
                   <AppIcon name="more-vertical" size={24} />
-                </button>
+                </button>}
               </>
             )}
 
@@ -216,7 +217,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
                 type="button"
                 onClick={onLogout}
                 aria-label="Déconnexion"
-                className={headerIconButtonClass}
+                className={iconButtonClass}
               >
                 <AppIcon name="logout" size={24} />
               </button>
@@ -226,9 +227,9 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
       )}
 
       {variant === 'overlap' && (
-        <div className="absolute left-1/2 bottom-[calc(-1*var(--header-overlap-padding-bottom))] -translate-x-1/2 size-[var(--header-overlap-size)] rounded-[var(--header-overlap-radius)] bg-[var(--header-brand-overlap-bg)] shadow-md flex items-center justify-center overflow-hidden p-[var(--header-overlap-padding)]">
+        <div className="absolute left-1/2 bottom-[calc(-1*var(--header-overlap-padding-bottom))] -translate-x-1/2 size-[var(--header-overlap-size)] rounded-[var(--header-overlap-radius)] bg-[var(--header-brand-overlap-bg)] shadow-[var(--shadow-elevated)] flex items-center justify-center overflow-hidden p-[var(--header-overlap-padding)]">
           {illustration ?? (
-            <div className="w-full h-full rounded-full bg-[var(--color-bg-brand-light)] flex items-center justify-center text-[var(--color-text-brand-default)] font-bold text-xs">
+            <div className="w-full h-full rounded-[var(--radius-pill)] bg-[var(--color-bg-brand-light)] flex items-center justify-center text-[var(--color-text-brand-default)] font-bold text-[length:var(--font-size-12)]">
               SG
             </div>
           )}

@@ -207,7 +207,7 @@
   transform: translateX(18px);
   background: var(--switch-android-thumb-on);
 }
-.system-switch:focus-visible { outline: 2px solid var(--switch-focus-ring); outline-offset: 2px; border-radius: 8px; }
+.system-switch:focus-visible { outline: var(--focus-ring-width) solid var(--switch-focus-ring); outline-offset: var(--focus-ring-offset); border-radius: 8px; }
 .system-switch:disabled { cursor: not-allowed; opacity: 0.5; }
 @media (prefers-reduced-motion: reduce) {
   .system-switch::before, .system-switch-thumb { transition: none; }
@@ -232,7 +232,7 @@
 .connection-key small { font-family: var(--font-heading); font-size: 10px; font-weight: 600; margin-top: var(--primitive-dimension-4); letter-spacing: 0; }
 .connection-zero { grid-column: 2; }
 .connection-delete { grid-column: 3; background: transparent; color: var(--color-icon-secondary); }
-.connection-key:focus-visible, .connection-delete:focus-visible { outline: 2px solid var(--color-border-brand-default); outline-offset: 2px; }
+.connection-key:focus-visible, .connection-delete:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
 .connection-keyboard > [data-system] { margin-top: auto; }
 
 /* Developer handoff simulation: preview-only, never imported by consumers. */
@@ -259,7 +259,7 @@
 .dev-phone[data-inspecting="true"][data-selection="validate"] [data-inspect="validate"],
 .dev-phone[data-inspecting="true"][data-selection="forgotten"] [data-inspect="forgotten"],
 .dev-phone[data-inspecting="true"][data-selection="keyboard"] [data-inspect="keyboard"],
-.dev-phone[data-inspecting="true"][data-selection="header"] header { outline: 2px solid var(--color-border-brand-default); outline-offset: 2px; }
+.dev-phone[data-inspecting="true"][data-selection="header"] header { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
 .dev-phone[data-inspecting="true"] [data-inspect="identifier"]::before { content: '2'; }
 .dev-phone[data-inspecting="true"] [data-inspect="remember"]::before { content: '3'; }
 .dev-phone[data-inspecting="true"] [data-inspect="info"]::before { content: '4'; }
@@ -284,7 +284,7 @@
 .dev-preview-layout { grid-template-columns: minmax(0, 390px); justify-content: center; }
 .connection-inspector-entry { padding: var(--primitive-dimension-16); text-align: center; font-family: var(--font-body); }
 .dev-inspector a, .connection-inspector-entry a { color: var(--color-text-secondary); text-decoration: underline; }
-.dev-inspector a:focus-visible, .connection-inspector-entry a:focus-visible { outline: 2px solid var(--color-border-brand-default); outline-offset: 2px; }
+.dev-inspector a:focus-visible, .connection-inspector-entry a:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
 @media (max-width: 760px) { .dev-inspector-layout { grid-template-columns: minmax(0, 1fr); gap: var(--primitive-dimension-24); } .dev-phone-column { max-width: var(--primitive-dimension-390); width: 100%; margin-inline: auto; } }
 
 /* Preview-only relocation tours share Wero choreography. Geometry and colours remain kit-owned. */

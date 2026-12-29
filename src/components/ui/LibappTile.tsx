@@ -2,7 +2,8 @@ import React from 'react';
 import { AppIcon } from '@/components/icons/AppIcon';
 import { cn } from '@/lib/utils';
 
-export type TileType = 'Simple' | 'CompteDetail' | 'CompteDetail Disabled' | 'Tile Avatar' | 'SoBot';
+/** `CompteDetail À venir` : opération non comptabilisée, contour en pointillé sans ombre ni opacité (contraste RAAM). */
+export type TileType = 'Simple' | 'CompteDetail' | 'CompteDetail À venir' | 'Tile Avatar' | 'SoBot';
 
 export interface LibappTileProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onClick'> {
   type?: TileType;
@@ -35,7 +36,7 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
   className = '',
   ...props
 }, ref) {
-  const isDisabled = type === 'CompteDetail Disabled';
+  const isUpcoming = type === 'CompteDetail À venir';
   const isAvatar = type === 'Tile Avatar';
   const isSoBot = type === 'SoBot';
 
@@ -46,19 +47,19 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
       {...props}
       ref={ref}
       className={cn(`w-full max-w-[var(--tile-width)] ${heightClass} rounded-[var(--tile-radius)] flex transition-colors ${
-        isDisabled
-          ? 'bg-transparent border-[length:var(--tile-border-width)] border-dashed border-[var(--color-border-tertiary)] opacity-75'
+        isUpcoming
+          ? 'bg-[var(--color-bg-surface)] border-[length:var(--tile-border-width)] border-dashed border-[var(--color-border-tertiary)]'
           : 'bg-[var(--color-bg-surface)] shadow-[var(--tile-shadow)]'
       }`, className)}
     >
       {React.createElement(onClick ? 'button' : 'div', {
         ...(onClick ? { type: 'button', onClick } : {}),
-        className: 'flex w-full flex-1 items-center justify-between gap-[var(--tile-gap)] rounded-[var(--tile-radius)] border-0 bg-transparent p-[var(--tile-padding)] text-left focus-visible:outline-2 focus-visible:outline-[var(--color-border-brand-default)]',
+        className: 'libapp-focus flex w-full flex-1 items-center justify-between gap-[var(--tile-gap)] rounded-[var(--tile-radius)] border-0 bg-transparent p-[var(--tile-padding)] text-left ',
       }, <>
       {/* Leading slot */}
       <div className="flex items-center gap-[var(--tile-gap)] min-w-0">
         {isAvatar ? (
-          <div className="size-[var(--tile-avatar-size)] rounded-full bg-[var(--tile-avatar-bg)] text-[var(--color-text-inverse)] flex items-center justify-center text-[20px] font-bold shrink-0">
+          <div className="size-[var(--tile-avatar-size)] rounded-[var(--radius-pill)] bg-[var(--tile-avatar-bg)] text-[var(--color-text-inverse)] flex items-center justify-center text-[length:var(--font-size-20)] font-bold shrink-0">
             {avatarInitials}
           </div>
         ) : isSoBot ? (
@@ -72,14 +73,14 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
         <div className="min-w-0 flex flex-col gap-[var(--tile-text-gap)]">
           <span
             style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
-            className="text-[length:var(--tile-font-size)] font-bold text-[var(--color-text-primary)]"
+            className="text-[length:var(--tile-font-size)] leading-[var(--line-height-22)] font-bold text-[var(--color-text-primary)]"
           >
             {title}
           </span>
           {subtitle && (
             <span
               style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-              className="text-[length:var(--tile-font-size)] text-[var(--color-text-secondary)]"
+              className="text-[length:var(--tile-font-size)] leading-[var(--line-height-22)] text-[var(--color-text-secondary)]"
             >
               {subtitle}
             </span>
@@ -89,10 +90,10 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
 
       {/* Trailing slot */}
       <div className="shrink-0 flex items-center">
-        {(type === 'CompteDetail' || isDisabled) && amount ? (
+        {(type === 'CompteDetail' || isUpcoming) && amount ? (
           <span
             style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
-            className={cn('text-[length:var(--tile-font-size)] font-semibold whitespace-nowrap', amountTone === 'positive' ? 'text-[var(--tile-amount-positive)]' : 'text-[var(--color-text-primary)]')}
+            className={cn('text-[length:var(--tile-font-size)] leading-[var(--line-height-22)] font-semibold whitespace-nowrap', amountTone === 'positive' ? 'text-[var(--tile-amount-positive)]' : 'text-[var(--color-text-primary)]')}
           >
             {amount}
           </span>

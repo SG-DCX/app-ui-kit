@@ -1,5 +1,7 @@
 import React from 'react';
 import { AppIcon } from '@/components/icons/AppIcon';
+import { LibappButton } from './LibappButton';
+import { LibappButtonIcon } from './LibappButtonIcon';
 import { formatFrenchSpacing } from '@/lib/revive-rules';
 
 export type ReviveHomeOffersVariant = 'banner' | 'offer';
@@ -22,7 +24,6 @@ export interface LibappReviveHomeOffersProps extends Omit<React.HTMLAttributes<H
 }
 
 const titleText = 'font-[family-name:var(--revive-title-font)] text-[length:var(--font-size-14)] font-bold leading-[var(--line-height-22)] text-[var(--color-text-primary)]';
-const focus = 'focus-visible:outline-[length:var(--focus-ring-width)] focus-visible:outline-offset-[var(--focus-ring-offset)]';
 
 /** « Les offres du moment » : bandeau de l'accueil ou carte d'accès aux offres. */
 export const LibappReviveHomeOffers = React.forwardRef<HTMLDivElement, LibappReviveHomeOffersProps>(({
@@ -47,7 +48,7 @@ export const LibappReviveHomeOffers = React.forwardRef<HTMLDivElement, LibappRev
         <button
           type="button"
           onClick={onAction}
-          className={`flex min-h-[var(--min-height-56)] w-full cursor-pointer items-center gap-[var(--spacing-16)] rounded-[var(--revive-radius)] border-0 bg-[var(--revive-bg)] p-[var(--revive-padding)] text-left shadow-[var(--revive-shadow)] ${focus} focus-visible:outline-[var(--color-border-brand-default)]`}
+          className={`libapp-focus flex min-h-[var(--min-height-56)] w-full cursor-pointer items-center gap-[var(--spacing-16)] rounded-[var(--revive-radius)] border-0 bg-[var(--revive-bg)] p-[var(--revive-padding)] text-left shadow-[var(--revive-shadow)]`}
         >
           <AppIcon name="gift" size={24} aria-hidden="true" className="shrink-0 text-[var(--color-icon-primary)]" />
           <span className={`min-w-0 flex-1 ${titleText}`}>
@@ -68,7 +69,7 @@ export const LibappReviveHomeOffers = React.forwardRef<HTMLDivElement, LibappRev
   return (
     <div ref={ref} {...props} data-variant="banner" className={`@container relative w-full bg-[var(--reviveoffers-bg)] ${className}`}>
       <div
-        className={`flex min-h-[var(--reviveoffers-height)] max-w-[calc(var(--reviveoffers-max-content)+2*var(--revive-padding))] items-center gap-[var(--spacing-8)] px-[var(--revive-padding)] py-[var(--spacing-8)] @max-[340px]:flex-col @max-[340px]:items-start ${onDismiss ? 'pr-[calc(var(--revive-padding)+var(--revive-close-zone))]' : ''}`}
+        className={`flex min-h-[var(--reviveoffers-height)] items-center gap-[var(--spacing-8)] px-[var(--revive-padding)] py-[var(--spacing-8)] @max-[340px]:flex-col @max-[340px]:items-start ${onDismiss ? 'pr-[calc(var(--revive-padding)+var(--revive-close-zone))]' : ''}`}
       >
         <div className="min-w-0 flex-1 @max-[340px]:w-full @max-[340px]:flex-none">
           <h3 className={`m-0 ${titleText}`}>{heading}</h3>
@@ -78,23 +79,18 @@ export const LibappReviveHomeOffers = React.forwardRef<HTMLDivElement, LibappRev
             </p>
           )}
         </div>
-        <button
-          type="button"
-          onClick={onAction}
-          className={`min-h-[var(--button-sm-height)] min-w-[var(--button-sm-width)] shrink-0 cursor-pointer whitespace-nowrap rounded-[var(--button-radius)] border-0 bg-[var(--reviveoffers-cta-bg)] px-[var(--button-sm-padding-x)] font-[family-name:var(--revive-body-font)] text-[length:var(--font-size-16)] font-semibold leading-[var(--line-height-24)] text-[var(--reviveoffers-cta-text)] ${focus} focus-visible:outline-[var(--reviveoffers-cta-bg)]`}
-        >
+        <LibappButton variant="primary" size="sm" onClick={onAction}>
           {formatFrenchSpacing(ctaLabel)}
-        </button>
+        </LibappButton>
       </div>
       {onDismiss && (
-        <button
-          type="button"
+        <LibappButtonIcon
+          variantStyle="Tertiary"
+          icon={<AppIcon name="close" size={16} aria-hidden="true" />}
           aria-label={dismissLabel}
           onClick={onDismiss}
-          className="absolute right-2 top-2 flex h-[var(--revive-close-zone)] w-[var(--revive-close-zone)] items-center justify-center rounded-full text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--color-text-primary)]"
-        >
-          <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--revive-close-cross)]" />
-        </button>
+          className="absolute right-[var(--spacing-4)] top-[var(--spacing-4)]"
+        />
       )}
     </div>
   );

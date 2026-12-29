@@ -17,7 +17,7 @@ Selon la planche officielle *Anatomy* :
 
 ## Propriétés & Variantes officielles
 * **`Devices` (Variant) :**
-  * `Mobile` *(défaut)* : Largeur fixe de `288px`, hauteur totale `56px`.
+  * `Mobile` *(défaut)* : Largeur fixe de `288px`, hauteur `56px` au minimum, plus si le libellé prend plusieurs lignes.
 * **`value` (number, `0` à `100`) :** Pourcentage d'avancement affiché en tête (`50 %`) et pilotant le remplissage de l'instance `progressbar` (par paliers de `10%` dans la spec Figma : `10%`, `20%`, ..., `100%`).
 * **`label` (string, défaut `"Label"`) :** Texte explicatif affiché sous la barre (`Titre`).
 * **`showPercentage` (boolean, défaut `true`) :** Affiche ou masque l'indicateur chiffré `%` au-dessus de la barre.
@@ -25,7 +25,8 @@ Selon la planche officielle *Anatomy* :
 ## Dimensions & Tokens appliqués
 * **Dimensions globales (`Devices: Mobile`) :**
   * **Largeur totale :** `288px`
-  * **Hauteur totale :** `56px`
+  * **Hauteur :** `56px` au minimum (`--progressbar-height`)
+  * **Espacement minimal :** `4px` entre pourcentage, barre et libellé (`--progressbar-gap`)
 * **Sous-éléments :**
   * **`progressbar` (INSTANCE) :** `288px × 4px` (composée de 10 segments unitaires `10%` à `100%` de `29px × 4px` chacun)
   * **Typographie `%` :** `Heading/H3` — `Montserrat Bold 14px`, couleur `var(--progressbar-percentage-text)` (`#000000`)
@@ -41,6 +42,7 @@ Selon la planche officielle *Anatomy* :
   * Toujours accompagner la barre d'un libellé clair (`Titre`) précisant l'action en cours (ex. *"Chargement de vos documents..."*).
   * Renseigner les attributs ARIA natifs (`role="progressbar"`, `aria-valuenow`, `aria-valuemin={0}`, `aria-valuemax={100}`, `aria-label`) pour la restitution par les lecteurs d'écran.
   * Conserver la largeur standard de `288px` centrée dans le viewport mobile `390px`.
+* **Texte agrandi :** le libellé passe à la ligne et la hauteur suit. Il n'est jamais coupé. La barre rétrécit si son conteneur fait moins de `288px`.
 * **À éviter :**
   * Ne jamais afficher une barre de progression figée indéfiniment sans retour d'état ou message explicatif.
   * Ne pas utiliser `Libapp_ProgressBar` pour afficher une jauge financière de solde ou de plafond de carte (utiliser le composant Jauge dédié).

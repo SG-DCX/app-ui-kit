@@ -9,12 +9,14 @@ describe("Texte agrandi : hauteurs minimales", () => {
     ["LibappTile", ["--tile-simple-height"]],
     ["LibappTabbar", ["--tabbar-row-height"]],
     ["LibappHeader", ["--header-row-height"]],
-    ["LibappTabs", ["--tabs-height", "--tabs-neutral-height"]],
+    ["LibappTabs", ["--tabs-height"]],
     ["LibappInput", ["--input-height", "--input-height-transfer"]],
     ["LibappSearchbar", ["--searchbar-height"]],
     ["LibappOptionCard", ["--optioncard-height"]],
-    ["LibappCBDetail", ["--cbdetail-action-height"]],
+    ["LibappButtonAction", ["--buttonaction-height"]],
     ["LibappProgressBar", ["--progressbar-height"]],
+    ["LibappReviveHome", ["--revivehome-height"]],
+    ["LibappRevive", ["--revive-height"]],
   ];
   for (const [file, tokens] of rows) {
     it(`${file} grandit avec son texte`, () => {

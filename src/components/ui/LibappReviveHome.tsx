@@ -26,11 +26,11 @@ export const LibappReviveHome = forwardRef<HTMLElement, LibappReviveHomeProps>(f
       <h3 className="m-0 text-[length:var(--revivehome-font-size)] font-[family-name:var(--font-heading)] text-[var(--color-text-primary)] font-bold leading-[var(--revivehome-title-line-height)]">{title}</h3>
     </div>
   </>;
-  return <article ref={ref} {...props} className={`w-[var(--revivehome-width)] h-[var(--revivehome-height)] shrink-0 rounded-[var(--revivehome-radius)] bg-[var(--color-bg-surface)] shadow-[var(--shadow-elevated)] flex flex-col gap-[var(--revivehome-gap)] pl-[var(--revivehome-padding-left)] pr-[var(--revivehome-padding-right)] py-[var(--revivehome-padding-y)] font-[family-name:var(--font-body)] text-[length:var(--revivehome-font-size)] leading-[var(--revivehome-line-height)] ${className}`}>
-    <div className="flex items-center justify-between gap-[var(--revivehome-text-gap)]">
+  return <article ref={ref} {...props} className={`w-[var(--revivehome-width)] min-h-[var(--revivehome-height)] relative shrink-0 rounded-[var(--revivehome-radius)] bg-[var(--color-bg-surface)] shadow-[var(--shadow-elevated)] flex flex-col gap-[var(--revivehome-gap)] pl-[var(--revivehome-padding-left)] pr-[var(--revivehome-padding-right)] py-[var(--revivehome-padding-y)] font-[family-name:var(--font-body)] text-[length:var(--revivehome-font-size)] leading-[var(--revivehome-line-height)] ${className}`}>
+    <div className="flex min-h-[var(--size-control-24)] items-center">
       <span className="text-[var(--color-text-secondary)]">{date}</span>
-      <LibappButtonIcon variantStyle="Tertiary" icon={<AppIcon name="close" size={16} aria-hidden="true" />} aria-label={dismissLabel} onClick={onDismiss} className="h-[var(--revivehome-close-size)]! w-[var(--revivehome-close-size)]! p-0! -mr-[var(--revivehome-close-offset)] text-[var(--color-icon-primary)]!" />
+      <LibappButtonIcon variantStyle="Tertiary" icon={<AppIcon name="close" size={16} aria-hidden="true" />} aria-label={dismissLabel} onClick={onDismiss} className="absolute right-[var(--spacing-4)] top-[var(--spacing-4)]" />
     </div>
-    {onClick ? <button type="button" onClick={onClick} className="flex w-full items-center gap-[var(--revivehome-gap)] border-0 bg-transparent p-0 text-left cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)]">{content}</button> : <div className="flex items-center gap-[var(--revivehome-gap)]">{content}</div>}
+    {onClick ? <button type="button" onClick={onClick} className="libapp-focus-text flex w-full items-center gap-[var(--revivehome-gap)] rounded-[var(--revivehome-radius)] border-0 bg-transparent p-0 text-left cursor-pointer ">{content}</button> : <div className="flex items-center gap-[var(--revivehome-gap)]">{content}</div>}
   </article>;
 });

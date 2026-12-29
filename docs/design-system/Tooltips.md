@@ -9,14 +9,14 @@ Bulle d'aide contextuelle ou d'étape de visite guidée (*App tour*) pointant ve
 1. **`Arrow` :** pointe triangulaire sur le bord indiqué par `position` (`Top` | `Bottom` | `Left` | `Right`). `arrowOffset` règle sa position en pourcentage le long du bord (0–100, défaut 50). Le placement protège les coins arrondis ; sa demi-largeur et sa hauteur utilisent `--tooltip-arrow-size`.
 2. **Rangée du haut :** titre à gauche (Montserrat Bold 16/22 px, 2 lignes max, `--tooltip-title-text`) et croix de fermeture 24 × 24 px à droite (« Fermer l'aide »).
 3. **Texte d'accompagnement :** Source Sans Pro Regular 16/22 px, 2 lignes max, `--tooltip-body-text`, 8 px sous le titre.
-4. **Rangée du bas (16 px sous le texte) :** compteur d'étapes à gauche, avec le composant `Tag` `neutral` (ex. « 1/3 »), annoncé « Étape 1 sur 3 », et bouton `LibappButton` primary `sm` 120 × 36 (« Suivant ») à droite.
+4. **Rangée du bas (16 px sous le texte) :** compteur d'étapes à gauche, avec le composant `Tag` `neutral` (ex. « 1/3 »), annoncé « Étape 1 sur 3 », et bouton `LibappButton` primary `sm` 120 × 36 à droite : « Suivant », puis « Terminer » à la dernière étape.
 
 ## Propriétés
-* `title` (2 lignes max), `description` (facultative, 2 lignes max), `step` (défaut 1), `totalSteps` (compteur masqué sans valeur), `ctaLabel` (défaut « Suivant »), `position`, `arrowOffset`, `onNext`, `onClose` (affiche la croix).
+* `title` (2 lignes max), `description` (facultative, 2 lignes max), `step` (défaut 1), `totalSteps` (compteur masqué sans valeur), `ctaLabel` (défaut « Suivant », ou « Terminer » quand `step` atteint `totalSteps`), `position`, `arrowOffset`, `onNext`, `onClose` (affiche la croix).
 
 ## Dimensions & Tokens
 * Largeur `--tooltip-width` (265 px), coins `--tooltip-radius` (12 px), marges `--tooltip-padding` (16 px), ombre `--tooltip-shadow` (= `--shadow-elevated`), sans contour.
-* Fond bulle et flèche : `--tooltip-bg-default`.
+* Fond bulle et flèche : `--tooltip-bg-default` (= `--color-bg-surface`, blanc, comme Modal et Drawer).
 * Typographie : `--tooltip-title-font-size` / `--tooltip-title-line-height`, `--tooltip-body-font-size` / `--tooltip-body-line-height`.
 * Espacements : `--tooltip-text-gap` (8 px), `--tooltip-footer-gap` (16 px), `--tooltip-close-size` (24 px).
 

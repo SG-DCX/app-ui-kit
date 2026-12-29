@@ -8,6 +8,9 @@ Jauge « Bienvenue » du premier écran avant connexion — **son seul usage auj
 - Au centre : « Bienvenue » Montserrat Bold 24 px ; montant Montserrat Bold 32 px suivi de l'œil (24 px, gris) ; phrase Source Sans Pro Regular 14 px grise « Soit N% du seuil max. configuré », calculée depuis `value`.
 - Le titre, la rangée solde + œil et la légende partagent le même axe central. Le montant invisible ne réserve aucune largeur lorsque le solde est masqué : les étoiles, le symbole € et l'œil restent groupés et centrés comme sur la référence.
 
+- La jauge s'arrête à 100 % : elle ne montre pas de dépassement du seuil.
+- Interlignes en tokens sémantiques : titre 24/32 (`--line-height-32`), montant 32/40 (`--line-height-40`), phrase 14/22 (`--line-height-22`).
+
 ## Props
 `value` (0–100), `amount` (formaté), `title`, `caption`, `label`, `hidden`, `onToggleHidden`, `className`.
 

@@ -1,5 +1,7 @@
 import React from 'react';
 import { AppIcon } from '@/components/icons/AppIcon';
+import { LibappButton } from './LibappButton';
+import { LibappButtonIcon } from './LibappButtonIcon';
 import {
   REVIVE_PLACEMENTS,
   resolveRevive,
@@ -7,7 +9,7 @@ import {
 } from '@/lib/revive-rules';
 
 export interface LibappReviveProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
-  /** Hauteur fixe 136 px partout ; accueil : largeur 316 px ; connexion / carte : pleine largeur. */
+  /** 136 px de haut au minimum ; accueil : largeur 316 px ; connexion / carte : pleine largeur. */
   placement?: RevivePlacement;
   /** URL du visuel (87 px de large, toute la hauteur). Sans visuel : variante C. */
   visualSrc?: string | undefined;
@@ -25,7 +27,7 @@ export interface LibappReviveProps extends Omit<React.HTMLAttributes<HTMLElement
   dismissLabel?: string;
 }
 
-const body = 'font-[family-name:var(--revive-body-font)] text-[14px] leading-[22px]';
+const body = 'font-[family-name:var(--revive-body-font)] text-[length:var(--font-size-14)] leading-[var(--line-height-22)]';
 
 export const LibappRevive = React.forwardRef<HTMLElement, LibappReviveProps>(
   (
@@ -56,7 +58,7 @@ export const LibappRevive = React.forwardRef<HTMLElement, LibappReviveProps>(
       <article
         ref={ref}
         data-variant={shown.hasVisual ? (shown.tag ? 'B' : 'A') : 'C'}
-        className={`relative flex h-[var(--revive-height)] shrink-0 overflow-hidden rounded-[var(--revive-radius)] bg-[var(--revive-bg)] text-[var(--revive-text)] shadow-[var(--revive-shadow)] ${
+        className={`relative flex min-h-[var(--revive-height)] shrink-0 overflow-hidden rounded-[var(--revive-radius)] bg-[var(--revive-bg)] text-[var(--revive-text)] shadow-[var(--revive-shadow)] ${
           home ? 'w-[var(--revive-home-width)]' : 'w-full'
         } ${className}`}
         {...rest}
@@ -64,13 +66,13 @@ export const LibappRevive = React.forwardRef<HTMLElement, LibappReviveProps>(
         {shown.hasVisual && (
           <img src={visualSrc} alt="" className="w-[var(--revive-visual-width)] shrink-0 self-stretch object-cover" />
         )}
-        <div className="flex min-w-0 flex-1 flex-col items-start justify-center gap-1 p-[var(--revive-padding)] pr-[calc(var(--revive-padding)+var(--revive-close-zone))]">
+        <div className="flex min-w-0 flex-1 flex-col items-start justify-center gap-[var(--spacing-4)] p-[var(--revive-padding)] pr-[calc(var(--revive-padding)+var(--revive-close-zone))]">
           {shown.tag && (
-            <span className="max-w-full rounded-[4px] bg-[var(--revive-tag-bg)] px-2 font-[family-name:var(--revive-body-font)] text-[14px] font-semibold leading-[20px] text-[var(--revive-tag-text)]">
+            <span className="max-w-full rounded-[var(--radius-4)] bg-[var(--revive-tag-bg)] px-[var(--spacing-8)] font-[family-name:var(--revive-body-font)] text-[length:var(--font-size-14)] font-semibold leading-[var(--line-height-22)] text-[var(--revive-tag-text)]">
               {shown.tag}
             </span>
           )}
-          <h3 className={`w-full font-[family-name:var(--revive-title-font)] text-[14px] font-bold leading-[22px] ${titleLines}`}>
+          <h3 className={`w-full font-[family-name:var(--revive-title-font)] text-[length:var(--font-size-14)] font-bold leading-[var(--line-height-22)] ${titleLines}`}>
             {at < 0 ? (
               shown.title
             ) : (
@@ -84,25 +86,25 @@ export const LibappRevive = React.forwardRef<HTMLElement, LibappReviveProps>(
           {shown.subtitle && <p className={`w-full text-[var(--revive-subtitle-text)] ${body} ${home ? 'line-clamp-1' : ''}`}>{shown.subtitle}</p>}
           {shown.legal && <p className={`w-full text-[var(--revive-subtitle-text)] ${body} ${home ? 'line-clamp-2' : ''}`}>{shown.legal}</p>}
           {shown.cta && (
-            <button
-              type="button"
+            <LibappButton
+              variant="tertiary"
+              iconPosition="right"
+              iconType="arrow"
+              icon={<AppIcon name="chevron-right" variant="compact" size={16} />}
               onClick={onAction}
-              className="flex items-center gap-1 whitespace-nowrap rounded-[4px] font-[family-name:var(--revive-body-font)] text-[16px] font-semibold leading-[24px] text-[var(--revive-cta-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--revive-cta-text)]"
             >
               {shown.cta}
-              <AppIcon name="chevron-right" variant="compact" size={16} aria-hidden="true" className="shrink-0" />
-            </button>
+            </LibappButton>
           )}
         </div>
         {closable && (
-          <button
-            type="button"
+          <LibappButtonIcon
+            variantStyle="Tertiary"
+            icon={<AppIcon name="close" size={16} aria-hidden="true" />}
             aria-label={dismissLabel ?? `Fermer : ${shown.title}`}
             onClick={onDismiss}
-            className="absolute right-2 top-2 flex h-[var(--revive-close-zone)] w-[var(--revive-close-zone)] items-center justify-center rounded-full text-[var(--revive-text)] focus-visible:outline-2 focus-visible:outline-[var(--revive-text)]"
-          >
-            <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--revive-close-cross)]" />
-          </button>
+            className="absolute right-[var(--spacing-4)] top-[var(--spacing-4)]"
+          />
         )}
       </article>
     );

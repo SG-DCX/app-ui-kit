@@ -10,7 +10,7 @@ Le fichier `LogoWero_-_Maj_4_Juillet.svg` est conservé intact sous `src/assets/
 
 Les **70 pictogrammes** de cette bibliothèque sont extraits en vectoriel de la planche officielle `icones_app.pdf` (export Figma du 8 décembre 2026). Les tracés d’origine sont conservés dans `src/components/icons/svg/`. Le composant d’accès est `src/components/icons/AppIcon.tsx` et la galerie visible dans le projet est `/icones`.
 
-Cette bibliothèque est un **primitive du kit** : elle ne modifie pas le nombre de 32 composants LibApp documentés.
+Cette bibliothèque est un **primitive du kit** : elle ne modifie pas le nombre de 34 composants LibApp documentés.
 
 ## Utilisation obligatoire
 
@@ -139,7 +139,7 @@ Les tracés filaires héritent de `currentColor`. Les variantes sélectionnées 
 
 ### Autres exceptions
 
-La planche ne fournit pas tous les pictogrammes nécessaires. Les composants conservent donc provisoirement les icônes suivantes : horloge « Terminer plus tard », contact « HeartHandshake », croix de fermeture, alertes, coche simple, moins, étincelles hors tabbar, bouclier coché, aide SoBot hors tabbar, image et signaux de la barre d’état iOS. Elles ne doivent pas être remplacées par une icône officielle au sens différent.
+La planche ne fournit pas tous les pictogrammes nécessaires. Les composants conservent donc provisoirement les icônes suivantes : horloge en 16 px (« Terminer plus tard »), triangle et cercle « ! » des alertes, coche simple de la case à cocher, moins du champ quantité, contact « HeartHandshake », étincelles hors tabbar, bouclier coché, aide SoBot hors tabbar, et signaux de la barre d’état iOS. L'horloge officielle (`clock`, « Duree_longue » dans la librairie) existe en 24 et 32 px, pas encore en 16. Les alertes de la librairie ne sont que des images en couleur : il manque un tracé. Elles ne doivent pas être remplacées par une icône officielle au sens différent.
 
 ## Tailles, marges et traits (règle DCX)
 

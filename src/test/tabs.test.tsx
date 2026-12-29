@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { LibappTabs } from "@/components/ui/LibappTabs";
@@ -14,12 +15,10 @@ describe("LibappTabs", () => {
     render(<LibappTabs tabs={four} activeTab="A" onTabChange={() => {}} />);
     expect(screen.getAllByRole("tab")).toHaveLength(4);
   });
-  it("version en production : bord à bord, trait foncé, sans rouge", () => {
-    render(<LibappTabs color="neutral" tabs={four.slice(0, 2)} activeTab="A" onTabChange={() => {}} />);
-    expect(screen.getByRole("tablist").className).not.toContain("px-4");
-    const indicator = screen.getByTestId("tabs-indicator").className;
-    expect(indicator).toContain("--tabs-neutral-indicator-active");
-    expect(indicator).not.toContain("--tabs-black-indicator-active");
+  it("utilise la police du kit et n'a plus de version neutral", () => {
+    render(<LibappTabs tabs={four.slice(0, 2)} activeTab="A" onTabChange={() => {}} />);
+    expect(screen.getAllByRole("tab")[0]!.className).toContain("font-[family-name:var(--font-body)]");
+    expect(readFileSync("src/tokens.css", "utf8")).not.toContain("--tabs-neutral-");
   });
   it("trait rouge en noir, blanc en blanc", () => {
     const { rerender } = render(<LibappTabs tabs={four.slice(0, 2)} activeTab="A" onTabChange={() => {}} />);

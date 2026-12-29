@@ -10,7 +10,7 @@ describe("Tag : deux tags natifs", () => {
   it("highlight prune en Regular", () => {
     render(<Tag variant="highlight" label="Découvrir" />);
     const el = screen.getByText("Découvrir");
-    expect(el.className).toContain("font-normal");
+    expect(el.className).toContain("font-[number:var(--font-weight-regular)]");
     expect(el.className).toContain("--tag-highlight-bg");
   });
   it("prune #9F2D62 et anciennes couleurs supprimées", () => {

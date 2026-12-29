@@ -12,7 +12,7 @@ export interface LibappGroupTileItem {
 export interface LibappGroupTileProps extends React.HTMLAttributes<HTMLUListElement> {
   /** 2 à 7 tuiles (Number Tile: 02 → 07). */
   items: LibappGroupTileItem[];
-  /** Affiche le visuel 49×49 à gauche (Show visuel). */
+  /** Affiche le visuel 48×48 à gauche (Show visuel). */
   showVisual?: boolean;
   /** Affiche le texte descriptif (Show text). */
   showText?: boolean;
@@ -45,7 +45,7 @@ export const LibappGroupTile = React.forwardRef<HTMLUListElement, LibappGroupTil
           <button
             type="button"
             onClick={item.onClick}
-            className="w-full min-h-[var(--grouptile-visual-size)] py-[var(--grouptile-padding)] flex items-center gap-[var(--grouptile-gap)] text-left rounded-[var(--grouptile-radius)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--grouptile-focus-ring)]"
+            className="libapp-focus-text w-full min-h-[var(--grouptile-visual-size)] py-[var(--grouptile-padding)] flex items-center gap-[var(--grouptile-gap)] text-left rounded-[var(--grouptile-radius)] "
           >
             {showVisual && (
               <span className={cn('shrink-0 text-[var(--grouptile-visual-icon)] flex items-center justify-center', visualVariant === 'plain' ? 'size-[var(--icon-size-24)] [&>svg]:w-[var(--icon-size-24)] [&>svg]:h-[var(--icon-size-24)]' : 'size-[var(--grouptile-visual-size)] [&>svg]:w-[var(--icon-size-32)] [&>svg]:h-[var(--icon-size-32)] rounded-[var(--grouptile-radius)] bg-[var(--grouptile-visual-bg)]')}>
@@ -53,9 +53,9 @@ export const LibappGroupTile = React.forwardRef<HTMLUListElement, LibappGroupTil
               </span>
             )}
             <span className="flex-1 min-w-0">
-              <span className="block font-[family-name:var(--font-heading)] font-bold text-[length:var(--grouptile-font-size)] text-[var(--grouptile-title-text)]">{item.title}</span>
+              <span className="block font-[family-name:var(--font-heading)] font-bold text-[length:var(--grouptile-font-size)] leading-[var(--line-height-22)] text-[var(--grouptile-title-text)]">{item.title}</span>
               {showText && item.subtitle && (
-                <span className="block font-[family-name:var(--font-body)] text-[length:var(--grouptile-font-size)] text-[var(--grouptile-subtitle-text)]">{item.subtitle}</span>
+                <span className="block font-[family-name:var(--font-body)] text-[length:var(--grouptile-font-size)] leading-[var(--line-height-22)] text-[var(--grouptile-subtitle-text)]">{item.subtitle}</span>
               )}
             </span>
             <AppIcon name="chevron-right" variant="compact" size={16} aria-hidden className="shrink-0 text-[var(--grouptile-chevron-color)]" />

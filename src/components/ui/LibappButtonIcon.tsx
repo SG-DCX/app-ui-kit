@@ -32,7 +32,7 @@ export const LibappButtonIcon: React.FC<LibappButtonIconProps> = ({
     }
     switch (variantStyle) {
       case 'Primary':
-        return 'bg-[var(--buttonicon-primary-bg)] text-[var(--buttonicon-primary-icon)] border-0 hover:opacity-90 cursor-pointer';
+        return 'bg-[var(--buttonicon-primary-bg)] text-[var(--buttonicon-primary-icon)] border-0 hover:opacity-[var(--opacity-hover)] cursor-pointer';
       case 'Secondary':
         return 'bg-[var(--buttonicon-secondary-bg)] text-[var(--buttonicon-secondary-icon)] border-[length:var(--buttonicon-border-width)] border-[var(--buttonicon-secondary-border)] hover:bg-[var(--color-bg-default)] cursor-pointer';
       case 'Tertiary':
@@ -40,14 +40,8 @@ export const LibappButtonIcon: React.FC<LibappButtonIconProps> = ({
     }
   })();
 
-  const focusClasses = `focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] focus-visible:ring-offset-2 ${
-    showFocus ? 'ring-2 ring-[var(--color-border-brand-default)] ring-offset-2' : ''
-  }`;
-
-  // Avec libellé : anneau arrondi autour de la pastille et du texte, à 4 px, au lieu d'un rectangle.
-  const labelFocusClasses = `rounded-[var(--radius-12)] focus-visible:outline-[length:var(--focus-ring-width)] focus-visible:outline-offset-[var(--offset-focus-text)] focus-visible:outline-[var(--color-border-brand-default)] ${
-    showFocus ? 'outline-[length:var(--focus-ring-width)] outline-offset-[var(--offset-focus-text)] outline-[var(--color-border-brand-default)]' : ''
-  }`;
+  // `data-focus` affiche l'anneau en permanence, pour la documentation.
+  const forced = showFocus ? { 'data-focus': true } : {};
 
   const glyph = <span className="size-[var(--size-icon-16)] shrink-0 flex items-center justify-center">{icon}</span>;
 
@@ -57,7 +51,8 @@ export const LibappButtonIcon: React.FC<LibappButtonIconProps> = ({
     return (
       <button
         type="button"
-        className={`inline-flex flex-col items-center gap-[var(--buttonicon-label-gap)] border-0 bg-transparent p-0 ${labelFocusClasses} ${className}`}
+        className={`inline-flex flex-col items-center gap-[var(--buttonicon-label-gap)] border-0 bg-transparent p-0 libapp-focus-text rounded-[var(--radius-12)] ${className}`}
+        {...forced}
         {...props}
       >
         <span
@@ -85,7 +80,8 @@ export const LibappButtonIcon: React.FC<LibappButtonIconProps> = ({
   return (
     <button
       type="button"
-      className={`inline-flex items-center justify-center size-[var(--buttonicon-size)] p-[var(--buttonicon-padding)] rounded-[var(--buttonicon-radius)] transition-all ${focusClasses} ${styleClasses} ${className}`}
+      className={`inline-flex items-center justify-center size-[var(--buttonicon-size)] p-[var(--buttonicon-padding)] rounded-[var(--buttonicon-radius)] transition-all libapp-focus ${styleClasses} ${className}`}
+      {...forced}
       {...props}
     >
       {glyph}

@@ -11,7 +11,7 @@ describe("Variante avec libellé du Libapp_ButtonIcon", () => {
     render(<LibappButtonIcon icon={icon} label="Envoyer" />);
     const { className } = screen.getByRole("button", { name: "Envoyer" });
     expect(className).toContain("rounded-[var(--radius-12)]");
-    expect(className).toContain("focus-visible:outline-offset-[var(--offset-focus-text)]");
+    expect(className).toContain("libapp-focus-text");
   });
   it("affiche le texte sous la pastille et en fait le nom accessible", () => {
     render(<LibappButtonIcon icon={icon} variantStyle="Primary" label="Envoyer" />);

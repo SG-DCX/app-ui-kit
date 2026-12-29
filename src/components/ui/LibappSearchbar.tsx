@@ -1,5 +1,4 @@
 import React, { useRef, useId } from 'react';
-import { X } from 'lucide-react';
 import { AppIcon } from '@/components/icons/AppIcon';
 import { LibappFieldInfo } from './LibappFieldInfo';
 
@@ -56,10 +55,10 @@ export const LibappSearchbar = React.forwardRef<HTMLDivElement, LibappSearchbarP
   };
 
   const borderClasses = (() => {
-    if (context === 'header' && !isError) return 'border-transparent';
-    if (isDisabled) return 'border-[var(--color-border-disabled)]';
-    if (isError) return 'border-[var(--searchbar-border-error)] border-[1.5px]';
-    return 'border-[var(--searchbar-border-default)] focus-within:border-[var(--searchbar-border-active)] focus-within:border-[1.5px]';
+    if (context === 'header' && !isError) return 'border-[length:var(--searchbar-border-width)] border-transparent';
+    if (isDisabled) return 'border-[length:var(--searchbar-border-width)] border-[var(--color-border-disabled)]';
+    if (isError) return 'border-[var(--searchbar-border-error)] border-[length:var(--searchbar-border-width-active)]';
+    return 'border-[length:var(--searchbar-border-width)] border-[var(--searchbar-border-default)] focus-within:border-[var(--searchbar-border-active)] focus-within:border-[length:var(--searchbar-border-width-active)]';
   })();
 
   return (
@@ -86,7 +85,7 @@ export const LibappSearchbar = React.forwardRef<HTMLDivElement, LibappSearchbarP
 
       <form
         onSubmit={handleFormSubmit}
-        className={`flex min-h-[var(--searchbar-height)] w-full items-center gap-[var(--searchbar-action-gap)] rounded-[var(--searchbar-radius)] border pl-4 pr-[var(--searchbar-action-inset)] transition-colors ${
+        className={`flex min-h-[var(--searchbar-height)] w-full items-center gap-[var(--searchbar-action-gap)] rounded-[var(--searchbar-radius)] pl-[var(--searchbar-padding-left)] pr-[var(--searchbar-action-inset)] transition-colors ${
           isDisabled
             ? 'bg-[var(--searchbar-bg-disabled)]'
             : 'bg-[var(--searchbar-bg-default)]'
@@ -103,7 +102,7 @@ export const LibappSearchbar = React.forwardRef<HTMLDivElement, LibappSearchbarP
           placeholder={placeholder}
           aria-label={label || placeholder}
           aria-invalid={isError}
-          className="flex-1 min-w-0 bg-transparent border-0 text-[14px] text-[var(--searchbar-text-default)] placeholder:text-[var(--searchbar-text-placeholder)] caret-[var(--searchbar-caret-color)] focus:outline-none disabled:text-[var(--color-text-disabled)] [&::-webkit-search-cancel-button]:hidden"
+          className="flex-1 min-w-0 bg-transparent border-0 text-[length:var(--font-size-14)] leading-[var(--line-height-22)] text-[var(--searchbar-text-default)] placeholder:text-[var(--searchbar-text-placeholder)] caret-[var(--searchbar-caret-color)] focus:outline-none disabled:text-[var(--color-text-disabled)] [&::-webkit-search-cancel-button]:hidden"
         />
 
         {value.length > 0 && !isDisabled && (
@@ -111,9 +110,9 @@ export const LibappSearchbar = React.forwardRef<HTMLDivElement, LibappSearchbarP
             type="button"
             onClick={handleClear}
             aria-label="Effacer la recherche"
-            className="flex h-[var(--searchbar-action-size)] w-[var(--searchbar-action-size)] shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-[var(--searchbar-clear-bg)] text-[var(--searchbar-clear-icon)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] focus-visible:ring-offset-2"
+            className="libapp-focus flex h-[var(--searchbar-action-size)] w-[var(--searchbar-action-size)] shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] border-0 bg-[var(--searchbar-clear-bg)] text-[var(--searchbar-clear-icon)] "
           >
-            <X className="h-[var(--searchbar-clear-icon-size)] w-[var(--searchbar-clear-icon-size)]" strokeWidth={2} />
+            <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--searchbar-clear-icon-size)]" />
           </button>
         )}
 
@@ -121,10 +120,10 @@ export const LibappSearchbar = React.forwardRef<HTMLDivElement, LibappSearchbarP
           type="submit"
           disabled={isDisabled}
           aria-label="Lancer la recherche"
-          className={`flex h-[var(--searchbar-action-size)] w-[var(--searchbar-action-size)] shrink-0 items-center justify-center rounded-full border-0 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)] focus-visible:ring-offset-2 ${
+          className={`libapp-focus flex h-[var(--searchbar-action-size)] w-[var(--searchbar-action-size)] shrink-0 items-center justify-center rounded-[var(--radius-pill)] border-0 transition-opacity ${
             isDisabled
               ? 'bg-[var(--searchbar-action-bg-disabled)] cursor-not-allowed'
-              : 'bg-[var(--searchbar-action-bg-default)] cursor-pointer hover:opacity-90'
+              : 'bg-[var(--searchbar-action-bg-default)] cursor-pointer hover:opacity-[var(--opacity-hover)]'
           }`}
         >
           <AppIcon name="search" className="h-[var(--searchbar-clear-icon-size)] w-[var(--searchbar-clear-icon-size)] text-[var(--searchbar-action-icon)]" />
