@@ -10428,6 +10428,18 @@
             "figmaEffectStyle": "Shadow/Elevated"
           }
         }
+      },
+      "close-icon-size": {
+        "$type": "dimension",
+        "$value": "{semantic.size.icon.16}",
+        "$description": "Taille de la croix. Composant : Tooltips.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--tooltip-close-icon-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "tooltip/close-icon-size"
+          }
+        }
       }
     },
     "jauge": {

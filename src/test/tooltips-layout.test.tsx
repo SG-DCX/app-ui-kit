@@ -27,4 +27,15 @@ describe("Tooltips selon la capture DCX", () => {
     expect(counter.className).toContain("bg-[var(--tag-neutral-bg)]");
     expect(counter.getAttribute("role")).toBe("img");
   });
+  it("écrit le titre en SemiBold et dessine la croix en 16 px dans une zone de 24 px", () => {
+    ui();
+    expect(screen.getByRole("heading", { name: "Le titre" }).className).toContain("font-semibold");
+    const close = screen.getByRole("button", { name: "Fermer l'aide" });
+    expect(close.className).toContain("h-[var(--tooltip-close-size)]");
+    expect(close.querySelector("svg")?.getAttribute("width")).toBe("16");
+  });
+  it("porte l'ombre sur la bulle et sa pointe", () => {
+    ui();
+    expect(screen.getByRole("dialog").className).toContain("[filter:drop-shadow(var(--tooltip-shadow))]");
+  });
 });
