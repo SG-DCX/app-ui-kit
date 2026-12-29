@@ -103,6 +103,7 @@
   --primitive-dimension-1-5: 1.5px;
   --primitive-dimension-1-8: 1.8px;
   --primitive-dimension-2: 2px;
+  --primitive-dimension-2-5: 2.5px;
   --primitive-dimension-2-1: 2.1px;
   --primitive-dimension-2-4: 2.4px;
   --primitive-dimension-3: 3px;
@@ -115,6 +116,7 @@
   --primitive-dimension-14: 14px;
   --primitive-dimension-15: 15px;
   --primitive-dimension-17: 17px;
+  --primitive-dimension-18: 18px;
   --primitive-dimension-19: 19px;
   --primitive-dimension-20: 20px;
   --primitive-dimension-22: 22px;
@@ -239,6 +241,14 @@
   --header-badge-text: var(--color-text-inverse);
   --header-collapse-duration: var(--primitive-duration-250);
   --header-collapse-easing: var(--primitive-easing-standard);
+  --header-row-height: var(--primitive-dimension-48);
+  --header-title-padding-x: var(--primitive-dimension-8);
+  --header-tabs-margin-bottom: var(--primitive-dimension-16);
+  --header-overlap-size: var(--primitive-dimension-56);
+  --header-overlap-radius: var(--primitive-dimension-12);
+  --header-overlap-padding: var(--primitive-dimension-6);
+  --header-overlap-padding-bottom: var(--primitive-dimension-28);
+  --header-badge-padding-x: var(--primitive-dimension-3);
 
   /* Libapp_Tabbar */
   --statusbar-height: var(--primitive-dimension-54);
@@ -247,6 +257,7 @@
   --statusbar-font-size: var(--primitive-dimension-17);
   --statusbar-text-light: var(--color-text-inverse);
   --statusbar-text-dark: var(--color-text-primary);
+  --statusbar-icon-gap: var(--primitive-dimension-6);
   --home-indicator-height: var(--primitive-dimension-34);
   --home-indicator-bottom: var(--primitive-dimension-8);
   --home-indicator-bar-width: var(--primitive-dimension-134);
@@ -270,6 +281,9 @@
   --tabbar-badge-bg: var(--color-bg-brand-default);
   --tabbar-conversation-badge-width: var(--primitive-dimension-19);
   --tabbar-conversation-badge-height: var(--primitive-dimension-13);
+  --tabbar-icon-size: var(--primitive-dimension-24);
+  --tabbar-item-gap: var(--primitive-dimension-4);
+  --tabbar-border-width: var(--primitive-dimension-1);
 
   /* Libapp_Tabs */
   --tabs-gap: var(--primitive-dimension-16);
@@ -281,6 +295,9 @@
   --tabs-white-indicator-active: var(--color-border-inverse);
   --tabs-black-text-default: var(--color-text-primary);
   --tabs-black-indicator-active: var(--color-border-brand-default);
+  --tabs-height: var(--primitive-dimension-42);
+  --tabs-padding-x: var(--primitive-dimension-16);
+  --tabs-indicator-height: var(--primitive-dimension-2-5);
 
   /* Libapp_Button */
   --button-radius: var(--primitive-dimension-pill);
@@ -447,6 +464,9 @@
   --progressstep-badge-text: var(--color-text-inverse);
   --progressstep-counter-text: var(--color-text-secondary);
   --progressstep-title-text: var(--color-text-primary);
+  --progressstep-gap: var(--primitive-dimension-8);
+  --progressstep-bar-height: var(--primitive-dimension-8);
+  --progressstep-title-font-size: var(--primitive-dimension-18);
 
   /* Libapp_Quickaccess */
   --quickaccess-bg-default: var(--color-bg-brand-light);
@@ -585,6 +605,9 @@
 
   /* Libapp_Title */
   --title-text-default: var(--color-text-primary);
+  --title-gap: var(--primitive-dimension-8);
+  --title-icon-size: var(--primitive-dimension-16);
+  --title-action-size: var(--primitive-dimension-24);
 
   /* Libapp_MessageInfo */
   --messageinfo-bg: var(--color-bg-status-info-light);
