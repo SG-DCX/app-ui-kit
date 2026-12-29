@@ -4159,6 +4159,18 @@
           }
         }
       },
+      "focus-text": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.4}",
+        "$description": "Décalage. Entre un bouton sans fond ni contour et son contour de focus.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--offset-focus-text",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "offset/focus-text"
+          }
+        }
+      },
       "overlap": {
         "$type": "dimension",
         "$value": "{primitive.dimension.28}",

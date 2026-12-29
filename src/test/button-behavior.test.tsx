@@ -45,6 +45,12 @@ describe("boutons sans troncature", () => {
       expect(className).not.toMatch(/focus-visible:ring|outline-none/);
     }
   });
+  it("écarte l'anneau de focus du tertiaire de 4 px, sur fond clair comme sur fond rouge", () => {
+    render(<>{(["default", "inverse"] as const).map((t) => <LibappButton key={t} variant="tertiary" tone={t} icon={<svg />}>{t}</LibappButton>)}<LibappButton>Continuer</LibappButton></>);
+    for (const name of ["default", "inverse"]) expect(screen.getByRole("button", { name }).className).toContain("outline-offset-[var(--offset-focus-text)]");
+    expect(screen.getByRole("button", { name: "Continuer" }).className).not.toContain("--offset-focus-text");
+    expect(readFileSync("src/tokens.css", "utf8")).toContain("--offset-focus-text: var(--primitive-dimension-4);");
+  });
   it("affiche le pictogramme obligatoire du bouton tertiaire en blanc", () => {
     render(<LibappButton variant="tertiary" tone="inverse" icon={<svg data-testid="picto" />}>Terminer plus tard</LibappButton>);
     const b = screen.getByRole("button", { name: "Terminer plus tard" });

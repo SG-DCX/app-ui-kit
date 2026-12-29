@@ -228,6 +228,7 @@
   --size-pointer-16: var(--primitive-dimension-16);
   --offset-focus-inner: var(--primitive-dimension-1);
   --offset-focus: var(--primitive-dimension-2);
+  --offset-focus-text: var(--primitive-dimension-4);
   --offset-overlap: var(--primitive-dimension-28);
   --offset-above-tabbar: var(--primitive-dimension-92);
   --layout-bubble-width: var(--primitive-dimension-265);

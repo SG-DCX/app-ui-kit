@@ -296,7 +296,7 @@ Bouton d'action principal de l'application mobile Société Générale (DS App) 
 * **Rayon :** `--button-radius` (pilule).
 * **Tailles :** `--button-lg-height` / `--button-lg-width` (248 × 48, fixe), `--button-sm-height` / `--button-sm-width` (36 × 120).
 * **Typographie :** `Text/SemiBold 16px`.
-* **Focus :** anneau de 2 px à 2 px du bouton (`--focus-ring-width`, `--focus-ring-offset`). Rouge (`--color-border-brand-default`) sur fond clair ; **blanc** (`--color-border-inverse`) avec `tone="inverse"`, sur fond rouge ou sombre.
+* **Focus :** anneau de 2 px à 2 px du bouton (`--focus-ring-width`, `--focus-ring-offset`), à 4 px du `tertiary` (`--offset-focus-text`). Rouge (`--color-border-brand-default`) sur fond clair ; **blanc** (`--color-border-inverse`) avec `tone="inverse"`, sur fond rouge ou sombre.
 * **Couleurs :** `--button-primary-bg-default` / `--button-primary-text-default`, `--button-primary-inverse-bg` / `--button-primary-inverse-text`, `--button-secondary-border-default` / `--button-secondary-text-default`, `--button-secondary-inverse-border` / `--button-secondary-inverse-text`, `--button-tertiary-text-default`, `--button-tertiary-inverse-text`.
 
 ## Règles d'usage (À faire / À éviter)
@@ -1382,7 +1382,7 @@ Trois niveaux : primitives (`--primitive-dimension-16`), sémantique (`--spacing
 | Texte | `--font-size-11` à `-32`, `--line-height-12` à `-40`, `--font-weight-regular`, `-semibold`, `-bold` | Police, interligne et graisse, si aucun style de texte ne convient |
 | Hauteur minimale | `--min-height-44`, `-48`, `-54`, `-56`, `-76`, `-80`, `-96`, `-136` | Rangées, tuiles, bannières : la hauteur grandit avec le texte |
 | Petits éléments | `--size-visual-*`, `--size-badge-*`, `--size-bar-*`, `--size-pointer-*` | Visuels, pastilles, barres, flèches de bulle |
-| Décalage | `--offset-focus`, `--offset-focus-inner`, `--offset-overlap`, `--offset-above-tabbar` | Positions, jamais des espacements |
+| Décalage | `--offset-focus`, `--offset-focus-inner`, `--offset-focus-text`, `--offset-overlap`, `--offset-above-tabbar` | Positions, jamais des espacements |
 | Mouvement | `--motion-duration-fast`, `-standard`, `-slow`, `--motion-easing-standard` | 150, 250 et 900 ms |
 | Fonds, filets, voiles | `--color-bg-subtle`, `-muted`, `-dark`, `-highlight`, `--color-border-divider`, `--color-overlay-default`, `-tour` | Pistes, tags, séparateurs, fenêtres |
 
