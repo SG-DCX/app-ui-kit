@@ -67,7 +67,7 @@ export const LibappReviveHomeOffers = React.forwardRef<HTMLDivElement, LibappRev
   return (
     <div ref={ref} {...props} data-variant="banner" className={`@container relative w-full bg-[var(--reviveoffers-bg)] ${className}`}>
       <div
-        className={`flex min-h-[var(--reviveoffers-height)] max-w-[calc(var(--reviveoffers-max-content)+2*var(--revive-padding))] items-center gap-[var(--spacing-8)] px-[var(--revive-padding)] py-[var(--spacing-8)] @max-[340px]:flex-col @max-[340px]:items-start ${onDismiss ? 'pr-[calc(var(--revive-padding)+var(--revive-close-zone))]' : ''}`}
+        className={`flex min-h-[var(--reviveoffers-height)] items-center gap-[var(--spacing-8)] px-[var(--revive-padding)] py-[var(--spacing-8)] @max-[340px]:flex-col @max-[340px]:items-start ${onDismiss ? 'pr-[calc(var(--revive-padding)+var(--revive-close-zone))]' : ''}`}
       >
         <div className="min-w-0 flex-1 @max-[340px]:w-full @max-[340px]:flex-none">
           <h3 className={`m-0 ${titleText}`}>{heading}</h3>

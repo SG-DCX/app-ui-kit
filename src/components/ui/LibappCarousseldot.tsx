@@ -1,6 +1,7 @@
 import React from 'react';
 
 export interface LibappCarousseldotProps {
+  /** De 2 à 10. Au-delà, afficher « 1 sur 12 » avec des flèches. */
   totalItems: number;
   activeIndex: number;
   onSelect: (index: number) => void;
@@ -8,6 +9,8 @@ export interface LibappCarousseldotProps {
   getDotAriaLabel?: (index: number, total: number) => string;
   className?: string;
 }
+
+export const CAROUSSELDOT_MAX_ITEMS = 10;
 
 export const LibappCarousseldot: React.FC<LibappCarousseldotProps> = ({
   totalItems,
@@ -19,23 +22,25 @@ export const LibappCarousseldot: React.FC<LibappCarousseldotProps> = ({
   className = '',
 }) => {
   if (totalItems <= 1) return null;
+  if (totalItems > CAROUSSELDOT_MAX_ITEMS)
+    console.warn(`[LibappCarousseldot] ${totalItems} éléments pour ${CAROUSSELDOT_MAX_ITEMS} au maximum : afficher « 1 sur ${totalItems} » avec des flèches.`);
 
   return (
     <ul
       aria-label={ariaLabel}
-      className={`inline-flex items-center justify-center gap-[var(--carouseldot-gap)] h-[var(--carouseldot-touch-size)] m-0 p-0 list-none ${className}`}
+      className={`inline-flex max-w-full items-center justify-center gap-[var(--carouseldot-gap)] h-[var(--carouseldot-touch-size)] m-0 p-0 list-none ${className}`}
     >
       {Array.from({ length: totalItems }).map((_, index) => {
         const isActive = index === activeIndex;
 
         return (
-          <li key={index} className="flex items-center justify-center">
+          <li key={index} className="flex w-[var(--carouseldot-touch-size)] min-w-[var(--carouseldot-touch-size-min)] shrink items-center justify-center">
             <button
               type="button"
               onClick={() => onSelect(index)}
               aria-current={isActive ? 'true' : undefined}
               aria-label={getDotAriaLabel(index, totalItems)}
-              className="libapp-focus group flex items-center justify-center w-[var(--carouseldot-touch-size)] h-[var(--carouseldot-touch-size)] p-0 bg-transparent border-0 rounded-[var(--radius-pill)] cursor-pointer "
+              className="libapp-focus group flex items-center justify-center w-full h-[var(--carouseldot-touch-size)] p-0 bg-transparent border-0 rounded-[var(--radius-pill)] cursor-pointer "
             >
               {/* Différenciation visuelle par taille + forme + couleur (WCAG) :
                   actif = disque rouge plein cerclé de rouge, inactif = anneau gris. */}

@@ -15,6 +15,8 @@ describe("Texte agrandi : hauteurs minimales", () => {
     ["LibappOptionCard", ["--optioncard-height"]],
     ["LibappButtonAction", ["--buttonaction-height"]],
     ["LibappProgressBar", ["--progressbar-height"]],
+    ["LibappReviveHome", ["--revivehome-height"]],
+    ["LibappRevive", ["--revive-height"]],
   ];
   for (const [file, tokens] of rows) {
     it(`${file} grandit avec son texte`, () => {

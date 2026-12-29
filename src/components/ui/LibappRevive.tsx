@@ -7,7 +7,7 @@ import {
 } from '@/lib/revive-rules';
 
 export interface LibappReviveProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
-  /** Hauteur fixe 136 px partout ; accueil : largeur 316 px ; connexion / carte : pleine largeur. */
+  /** 136 px de haut au minimum ; accueil : largeur 316 px ; connexion / carte : pleine largeur. */
   placement?: RevivePlacement;
   /** URL du visuel (87 px de large, toute la hauteur). Sans visuel : variante C. */
   visualSrc?: string | undefined;
@@ -56,7 +56,7 @@ export const LibappRevive = React.forwardRef<HTMLElement, LibappReviveProps>(
       <article
         ref={ref}
         data-variant={shown.hasVisual ? (shown.tag ? 'B' : 'A') : 'C'}
-        className={`relative flex h-[var(--revive-height)] shrink-0 overflow-hidden rounded-[var(--revive-radius)] bg-[var(--revive-bg)] text-[var(--revive-text)] shadow-[var(--revive-shadow)] ${
+        className={`relative flex min-h-[var(--revive-height)] shrink-0 overflow-hidden rounded-[var(--revive-radius)] bg-[var(--revive-bg)] text-[var(--revive-text)] shadow-[var(--revive-shadow)] ${
           home ? 'w-[var(--revive-home-width)]' : 'w-full'
         } ${className}`}
         {...rest}

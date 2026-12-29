@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { LibAppDrawer } from "@/components/ui/LibAppDrawer";
 import { LibappAppTour } from "@/components/ui/LibappAppTour";
 import { Tooltips } from "@/components/ui/Tooltips";
+import { LibappCarousseldot } from "@/components/ui/LibappCarousseldot";
+import { LibappJauge } from "@/components/ui/LibappJauge";
 import { LibappMessageInfo } from "@/components/ui/LibappMessageInfo";
 import { LibappModal } from "@/components/ui/LibappModal";
 import { LibappToaster } from "@/components/ui/LibappToaster";
@@ -180,5 +182,21 @@ describe("Tooltips : bouton", () => {
     expect(screen.getByRole("button", { name: "J'ai compris" })).toBeInTheDocument();
     rerender(<Tooltips title="Étape" />);
     expect(screen.getByRole("button", { name: "Suivant" })).toBeInTheDocument();
+  });
+});
+
+describe("Carousseldot et Jauge : limites", () => {
+  it("affiche jusqu'à 10 points, et prévient au-delà", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const { rerender } = render(<LibappCarousseldot totalItems={10} activeIndex={9} onSelect={() => {}} />);
+    expect(screen.getAllByRole("button")).toHaveLength(10);
+    expect(warn).not.toHaveBeenCalled();
+    rerender(<LibappCarousseldot totalItems={11} activeIndex={0} onSelect={() => {}} />);
+    expect(warn).toHaveBeenCalledOnce();
+    warn.mockRestore();
+  });
+  it("arrête la jauge à 100 %", () => {
+    render(<LibappJauge value={130} amount="2 345,56 €" />);
+    expect(screen.getByRole("meter")).toHaveAttribute("aria-valuenow", "100");
   });
 });

@@ -101,7 +101,7 @@
 | **Cartes & Tuiles Métier** | `Libapp_AmountTile` | `LibappAmountTile.tsx` | `Libapp_AmountTile.md` | Tuile plafond financier (`358px`) avec ventilation ou `Libapp_ProgressBar` et CTA `Augmenter` |
 | **Cartes & Tuiles Métier** | `Libapp_CB Detail` | `LibappCBDetail.tsx` | `Libapp_CBDetail.md` | Visuel carte bancaire (`286×176px`) + 2 `Libapp_ButtonAction` (`Changer ma carte`, `Ajouter une option`) |
 | **Cartes & Tuiles Métier** | `Libapp_OptionCard` | `LibappOptionCard.tsx` | `Libapp_OptionCard.md` | Carte option carte pleine largeur (`390×112px`) avec photo à gauche et statut `Actif` / `Non souscrit` |
-| **Cartes & Tuiles Métier** | `Libapp_ReviveHome` | `LibappReviveHome.tsx` | `Libapp_ReviveHome.md` | Modèle unique d’alerting (316 × 136 px), date et croix en haut, pictogramme carré, compte et titre |
+| **Cartes & Tuiles Métier** | `Libapp_ReviveHome` | `LibappReviveHome.tsx` | `Libapp_ReviveHome.md` | Modèle unique d’alerting (316 px de large, 136 px de haut au minimum), date et croix en haut, pictogramme carré, compte et titre |
 | **Cartes & Tuiles Métier** | `Libapp_ReviveHomeOffers` | `LibappReviveHomeOffers.tsx` | `Libapp_ReviveHomeOffers.md` | `"Les offres du moment"` : bandeau pleine largeur avec bouton (`banner`) ou carte avec cadeau et chevron (`offer`) |
 | **Feedback & Progression** | `Libapp_Jauge` | `LibappJauge.tsx` | `Libapp_Jauge.md` | Jauge de seuil en arc à extrémités arrondies pour la pré-connexion |
 | **Feedback & Progression** | `Libapp_ProgressBar` | `LibappProgressBar.tsx` | `Libapp_ProgressBar.md` | Barre de progression linéaire (`288px`, 56 px au minimum) avec `%` en `Montserrat Bold 14px` et piste verte `#29873D` |
@@ -531,7 +531,7 @@ Le lecteur d'écran lit « Carte se terminant par 6773 » au lieu des astérisqu
 Indicateur de pagination interactive permettant de visualiser la position courante et de naviguer directement entre les éléments d'un carrousel horizontal (ex. cartes de comptes sur la Home Page `HP`, offres du moment, cartes bancaires ou diapositives d'onboarding).
 
 * **Règle d'accessibilité fondamentale :** Ce composant **n'est pas** un simple indicateur décoratif. Chaque point doit être un véritable bouton interactif (`<button>`), focusable au clavier, doté d'un nom accessible explicite et d'une différenciation visuelle qui ne repose pas uniquement sur la couleur (variation de taille ou de forme entre l'état actif et inactif).
-* **Alternative recommandée :** Lorsque le nombre d'éléments est élevé ou que la précision est critique, compléter ou remplacer les dots par un compteur textuel (`"1 sur 3"`) et des flèches de navigation explicites.
+* **Alternative recommandée :** Au-delà de 10 éléments, remplacer les points par un compteur textuel (`"1 sur 12"`) et des flèches de navigation explicites.
 
 ## Anatomie
 1. **Conteneur de pagination (`Container`) :** Liste sémantique (`<ul>` ou `role="tablist"`) avec label accessible (`aria-label="Pagination du carrousel"`), regroupant horizontalement les points.
@@ -542,14 +542,14 @@ Indicateur de pagination interactive permettant de visualiser la position couran
 
 ## Propriétés & Variantes officielles
 * **`Component` (Variant) :**
-  * `Default` : Configuration standard horizontale (jusqu'à 6 instances `Libapp_Dot` dans la planche de référence).
-* **`totalItems` (number) :** Nombre total de diapositives/cartes dans le carrousel (recommandé : `2` à `6` max).
+  * `Default` : Configuration standard horizontale (de 2 à 10 points).
+* **`totalItems` (number) :** Nombre total de diapositives/cartes dans le carrousel (de `2` à `10`).
 * **`activeIndex` (number) :** Index (base `0`) de l'élément actuellement affiché dans le carrousel.
 * **`onSelect` (callback `(index: number) => void`) :** Synchronise le changement de slide lors du clic ou de l'activation clavier (`Entrée` / `Espace`).
 * **`itemLabelPrefix` (string, défaut `"Aller à l'élément"`) :** Préfixe utilisé pour générer le nom accessible de chaque point (`"Aller à l'élément X sur Y"`).
 
 ## Dimensions & Tokens appliqués
-* **Largeur du conteneur (pour 6 dots) :** `212px`
+* **Largeur du conteneur :** `212px` pour 6 points, `356px` pour 10 : la rangée tient dans les marges d'un écran de `390px`. Sur un écran plus étroit, les zones tactiles se resserrent jusqu'à `24px` (`--carouseldot-touch-size-min`).
 * **Hauteur du conteneur :** `33px`
 * **Instance `Libapp_Dot` (×6) :** `32px × 32px` (zone tactile unitaire)
 * **Espacement entre les points (`gap`) :** `4px` (calculé : `(212 - 6 × 32) / 5 = 4px`)
@@ -569,6 +569,8 @@ Indicateur de pagination interactive permettant de visualiser la position couran
   * Ne jamais utiliser de simples `<div>` ou `<span>` non focusables.
   * Ne jamais utiliser `Libapp_Carousseldot` comme simple indicateur visuel sans interaction ni label accessible.
   * Ne jamais s'appuyer uniquement sur un changement de couleur pour indiquer le point actif.
+
+
 
 
 ---
@@ -1017,7 +1019,7 @@ Notification d’alerting uniquement. Un seul modèle, conforme à la capture du
 ## Anatomie
 - Première ligne : date grise à gauche, croix noire à droite (zone cliquable 24 px).
 - Contenu : pictogramme officiel `AppIcon` de 32 px dans un carré de 48 px sur fond `--revivehome-visual-bg` ; à droite, ligne de compte grise puis titre Montserrat Bold 14/22.
-- Carte blanche, radius 8 px, ombre Elevated, sans contour. Format fixe 316 × 136 px, de même hauteur que les bannières Revive ; prévoir un contenu adapté sans troncature. Padding gauche 16 px, droit 24 px, écart 16 px.
+- Carte blanche, radius 8 px, ombre Elevated, sans contour. Largeur 316 px, hauteur 136 px **au minimum** : elle grandit avec un titre long ou un texte agrandi, sans rien couper. Dans le carrousel, toutes les tuiles prennent la hauteur de la plus grande. Padding gauche 16 px, droit 24 px, écart 16 px.
 
 ## API
 `title`, `info`, `date` et `onDismiss` sont obligatoires. `icon` personnalise le pictogramme officiel (portefeuille par défaut). `dismissLabel` nomme la fermeture. `onClick` rend le contenu activable au clavier, indépendamment de la croix. `className`, ref et attributs HTML sont transmis.
@@ -1032,6 +1034,8 @@ Refonte de la famille Revive en cours. Le statut **Prochain** est conservé pour
   title="Vous avez reçu un virement instantané" onDismiss={dismissAlert} />
 ```
 
+
+
 ---
 
 # Composant : Libapp_ReviveHomeOffers
@@ -1044,7 +1048,7 @@ Mène aux offres : « Les offres du moment ». Deux versions dans le code, trois
 ## Variantes
 | `variant` | Librairie Figma | Usage | Dessin |
 |---|---|---|---|
-| `banner` (défaut) | 390, Default | Version par défaut, bandeau gris bord à bord | Fond `--reviveoffers-bg`, sans arrondi ni ombre, 76 px de haut minimum, texte à gauche et bouton à droite |
+| `banner` (défaut) | 390, Default | Version par défaut, bandeau gris bord à bord | Fond `--reviveoffers-bg`, sans arrondi ni ombre, toute la largeur de l'écran, 76 px de haut minimum, texte à 16 px du bord gauche et bouton à 16 px du bord droit |
 | `banner` sous 340 px | 320, Default | Petit écran, automatique | Même bandeau, bouton sous le texte ; le sous-titre reste affiché |
 | `offer` | Offer | Version compacte, quand il faut gagner de la hauteur ; pas bord à bord, mais dans les marges de 16 px pour garder de l'espace autour | Carte blanche, arrondi 8 px, ombre `--shadow-elevated`, 56 px de haut minimum, cadeau 24 px, titre avec mots en rouge, chevron 16 px |
 
@@ -1069,6 +1073,8 @@ Montserrat Bold 14/22, Source Sans Pro Regular 14/22. Bouton aux dimensions `--b
 <LibappReviveHomeOffers onAction={openOffers} onDismiss={close} />
 <LibappReviveHomeOffers variant="offer" onAction={openOffers} />
 ```
+
+
 
 
 ---
@@ -1525,7 +1531,7 @@ Pour une maquette, utiliser ces tokens entre les composants. Ne pas utiliser de 
 
 * **Fond de page :** `#FBFBFB` (`--color-bg-default` → `--primitive-color-grey-50`), jamais le gris `#F4F5F6` des maquettes.
 * **Accueil :** cartes et notifications à `16px` sous le header, sans chevauchement.
-* **Notifications de l'accueil :** modèle unique d’alerting `Libapp_ReviveHome`, partagé avec les bannières `LibappRevive` dans le carrousel (316 × 136 px, 5 tuiles maximum), sans pastilles, fermeture individuelle ; retrait lorsque toutes les tuiles sont fermées.
+* **Notifications de l'accueil :** modèle unique d’alerting `Libapp_ReviveHome`, partagé avec les bannières `LibappRevive` dans le carrousel (316 px de large, 136 px de haut au minimum, 5 tuiles maximum), sans pastilles, fermeture individuelle ; retrait lorsque toutes les tuiles sont fermées.
 * **Bannières Revive (`Libapp_ReviveHomeOffers`) :** fond `#F1F1FA` (`--reviveoffers-bg`), sans filet ni coins arrondis, de bord à bord sur l'accueil (`banner`) ; la variante `offer` est une carte blanche dans les marges.
 * **Ombre des tuiles et bannières :** toutes les tuiles, cartes, bannières Revive et pastilles quick access portent l'ombre DCX `Elevated/Default` (`--shadow-elevated` = `0 2px 4px rgba(0,0,0,0.12)`).
 * **Raccourcis de l'accueil :** zone complète blanche de bord à bord (`--color-bg-surface`), reste de la page sur `--color-bg-default`. `Libapp_Quickaccess` conserve sa pastille `#F1F1FA` et son ombre relevée. Pictogrammes : `file-rib`, `file-euro`, `donut-chart`, `coins-trend`, `carbo-tree` pour l’arbre Carbo, `users` pour Banxup ; voir `Libapp_Quickaccess.md`.
@@ -1567,7 +1573,7 @@ Searchbar existe en deux versions : champ blanc sans contour sur header rouge, c
 - **Pictogrammes** : noirs (`--color-icon-primary`) par défaut, jamais rouges. Exceptions : logos de marque (Carbo, Banxup…) en couleurs, icônes de statut (succès, alerte, erreur), accents des icônes sélectionnées de la tab bar.
 
 ### Bannières Revive et « Les offres du moment »
-- `LibappRevive` : bannière publicitaire ciblée, 3 variantes A/B/C, hauteur fixe 136 px dans tous les usages, largeur 316 px à l'accueil et pleine largeur sur Connexion et Carte bancaire (fiche `Libapp_Revive.md`).
+- `LibappRevive` : bannière publicitaire ciblée, 3 variantes A/B/C, 136 px de haut au minimum dans tous les usages, largeur 316 px à l'accueil et pleine largeur sur Connexion et Carte bancaire (fiche `Libapp_Revive.md`).
 - Carrousel d'accueil : notifications + Revive, 5 tuiles maximum.
 - `LibappReviveHomeOffers` (« Les offres du moment ») : `banner`, 76 px minimum, bord à bord sur #F1F1FA, **sans ombre ni pictogramme**, bouton rouge, croix facultative (`onDismiss`), bouton sous le texte sous 340 px ; `offer`, version compacte quand la hauteur manque : carte blanche dans les marges, 56 px minimum, avec cadeau et chevron, arrondi 8 px et ombre. Refonte de la famille Revive en cours.
 - Carousseldot : actif = disque rouge plein cerclé de rouge, inactifs = anneaux gris ; posé sur fond blanc, un point par élément.

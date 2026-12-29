@@ -1672,21 +1672,6 @@
           }
         }
       },
-      "39": {
-        "$type": "dimension",
-        "$value": {
-          "value": 39,
-          "unit": "px"
-        },
-        "$description": "Valeur brute. Ne pas appliquer directement : passer par un token sémantique ou de composant.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--primitive-dimension-39",
-            "figmaCollection": "1. Primitives",
-            "figmaVariable": "dimension/39"
-          }
-        }
-      },
       "120": {
         "$type": "dimension",
         "$value": {
@@ -2032,21 +2017,6 @@
           }
         }
       },
-      "143": {
-        "$type": "dimension",
-        "$value": {
-          "value": 143,
-          "unit": "px"
-        },
-        "$description": "Valeur brute. Ne pas appliquer directement : passer par un token sémantique ou de composant.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--primitive-dimension-143",
-            "figmaCollection": "1. Primitives",
-            "figmaVariable": "dimension/143"
-          }
-        }
-      },
       "28": {
         "$type": "dimension",
         "$value": {
@@ -2059,21 +2029,6 @@
             "css": "--primitive-dimension-28",
             "figmaCollection": "1. Primitives",
             "figmaVariable": "dimension/28"
-          }
-        }
-      },
-      "398": {
-        "$type": "dimension",
-        "$value": {
-          "value": 398,
-          "unit": "px"
-        },
-        "$description": "Valeur brute. Ne pas appliquer directement : passer par un token sémantique ou de composant.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--primitive-dimension-398",
-            "figmaCollection": "1. Primitives",
-            "figmaVariable": "dimension/398"
           }
         }
       },
@@ -7630,6 +7585,18 @@
             "figmaVariable": "carouseldot/gap"
           }
         }
+      },
+      "touch-size-min": {
+        "$type": "dimension",
+        "$value": "{semantic.size.control.24}",
+        "$description": "Largeur tactile minimale d'un point sur petit écran. Composant : LibappCarousseldot.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--carouseldot-touch-size-min",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "carouseldot/touch-size-min"
+          }
+        }
       }
     },
     "progressbar": {
@@ -9709,18 +9676,6 @@
             "css": "--reviveoffers-height",
             "figmaCollection": "3. Composants",
             "figmaVariable": "reviveoffers/height"
-          }
-        }
-      },
-      "max-content": {
-        "$type": "dimension",
-        "$value": "{primitive.dimension.398}",
-        "$description": "Valeur : maximum, content. Composant : LibappReviveHomeOffers.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--reviveoffers-max-content",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "reviveoffers/max-content"
           }
         }
       },

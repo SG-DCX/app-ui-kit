@@ -8,7 +8,7 @@ Mène aux offres : « Les offres du moment ». Deux versions dans le code, trois
 ## Variantes
 | `variant` | Librairie Figma | Usage | Dessin |
 |---|---|---|---|
-| `banner` (défaut) | 390, Default | Version par défaut, bandeau gris bord à bord | Fond `--reviveoffers-bg`, sans arrondi ni ombre, 76 px de haut minimum, texte à gauche et bouton à droite |
+| `banner` (défaut) | 390, Default | Version par défaut, bandeau gris bord à bord | Fond `--reviveoffers-bg`, sans arrondi ni ombre, toute la largeur de l'écran, 76 px de haut minimum, texte à 16 px du bord gauche et bouton à 16 px du bord droit |
 | `banner` sous 340 px | 320, Default | Petit écran, automatique | Même bandeau, bouton sous le texte ; le sous-titre reste affiché |
 | `offer` | Offer | Version compacte, quand il faut gagner de la hauteur ; pas bord à bord, mais dans les marges de 16 px pour garder de l'espace autour | Carte blanche, arrondi 8 px, ombre `--shadow-elevated`, 56 px de haut minimum, cadeau 24 px, titre avec mots en rouge, chevron 16 px |
 

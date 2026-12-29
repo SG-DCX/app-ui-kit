@@ -110,15 +110,15 @@ export function HomeNotifications() {
             style={{ width: notification.kind === "revive" ? REVIVE_SLIDE_WIDTH : NOTIFICATION_SLIDE_WIDTH }}
           >
             {notification.kind === "revive" ? (
-              <StatusFrame status="next" name="Revive" layout="outline"><LibappRevive visualSrc={reviveVisual.url} title={notification.title} highlight={notification.highlight} subtitle={notification.subtitle} tag={notification.tag} cta={notification.cta} onDismiss={() => dismissNotification(notification.id)} /></StatusFrame>
+              <StatusFrame status="next" name="Revive" layout="outline" className="h-full"><LibappRevive className="h-full" visualSrc={reviveVisual.url} title={notification.title} highlight={notification.highlight} subtitle={notification.subtitle} tag={notification.tag} cta={notification.cta} onDismiss={() => dismissNotification(notification.id)} /></StatusFrame>
             ) : (
-            <StatusFrame status="next" name="ReviveHome — alerting" layout="outline"><LibappReviveHome
+            <StatusFrame status="next" name="ReviveHome — alerting" layout="outline" className="h-full"><LibappReviveHome
               title={notification.title}
               info={notification.description}
               date={notification.date}
               onDismiss={() => dismissNotification(notification.id)}
               dismissLabel={`Fermer la notification : ${notification.title}`}
-              className="w-full!"
+              className="h-full w-full!"
             /></StatusFrame>
             )}
           </div>
