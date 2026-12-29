@@ -42,7 +42,7 @@
 ### B. Détail d'un Compte (`Compte bancaire`)
 1. **En-tête blanc (`Libapp_Header` `variant="surface"`) :** Bouton retour `<`, titre `"Compte bancaire"`.
 2. **Onglets de solde (`Libapp_Tabs` `type="Détails de compte"` `color="black"`) :** Bascule entre `"Solde indicatif"` et `"Solde à venir"` avec soulignement rouge `#E9041E`.
-3. **Actions rapides (`Libapp_Quickaccess` `size={48}`) :** `RIB`, `Relevés`, `Budget`, `Prélèv.`.
+3. **Actions rapides (`Libapp_Quickaccess`) :** `RIB`, `Relevés`, `Budget`, `Prélèv.`.
 4. **Historique des opérations (`Libapp_Tile`) :**
    * Opérations à venir / en cours : `type="CompteDetail À venir"` (bordure pointillée).
    * Opérations comptabilisées : `type="CompteDetail"` (fond blanc `#FFFFFF`, sans pictogramme ni espace réservé à gauche, libellé en `Montserrat Bold 14px`, montant à droite).
@@ -87,7 +87,7 @@
 | **Actions & Boutons** | `Libapp_Button` | `LibappButton.tsx` | `Libapp_Button.md` | Bouton pilule `9999px` (`primary`, `secondary`, `tertiary` ; tons rouge/gris foncé ou blanc ; tailles 240×48 et 120×36 ; `240×48`, `240×40`, `120×34`, `Hug×24`) |
 | **Actions & Boutons** | `Libapp_ButtonIcon` | `LibappButtonIcon.tsx` | `Libapp_ButtonIcon.md` | Bouton rond icône seule (`32×32px`, `Primary`, `Secondary`, `Tertiary`) |
 | **Actions & Boutons** | `Libapp_ButtonLink` | `LibappButtonLink.tsx` | `Libapp_ButtonLink.md` | Lien d'action textuel (`min-h: 24px`, icône `Left`/`Right`/`Inactive`, thème `Default`/`Dark`) |
-| **Actions & Boutons** | `Libapp_Quickaccess` | `LibappQuickaccess.tsx` | `Libapp_Quickaccess.md` | Raccourci circulaire (`58×88px` taille `56`, `58×78px` taille `48`) avec libellé court |
+| **Actions & Boutons** | `Libapp_Quickaccess` | `LibappQuickaccess.tsx` | `Libapp_Quickaccess.md` | Raccourci circulaire (`56 × 84 px`) avec libellé court |
 | **Formulaires & Saisie** | `Libapp_Input` | `LibappInput.tsx` | `Libapp_Input.md` | Champ universel (`Field`, `Search`, `Quantity`, `Password`, `Inputs transfert`, `Inputs price`, `Inputs Action`) |
 | **Formulaires & Saisie** | `Libapp_Searchbar` | `LibappSearchbar.tsx` | `Libapp_Searchbar.md` | Pilule de `48px`, deux contextes, titre facultatif, croix grise sans contour et loupe rouge de `32px` |
 | **Formulaires & Saisie** | `Libapp_Checkbox` | `LibappCheckbox.tsx` | `Libapp_Checkbox.md` | Case à cocher `24×24px` avec libellé et gestion d'erreur |
@@ -849,7 +849,7 @@ Indicateur d'avancement multi-étapes (Stepper) affiché immédiatement sous `Li
 * **`stepTitle` (string) :** Titre affiché sous la barre (ex. `"1 Projet"`).
 
 ## Dimensions & Tokens appliqués
-* **Hauteur totale :** `72px`
+* **Hauteur totale :** `84px` (cercle 56 + espacement 8 + libellé 20)
 * **Padding :** `16px 18px 18px 18px` (espacement de `8px` entre la barre et le titre)
 * **Hauteur des segments `progress_bar` :** `8px` (ex. `3x progress_bar` = `172px × 8px`)
 * **Typographie `Title step_base` :** `Text/Semibold 16px`
@@ -875,23 +875,19 @@ Indicateur d'avancement multi-étapes (Stepper) affiché immédiatement sous `Li
 Bouton d'accès rapide circulaire surmontant un libellé court, affiché en rangée horizontale sur la Home Page (`Mes raccourcis` : `RIB`, `Relevés`, `Budget`, `Bourse`, `Carbo`, `Banxup`) et sur l'écran `Compte bancaire`. Les actions `WERO` (`Demander`, `QR code`, `Envoyer`) ne sont pas des quickaccess : ce sont des `Libapp_ButtonIcon` en variante avec libellé, posés dans le `Libapp_Widget`.
 
 ## Anatomie
-1. **Pastille circulaire (`CircleButton`) :** Conteneur rond (`48px × 48px` ou `56px × 56px`) abritant l'icône (`QR_Code_Scan` / pictogramme métier).
+1. **Pastille circulaire (`CircleButton`) :** Conteneur rond (`56px × 56px`) abritant l'icône (`QR_Code_Scan` / pictogramme métier).
 2. **`Title` (TEXT) :** Libellé centré sous le cercle (`Envoyer`, `RIB`, `Budget`), espacé de `8px`.
 
 ## Propriétés & Variantes officielles
-* **`Style` :**
-  * `Secondary` : Fond teinté `#F1F1FA` (`--quickaccess-bg-default` → `Color/background/brand/light`) avec l'ombre relevée `--quickaccess-shadow`, icône noire/rouge.
-  * `Tertiary` : Même fond teinté `#F1F1FA` (`--color-bg-brand-light`) et même ombre, icône noire/rouge.
-* **`Size` :**
-  * `56` : Cercle `56px`, dimensions globales `58px × 88px`, icône `32px × 32px`, texte `Text/SemiBold 16px`.
-  * `48` : Cercle `48px`, dimensions globales `58px × 78px`, icône `24px × 24px`, texte `Caption/Semibold 14px` (`Source Sans Pro SemiBold 14px`).
+* **Style :** un seul, `Secondary`, sans prop. Fond teinté `#F1F1FA` (`--quickaccess-bg-default` → `Color/background/brand/light`) avec l'ombre relevée `--quickaccess-shadow`, icône noire/rouge.
+* **Taille :** une seule. Cercle `56px`, pictogramme `32px × 32px`, texte `Text/SemiBold 16px`.
 
 ## Dimensions & Tokens appliqués
-* **Largeur du composant :** `58px`
-* **Hauteur totale :** `88px` (`Size: 56`) ou `78px` (`Size: 48`)
+* **Largeur du composant :** `56px` au minimum, plus large si le libellé le demande
+* **Hauteur totale :** `84px` (cercle 56 + espacement 8 + libellé 20)
 * **Espacement cercle-texte :** `8px`
-* **Icône :** `32px × 32px` (`Size: 56`) ou `24px × 24px` (`Size: 48`)
-* **Typographie :** `Text/SemiBold 16px` (`Size: 56`) / `Caption/Semibold 14px` (`Size: 48`)
+* **Icône :** `32px × 32px`
+* **Typographie :** `Text/SemiBold 16px`, interligne 20
 * **Couleurs :**
   * Fond pastille : `var(--quickaccess-bg-default)` (`#F1F1FA` / `Color/background/brand/light`)
   * Icône : `var(--quickaccess-icon-default)` (`#000000` ou `#E9041E`)
@@ -900,7 +896,7 @@ Bouton d'accès rapide circulaire surmontant un libellé court, affiché en rang
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**
-  * Utiliser un libellé d'un seul mot court (`RIB`, `Relevés`, `Budget`, `Envoyer`) tenant sur `58px` de large.
+  * Utiliser un libellé d'un seul mot court (`RIB`, `Relevés`, `Budget`, `Envoyer`) tenant sur une ligne.
   * Aligner 3 à 4 `Libapp_Quickaccess` sur une même ligne.
   * Raccourcis de la Home : pastille sur fond `#F1F1FA` (`--quickaccess-bg-default`).
 * **À éviter :**

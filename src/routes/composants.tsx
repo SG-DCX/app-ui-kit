@@ -548,11 +548,10 @@ function ComposantsPage() {
         </Section>
 
         <Section name="Quickaccess">
-          <Case label="Secondary / Tertiary — rond 56, picto 32, texte 16">
+          <Case label="Secondary, seul style — rond 56, picto 32, texte 16">
             <div className="flex flex-wrap gap-4">
-              {(["Secondary", "Tertiary"] as const).map((v) => (
-                <LibappQuickaccess key={v} label={v} icon={<AppIcon name="transfer-euro" size={32} />} variantStyle={v} onClick={noop} />
-              ))}
+              <LibappQuickaccess label="RIB" icon={<AppIcon name="file-rib" size={32} />} onClick={noop} />
+              <LibappQuickaccess label="Budget" icon={<AppIcon name="donut-chart" size={32} />} onClick={noop} />
             </div>
           </Case>
         </Section>
