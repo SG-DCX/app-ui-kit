@@ -1091,14 +1091,14 @@ Barre de navigation principale ancrée en bas de l'écran (`bottom: 0`) permetta
   * `authenticated` (défaut) : `Accueil`, `Virements`, `Cartes`, `SoBot`, `Menu`
   * `simulator` : `Accueil`, `Virements`, `Cartes`, `Contact`, `Autres`
 * **`activeTab` (État sélectionné) :** Identifiant de l'onglet actif (`accueil` | `virements` | `cartes` | `sobot` | `menu` | `contact` | `autres`). Un seul onglet est actif à la fois.
-* **`badge` (Optionnel par item) :** Booléen (`dot`) ou compteur numérique affiché sur l'icône d'un onglet (ex. notification `SoBot` ou `Menu`).
+* **`badge` (Optionnel par item) :** Booléen (`dot`) ou compteur numérique affiché sur l'icône d'un onglet (ex. notification `SoBot` ou `Menu`). Le lecteur d'écran ajoute « nouveauté » au nom de l'onglet.
 
 ## Dimensions & Tokens appliqués
 * **Largeur :** `390px` (100% du viewport mobile).
 * **Hauteur :** `56px` (zone utile) + `28px` à `34px` de Safe Area iOS (`~84px` total `[À confirmer selon export Figma précis]`).
 * **Grille interne :** 5 colonnes égales (`grid-cols-5`), espacement vertical icône-libellé de `4px`.
 * **Taille d'icône :** `24px × 24px` (épaisseur de trait `1.5px` à `2px`, style outline/filled actif).
-* **Typographie du libellé :** `10px` / `12px` line-height, `font-weight: 500` (inactif) et `600` (actif) `[À confirmer]`.
+* **Typographie du libellé :** Caption 14/20 (`--tabbar-label-*`), Regular inactif, SemiBold actif.
 * **Couleurs :**
   * Fond : `var(--tabbar-bg-default)` (`#FFFFFF`)
   * Bordure haute : `var(--tabbar-border-top)` (`#F4F5F6`)

@@ -4938,7 +4938,7 @@
       },
       "label-font-size": {
         "$type": "dimension",
-        "$value": "{semantic.font-size.13}",
+        "$value": "{semantic.font-size.14}",
         "$description": "Taille (police) : libellé. Composant : LibappTabbar.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -4950,7 +4950,7 @@
       },
       "label-line-height": {
         "$type": "dimension",
-        "$value": "{semantic.line-height.16}",
+        "$value": "{semantic.line-height.20}",
         "$description": "Hauteur : libellé, ligne. Composant : LibappTabbar.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {

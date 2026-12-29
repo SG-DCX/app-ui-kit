@@ -372,8 +372,8 @@
   --tabbar-row-height: var(--min-height-56);
   --tabbar-row-padding-top: var(--spacing-8);
   --tabbar-badge-size: var(--size-badge-12);
-  --tabbar-label-font-size: var(--font-size-13);
-  --tabbar-label-line-height: var(--line-height-16);
+  --tabbar-label-font-size: var(--font-size-14);
+  --tabbar-label-line-height: var(--line-height-20);
   --tabbar-label-weight-default: var(--font-weight-regular);
   --tabbar-label-weight-active: var(--font-weight-semibold);
   --tabbar-bg-default: var(--color-bg-surface);

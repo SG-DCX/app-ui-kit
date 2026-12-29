@@ -8,7 +8,6 @@ const appIcon = (name: AppIconName) => {
   return Icon;
 };
 
-const Phone = appIcon('phone');
 const MoreHorizontal = appIcon('more-circle');
 
 export type TabbarVariant = 'authenticated' | 'simulator';
@@ -27,7 +26,7 @@ export interface TabItemConfig {
   label: string;
   icon?: React.ComponentType<{ className?: string }>;
   tabbarIcon?: TabbarIconName;
-  /** Pastille simple (point rouge), jamais de chiffre. */
+  /** Pastille simple (point rouge), jamais de chiffre ; lue « nouveauté » par le lecteur d'écran. */
   badge?: boolean;
 }
 
@@ -53,7 +52,7 @@ const SIMULATOR_TABS: Omit<TabItemConfig, 'badge'>[] = [
   { id: 'accueil', label: 'Accueil', tabbarIcon: 'home' },
   { id: 'virements', label: 'Virements', tabbarIcon: 'transfers' },
   { id: 'cartes', label: 'Cartes', tabbarIcon: 'cards' },
-  { id: 'contact', label: 'Contact', icon: Phone },
+  { id: 'contact', label: 'Contact', tabbarIcon: 'contact' },
   { id: 'autres', label: 'Autres', icon: MoreHorizontal },
 ];
 
@@ -117,6 +116,7 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
                 >
                   {tab.label}
                   {conversation && <span className="sr-only">, conversation en cours</span>}
+                  {badge && !conversation && <span className="sr-only">, nouveauté</span>}
                 </span>
               </button>
             </li>

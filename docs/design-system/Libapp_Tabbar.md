@@ -19,14 +19,14 @@ Barre de navigation principale ancrée en bas de l'écran (`bottom: 0`) permetta
   * `authenticated` (défaut) : `Accueil`, `Virements`, `Cartes`, `SG IA`, `Menu` (identifiant `sobot` conservé pour la compatibilité des écrans)
   * `simulator` : `Accueil`, `Virements`, `Cartes`, `Contact`, `Autres`
 * **`activeTab` (État sélectionné) :** Identifiant de l'onglet actif (`accueil` | `virements` | `cartes` | `sobot` | `menu` | `contact` | `autres`). Un seul onglet est actif à la fois.
-* **`badge` (Optionnel par item) :** Booléen : simple pastille rouge (point), jamais de chiffre, affichée sur l'icône d'un onglet (ex. notification `SoBot` ou `Menu`).
+* **`badge` (Optionnel par item) :** Booléen : simple pastille rouge (point), jamais de chiffre, affichée sur l'icône d'un onglet (ex. notification `SoBot` ou `Menu`). Le lecteur d'écran ajoute « nouveauté » au nom de l'onglet.
 
 ## Dimensions & Tokens appliqués
 * **Largeur :** `390px` (100% du viewport mobile).
 * **Hauteur :** `56px` (zone utile) + `28px` à `34px` de Safe Area iOS (`~84px` total `[À confirmer selon export Figma précis]`).
 * **Grille interne :** 5 colonnes égales (`grid-cols-5`), espacement vertical icône-libellé de `4px`.
 * **Taille d'icône :** `24px × 24px`, tracés officiels de `NewTabBar-SGIA.pdf` via `TabbarIcon`, `viewBox="0 0 32 32"`. Filaires par défaut, pleines en noir avec accent rouge à la sélection. Menu sélectionné : trois traits noir / rouge / noir, conformément au document.
-* **Typographie du libellé :** `10px` / `12px` line-height, `font-weight: 500` (inactif) et `600` (actif) `[À confirmer]`.
+* **Typographie du libellé :** Caption 14/20 (`--tabbar-label-*`), Regular inactif, SemiBold actif.
 * **Couleurs :**
   * Fond : `var(--tabbar-bg-default)` (`#FFFFFF`)
   * Bordure haute : `var(--tabbar-border-top)` (`#F4F5F6`)
@@ -39,7 +39,7 @@ Barre de navigation principale ancrée en bas de l'écran (`bottom: 0`) permetta
   * Toujours fixer le composant en bas du viewport (`position: fixed` ou `sticky` dans le shell mobile `390px`) et réserver un `padding-bottom` suffisant sur le conteneur défilant de la page pour éviter de masquer le dernier élément.
   * Utiliser les libellés de la planche (`Accueil`, `Virements`, `Cartes`, `SG IA`, `Menu`).
   * Basculer vers le tracé plein officiel lorsque l'onglet est sélectionné ; ne pas remplir artificiellement le tracé filaire ni recolorer toute l'icône en rouge.
-  * Les icônes Contact et Autres du simulateur restent celles de la bibliothèque App : la nouvelle planche ne fournit pas ces deux variantes.
+  * Contact a une version pleine (`contact-filled`, proposée par le kit, à valider par DCX). Autres garde l'icône de la bibliothèque App dans les deux états.
 * **À éviter :**
   * Ne jamais afficher plus ou moins de 5 onglets dans `Libapp_Tabbar`.
   * Ne jamais afficher `Libapp_Tabbar` dans un tunnel d'acquisition bloquant (`Ouverture de compte`) ou par-dessus une modale plein écran.
@@ -54,4 +54,4 @@ Quand une conversation avec SG IA a été lancée puis refermée mais reste ouve
 
 ## Barres système et proportions (règle DCX)
 - La tab bar intègre toujours `LibappHomeIndicator` (zone 34 px, barre 134 × 5 px) : la ligne de flottaison en dépend.
-- Rangée d'onglets 56 px (10 px au-dessus des pictos), pastille 12 px en haut à droite du picto, pictogrammes 24 px, libellés 13 px / 16 px (`--tabbar-label-*`), Regular gris inactif, SemiBold foncé actif.
+- Rangée d'onglets 56 px (10 px au-dessus des pictos), pastille 12 px en haut à droite du picto, pictogrammes 24 px, libellés 14 px / 20 px (`--tabbar-label-*`), Regular gris inactif, SemiBold foncé actif.

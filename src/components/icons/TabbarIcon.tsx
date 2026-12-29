@@ -9,6 +9,8 @@ import SgIaOutline from './tabbar/sg-ia-outline.svg?raw';
 import SgIaFilled from './tabbar/sg-ia-filled.svg?raw';
 import MenuOutline from './tabbar/menu-outline.svg?raw';
 import MenuFilled from './tabbar/menu-filled.svg?raw';
+import ContactOutline from './tabbar/contact-outline.svg?raw';
+import ContactFilled from './tabbar/contact-filled.svg?raw';
 
 const files = {
   'home-outline': HomeOutline, 'home-filled': HomeFilled,
@@ -16,9 +18,10 @@ const files = {
   'cards-outline': CardsOutline, 'cards-filled': CardsFilled,
   'sg-ia-outline': SgIaOutline, 'sg-ia-filled': SgIaFilled,
   'menu-outline': MenuOutline, 'menu-filled': MenuFilled,
+  'contact-outline': ContactOutline, 'contact-filled': ContactFilled,
 } as const;
 
-export type TabbarIconName = 'home' | 'transfers' | 'cards' | 'sg-ia' | 'menu';
+export type TabbarIconName = 'home' | 'transfers' | 'cards' | 'sg-ia' | 'menu' | 'contact';
 
 export function getTabbarIconVariant(name: TabbarIconName, selected: boolean): keyof typeof files {
   return `${name}-${selected ? 'filled' : 'outline'}`;
@@ -29,7 +32,7 @@ interface TabbarIconProps extends SVGProps<SVGSVGElement> {
   selected: boolean;
 }
 
-/** Tracés officiels NewTabBar-SGIA.pdf, sans substitution ni remplissage artificiel. */
+/** Tracés officiels NewTabBar-SGIA.pdf, sauf `contact` : filaire officiel de la planche App, version pleine proposée au kit (à valider par DCX). */
 export function TabbarIcon({ name, selected, ...props }: TabbarIconProps) {
   const variant = getTabbarIconVariant(name, selected);
   const source = files[variant].replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
