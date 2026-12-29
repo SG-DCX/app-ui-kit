@@ -1,6 +1,5 @@
 import React from 'react';
 import { AppIcon } from '@/components/icons/AppIcon';
-import { ChevronRight } from 'lucide-react';
 import {
   REVIVE_PLACEMENTS,
   resolveRevive,
@@ -91,7 +90,7 @@ export const LibappRevive = React.forwardRef<HTMLElement, LibappReviveProps>(
               className="flex items-center gap-1 whitespace-nowrap rounded-[4px] font-[family-name:var(--revive-body-font)] text-[16px] font-semibold leading-[24px] text-[var(--revive-cta-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--revive-cta-text)]"
             >
               {shown.cta}
-              <ChevronRight aria-hidden className="h-4 w-4 shrink-0" strokeWidth={2.5} />
+              <AppIcon name="chevron-right" variant="compact" size={16} aria-hidden="true" className="shrink-0" />
             </button>
           )}
         </div>

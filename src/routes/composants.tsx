@@ -564,8 +564,10 @@ function ComposantsPage() {
         </Section>
 
         <Section name="ReviveHomeOffers">
-          <Case status="next" label="Avec croix, sur fond de page" fullWidth><div className="bg-[var(--color-bg-default)] py-6"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" onAction={noop} onDismiss={noop} /></div></Case>
-          <Case status="next" label="Sans croix, sur fond de page" fullWidth><div className="bg-[var(--color-bg-default)] py-6"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" onAction={noop} /></div></Case>
+          <Case status="next" label="Bandeau (banner) avec croix" fullWidth><div className="bg-[var(--color-bg-default)] py-6"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" onAction={noop} onDismiss={noop} /></div></Case>
+          <Case status="next" label="Bandeau (banner) sans croix" fullWidth><div className="bg-[var(--color-bg-default)] py-6"><LibappReviveHomeOffers title="Les offres du moment" subtitle="Découvrez vos avantages" ctaLabel="J'en profite" onAction={noop} /></div></Case>
+          <Case status="next" label="Bandeau (banner) sur petit écran, 320 px"><div className="w-[320px]"><LibappReviveHomeOffers onAction={noop} onDismiss={noop} /></div></Case>
+          <Case status="next" label="Carte (offer) dans les marges" fullWidth><div className="bg-[var(--color-bg-default)] p-4"><LibappReviveHomeOffers variant="offer" onAction={noop} /></div></Case>
         </Section>
 
         <Section name="Revive">

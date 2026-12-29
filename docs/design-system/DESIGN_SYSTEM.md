@@ -92,7 +92,7 @@
 | **Cartes & Tuiles Métier** | `Libapp_CB Detail` | `LibappCBDetail.tsx` | `LibappCBDetail.md` | Visuel carte bancaire (`286×176px`) + 2 actions (`Changer ma carte`, `Ajouter une option`) |
 | **Cartes & Tuiles Métier** | `Libapp_OptionCard` | `LibappOptionCard.tsx` | `Libapp_OptionCard.md` | Carte option carte pleine largeur (`390×112px`) avec visuel gauche et statut `Actif` / `Non souscrit` |
 | **Cartes & Tuiles Métier** | `Libapp_ReviveHome` | `LibappReviveHome.tsx` | `Libapp_ReviveHome.md` | Modèle unique d’alerting (316 × 136 px), date et croix en haut, pictogramme carré, compte et titre |
-| **Cartes & Tuiles Métier** | `Libapp_ReviveHomeOffers` | `LibappReviveHomeOffers.tsx` | `Libapp_ReviveHomeOffers.md` | Bannière `"Les offres du moment"` (pleine largeur, sans arrondis) avec CTA `"J'en profite"` ou chevron |
+| **Cartes & Tuiles Métier** | `Libapp_ReviveHomeOffers` | `LibappReviveHomeOffers.tsx` | `Libapp_ReviveHomeOffers.md` | `"Les offres du moment"` : bandeau pleine largeur avec bouton (`banner`) ou carte avec cadeau et chevron (`offer`) |
 | **Feedback & Progression** | `Libapp_Jauge` | `LibappJauge.tsx` | `Libapp_Jauge.md` | Jauge de seuil en arc à extrémités arrondies pour la pré-connexion |
 | **Feedback & Progression** | `Libapp_ProgressBar` | `LibappProgressBar.tsx` | `Libapp_ProgressBar.md` | Barre de progression linéaire (`288×56px`) avec `%` en `Montserrat Bold 14px` et piste verte `#29873D` |
 | **Feedback & Progression** | `Libapp_Carousseldot` | `LibappCarousseldot.tsx` | `Libapp_Carousseldot.md` | Pagination interactive accessible (`212×33px`, boutons tactiles `32×32px`) |
@@ -143,7 +143,7 @@ Trois niveaux : primitives (`--primitive-dimension-16`), sémantique (`--spacing
 | Texte | `--font-size-11` à `-32`, `--line-height-12` à `-40`, `--font-weight-regular`, `-semibold`, `-bold` | Police, interligne et graisse, si aucun style de texte ne convient |
 | Hauteur minimale | `--min-height-44`, `-48`, `-54`, `-56`, `-76`, `-80`, `-96`, `-136` | Rangées, tuiles, bannières : la hauteur grandit avec le texte |
 | Petits éléments | `--size-visual-*`, `--size-badge-*`, `--size-bar-*`, `--size-pointer-*` | Visuels, pastilles, barres, flèches de bulle |
-| Décalage | `--offset-focus`, `--offset-focus-inner`, `--offset-overlap`, `--offset-above-tabbar` | Positions, jamais des espacements |
+| Décalage | `--offset-focus`, `--offset-focus-inner`, `--offset-focus-text`, `--offset-overlap`, `--offset-above-tabbar` | Positions, jamais des espacements |
 | Mouvement | `--motion-duration-fast`, `-standard`, `-slow`, `--motion-easing-standard` | 150, 250 et 900 ms |
 | Fonds, filets, voiles | `--color-bg-subtle`, `-muted`, `-dark`, `-highlight`, `--color-border-divider`, `--color-overlay-default`, `-tour` | Pistes, tags, séparateurs, fenêtres |
 
@@ -156,7 +156,7 @@ Pour une maquette, utiliser ces tokens entre les composants. Ne pas utiliser de 
 * **Fond de page :** `#FBFBFB` (`--color-bg-default` → `--primitive-color-grey-50`), jamais le gris `#F4F5F6` des maquettes.
 * **Accueil :** cartes et notifications à `16px` sous le header, sans chevauchement.
 * **Notifications de l'accueil :** modèle unique d’alerting `Libapp_ReviveHome`, partagé avec les bannières `LibappRevive` dans le carrousel (316 × 136 px, 5 tuiles maximum), sans pastilles, fermeture individuelle ; retrait lorsque toutes les tuiles sont fermées.
-* **Bannières Revive (`Libapp_ReviveHomeOffers`) :** fond `#F1F1FA` (`--reviveoffers-bg`), sans filet ni coins arrondis, de bord à bord sur l'accueil.
+* **Bannières Revive (`Libapp_ReviveHomeOffers`) :** fond `#F1F1FA` (`--reviveoffers-bg`), sans filet ni coins arrondis, de bord à bord sur l'accueil (`banner`) ; la variante `offer` est une carte blanche dans les marges.
 * **Ombre des tuiles et bannières :** toutes les tuiles, cartes et bannières Revive portent l'ombre DCX `Elevated/Default` (`--shadow-elevated` = `0 2px 4px rgba(0,0,0,0.12)`).
 * **Ombre des drawers :** les panneaux ouverts et repliés utilisent `--drawer-shadow` (alias de `--shadow-drawer`) : X `2px`, Y `-2px`, flou `13,8px`, étalement `-3px`, noir à `20%`. Ne pas changer l’ombre des tuiles et bannières pour appliquer cette règle.
 * **Raccourcis de l'accueil :** zone complète blanche de bord à bord (`--color-bg-surface`), reste de la page sur `--color-bg-default`. `Libapp_Quickaccess` conserve sa pastille `#F1F1FA` et son ombre relevée. Pictogrammes : `file-rib`, `file-euro`, `donut-chart`, `coins-trend`, `carbo-tree` pour l’arbre Carbo, `users` pour Banxup ; voir `Libapp_Quickaccess.md`.
@@ -193,7 +193,7 @@ Pour une maquette, utiliser ces tokens entre les composants. Ne pas utiliser de 
 ### Bannières Revive et « Les offres du moment »
 - `LibappRevive` : bannière publicitaire ciblée, 3 variantes A/B/C, hauteur fixe 136 px dans tous les usages, largeur 316 px à l'accueil et pleine largeur sur Connexion et Carte bancaire (fiche `Libapp_Revive.md`).
 - Carrousel d'accueil : notifications + Revive, 5 tuiles maximum.
-- `LibappReviveHomeOffers` (« Les offres du moment ») : 76 px, bord à bord sur #F1F1FA, **sans ombre portée, sans pictogramme**, bouton rouge arrondi, croix facultative (`onDismiss`) ; sous-titre retiré sous 340 px.
+- `LibappReviveHomeOffers` (« Les offres du moment ») : `banner`, 76 px minimum, bord à bord sur #F1F1FA, **sans ombre ni pictogramme**, bouton rouge, croix facultative (`onDismiss`), bouton sous le texte sous 340 px ; `offer`, version compacte quand la hauteur manque : carte blanche dans les marges, 56 px minimum, avec cadeau et chevron, arrondi 8 px et ombre. Refonte de la famille Revive en cours.
 - Carousseldot : actif = disque rouge plein cerclé de rouge, inactifs = anneaux gris ; posé sur fond blanc, un point par élément.
 - `LibappReviveCategory` est retiré du kit.
 

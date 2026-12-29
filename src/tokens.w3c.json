@@ -769,29 +769,6 @@
           }
         }
       },
-      "burgundy": {
-        "900": {
-          "$type": "color",
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.62353,
-              0.17647,
-              0.38431
-            ],
-            "alpha": 1,
-            "hex": "#9f2d62"
-          },
-          "$description": "Valeur brute. Ne pas appliquer directement : passer par un token sémantique ou de composant.",
-          "$extensions": {
-            "com.github.sg-dcx.libapp": {
-              "css": "--primitive-color-burgundy-900",
-              "figmaCollection": "1. Primitives",
-              "figmaVariable": "color/burgundy/900"
-            }
-          }
-        }
-      },
       "yellow": {
         "800": {
           "$type": "color",
@@ -4179,6 +4156,18 @@
             "css": "--offset-focus",
             "figmaCollection": "2. Sémantique",
             "figmaVariable": "offset/focus"
+          }
+        }
+      },
+      "focus-text": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.4}",
+        "$description": "Décalage. Entre un bouton sans fond ni contour et son contour de focus.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--offset-focus-text",
+            "figmaCollection": "2. Sémantique",
+            "figmaVariable": "offset/focus-text"
           }
         }
       },
@@ -10516,7 +10505,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{semantic.radius.12}",
+        "$value": "{semantic.radius.8}",
         "$description": "Arrondi. Composant : LibappRevive.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {

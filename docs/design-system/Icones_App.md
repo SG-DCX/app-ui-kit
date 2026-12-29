@@ -30,7 +30,7 @@ import { AppIcon } from "@/components/icons/AppIcon";
 * Les pictogrammes monochromes utilisent `currentColor` et héritent des tokens de couleur du composant hôte.
 * Les logos `carbo` et `banxup` conservent leurs couleurs de marque d’origine.
 * Sans `label`, l’icône est décorative et masquée aux technologies d’assistance. Avec `label`, elle expose ce nom accessible.
-* La nouvelle planche fournit les quatre chevrons : `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`. Les rotations existantes restent compatibles.
+* La nouvelle planche fournit les quatre chevrons : `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`. Les rotations existantes restent compatibles. En 16 px (`outline` et `compact`), `chevron-left` est le symétrique exact du chevron droit fourni pour les tuiles : même taille, même épaisseur.
 
 ## Inventaire des 70 noms
 
@@ -139,7 +139,7 @@ Les tracés filaires héritent de `currentColor`. Les variantes sélectionnées 
 
 ### Autres exceptions
 
-La planche ne fournit pas tous les pictogrammes nécessaires. Les composants conservent donc provisoirement les icônes suivantes : horloge « Terminer plus tard », cadeau des offres, contact « HeartHandshake », croix de fermeture, alertes, coche simple, moins, étincelles hors tabbar, bouclier coché, aide SoBot hors tabbar, image et signaux de la barre d’état iOS. Elles ne doivent pas être remplacées par une icône officielle au sens différent.
+La planche ne fournit pas tous les pictogrammes nécessaires. Les composants conservent donc provisoirement les icônes suivantes : horloge « Terminer plus tard », contact « HeartHandshake », croix de fermeture, alertes, coche simple, moins, étincelles hors tabbar, bouclier coché, aide SoBot hors tabbar, image et signaux de la barre d’état iOS. Elles ne doivent pas être remplacées par une icône officielle au sens différent.
 
 ## Tailles, marges et traits (règle DCX)
 

@@ -52,7 +52,6 @@
   --primitive-color-purple-900: #6829B3;
   --primitive-color-purple-800: #9A3DAE;
   --primitive-color-plum-700: #9F2D62;
-  --primitive-color-burgundy-900: #9F2D62;
   --primitive-color-yellow-800: #FFF48D;
 
   /* Dimensions & Radii */
@@ -229,6 +228,7 @@
   --size-pointer-16: var(--primitive-dimension-16);
   --offset-focus-inner: var(--primitive-dimension-1);
   --offset-focus: var(--primitive-dimension-2);
+  --offset-focus-text: var(--primitive-dimension-4);
   --offset-overlap: var(--primitive-dimension-28);
   --offset-above-tabbar: var(--primitive-dimension-92);
   --layout-bubble-width: var(--primitive-dimension-265);
@@ -852,7 +852,7 @@
   /* Revive (bannière publicitaire ciblée) */
   --revive-bg: var(--color-bg-surface);
   --revive-shadow: var(--shadow-elevated);
-  --revive-radius: var(--radius-12);
+  --revive-radius: var(--radius-8);
   --revive-home-width: var(--layout-banner-width);
   --revive-height: var(--min-height-136);
   --revive-visual-width: var(--primitive-dimension-87);

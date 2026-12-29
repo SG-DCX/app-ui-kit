@@ -6,7 +6,7 @@ Notification d’alerting uniquement. Un seul modèle, conforme à la capture du
 ## Anatomie
 - Première ligne : date grise à gauche, croix noire à droite (zone cliquable 24 px).
 - Contenu : pictogramme officiel `AppIcon` de 32 px dans un carré de 48 px sur fond `--revivehome-visual-bg` ; à droite, ligne de compte grise puis titre Montserrat Bold 14/22.
-- Carte blanche, radius 8 px, ombre Elevated, sans contour. Format fixe 316 × 136 px, de même hauteur que les bannières Revive ; prévoir un contenu adapté sans troncature. Padding gauche 16 px, droit 28 px, écart 16 px.
+- Carte blanche, radius 8 px, ombre Elevated, sans contour. Format fixe 316 × 136 px, de même hauteur que les bannières Revive ; prévoir un contenu adapté sans troncature. Padding gauche 16 px, droit 24 px, écart 16 px.
 
 ## API
 `title`, `info`, `date` et `onDismiss` sont obligatoires. `icon` personnalise le pictogramme officiel (portefeuille par défaut). `dismissLabel` nomme la fermeture. `onClick` rend le contenu activable au clavier, indépendamment de la croix. `className`, ref et attributs HTML sont transmis.
@@ -14,7 +14,7 @@ Aucune prop `version`, `visual` ou `description` : pas de variante éditoriale, 
 
 ## Assemblage
 Le carrousel reste 16 px sous le header et réserve des gouttières pour ne pas couper les ombres. Notifications et bannières mesurent 316 px. Il disparaît lorsque toutes ses tuiles sont fermées.
-Le statut **Prochain** est conservé pour le modèle unique dans `component-status.ts` ; ses usages en maquette sont signalés par `StatusFrame`.
+Refonte de la famille Revive en cours. Le statut **Prochain** est conservé pour le modèle unique dans `component-status.ts` ; ses usages en maquette sont signalés par `StatusFrame`.
 
 ```tsx
 <LibappReviveHome date="3 décembre 2026" info="Compte N°0385 76543 7632"

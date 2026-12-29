@@ -62,6 +62,7 @@ export const appIconNames = [
   "file-rib",
   "fingerprint",
   "folder",
+  "gift",
   "globe-cursor",
   "hand-check",
   "hand-money-bag",
@@ -109,13 +110,13 @@ export const appIconNames = [
 ] as const;
 export type AppIconName = (typeof appIconNames)[number];
 
-/** Supplied tile chevron replaces the historical 16px outline/compact drawing only. */
+/** Chevrons 16 px : tracé fourni pour les tuiles (droit) et son symétrique exact (gauche), à la place de la planche. */
 export function isSuppliedTileChevron(name: AppIconName, size: AppIconSize, variant: AppIconVariant = 'outline') {
-  return name === 'chevron-right' && size === 16 && (variant === 'outline' || variant === 'compact');
+  return (name === 'chevron-right' || name === 'chevron-left') && size === 16 && (variant === 'outline' || variant === 'compact');
 }
 
 function getSuppliedTileChevron(name: AppIconName, size: AppIconSize, variant: AppIconVariant) {
-  return isSuppliedTileChevron(name, size, variant) ? sources[16]?.['chevron-right'] : undefined;
+  return isSuppliedTileChevron(name, size, variant) ? sources[16]?.[name] : undefined;
 }
 
 export function isAppIconAvailable(name: AppIconName, size: AppIconSize, variant: AppIconVariant = 'outline') {

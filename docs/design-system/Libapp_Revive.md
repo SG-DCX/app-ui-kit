@@ -1,5 +1,5 @@
 # Composant : Libapp_Revive
-**Statut : Prochain — bientôt développé.** Toutes les variantes et placements de cette bannière publicitaire sont prévus pour plus tard, comme ReviveHome et ReviveHomeOffers. Le catalogue les classe dans Prochains ; les maquettes les signalent sans modifier leurs dimensions.
+**Statut : Prochain — refonte de la famille Revive en cours, le dessin peut encore changer.** Toutes les variantes et placements de cette bannière publicitaire sont prévus pour plus tard, comme ReviveHome et ReviveHomeOffers. Le catalogue les classe dans Prochains ; les maquettes les signalent sans modifier leurs dimensions.
 
 Bannière publicitaire ciblée selon le profil (source : guide « Règles Revive »). Différente des notifications `LibappReviveHome`.
 
@@ -18,7 +18,7 @@ Titre obligatoire ; une partie (`highlight`) peut être en rouge en reprenant de
 - `carte` : pleine largeur et hauteur fixe 136 px, avec croix, sous la carte, avant le bloc d'activation.
 
 ## Typographie
-Tag Source Sans Pro SemiBold 14/20 · Titre Montserrat Bold 14/22 · Sous-titre et mention Regular 14/22 · Bouton (lien rouge + chevron 16 px) SemiBold 16/24. Marges 16 px, croix 24 × 24 (dessin 9,5 px), ombre `--shadow-elevated`.
+Tag Source Sans Pro SemiBold 14/20 · Titre Montserrat Bold 14/22 · Sous-titre et mention Regular 14/22 · Bouton (lien rouge + chevron officiel 16 px) SemiBold 16/24. Marges 16 px, arrondi 8 px comme les tuiles, croix 24 × 24 (dessin 9,5 px), ombre `--shadow-elevated`.
 
 ## Caractères max
 Tag 20 (avec visuel) / 30 (sans) · Titre 45 avec sous-titre, 65 sans, 38 sans visuel · Sous-titre 30 · Mention 85 · Bouton 12. Vérifiés par `validateRevive` (`src/lib/revive-rules.ts`).

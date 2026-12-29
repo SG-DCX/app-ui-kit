@@ -65,7 +65,7 @@ use the editor.
 - LibappButton: 3 variants, sizes lg/sm, `tone` default/inverse, tertiary needs an icon, fixed sizes only (no width option), labels capped by BUTTON_MAX_CHARS, never truncated. Why: DCX spec; width never follows text.
 - Pass a button's pictogram through the `icon` prop (`iconPosition`, `iconType`), never as a child next to the label text. Why: an icon inside the label wraps onto a second line under the text.
 
-- Keep `LibappReviveHomeOffers` edge-to-edge with no corner radius or maximum card width, placing it outside padded screen content. Why: the component must be a banner in every usage, not a card fixed by page overrides.
+- Keep `LibappReviveHomeOffers` `banner` edge-to-edge with no corner radius or shadow, outside padded content; use `variant="offer"` for the card inside the margins. Why: each usage has its own official drawing, never a page override.
 
 - Use `LibappButtonLink` for all text links, including a right-side chevron via `statusIcon="Right"` and `AppIcon`; never reintroduce ChevronButton. Why: the official ButtonLink covers this variation with an always-underlined label and neutral default text token.
 

@@ -67,7 +67,7 @@ function IconesPage() {
                 {zone && available && <span aria-hidden="true" className="pointer-events-none absolute" style={{ inset: pad, outline: "1px solid var(--color-border-brand-default)" }} />}
               </span>
               <code className="w-full break-words text-[12px] leading-5" style={{ color: "var(--color-text-secondary)" }}>{name}</code>
-              {suppliedChevron ? <span className="text-[12px] text-[var(--color-text-secondary)]">Chevron_right.svg · Référence tuiles · 16 px</span> : entry && <span className="text-[12px] text-[var(--color-text-secondary)]">{entry.id} · {Object.keys(entry.sizes).sort((a,b) => Number(a)-Number(b)).join(' / ')} px</span>}
+              {suppliedChevron ? <span className="text-[12px] text-[var(--color-text-secondary)]">{name === 'chevron-left' ? 'Symétrique de Chevron_right.svg' : 'Chevron_right.svg · Référence tuiles'} · 16 px</span> : entry && <span className="text-[12px] text-[var(--color-text-secondary)]">{entry.id} · {Object.keys(entry.sizes).sort((a,b) => Number(a)-Number(b)).join(' / ')} px</span>}
               {!available && <span className="text-[12px] text-[var(--color-text-secondary)]">{size} px non fourni</span>}
             </li>
           );})}
