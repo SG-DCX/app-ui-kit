@@ -64,7 +64,7 @@
 2. **Modales & Visites guidées :**
    * `Libapp_Modal` : Fenêtre centrée (`max-w-[358px]`, rayon `16px`) pour confirmations et mises en avant de services (ex. `WERO`).
    * `LibApp_Drawer` : Panneau coulissant depuis le bas (*Bottom Sheet*) pour listes d'options et informations légales.
-   * `Libapp_AppTour` & `Tooltips` : Parcours de découverte fonctionnelle (plein écran `#010035` à 60% ou bulle fléchée `265×180px` avec tag `"1/2"`). `TooltipsSpotlight` ajoute à la bulle le voile #010035 à 60 %, une découpe réellement cliquable autour de la cible et les barres système blanches au-dessus du voile.
+   * `Libapp_AppTour` & `Tooltips` : Parcours de découverte fonctionnelle (plein écran `#010035` à 60% ou bulle fléchée `265×180px` avec compteur `"1/2"` dessiné dans la bulle). `TooltipsSpotlight` ajoute à la bulle le voile #010035 à 60 %, une découpe réellement cliquable autour de la cible et les barres système blanches au-dessus du voile.
    * `Libapp_Toaster` : Notification flottante temporaire (`bottom-[92px]`, au-dessus de la `Libapp_Tabbar`).
 
 ---
@@ -104,7 +104,7 @@
 | **Modales & Onboarding** | `Libapp_Modal` | `LibappModal.tsx` | `Libapp_Modal.md` | Modale centrée (`max-w-[358px]`, rayon `16px`, overlay `rgba(0,0,0,0.4)`) |
 | **Modales & Onboarding** | `LibApp_Drawer` | `LibAppDrawer.tsx` | `LibApp_Drawer.md` | Panneau coulissant inférieur (*Bottom Sheet*, rayon supérieur `16px`, Safe Area iOS) |
 | **Modales & Onboarding** | `Libapp_AppTour` | `LibappAppTour.tsx` | `LibappAppTour.md` | Écran d'accueil tour guidé plein écran (`#010035` à 60%) avec carte centrée et 2 CTA |
-| **Modales & Onboarding** | `Tooltips` | `Tooltips.tsx` | `Tooltips.md` | Bulle d'aide fléchée (`265×180px`) avec `Tag` compteur (`1/2`), croix `24×24px` et bouton `Suivant` |
+| **Modales & Onboarding** | `Tooltips` | `Tooltips.tsx` | `Tooltips.md` | Bulle d'aide fléchée (`265×180px`) avec compteur d'étapes (`1/2`) dessiné dans la bulle, croix `24×24px` et bouton `Suivant` |
 
 ---
 
@@ -1308,12 +1308,12 @@ Notification temporaire flottante (*Toast / Snackbar*) affichée en superpositio
 # Composant : Tooltips (App tour)
 
 ## Rôle & Contexte d'usage
-Bulle d'aide contextuelle ou d'étape de visite guidée (*App tour*) pointant vers un élément précis de l'interface grâce à une flèche directionnelle (`Arrow`), affichant un compteur d'étapes (`Libapp_Tag` ex. `"1/2"`), un titre, un texte explicatif et un bouton d'action (`Libapp_Button` ex. `"Suivant"`).
+Bulle d'aide contextuelle ou d'étape de visite guidée (*App tour*) pointant vers un élément précis de l'interface grâce à une flèche directionnelle (`Arrow`), affichant un compteur d'étapes (ex. `"1/2"`, dessiné dans la bulle), un titre, un texte explicatif et un bouton d'action (`Libapp_Button` ex. `"Suivant"`).
 
 ## Anatomie
 Selon la planche officielle *Anatomy* :
 1. **`Arrow` (FRAME) :** Pointe triangulaire orientée vers l'élément cible (haut, bas, gauche ou droite selon `Position`).
-2. **`Libapp_Tag` (INSTANCE, `36px × 20px`) :** Badge de progression d'étape (ex. `"1/2"`).
+2. **Compteur d'étapes (`36px × 20px`) :** progression d'étape (ex. `"1/2"`), numéro courant en gras, dessiné dans la bulle avec les couleurs et la typographie du tag neutre.
 3. **`Libapp_Icon` (INSTANCE, `24px × 24px` — `Cross`) :** Bouton de fermeture `X` en haut à droite.
 4. **`Title` (TEXT) :** Titre sur 1 à 2 lignes max (`"Le titre peut passer sur deux lignes"`), `Heading/H4` (`Montserrat SemiBold 14px`), `#000000`.
 5. **`Label` (TEXT) :** Texte d'accompagnement sur 2 lignes max (`"Un texte d'accompagnement qui peut passer sur deux lignes"`), `Caption/Regular` (`Source Sans Pro Regular 14px`), `#545454`.
@@ -1321,7 +1321,7 @@ Selon la planche officielle *Anatomy* :
 
 ## Propriétés & Variantes officielles
 * **`Position` :** Orientation de la flèche `Arrow` (`Top` | `Bottom` | `Left` | `Right`).
-* **`stepTag` (string, ex. `"1/2"`) :** Compteur affiché dans `Libapp_Tag`.
+* **`step` / `totalSteps` :** compteur affiché dans la bulle (ex. `"1/2"`).
 * **`title` (string) :** Titre en `Montserrat SemiBold 14px`.
 * **`description` (string) :** Texte explicatif en `Source Sans Pro Regular 14px`.
 * **`ctaLabel` (string, défaut `"Suivant"`) :** Libellé du bouton `120px × 36px`.
@@ -1331,7 +1331,7 @@ Selon la planche officielle *Anatomy* :
 * **Dimensions globales :** `265px × 180px`
 * **Sous-instances :**
   * `Libapp_Icon` (`Cross`) : `24px × 24px`
-  * `Libapp_Tag` : `36px × 20px`
+  * Compteur d'étapes : `36px × 20px`
   * `Libapp_Button` : `120px × 36px`
 * **Typographie :**
   * Titre : `Heading/H4` — `Montserrat SemiBold 14px`, `var(--tooltip-title-text)` (`#000000`)
