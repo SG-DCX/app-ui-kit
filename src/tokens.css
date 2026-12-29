@@ -577,7 +577,6 @@
 
   /* Libapp_Carousseldot */
   --carouseldot-bg-active: var(--color-bg-brand-default);
-  --carouseldot-bg-inactive: var(--color-border-tertiary);
   --carouseldot-border-inactive: var(--color-text-secondary);
   --carouseldot-touch-size: var(--size-control-32);
   --carouseldot-touch-size-min: var(--size-control-24);

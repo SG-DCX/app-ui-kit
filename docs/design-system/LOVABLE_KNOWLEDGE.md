@@ -555,7 +555,7 @@ Indicateur de pagination interactive permettant de visualiser la position couran
 * **Espacement entre les points (`gap`) :** `4px` (calculé : `(212 - 6 × 32) / 5 = 4px`)
 * **Couleurs & États :**
   * Actif (`aria-current="true"`) : `var(--carouseldot-bg-active)` (`#E9041E`) + agrandissement visuel
-  * Inactif (`default`) : `var(--carouseldot-bg-inactive)` (`rgba(0, 0, 0, 0.4)`)
+  * Inactif (`default`) : anneau `var(--carouseldot-border-inactive)`, sans fond
   * Focus clavier (`focus-visible`) : anneau commun `libapp-focus`
 
 ## Règles d'usage (À faire / À éviter)

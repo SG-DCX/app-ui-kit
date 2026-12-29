@@ -7489,19 +7489,6 @@
           }
         }
       },
-      "bg-inactive": {
-        "$type": "color",
-        "$value": "{semantic.color.border.tertiary}",
-        "$description": "Fond : inactif. Composant : LibappCarousseldot. À confirmer : aucun usage direct repéré dans le code.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--carouseldot-bg-inactive",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "carouseldot/bg-inactive",
-            "usageConfirmed": false
-          }
-        }
-      },
       "border-inactive": {
         "$type": "color",
         "$value": "{semantic.color.text.secondary}",
