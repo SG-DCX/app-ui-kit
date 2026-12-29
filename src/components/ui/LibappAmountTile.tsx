@@ -33,7 +33,7 @@ export const LibappAmountTile: React.FC<LibappAmountTileProps> = ({
 }) => {
   return (
     <div
-      className={`w-full max-w-[340px] flex flex-col gap-[var(--amounttile-gap)] py-[var(--amounttile-padding-y)] border-b-[length:var(--amounttile-divider-width)] border-[var(--amounttile-divider-color)] ${className}`}
+      className={`w-full max-w-[var(--amounttile-width)] flex flex-col gap-[var(--amounttile-gap)] py-[var(--amounttile-padding-y)] border-b-[length:var(--amounttile-divider-width)] border-[var(--amounttile-divider-color)] ${className}`}
     >
       {/* Ligne 1 : Titre + Montant */}
       <div className="flex items-baseline justify-between gap-2">

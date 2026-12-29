@@ -87,10 +87,10 @@
 | **Formulaires & Saisie** | `Libapp_Checkbox` | `LibappCheckbox.tsx` | `Libapp_Checkbox.md` | Case à cocher `24×24px` avec libellé et gestion d'erreur |
 | **Formulaires & Saisie** | `Libapp_Secretcode` | `LibappSecretcode.tsx` | `Libapp_Secretcode.md` | Saisie code secret 6 pastilles (`358×32px`) avec bouton `Delete` |
 | **Cartes & Tuiles Métier** | `Libapp_Tile` | `LibappTile.tsx` | `Libapp_Tile.md` | Tuile de liste `358px` (`CompteDetail` `76px`, `CompteDetail Disabled`, `SoBot` `80px`, `Tile Avatar` `96px`) |
-| **Cartes & Tuiles Métier** | `Libapp_GroupTile` | `LibappGroupTile.tsx` | `Libapp_GroupTile.md` | Carte `350px` regroupant 2 à 7 tuiles navigables (visuel `49px`, label H3, texte, chevron) séparées par un filet ; options `showVisual` / `showText`. **À utiliser pour toute liste de tuiles groupées (ex. Menu).** |
+| **Cartes & Tuiles Métier** | `Libapp_GroupTile` | `LibappGroupTile.tsx` | `Libapp_GroupTile.md` | Carte `358px` regroupant 2 à 7 tuiles navigables (visuel `49px`, label H3, texte, chevron) séparées par un filet ; options `showVisual` / `showText`. **À utiliser pour toute liste de tuiles groupées (ex. Menu).** |
 | **Cartes & Tuiles Métier** | `Libapp_Widget` | `LibappWidget.tsx` | `Libapp_Widget.md` | Section de la Home : titre H2 + carte (12 types : Epargne, Compte avec cartes rattachées, Crédit, services, Cashback, Wero). |
 | **Cartes & Tuiles Métier** | `Libapp_ProfileCard` | `LibappProfileCard.tsx` | `Libapp_ProfileCard.md` | Carte profil du Menu : avatar 64 px, identité navigable, chevron 16 px et dernière connexion. |
-| **Cartes & Tuiles Métier** | `Libapp_AmountTile` | `LibappAmountTile.tsx` | `Libapp_AmountTile.md` | Tuile plafond financier (`340px`) avec ventilation ou `Libapp_ProgressBar` et CTA `Augmenter` |
+| **Cartes & Tuiles Métier** | `Libapp_AmountTile` | `LibappAmountTile.tsx` | `Libapp_AmountTile.md` | Tuile plafond financier (`358px`) avec ventilation ou `Libapp_ProgressBar` et CTA `Augmenter` |
 | **Cartes & Tuiles Métier** | `Libapp_CB Detail` | `LibappCBDetail.tsx` | `LibappCBDetail.md` | Visuel carte bancaire (`286×176px`) + 2 actions (`Changer ma carte`, `Ajouter une option`) |
 | **Cartes & Tuiles Métier** | `Libapp_OptionCard` | `LibappOptionCard.tsx` | `Libapp_OptionCard.md` | Carte option carte pleine largeur (`390×112px`) avec visuel gauche et statut `Actif` / `Non souscrit` |
 | **Cartes & Tuiles Métier** | `Libapp_ReviveHome` | `LibappReviveHome.tsx` | `Libapp_ReviveHome.md` | Modèle unique d’alerting (316 × 136 px), date et croix en haut, pictogramme carré, compte et titre |
@@ -193,7 +193,7 @@ Tuile financière détaillée permettant d'afficher un plafond ou un montant de 
 3. **`Periodicity` (TEXT) :** Sous-libellé temporel (ex. `"mensuel (jusqu'au 28/02/2023)"`), `Caption/Regular` (`Source Sans Pro Regular 14px`), `#545454`.
 4. **Zone centrale (selon `Type`) :**
    * *Variante texte détaillé :* Liste à puces explicative (`Dont : • 770,00 € par jour...`), `Caption/Regular` (`Source Sans Pro Regular 14px`), `#333333` / `#545454`.
-   * *Variante jauge :* Instance `Libapp_ProgressBar` (`340px` de large).
+   * *Variante jauge :* Instance `Libapp_ProgressBar` (`288px` de large).
 5. **`Libapp_Button` (INSTANCE) :** Bouton centré (ex. `"Augmenter"`, variante `secondary`).
 6. **`Divider` (INSTANCE) :** Ligne de séparation horizontale en bas de tuile.
 
@@ -207,12 +207,12 @@ Tuile financière détaillée permettant d'afficher un plafond ou un montant de 
 * **`actionLabel` & `onAction` :** Libellé et callback du `Libapp_Button` (ex. `"Augmenter"`).
 
 ## Dimensions & Tokens appliqués
-* **Largeur conteneur :** `340px` (fluide `100%` dans carte mobile `390px`)
+* **Largeur conteneur :** `358px` (`--amounttile-width`, fluide jusqu’à `390px` moins 16 px de marge de chaque côté)
 * **Typographie :**
   * Titre & Montant : `Heading/H4` — `Montserrat SemiBold 14px`, `var(--amounttile-title-text)` (`#000000`)
   * Périodicité : `Caption/Regular` — `Source Sans Pro Regular 14px`, `var(--amounttile-subtitle-text)` (`#545454`)
   * Détails : `Caption/Regular` — `Source Sans Pro Regular 14px`, `var(--amounttile-detail-text)` (`#333333`)
-* **Sous-instances :** `Libapp_ProgressBar` (`340px`), `Libapp_Button` (`secondary`), `Divider` (`var(--amounttile-divider-color)`).
+* **Sous-instances :** `Libapp_ProgressBar` (`288px`), `Libapp_Button` (`secondary`), `Divider` (`var(--amounttile-divider-color)`).
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**

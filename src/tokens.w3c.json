@@ -7074,7 +7074,7 @@
     "grouptile": {
       "width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.350}",
+        "$value": "{primitive.dimension.358}",
         "$description": "Largeur. Composant : LibappGroupTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {

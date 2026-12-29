@@ -72,14 +72,14 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
         <div className="min-w-0 flex flex-col gap-[var(--tile-text-gap)]">
           <span
             style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
-            className="text-[var(--tile-font-size)] font-bold text-[var(--color-text-primary)]"
+            className="text-[length:var(--tile-font-size)] font-bold text-[var(--color-text-primary)]"
           >
             {title}
           </span>
           {subtitle && (
             <span
               style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-              className="text-[var(--tile-font-size)] text-[var(--color-text-secondary)]"
+              className="text-[length:var(--tile-font-size)] text-[var(--color-text-secondary)]"
             >
               {subtitle}
             </span>
@@ -92,7 +92,7 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
         {(type === 'CompteDetail' || isDisabled) && amount ? (
           <span
             style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
-            className={cn('text-[14px] font-semibold whitespace-nowrap', amountTone === 'positive' ? 'text-[var(--tile-amount-positive)]' : 'text-[var(--color-text-primary)]')}
+            className={cn('text-[length:var(--tile-font-size)] font-semibold whitespace-nowrap', amountTone === 'positive' ? 'text-[var(--tile-amount-positive)]' : 'text-[var(--color-text-primary)]')}
           >
             {amount}
           </span>
