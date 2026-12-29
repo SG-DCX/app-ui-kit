@@ -45,6 +45,7 @@ export const appIconNames = [
   "chevron-left",
   "chevron-right",
   "chevron-up",
+  "clock",
   "close",
   "coins-trend",
   "credit-card",

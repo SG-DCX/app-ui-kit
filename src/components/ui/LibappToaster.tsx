@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X, AlertTriangle, AlertCircle } from 'lucide-react';
+import { AlertTriangle, AlertCircle } from 'lucide-react';
 import { AppIcon } from '@/components/icons/AppIcon';
 
 const Info = ({ className }: { className?: string }) => <AppIcon name="info" className={className} />;
@@ -71,7 +71,7 @@ export const LibappToaster = React.forwardRef<HTMLDivElement, LibappToasterProps
         aria-label="Fermer la notification"
         className="libapp-focus-icon libapp-focus-inverse size-[var(--toaster-close-size)] p-0 bg-transparent border-0 flex items-center justify-center text-current cursor-pointer shrink-0 rounded-[var(--radius-4)] hover:opacity-[var(--opacity-hover)] "
       >
-        <X className="size-[var(--toaster-close-icon-size)]" strokeWidth={2.2} />
+        <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--toaster-close-icon-size)]" />
       </button>
     </div>
   );

@@ -1,5 +1,4 @@
 import React, { useRef, useId } from 'react';
-import { X } from 'lucide-react';
 import { AppIcon } from '@/components/icons/AppIcon';
 import { LibappFieldInfo } from './LibappFieldInfo';
 
@@ -113,7 +112,7 @@ export const LibappSearchbar = React.forwardRef<HTMLDivElement, LibappSearchbarP
             aria-label="Effacer la recherche"
             className="libapp-focus flex h-[var(--searchbar-action-size)] w-[var(--searchbar-action-size)] shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] border-0 bg-[var(--searchbar-clear-bg)] text-[var(--searchbar-clear-icon)] "
           >
-            <X className="h-[var(--searchbar-clear-icon-size)] w-[var(--searchbar-clear-icon-size)]" strokeWidth={2} />
+            <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--searchbar-clear-icon-size)]" />
           </button>
         )}
 

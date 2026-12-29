@@ -1,5 +1,5 @@
 import React from 'react';
-import { X } from 'lucide-react';
+import { AppIcon } from '@/components/icons/AppIcon';
 import { LibappButton } from './LibappButton';
 import { Tag } from './Tag';
 
@@ -64,7 +64,7 @@ export const Tooltips = React.forwardRef<HTMLDivElement, TooltipsProps>(
               aria-label="Fermer l'aide"
               className="libapp-focus-icon flex h-[var(--tooltip-close-size)] w-[var(--tooltip-close-size)] shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-4)] border-0 bg-transparent p-0 text-[var(--color-icon-primary)] "
             >
-              <X className="h-full w-full" strokeWidth={1.8} aria-hidden="true" />
+              <AppIcon name="close" size={24} aria-hidden="true" className="size-full" />
             </button>
           )}
         </div>

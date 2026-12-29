@@ -1,5 +1,4 @@
 import React, { useId, useRef } from 'react';
-import { Image as ImageIcon } from 'lucide-react';
 import { AppIcon } from '@/components/icons/AppIcon';
 import { useDialogFocus } from '@/hooks/use-dialog-focus';
 import { LibappButton } from './LibappButton';
@@ -66,7 +65,7 @@ export const LibappAppTour: React.FC<LibappAppTourProps> = ({
           </button>
 
           <div className="mt-[var(--spacing-8)] flex items-center justify-center text-[var(--color-icon-primary)]">
-            {illustration ?? <ImageIcon className="size-[var(--apptour-illustration-size)] stroke-[1.5]" />}
+            {illustration ?? <AppIcon name="hand-wave" size={48} aria-hidden="true" className="size-[var(--apptour-illustration-size)]" />}
           </div>
 
           <h2
