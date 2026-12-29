@@ -1,6 +1,6 @@
 import { LibappHomeIndicator } from './LibappHomeIndicator';
 import React, { useEffect } from 'react';
-import { X } from 'lucide-react';
+import { AppIcon } from '@/components/icons/AppIcon';
 
 export interface LibAppDrawerProps {
   open: boolean;
@@ -81,9 +81,9 @@ export const LibAppDrawer: React.FC<LibAppDrawerProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Fermer"
-                className="flex items-center justify-center size-[var(--drawer-close-size)] -mr-1.5 rounded-full bg-transparent border-0 text-[var(--drawer-close-icon)] cursor-pointer hover:bg-[var(--color-bg-default)]"
+                className="flex items-center justify-center size-[var(--drawer-close-size)] -mr-[var(--spacing-8)] rounded-full bg-transparent border-0 text-[var(--drawer-close-icon)] cursor-pointer hover:bg-[var(--color-bg-default)]"
               >
-                <X className="size-[var(--drawer-close-icon-size)]" strokeWidth={2} />
+                <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--drawer-close-icon-size)]" />
               </button>
             )}
           </div>

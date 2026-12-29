@@ -1379,7 +1379,7 @@ Trois niveaux : primitives (`--primitive-dimension-16`), sémantique (`--spacing
 | Élément interactif | `--size-control-24`, `-32`, `-36`, `-48`, `-56` | Zone tactile minimale (24), croix, boutons, champs |
 | Mise en page | `--layout-screen-width`, `--layout-margin`, `--layout-content-width` | 390, 16 et 358 px |
 
-Pour une maquette, utiliser ces tokens entre les composants. Ne pas créer de valeur intermédiaire (6, 10, 14 ou 20 px) sans accord DCX.
+Pour une maquette, utiliser ces tokens entre les composants. Ne pas utiliser de valeur intermédiaire (6, 10, 14 ou 20 px) : prendre le token le plus proche. Les croix de fermeture de Drawer, Modal, AppTour et Revive utilisent `AppIcon name="close" size={16}`.
 
 ## Règles DCX en vigueur (mises à jour designers)
 

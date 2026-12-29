@@ -10,7 +10,7 @@ Bouton d'action principal de l'application mobile Société Générale (DS App) 
 
 ## Anatomie
 1. **Conteneur pilule (`ButtonContainer`) :** Forme pilule intégrale (`border-radius: 9999px`) pour les variantes `Primary` et `Secondary`, ou zone cliquable transparente (`min-height: 24px`) pour `Tertiary`.
-2. **Icône optionnelle (`IconLeft` / `IconRight`) :** Pictogramme `16px` à `20px` (obligatoire sur `Tertiary`, optionnel à gauche ou droite sur `Primary` et `Secondary`).
+2. **Icône optionnelle (`IconLeft` / `IconRight`) :** Pictogramme `16px` (obligatoire sur `Tertiary`, optionnel à gauche ou droite sur `Primary` et `Secondary`).
 3. **Libellé (`Label`) :** Texte court en `Text/SemiBold 16px` (grandes tailles) ou `14px` (tailles compactes).
 
 ## Propriétés & Variantes officielles

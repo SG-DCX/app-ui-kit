@@ -1,4 +1,5 @@
 import React from 'react';
+import { AppIcon } from '@/components/icons/AppIcon';
 import { ChevronRight } from 'lucide-react';
 import {
   REVIVE_PLACEMENTS,
@@ -101,9 +102,7 @@ export const LibappRevive = React.forwardRef<HTMLElement, LibappReviveProps>(
             onClick={onDismiss}
             className="absolute right-2 top-2 flex h-[var(--revive-close-zone)] w-[var(--revive-close-zone)] items-center justify-center rounded-full text-[var(--revive-text)] focus-visible:outline-2 focus-visible:outline-[var(--revive-text)]"
           >
-            <svg aria-hidden viewBox="0 0 10 10" className="h-[var(--revive-close-cross)] w-[var(--revive-close-cross)]" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round">
-              <path d="M1 1l8 8M9 1l-8 8" />
-            </svg>
+            <AppIcon name="close" size={16} aria-hidden="true" className="size-[var(--revive-close-cross)]" />
           </button>
         )}
       </article>

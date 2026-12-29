@@ -54,4 +54,11 @@ describe("Tokens CSS et W3C", () => {
     expect(spacing.size).toBeGreaterThan(0);
     expect(direct.map(([p]) => p)).toEqual([]);
   });
+  it("n'ont plus de padding, gap, arrondi ou taille de pictogramme hors échelle", () => {
+    // Exceptions : positions calculées, et non des espacements.
+    const exceptions = ["component.header.overlap-padding-bottom", "component.toaster.offset-bottom"];
+    const raw = [...tokens].filter(([p, t]) => p.startsWith("component.") && !p.startsWith("component.icon.") && !exceptions.includes(p)
+      && /(gap|padding|padding-[a-z-]+|radius|close-offset|icon-size)$/.test(p) && String(t.$value).startsWith("{primitive."));
+    expect(raw.map(([p]) => p)).toEqual([]);
+  });
 });

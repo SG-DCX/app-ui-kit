@@ -30,7 +30,7 @@ export const LibappOptionCard: React.FC<LibappOptionCardProps> = ({
     >
       {/* Image base (128px x 112px) */}
       <div className="w-[var(--optioncard-visual-width)] h-[var(--optioncard-height)] bg-[var(--color-bg-brand-light)] flex items-center justify-center shrink-0 text-[var(--color-icon-primary)]">
-        {illustration ?? <AppIcon name="credit-card" className="w-10 h-10" />}
+        {illustration ?? <AppIcon name="credit-card" className="size-[var(--size-icon-32)]" />}
       </div>
 
       {/* Contenu */}
@@ -83,7 +83,7 @@ export const LibappOptionCard: React.FC<LibappOptionCardProps> = ({
               aria-label={`Gérer ${title}`}
               className="w-[24px] h-[24px] p-0 bg-transparent border-0 flex items-center justify-center text-[var(--color-icon-primary)] cursor-pointer"
             >
-              <AppIcon name="chevron-down" className="w-5 h-5 -rotate-90" />
+              <AppIcon name="chevron-down" className="size-[var(--size-icon-24)] -rotate-90" />
             </button>
           )}
         </div>
