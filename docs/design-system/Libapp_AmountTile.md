@@ -14,7 +14,7 @@ Tuile financière détaillée permettant d'afficher un plafond ou un montant de 
 3. **`Periodicity` (TEXT) :** Sous-libellé temporel (ex. `"mensuel (jusqu'au 28/02/2023)"`), `Caption/Regular` (`Source Sans Pro Regular 14px`), `#545454`.
 4. **Zone centrale (selon `Type`) :**
    * *Variante texte détaillé :* Liste à puces explicative (`Dont : • 770,00 € par jour...`), `Caption/Regular` (`Source Sans Pro Regular 14px`), `#333333` / `#545454`.
-   * *Variante jauge :* Instance `Libapp_ProgressBar` (`340px` de large).
+   * *Variante jauge :* Instance `Libapp_ProgressBar` (`288px` de large).
 5. **`Libapp_Button` (INSTANCE) :** Bouton centré (ex. `"Augmenter"`, variante `secondary`).
 6. **`Divider` (INSTANCE) :** Ligne de séparation horizontale en bas de tuile.
 
@@ -28,12 +28,12 @@ Tuile financière détaillée permettant d'afficher un plafond ou un montant de 
 * **`actionLabel` & `onAction` :** Libellé et callback du `Libapp_Button` (ex. `"Augmenter"`).
 
 ## Dimensions & Tokens appliqués
-* **Largeur conteneur :** `340px` (fluide `100%` dans carte mobile `390px`)
+* **Largeur conteneur :** `358px` (`--amounttile-width`, fluide jusqu’à `390px` moins 16 px de marge de chaque côté)
 * **Typographie :**
   * Titre & Montant : `Heading/H4` — `Montserrat SemiBold 14px`, `var(--amounttile-title-text)` (`#000000`)
   * Périodicité : `Caption/Regular` — `Source Sans Pro Regular 14px`, `var(--amounttile-subtitle-text)` (`#545454`)
   * Détails : `Caption/Regular` — `Source Sans Pro Regular 14px`, `var(--amounttile-detail-text)` (`#333333`)
-* **Sous-instances :** `Libapp_ProgressBar` (`340px`), `Libapp_Button` (`secondary`), `Divider` (`var(--amounttile-divider-color)`).
+* **Sous-instances :** `Libapp_ProgressBar` (`288px`), `Libapp_Button` (`secondary`), `Divider` (`var(--amounttile-divider-color)`).
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**

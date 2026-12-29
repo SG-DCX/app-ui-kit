@@ -32,7 +32,7 @@ export const LibAppDrawer: React.FC<LibAppDrawerProps> = ({
   }, [open, onClose]);
 
   if (!open) return collapsedContent ? (
-    <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[390px] -translate-x-1/2 rounded-t-[var(--drawer-radius-top)] bg-[var(--drawer-bg-default)] shadow-[var(--drawer-shadow)] pb-[env(safe-area-inset-bottom,0px)]">
+    <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[var(--drawer-width)] -translate-x-1/2 rounded-t-[var(--drawer-radius-top)] bg-[var(--drawer-bg-default)] shadow-[var(--drawer-shadow)] pb-[env(safe-area-inset-bottom,0px)]">
       {collapsedContent}
       <LibappHomeIndicator />
     </div>
@@ -52,23 +52,23 @@ export const LibAppDrawer: React.FC<LibAppDrawerProps> = ({
       />
 
       <div
-        className={`relative z-10 w-full max-w-[390px] max-h-[85vh] flex flex-col bg-[var(--drawer-bg-default)] rounded-t-[16px] shadow-[var(--drawer-shadow)] pt-3 pb-[env(safe-area-inset-bottom,0px)] px-4 ${className}`}
+        className={`relative z-10 w-full max-w-[var(--drawer-width)] max-h-[85vh] flex flex-col bg-[var(--drawer-bg-default)] rounded-t-[var(--drawer-radius-top)] shadow-[var(--drawer-shadow)] pt-[var(--drawer-padding-top)] pb-[env(safe-area-inset-bottom,0px)] px-[var(--drawer-padding-x)] ${className}`}
       >
         {showHandle && (
-          <div className="flex justify-center pb-3">
+          <div className="flex justify-center pb-[var(--drawer-section-gap)]">
             <span
               aria-hidden="true"
-              className="w-9 h-1 rounded-full bg-[var(--drawer-handle-bg)] opacity-40"
+              className="w-[var(--drawer-handle-width)] h-[var(--drawer-handle-height)] rounded-full bg-[var(--drawer-handle-bg)] opacity-40"
             />
           </div>
         )}
 
         {(title || showCloseButton) && (
-          <div className="flex items-center justify-between gap-3 pb-3">
+          <div className="flex items-center justify-between gap-[var(--drawer-header-gap)] pb-[var(--drawer-section-gap)]">
             {title ? (
               <h2
                 id="libapp-drawer-title"
-                className="text-[18px] font-bold leading-snug text-[var(--drawer-title-text)] m-0"
+                className="text-[length:var(--drawer-title-font-size)] font-bold leading-snug text-[var(--drawer-title-text)] m-0"
               >
                 {title}
               </h2>
@@ -81,15 +81,15 @@ export const LibAppDrawer: React.FC<LibAppDrawerProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Fermer"
-                className="flex items-center justify-center w-8 h-8 -mr-1.5 rounded-full bg-transparent border-0 text-[var(--drawer-close-icon)] cursor-pointer hover:bg-[var(--color-bg-default)]"
+                className="flex items-center justify-center size-[var(--drawer-close-size)] -mr-1.5 rounded-full bg-transparent border-0 text-[var(--drawer-close-icon)] cursor-pointer hover:bg-[var(--color-bg-default)]"
               >
-                <X className="w-5 h-5" strokeWidth={2} />
+                <X className="size-[var(--drawer-close-icon-size)]" strokeWidth={2} />
               </button>
             )}
           </div>
         )}
 
-        <div className="overflow-y-auto text-[14px] text-[var(--drawer-body-text)]">
+        <div className="overflow-y-auto text-[length:var(--drawer-body-font-size)] text-[var(--drawer-body-text)]">
           {children}
         </div>
         <LibappHomeIndicator className="shrink-0" />

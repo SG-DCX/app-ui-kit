@@ -19,7 +19,7 @@ export const LibappStatusBar = React.forwardRef<HTMLDivElement, LibappStatusBarP
       } ${className}`}
     >
       <span className="w-[54px] text-center">09:41</span>
-      <span className="flex items-center gap-[6px]">
+      <span className="flex items-center gap-[var(--statusbar-icon-gap)]">
         <Signal className="h-[14px] w-[17px]" strokeWidth={2.4} />
         <Wifi className="h-[14px] w-[16px]" strokeWidth={2.4} />
         <BatteryFull className="h-[14px] w-[26px]" strokeWidth={1.8} />

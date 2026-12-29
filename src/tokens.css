@@ -61,6 +61,7 @@
   --primitive-dimension-10: 10px;
   --primitive-dimension-16: 16px;
   --primitive-dimension-24: 24px;
+  --primitive-dimension-26: 26px;
   --primitive-dimension-32: 32px;
   --primitive-dimension-33: 33px;
   --primitive-dimension-40: 40px;
@@ -72,6 +73,7 @@
   --primitive-dimension-72: 72px;
   --primitive-dimension-78: 78px;
   --primitive-dimension-88: 88px;
+  --primitive-dimension-92: 92px;
   --primitive-dimension-112: 112px;
   --primitive-dimension-176: 176px;
   --primitive-dimension-180: 180px;
@@ -124,6 +126,7 @@
   --primitive-dimension-28: 28px;
   --primitive-dimension-34: 34px;
   --primitive-dimension-36: 36px;
+  --primitive-dimension-39: 39px;
   --primitive-dimension-49: 49px;
   --primitive-dimension-52: 52px;
   --primitive-dimension-54: 54px;
@@ -135,8 +138,10 @@
   --primitive-dimension-87: 87px;
   --primitive-dimension-96: 96px;
   --primitive-dimension-120: 120px;
+  --primitive-dimension-128: 128px;
   --primitive-dimension-134: 134px;
   --primitive-dimension-136: 136px;
+  --primitive-dimension-143: 143px;
   --primitive-dimension-248: 248px;
   --primitive-dimension-316: 316px;
   --primitive-dimension-398: 398px;
@@ -428,6 +433,17 @@
   --drawer-divider-color: var(--color-border-disabled);
   --drawer-radius-top: var(--primitive-dimension-16);
   --drawer-shadow: var(--shadow-drawer);
+  --drawer-width: var(--primitive-dimension-390);
+  --drawer-padding-x: var(--primitive-dimension-16);
+  --drawer-padding-top: var(--primitive-dimension-12);
+  --drawer-section-gap: var(--primitive-dimension-12);
+  --drawer-header-gap: var(--primitive-dimension-12);
+  --drawer-handle-width: var(--primitive-dimension-36);
+  --drawer-handle-height: var(--primitive-dimension-4);
+  --drawer-title-font-size: var(--primitive-dimension-18);
+  --drawer-body-font-size: var(--primitive-dimension-14);
+  --drawer-close-size: var(--primitive-dimension-32);
+  --drawer-close-icon-size: var(--primitive-dimension-20);
 
   /* Libapp_Modal */
   --modal-overlay-bg: var(--primitive-color-black-alpha-40);
@@ -437,6 +453,17 @@
   --modal-close-icon: var(--color-icon-primary);
   --modal-illustration-bg: var(--color-bg-brand-light);
   --modal-radius: var(--primitive-dimension-16);
+  --modal-width: var(--primitive-dimension-358);
+  --modal-padding: var(--primitive-dimension-24);
+  --modal-gap: var(--primitive-dimension-16);
+  --modal-text-gap: var(--primitive-dimension-8);
+  --modal-actions-gap: var(--primitive-dimension-10);
+  --modal-actions-padding-top: var(--primitive-dimension-8);
+  --modal-title-font-size: var(--primitive-dimension-18);
+  --modal-body-font-size: var(--primitive-dimension-14);
+  --modal-close-size: var(--primitive-dimension-32);
+  --modal-close-icon-size: var(--primitive-dimension-20);
+  --modal-close-offset: var(--primitive-dimension-14);
 
   /* Libapp_Carousseldot */
   --carouseldot-bg-active: var(--color-bg-brand-default);
@@ -455,6 +482,9 @@
   --progressbar-label-text: var(--color-text-primary);
   --progressbar-fill-bg: var(--color-bg-status-success);
   --progressbar-track-bg: var(--primitive-color-grey-300);
+  --progressbar-width: var(--primitive-dimension-288);
+  --progressbar-height: var(--primitive-dimension-56);
+  --progressbar-bar-height: var(--primitive-dimension-4);
 
   /* Libapp_ProgressStep */
   --progressstep-fill-active: var(--primitive-color-plum-700);
@@ -508,9 +538,14 @@
   --amounttile-subtitle-text: var(--color-text-secondary);
   --amounttile-detail-text: var(--primitive-color-grey-950);
   --amounttile-divider-color: var(--color-border-disabled);
+  --amounttile-width: var(--primitive-dimension-358);
+  --amounttile-padding-y: var(--primitive-dimension-16);
+  --amounttile-gap: var(--primitive-dimension-12);
+  --amounttile-text-gap: var(--primitive-dimension-4);
+  --amounttile-divider-width: var(--primitive-dimension-1);
 
   /* Libapp_GroupTile */
-  --grouptile-width: var(--primitive-dimension-350);
+  --grouptile-width: var(--primitive-dimension-358);
   --grouptile-padding: var(--primitive-dimension-16);
   --grouptile-radius: var(--primitive-dimension-8);
   --grouptile-bg: var(--color-bg-surface);
@@ -545,6 +580,10 @@
   --revivehome-visual-bg: var(--grouptile-visual-bg);
   --revivehome-shadow: var(--shadow-elevated);
   --tile-shadow: var(--shadow-elevated);
+  --tile-text-gap: var(--primitive-dimension-2);
+  --tile-avatar-size: var(--primitive-dimension-64);
+  --tile-border-width: var(--primitive-dimension-1);
+  --tile-avatar-bg: var(--primitive-color-blue-900);
   --grouptile-divider-color: var(--primitive-color-grey-300);
   --grouptile-title-text: var(--color-text-primary);
   --grouptile-subtitle-text: var(--color-text-secondary);
@@ -552,6 +591,7 @@
   --grouptile-visual-icon: var(--color-icon-primary);
   --grouptile-chevron-color: var(--color-icon-secondary);
   --grouptile-focus-ring: var(--color-border-status-info);
+  --grouptile-divider-width: var(--primitive-dimension-1);
   /* Libapp_Widget */
   --widget-gap: var(--primitive-dimension-12);
   --widget-padding: var(--primitive-dimension-16);
@@ -574,15 +614,48 @@
   --widget-wero-service-gap: var(--primitive-dimension-24);
   --widget-wero-service-padding-y: var(--primitive-dimension-8);
   --widget-wero-actions-padding-top: var(--primitive-dimension-12);
+  --widget-text-gap: var(--primitive-dimension-2);
+  --widget-tag-gap: var(--primitive-dimension-8);
+  --widget-border-width: var(--primitive-dimension-1);
+  --widget-visual-size: var(--primitive-dimension-49);
+  --widget-visual-radius: var(--primitive-dimension-8);
+  --widget-card-visual-width: var(--primitive-dimension-40);
+  --widget-card-visual-height: var(--primitive-dimension-26);
+  --widget-card-visual-radius: var(--primitive-dimension-4);
 
   /* Libapp_AppTour */
   --apptour-overlay-bg: var(--primitive-color-blue-950-alpha-60);
   --apptour-card-bg: var(--color-bg-surface);
   --apptour-title-text: var(--color-text-primary);
   --apptour-body-text: var(--color-text-secondary);
+  --apptour-width: var(--primitive-dimension-358);
+  --apptour-padding: var(--primitive-dimension-24);
+  --apptour-radius: var(--primitive-dimension-16);
+  --apptour-gap: var(--primitive-dimension-16);
+  --apptour-actions-gap: var(--primitive-dimension-12);
+  --apptour-actions-padding-top: var(--primitive-dimension-8);
+  --apptour-title-font-size: var(--primitive-dimension-20);
+  --apptour-body-font-size: var(--primitive-dimension-14);
+  --apptour-illustration-size: var(--primitive-dimension-48);
+  --apptour-close-size: var(--primitive-dimension-32);
+  --apptour-close-icon-size: var(--primitive-dimension-20);
+  --apptour-close-offset: var(--primitive-dimension-14);
 
   /* Libapp_CB Detail */
   --cbdetail-action-bg: var(--color-bg-surface);
+  --cbdetail-width: var(--primitive-dimension-308);
+  --cbdetail-gap: var(--primitive-dimension-16);
+  --cbdetail-visual-width: var(--primitive-dimension-286);
+  --cbdetail-visual-height: var(--primitive-dimension-176);
+  --cbdetail-visual-radius: var(--primitive-dimension-12);
+  --cbdetail-text-gap: var(--primitive-dimension-4);
+  --cbdetail-actions-gap: var(--primitive-dimension-8);
+  --cbdetail-action-width: var(--primitive-dimension-143);
+  --cbdetail-action-height: var(--primitive-dimension-39);
+  --cbdetail-action-radius: var(--primitive-dimension-8);
+  --cbdetail-action-padding-x: var(--primitive-dimension-8);
+  --cbdetail-action-gap: var(--primitive-dimension-6);
+  --cbdetail-action-border-width: var(--primitive-dimension-1);
 
   /* Platform controls: OS reference colors, not SG action colors. */
   --switch-ios-track-on: var(--primitive-color-system-ios-green);
@@ -627,6 +700,7 @@
   --messageinfo-link-font-size: var(--primitive-dimension-14);
   --messageinfo-link-line-height: var(--primitive-dimension-20);
   --messageinfo-close-icon: var(--color-icon-primary);
+  --messageinfo-border-width: var(--primitive-dimension-1);
 
   /* Libapp_Toaster */
   --toaster-bg-default: var(--primitive-color-blue-900);
@@ -635,6 +709,18 @@
   --toaster-bg-info: var(--color-bg-status-info);
   --toaster-bg-warning: var(--color-bg-status-warning);
   --toaster-text-inverse: var(--color-text-inverse);
+  --toaster-width: var(--primitive-dimension-358);
+  --toaster-min-height: var(--primitive-dimension-48);
+  --toaster-padding-x: var(--primitive-dimension-16);
+  --toaster-padding-y: var(--primitive-dimension-12);
+  --toaster-radius: var(--primitive-dimension-10);
+  --toaster-gap: var(--primitive-dimension-12);
+  --toaster-icon-gap: var(--primitive-dimension-10);
+  --toaster-icon-size: var(--primitive-dimension-20);
+  --toaster-font-size: var(--primitive-dimension-14);
+  --toaster-close-size: var(--primitive-dimension-24);
+  --toaster-close-icon-size: var(--primitive-dimension-16);
+  --toaster-offset-bottom: var(--primitive-dimension-92);
 
   /* Tooltips */
   --tooltip-bg-default: var(--color-bg-status-neutral);
@@ -730,6 +816,21 @@
   --secretcode-delete-gap: var(--primitive-dimension-16);
   --secretcode-message-gap: var(--primitive-dimension-8);
   --secretcode-dot-radius: var(--primitive-dimension-pill);
+
+  /* Libapp_OptionCard */
+  --optioncard-width: var(--primitive-dimension-390);
+  --optioncard-height: var(--primitive-dimension-112);
+  --optioncard-visual-width: var(--primitive-dimension-128);
+  --optioncard-padding-x: var(--primitive-dimension-14);
+  --optioncard-padding-y: var(--primitive-dimension-12);
+  --optioncard-title-gap: var(--primitive-dimension-6);
+  --optioncard-divider-width: var(--primitive-dimension-1);
+
+  /* Libapp_ProfileCard */
+  --profilecard-gap: var(--primitive-dimension-16);
+  --profilecard-name-gap: var(--primitive-dimension-4);
+  --profilecard-section-gap: var(--primitive-dimension-8);
+  --profilecard-divider-width: var(--primitive-dimension-1);
 }
 
 /* Shared by inputs, search bars and checkboxes; ships with the kit theme. */

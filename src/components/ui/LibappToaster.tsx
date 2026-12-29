@@ -52,13 +52,13 @@ export const LibappToaster = React.forwardRef<HTMLDivElement, LibappToasterProps
       ref={ref}
       role={status === 'danger' ? 'alert' : 'status'}
       aria-live={status === 'danger' ? 'assertive' : 'polite'}
-      className={`fixed bottom-[92px] left-1/2 -translate-x-1/2 z-50 w-full max-w-[358px] min-h-[48px] px-4 py-3 rounded-[10px] shadow-lg flex items-center justify-between gap-3 text-[var(--toaster-text-inverse)] ${bg} ${className}`}
+      className={`fixed bottom-[var(--toaster-offset-bottom)] left-1/2 -translate-x-1/2 z-50 w-full max-w-[var(--toaster-width)] min-h-[var(--toaster-min-height)] px-[var(--toaster-padding-x)] py-[var(--toaster-padding-y)] rounded-[var(--toaster-radius)] shadow-lg flex items-center justify-between gap-[var(--toaster-gap)] text-[var(--toaster-text-inverse)] ${bg} ${className}`}
     >
-      <div className="flex items-center gap-2.5 min-w-0">
-        <Icon className="w-5 h-5 shrink-0" />
+      <div className="flex items-center gap-[var(--toaster-icon-gap)] min-w-0">
+        <Icon className="size-[var(--toaster-icon-size)] shrink-0" />
         <span
           style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-          className="text-[14px] font-normal leading-snug"
+          className="text-[length:var(--toaster-font-size)] font-normal leading-snug"
         >
           {message}
         </span>
@@ -68,9 +68,9 @@ export const LibappToaster = React.forwardRef<HTMLDivElement, LibappToasterProps
         type="button"
         onClick={onClose}
         aria-label="Fermer la notification"
-        className="w-[24px] h-[24px] p-0 bg-transparent border-0 flex items-center justify-center text-current cursor-pointer shrink-0 rounded hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        className="size-[var(--toaster-close-size)] p-0 bg-transparent border-0 flex items-center justify-center text-current cursor-pointer shrink-0 rounded hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
       >
-        <X className="w-4 h-4" strokeWidth={2.2} />
+        <X className="size-[var(--toaster-close-icon-size)]" strokeWidth={2.2} />
       </button>
     </div>
   );

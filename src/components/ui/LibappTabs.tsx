@@ -12,8 +12,8 @@ const textClasses: Record<TabsColor, string> = {
   neutral: 'text-[var(--tabs-neutral-text-default)] font-[family-name:var(--font-heading)]',
 };
 const indicatorClasses: Record<TabsColor, string> = {
-  white: 'h-[2.5px] rounded-full bg-[var(--tabs-white-indicator-active)]',
-  black: 'h-[2.5px] rounded-full bg-[var(--tabs-black-indicator-active)]',
+  white: 'h-[var(--tabs-indicator-height)] rounded-full bg-[var(--tabs-white-indicator-active)]',
+  black: 'h-[var(--tabs-indicator-height)] rounded-full bg-[var(--tabs-black-indicator-active)]',
   neutral: 'h-[var(--tabs-neutral-indicator-height)] bg-[var(--tabs-neutral-indicator-active)]',
 };
 
@@ -42,7 +42,7 @@ export const LibappTabs = React.forwardRef<HTMLDivElement, LibappTabsProps>(
       <div
         ref={ref}
         role="tablist"
-        className={`flex w-full items-stretch ${isNeutral ? 'h-[var(--tabs-neutral-height)]' : 'h-[42px] gap-[var(--tabs-gap)] px-4'} ${className}`}
+        className={`flex w-full items-stretch ${isNeutral ? 'h-[var(--tabs-neutral-height)]' : 'h-[var(--tabs-height)] gap-[var(--tabs-gap)] px-[var(--tabs-padding-x)]'} ${className}`}
         {...rest}
       >
         {tabs.slice(0, 4).map((tab) => {

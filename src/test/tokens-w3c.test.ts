@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 /** Une seule vérité : tokens.css et tokens.w3c.json (DTCG 2025.10) portent les mêmes tokens et les mêmes valeurs. */
@@ -41,5 +41,9 @@ describe("Tokens CSS et W3C", () => {
   it("n'ont pas de mesure ni de couleur en dur hors des primitives", () => {
     const raw = [...tokens].filter(([p, t]) => !p.startsWith("primitive.") && ["color", "dimension", "duration", "fontWeight"].includes(t.$type) && typeof t.$value !== "string");
     expect(raw.map(([p]) => p)).toEqual([]);
+  });
+  it("appliquent les tailles de texte avec length:, sinon Tailwind les lit comme une couleur", () => {
+    const wrong = readdirSync("src/components/ui").filter((f) => /text-\[var\(--[\w-]*font-size\)\]/.test(readFileSync(`src/components/ui/${f}`, "utf8")));
+    expect(wrong).toEqual([]);
   });
 });

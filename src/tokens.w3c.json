@@ -1020,6 +1020,21 @@
           }
         }
       },
+      "26": {
+        "$type": "dimension",
+        "$value": {
+          "value": 26,
+          "unit": "px"
+        },
+        "$description": "Valeur brute. Ne pas appliquer directement : passer par un token sémantique ou de composant.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--primitive-dimension-26",
+            "figmaCollection": "1. Primitives",
+            "figmaVariable": "dimension/26"
+          }
+        }
+      },
       "32": {
         "$type": "dimension",
         "$value": {
@@ -1182,6 +1197,21 @@
             "css": "--primitive-dimension-88",
             "figmaCollection": "1. Primitives",
             "figmaVariable": "dimension/88"
+          }
+        }
+      },
+      "92": {
+        "$type": "dimension",
+        "$value": {
+          "value": 92,
+          "unit": "px"
+        },
+        "$description": "Valeur brute. Ne pas appliquer directement : passer par un token sémantique ou de composant.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--primitive-dimension-92",
+            "figmaCollection": "1. Primitives",
+            "figmaVariable": "dimension/92"
           }
         }
       },
@@ -1665,6 +1695,21 @@
           }
         }
       },
+      "39": {
+        "$type": "dimension",
+        "$value": {
+          "value": 39,
+          "unit": "px"
+        },
+        "$description": "Valeur brute. Ne pas appliquer directement : passer par un token sémantique ou de composant.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--primitive-dimension-39",
+            "figmaCollection": "1. Primitives",
+            "figmaVariable": "dimension/39"
+          }
+        }
+      },
       "120": {
         "$type": "dimension",
         "$value": {
@@ -1677,6 +1722,21 @@
             "css": "--primitive-dimension-120",
             "figmaCollection": "1. Primitives",
             "figmaVariable": "dimension/120"
+          }
+        }
+      },
+      "128": {
+        "$type": "dimension",
+        "$value": {
+          "value": 128,
+          "unit": "px"
+        },
+        "$description": "Valeur brute. Ne pas appliquer directement : passer par un token sémantique ou de composant.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--primitive-dimension-128",
+            "figmaCollection": "1. Primitives",
+            "figmaVariable": "dimension/128"
           }
         }
       },
@@ -1992,6 +2052,21 @@
             "css": "--primitive-dimension-136",
             "figmaCollection": "1. Primitives",
             "figmaVariable": "dimension/136"
+          }
+        }
+      },
+      "143": {
+        "$type": "dimension",
+        "$value": {
+          "value": 143,
+          "unit": "px"
+        },
+        "$description": "Valeur brute. Ne pas appliquer directement : passer par un token sémantique ou de composant.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--primitive-dimension-143",
+            "figmaCollection": "1. Primitives",
+            "figmaVariable": "dimension/143"
           }
         }
       },
@@ -5811,6 +5886,138 @@
             "figmaEffectStyle": "Shadow/Drawer"
           }
         }
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.390}",
+        "$description": "Largeur du panneau. Composant : LibAppDrawer.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--drawer-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "drawer/width"
+          }
+        }
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}",
+        "$description": "Marge latérale. Composant : LibAppDrawer.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--drawer-padding-x",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "drawer/padding-x"
+          }
+        }
+      },
+      "padding-top": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.12}",
+        "$description": "Marge haute. Composant : LibAppDrawer.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--drawer-padding-top",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "drawer/padding-top"
+          }
+        }
+      },
+      "section-gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.12}",
+        "$description": "Espace sous la poignée et sous l’en-tête. Composant : LibAppDrawer.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--drawer-section-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "drawer/section-gap"
+          }
+        }
+      },
+      "header-gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.12}",
+        "$description": "Espace entre titre et croix. Composant : LibAppDrawer.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--drawer-header-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "drawer/header-gap"
+          }
+        }
+      },
+      "handle-width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.36}",
+        "$description": "Largeur de la poignée. Composant : LibAppDrawer.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--drawer-handle-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "drawer/handle-width"
+          }
+        }
+      },
+      "handle-height": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.4}",
+        "$description": "Épaisseur de la poignée. Composant : LibAppDrawer.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--drawer-handle-height",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "drawer/handle-height"
+          }
+        }
+      },
+      "title-font-size": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.18}",
+        "$description": "Taille du titre. Composant : LibAppDrawer.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--drawer-title-font-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "drawer/title-font-size"
+          }
+        }
+      },
+      "body-font-size": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.14}",
+        "$description": "Taille du texte. Composant : LibAppDrawer.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--drawer-body-font-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "drawer/body-font-size"
+          }
+        }
+      },
+      "close-size": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.32}",
+        "$description": "Zone tactile de la croix. Composant : LibAppDrawer.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--drawer-close-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "drawer/close-size"
+          }
+        }
+      },
+      "close-icon-size": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.20}",
+        "$description": "Croix. Composant : LibAppDrawer.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--drawer-close-icon-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "drawer/close-icon-size"
+          }
+        }
       }
     },
     "modal": {
@@ -5897,6 +6104,138 @@
             "figmaCollection": "3. Composants",
             "figmaVariable": "modal/radius",
             "usageConfirmed": false
+          }
+        }
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.358}",
+        "$description": "Largeur de la fenêtre. Composant : LibappModal.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--modal-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "modal/width"
+          }
+        }
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.24}",
+        "$description": "Marge intérieure. Composant : LibappModal.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--modal-padding",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "modal/padding"
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}",
+        "$description": "Espace entre les blocs. Composant : LibappModal.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--modal-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "modal/gap"
+          }
+        }
+      },
+      "text-gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.8}",
+        "$description": "Espace entre titre et description. Composant : LibappModal.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--modal-text-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "modal/text-gap"
+          }
+        }
+      },
+      "actions-gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.10}",
+        "$description": "Espace entre les boutons. Composant : LibappModal.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--modal-actions-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "modal/actions-gap"
+          }
+        }
+      },
+      "actions-padding-top": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.8}",
+        "$description": "Espace au-dessus des boutons. Composant : LibappModal.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--modal-actions-padding-top",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "modal/actions-padding-top"
+          }
+        }
+      },
+      "title-font-size": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.18}",
+        "$description": "Taille du titre. Composant : LibappModal.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--modal-title-font-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "modal/title-font-size"
+          }
+        }
+      },
+      "body-font-size": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.14}",
+        "$description": "Taille du texte. Composant : LibappModal.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--modal-body-font-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "modal/body-font-size"
+          }
+        }
+      },
+      "close-size": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.32}",
+        "$description": "Zone tactile de la croix. Composant : LibappModal.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--modal-close-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "modal/close-size"
+          }
+        }
+      },
+      "close-icon-size": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.20}",
+        "$description": "Croix. Composant : LibappModal.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--modal-close-icon-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "modal/close-icon-size"
+          }
+        }
+      },
+      "close-offset": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.14}",
+        "$description": "Distance entre la croix et les bords. Composant : LibappModal.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--modal-close-offset",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "modal/close-offset"
           }
         }
       }
@@ -6070,6 +6409,42 @@
             "css": "--progressbar-track-bg",
             "figmaCollection": "3. Composants",
             "figmaVariable": "progressbar/track-bg"
+          }
+        }
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.288}",
+        "$description": "Largeur du composant. Composant : LibappProgressBar.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--progressbar-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "progressbar/width"
+          }
+        }
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.56}",
+        "$description": "Hauteur totale. Composant : LibappProgressBar.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--progressbar-height",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "progressbar/height"
+          }
+        }
+      },
+      "bar-height": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.4}",
+        "$description": "Épaisseur de la barre. Composant : LibappProgressBar.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--progressbar-bar-height",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "progressbar/bar-height"
           }
         }
       }
@@ -6634,12 +7009,72 @@
             "usageConfirmed": false
           }
         }
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.358}",
+        "$description": "Largeur du composant. Composant : LibappAmountTile.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--amounttile-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "amounttile/width"
+          }
+        }
+      },
+      "padding-y": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}",
+        "$description": "Marge haute et basse. Composant : LibappAmountTile.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--amounttile-padding-y",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "amounttile/padding-y"
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.12}",
+        "$description": "Espace entre les blocs. Composant : LibappAmountTile.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--amounttile-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "amounttile/gap"
+          }
+        }
+      },
+      "text-gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.4}",
+        "$description": "Espace entre les lignes de texte. Composant : LibappAmountTile.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--amounttile-text-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "amounttile/text-gap"
+          }
+        }
+      },
+      "divider-width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.1}",
+        "$description": "Filet bas. Composant : LibappAmountTile.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--amounttile-divider-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "amounttile/divider-width"
+          }
+        }
       }
     },
     "grouptile": {
       "width": {
         "$type": "dimension",
-        "$value": "{primitive.dimension.350}",
+        "$value": "{primitive.dimension.358}",
         "$description": "Largeur. Composant : LibappGroupTile.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6815,6 +7250,18 @@
             "figmaEffectStyle": "Shadow/Elevated"
           }
         }
+      },
+      "divider-width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.1}",
+        "$description": "Filet entre deux tuiles. Composant : LibappGroupTile.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--grouptile-divider-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "grouptile/divider-width"
+          }
+        }
       }
     },
     "tile": {
@@ -6946,6 +7393,54 @@
           "com.github.sg-dcx.libapp": {
             "css": "--tile-shadow",
             "figmaEffectStyle": "Shadow/Elevated"
+          }
+        }
+      },
+      "text-gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.2}",
+        "$description": "Espace entre titre et sous-titre. Composant : LibappTile.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--tile-text-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "tile/text-gap"
+          }
+        }
+      },
+      "avatar-size": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.64}",
+        "$description": "Diamètre de l’avatar. Composant : LibappTile.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--tile-avatar-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "tile/avatar-size"
+          }
+        }
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.1}",
+        "$description": "Contour pointillé d’une opération à venir. Composant : LibappTile.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--tile-border-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "tile/border-width"
+          }
+        }
+      },
+      "avatar-bg": {
+        "$type": "color",
+        "$value": "{primitive.color.blue.900}",
+        "$description": "Fond de l’avatar. Composant : LibappTile.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--tile-avatar-bg",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "tile/avatar-bg"
           }
         }
       }
@@ -7397,6 +7892,102 @@
             "figmaVariable": "widget/wero-actions-padding-top"
           }
         }
+      },
+      "text-gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.2}",
+        "$description": "Espace entre titre et sous-titre. Composant : LibappWidget.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--widget-text-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "widget/text-gap"
+          }
+        }
+      },
+      "tag-gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.8}",
+        "$description": "Espace entre numéro et tag. Composant : LibappWidget.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--widget-tag-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "widget/tag-gap"
+          }
+        }
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.1}",
+        "$description": "Contour de la carte et filets. Composant : LibappWidget.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--widget-border-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "widget/border-width"
+          }
+        }
+      },
+      "visual-size": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.49}",
+        "$description": "Côté du visuel de service. Composant : LibappWidget.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--widget-visual-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "widget/visual-size"
+          }
+        }
+      },
+      "visual-radius": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.8}",
+        "$description": "Arrondi du visuel de service. Composant : LibappWidget.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--widget-visual-radius",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "widget/visual-radius"
+          }
+        }
+      },
+      "card-visual-width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.40}",
+        "$description": "Largeur de la vignette de carte bancaire. Composant : LibappWidget.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--widget-card-visual-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "widget/card-visual-width"
+          }
+        }
+      },
+      "card-visual-height": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.26}",
+        "$description": "Hauteur de la vignette de carte bancaire. Composant : LibappWidget.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--widget-card-visual-height",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "widget/card-visual-height"
+          }
+        }
+      },
+      "card-visual-radius": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.4}",
+        "$description": "Arrondi de la vignette de carte bancaire. Composant : LibappWidget.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--widget-card-visual-radius",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "widget/card-visual-radius"
+          }
+        }
       }
     },
     "apptour": {
@@ -7447,6 +8038,150 @@
             "figmaVariable": "apptour/body-text"
           }
         }
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.358}",
+        "$description": "Largeur de la carte. Composant : LibappAppTour.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--apptour-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "apptour/width"
+          }
+        }
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.24}",
+        "$description": "Marge intérieure. Composant : LibappAppTour.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--apptour-padding",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "apptour/padding"
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}",
+        "$description": "Arrondi. Composant : LibappAppTour.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--apptour-radius",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "apptour/radius"
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}",
+        "$description": "Espace entre les blocs. Composant : LibappAppTour.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--apptour-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "apptour/gap"
+          }
+        }
+      },
+      "actions-gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.12}",
+        "$description": "Espace entre les boutons. Composant : LibappAppTour.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--apptour-actions-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "apptour/actions-gap"
+          }
+        }
+      },
+      "actions-padding-top": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.8}",
+        "$description": "Espace au-dessus des boutons. Composant : LibappAppTour.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--apptour-actions-padding-top",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "apptour/actions-padding-top"
+          }
+        }
+      },
+      "title-font-size": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.20}",
+        "$description": "Taille du titre. Composant : LibappAppTour.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--apptour-title-font-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "apptour/title-font-size"
+          }
+        }
+      },
+      "body-font-size": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.14}",
+        "$description": "Taille du texte. Composant : LibappAppTour.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--apptour-body-font-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "apptour/body-font-size"
+          }
+        }
+      },
+      "illustration-size": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.48}",
+        "$description": "Pictogramme par défaut. Composant : LibappAppTour.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--apptour-illustration-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "apptour/illustration-size"
+          }
+        }
+      },
+      "close-size": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.32}",
+        "$description": "Zone tactile de la croix. Composant : LibappAppTour.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--apptour-close-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "apptour/close-size"
+          }
+        }
+      },
+      "close-icon-size": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.20}",
+        "$description": "Croix. Composant : LibappAppTour.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--apptour-close-icon-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "apptour/close-icon-size"
+          }
+        }
+      },
+      "close-offset": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.14}",
+        "$description": "Distance entre la croix et les bords. Composant : LibappAppTour.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--apptour-close-offset",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "apptour/close-offset"
+          }
+        }
       }
     },
     "cbdetail": {
@@ -7459,6 +8194,162 @@
             "css": "--cbdetail-action-bg",
             "figmaCollection": "3. Composants",
             "figmaVariable": "cbdetail/action-bg"
+          }
+        }
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.308}",
+        "$description": "Largeur du composant. Composant : LibappCBDetail.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--cbdetail-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "cbdetail/width"
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}",
+        "$description": "Espace entre les blocs. Composant : LibappCBDetail.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--cbdetail-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "cbdetail/gap"
+          }
+        }
+      },
+      "visual-width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.286}",
+        "$description": "Largeur de la carte. Composant : LibappCBDetail.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--cbdetail-visual-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "cbdetail/visual-width"
+          }
+        }
+      },
+      "visual-height": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.176}",
+        "$description": "Hauteur de la carte. Composant : LibappCBDetail.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--cbdetail-visual-height",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "cbdetail/visual-height"
+          }
+        }
+      },
+      "visual-radius": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.12}",
+        "$description": "Arrondi de la carte. Composant : LibappCBDetail.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--cbdetail-visual-radius",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "cbdetail/visual-radius"
+          }
+        }
+      },
+      "text-gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.4}",
+        "$description": "Espace entre numéro et titulaire. Composant : LibappCBDetail.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--cbdetail-text-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "cbdetail/text-gap"
+          }
+        }
+      },
+      "actions-gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.8}",
+        "$description": "Espace entre les deux boutons. Composant : LibappCBDetail.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--cbdetail-actions-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "cbdetail/actions-gap"
+          }
+        }
+      },
+      "action-width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.143}",
+        "$description": "Largeur d’un bouton. Composant : LibappCBDetail.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--cbdetail-action-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "cbdetail/action-width"
+          }
+        }
+      },
+      "action-height": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.39}",
+        "$description": "Hauteur d’un bouton. Composant : LibappCBDetail.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--cbdetail-action-height",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "cbdetail/action-height"
+          }
+        }
+      },
+      "action-radius": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.8}",
+        "$description": "Arrondi d’un bouton. Composant : LibappCBDetail.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--cbdetail-action-radius",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "cbdetail/action-radius"
+          }
+        }
+      },
+      "action-padding-x": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.8}",
+        "$description": "Marge latérale d’un bouton. Composant : LibappCBDetail.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--cbdetail-action-padding-x",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "cbdetail/action-padding-x"
+          }
+        }
+      },
+      "action-gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.6}",
+        "$description": "Espace entre pictogramme et libellé. Composant : LibappCBDetail.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--cbdetail-action-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "cbdetail/action-gap"
+          }
+        }
+      },
+      "action-border-width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.1}",
+        "$description": "Contour d’un bouton. Composant : LibappCBDetail.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--cbdetail-action-border-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "cbdetail/action-border-width"
           }
         }
       }
@@ -7928,6 +8819,18 @@
             "figmaVariable": "messageinfo/close-icon"
           }
         }
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.1}",
+        "$description": "Contour de l’encart. Composant : LibappMessageInfo.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--messageinfo-border-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "messageinfo/border-width"
+          }
+        }
       }
     },
     "toaster": {
@@ -8004,6 +8907,150 @@
             "css": "--toaster-text-inverse",
             "figmaCollection": "3. Composants",
             "figmaVariable": "toaster/text-inverse"
+          }
+        }
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.358}",
+        "$description": "Largeur du message. Composant : LibappToaster.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--toaster-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "toaster/width"
+          }
+        }
+      },
+      "min-height": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.48}",
+        "$description": "Hauteur minimale. Composant : LibappToaster.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--toaster-min-height",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "toaster/min-height"
+          }
+        }
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}",
+        "$description": "Marge latérale. Composant : LibappToaster.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--toaster-padding-x",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "toaster/padding-x"
+          }
+        }
+      },
+      "padding-y": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.12}",
+        "$description": "Marge haute et basse. Composant : LibappToaster.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--toaster-padding-y",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "toaster/padding-y"
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.10}",
+        "$description": "Arrondi. Composant : LibappToaster.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--toaster-radius",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "toaster/radius"
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.12}",
+        "$description": "Espace entre message et croix. Composant : LibappToaster.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--toaster-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "toaster/gap"
+          }
+        }
+      },
+      "icon-gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.10}",
+        "$description": "Espace entre pictogramme et message. Composant : LibappToaster.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--toaster-icon-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "toaster/icon-gap"
+          }
+        }
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.20}",
+        "$description": "Pictogramme de statut. Composant : LibappToaster.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--toaster-icon-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "toaster/icon-size"
+          }
+        }
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.14}",
+        "$description": "Taille du texte. Composant : LibappToaster.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--toaster-font-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "toaster/font-size"
+          }
+        }
+      },
+      "close-size": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.24}",
+        "$description": "Zone tactile de la croix. Composant : LibappToaster.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--toaster-close-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "toaster/close-size"
+          }
+        }
+      },
+      "close-icon-size": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}",
+        "$description": "Croix. Composant : LibappToaster.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--toaster-close-icon-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "toaster/close-icon-size"
+          }
+        }
+      },
+      "offset-bottom": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.92}",
+        "$description": "Distance au bas de l’écran, au-dessus de la barre d’onglets. Composant : LibappToaster.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--toaster-offset-bottom",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "toaster/offset-bottom"
           }
         }
       }
@@ -8645,6 +9692,142 @@
             "css": "--focus-ring-offset",
             "figmaCollection": "3. Composants",
             "figmaVariable": "focus/ring-offset"
+          }
+        }
+      }
+    },
+    "optioncard": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.390}",
+        "$description": "Largeur du composant. Composant : LibappOptionCard.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--optioncard-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "optioncard/width"
+          }
+        }
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.112}",
+        "$description": "Hauteur du composant. Composant : LibappOptionCard.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--optioncard-height",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "optioncard/height"
+          }
+        }
+      },
+      "visual-width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.128}",
+        "$description": "Largeur du visuel. Composant : LibappOptionCard.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--optioncard-visual-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "optioncard/visual-width"
+          }
+        }
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.14}",
+        "$description": "Marge latérale du contenu. Composant : LibappOptionCard.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--optioncard-padding-x",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "optioncard/padding-x"
+          }
+        }
+      },
+      "padding-y": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.12}",
+        "$description": "Marge haute et basse du contenu. Composant : LibappOptionCard.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--optioncard-padding-y",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "optioncard/padding-y"
+          }
+        }
+      },
+      "title-gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.6}",
+        "$description": "Espace entre titre et info. Composant : LibappOptionCard.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--optioncard-title-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "optioncard/title-gap"
+          }
+        }
+      },
+      "divider-width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.1}",
+        "$description": "Filet bas. Composant : LibappOptionCard.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--optioncard-divider-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "optioncard/divider-width"
+          }
+        }
+      }
+    },
+    "profilecard": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.16}",
+        "$description": "Espace entre avatar et texte. Composant : LibappProfileCard.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--profilecard-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "profilecard/gap"
+          }
+        }
+      },
+      "name-gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.4}",
+        "$description": "Espace entre nom et chevron. Composant : LibappProfileCard.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--profilecard-name-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "profilecard/name-gap"
+          }
+        }
+      },
+      "section-gap": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.8}",
+        "$description": "Espace au-dessus du filet. Composant : LibappProfileCard.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--profilecard-section-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "profilecard/section-gap"
+          }
+        }
+      },
+      "divider-width": {
+        "$type": "dimension",
+        "$value": "{primitive.dimension.1}",
+        "$description": "Filet au-dessus de la dernière connexion. Composant : LibappProfileCard.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--profilecard-divider-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "profilecard/divider-width"
           }
         }
       }

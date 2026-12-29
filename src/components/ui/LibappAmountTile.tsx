@@ -33,7 +33,7 @@ export const LibappAmountTile: React.FC<LibappAmountTileProps> = ({
 }) => {
   return (
     <div
-      className={`w-full max-w-[340px] flex flex-col gap-3 pt-4 pb-4 border-b border-[var(--color-border-disabled)] ${className}`}
+      className={`w-full max-w-[var(--amounttile-width)] flex flex-col gap-[var(--amounttile-gap)] py-[var(--amounttile-padding-y)] border-b-[length:var(--amounttile-divider-width)] border-[var(--amounttile-divider-color)] ${className}`}
     >
       {/* Ligne 1 : Titre + Montant */}
       <div className="flex items-baseline justify-between gap-2">
@@ -54,7 +54,7 @@ export const LibappAmountTile: React.FC<LibappAmountTileProps> = ({
       {/* Périodicité */}
       <p
         style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-        className="text-[14px] text-[var(--amounttile-subtitle-text)] m-0 -mt-2"
+        className="text-[14px] text-[var(--amounttile-subtitle-text)] m-0 mt-[calc(var(--amounttile-text-gap)-var(--amounttile-gap))]"
       >
         {subtitle}
       </p>
@@ -63,7 +63,7 @@ export const LibappAmountTile: React.FC<LibappAmountTileProps> = ({
       {type === 'details' && detailsList.length > 0 && (
         <div
           style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-          className="text-[14px] text-[var(--amounttile-detail-text)] flex flex-col gap-1"
+          className="text-[14px] text-[var(--amounttile-detail-text)] flex flex-col gap-[var(--amounttile-text-gap)]"
         >
           <span>{detailsIntro}</span>
           <ul className="m-0 pl-4 list-disc space-y-1">

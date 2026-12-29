@@ -1,14 +1,14 @@
 # Composant : Libapp_GroupTile
 
 ## Rôle & Contexte d'usage
-Carte blanche unique (`350px` de large) qui regroupe **2 à 7 tuiles navigables** séparées par un filet : listes de menu (Documents, Connexion & Sécurité, Paramètres…), listes de comptes ou de services. À utiliser à la place de plusieurs `Libapp_Tile` empilées dès que les entrées forment un même groupe.
+Carte blanche unique (`358px` de large, soit `390px` moins 16 px de marge de chaque côté, comme `Libapp_Tile`) qui regroupe **2 à 7 tuiles navigables** séparées par un filet : listes de menu (Documents, Connexion & Sécurité, Paramètres…), listes de comptes ou de services. À utiliser à la place de plusieurs `Libapp_Tile` empilées dès que les entrées forment un même groupe.
 
 ## Anatomie
 1. **Visuel tile** (`49px × 49px`, placeholder/icône `32px × 32px`) — masquable. Fond `--grouptile-visual-bg` = `#F1F1FA` (bleu clair DCX, jamais le gris `#F4F5F6`).
 2. **Label** : `Heading/H3 14px` (Montserrat Bold).
 3. **N°****** / texte descriptif** : `Caption/Regular 14px` (Source Sans Pro) — masquable.
 4. **Chevron_right** (`16px × 16px`).
-5. **Divider** (`318px × 0px`, 1px) entre deux tuiles (n − 1 filets).
+5. **Divider** (`326px × 0px`, 1px) entre deux tuiles (n − 1 filets).
 
 ## Propriétés & Variantes officielles (6 variantes)
 * **`Number Tile`** : `02` à `07` → `items` (tableau de 2 à 7 `{ title, subtitle?, visual?, onClick? }`, au-delà de 7 tronqué).

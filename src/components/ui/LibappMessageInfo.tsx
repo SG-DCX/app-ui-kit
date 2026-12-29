@@ -29,7 +29,7 @@ export const LibappMessageInfo = React.forwardRef<HTMLDivElement, LibappMessageI
       ref={ref}
       role="note"
       {...rest}
-      className={`w-full flex items-start gap-[var(--messageinfo-gap)] p-[var(--messageinfo-padding)] rounded-[var(--messageinfo-radius)] border border-[var(--messageinfo-border)] bg-[var(--messageinfo-bg)] ${className}`}
+      className={`w-full flex items-start gap-[var(--messageinfo-gap)] p-[var(--messageinfo-padding)] rounded-[var(--messageinfo-radius)] border-[length:var(--messageinfo-border-width)] border-[var(--messageinfo-border)] bg-[var(--messageinfo-bg)] ${className}`}
     >
       <AppIcon name="info" size={24} aria-hidden="true" className="shrink-0 text-[var(--messageinfo-icon)]" />
       <div className="flex min-w-0 flex-1 flex-col gap-[var(--messageinfo-gap)]">

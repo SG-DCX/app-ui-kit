@@ -70,7 +70,7 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
   return (
     <nav
       aria-label="Navigation principale"
-      className={`w-full max-w-[390px] bg-[var(--tabbar-bg-default)] border-t border-[var(--tabbar-border-top)] shadow-[var(--tabbar-shadow)] ${className}`}
+      className={`w-full max-w-[390px] bg-[var(--tabbar-bg-default)] border-t-[length:var(--tabbar-border-width)] border-[var(--tabbar-border-top)] shadow-[var(--tabbar-shadow)] ${className}`}
     >
       <ul className="grid grid-cols-5 h-[var(--tabbar-row-height)] m-0 p-0 list-none">
         {tabs.map((tab) => {
@@ -78,7 +78,7 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
           const badge = badges[tab.id];
           const conversation = assistantConversation && tab.id === 'sobot';
           const IconComponent = tab.icon;
-          const iconClassName = `w-6 h-6 transition-colors ${isActive ? 'text-[var(--tabbar-item-icon-active)]' : 'text-[var(--tabbar-item-icon-default)]'}`;
+          const iconClassName = `size-[var(--tabbar-icon-size)] transition-colors ${isActive ? 'text-[var(--tabbar-item-icon-active)]' : 'text-[var(--tabbar-item-icon-default)]'}`;
 
           return (
             <li key={tab.id} className="flex">
@@ -86,9 +86,9 @@ export const LibappTabbar: React.FC<LibappTabbarProps> = ({
                 type="button"
                 onClick={() => onTabChange(tab.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className="flex-1 flex flex-col items-center justify-start gap-1 pt-[var(--tabbar-row-padding-top)] bg-transparent border-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)]"
+                className="flex-1 flex flex-col items-center justify-start gap-[var(--tabbar-item-gap)] pt-[var(--tabbar-row-padding-top)] bg-transparent border-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-brand-default)]"
               >
-                <span className="relative flex items-center justify-center w-6 h-6">
+                <span className="relative flex items-center justify-center size-[var(--tabbar-icon-size)]">
                   {tab.tabbarIcon ? <TabbarIcon name={tab.tabbarIcon} selected={isActive} className={iconClassName} /> : IconComponent ? <IconComponent className={iconClassName} /> : null}
                   {conversation && (
                     <svg

@@ -48,7 +48,7 @@ export interface LibappWidgetProps extends Omit<React.ComponentPropsWithoutRef<'
 const head: React.CSSProperties = { fontFamily: 'var(--font-heading)' };
 const body: React.CSSProperties = { fontFamily: 'var(--font-body)' };
 
-const Divider = () => <div aria-hidden className="h-px w-full bg-[var(--widget-divider)]" />;
+const Divider = () => <div aria-hidden className="h-[var(--widget-border-width)] w-full bg-[var(--widget-divider)]" />;
 
 const Label = ({ children }: { children: React.ReactNode }) => (
   <span style={head} className="truncate text-[14px] font-bold text-[var(--widget-label-text)]">{children}</span>
@@ -61,7 +61,7 @@ const Amount = ({ value, positive = true }: { value: string; positive?: boolean 
 );
 
 const Row = ({ onClick, children, cols, wero = false }: { onClick?: (() => void) | undefined; children: React.ReactNode; cols: string; wero?: boolean }) => {
-  const cls = `grid ${cols} w-full items-center text-left ${wero ? 'gap-[var(--widget-wero-service-gap)] px-[var(--widget-padding)] py-[var(--widget-wero-service-padding-y)]' : 'gap-3 p-[var(--widget-padding)]'}`;
+  const cls = `grid ${cols} w-full items-center text-left ${wero ? 'gap-[var(--widget-wero-service-gap)] px-[var(--widget-padding)] py-[var(--widget-wero-service-padding-y)]' : 'gap-[var(--widget-gap)] p-[var(--widget-padding)]'}`;
   return onClick ? (
     <button type="button" onClick={onClick} className={`${cls} cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--widget-focus-ring)]`}>{children}</button>
   ) : <div className={cls}>{children}</div>;
@@ -74,10 +74,10 @@ export const LibappWidget = React.forwardRef<HTMLElement, LibappWidgetProps>(fun
   return (
     <section ref={ref} aria-label={title} className={`flex w-full flex-col gap-[var(--widget-gap)] ${className}`} {...props}>
       <LibappTitle title={title} size="H2" {...(onDotsClick ? { onDotsClick } : {})} />
-      <div className={`w-full overflow-hidden bg-[var(--widget-bg)] shadow-[var(--shadow-elevated)] ${type === 'Wero' ? 'rounded-[var(--widget-wero-radius)] border-0' : 'rounded-[var(--widget-radius)] border border-[var(--widget-border)]'}`}>
+      <div className={`w-full overflow-hidden bg-[var(--widget-bg)] shadow-[var(--shadow-elevated)] ${type === 'Wero' ? 'rounded-[var(--widget-wero-radius)] border-0' : 'rounded-[var(--widget-radius)] border-[length:var(--widget-border-width)] border-[var(--widget-border)]'}`}>
         {isAccount && account && (
           <Row onClick={account.onClick} cols="grid-cols-[minmax(0,1fr)_auto]">
-            <span className="flex min-w-0 flex-col gap-0.5"><Label>{account.label}</Label><Sub>{account.number}</Sub></span>
+            <span className="flex min-w-0 flex-col gap-[var(--widget-text-gap)]"><Label>{account.label}</Label><Sub>{account.number}</Sub></span>
             {type === 'Credit' || !account.amount
               ? <AppIcon name="chevron-right" variant="compact" size={16} aria-hidden className="shrink-0 text-[var(--widget-chevron)]" />
               : <Amount value={account.amount} />}
@@ -90,10 +90,10 @@ export const LibappWidget = React.forwardRef<HTMLElement, LibappWidgetProps>(fun
             <React.Fragment key={c.number}>
               <Divider />
               <Row onClick={c.onClick} cols="grid-cols-[auto_minmax(0,1fr)_auto]">
-                {c.visual ?? <img src={getCardIllustration(c.cardType ?? 'Visa').url} alt={`Carte ${c.cardType ?? 'Visa'}`} width={40} height={26} className="h-[26px] w-[40px] shrink-0 rounded-[4px] object-contain" />}
-                <span className="flex min-w-0 flex-col gap-0.5">
+                {c.visual ?? <img src={getCardIllustration(c.cardType ?? 'Visa').url} alt={`Carte ${c.cardType ?? 'Visa'}`} width={40} height={26} className="h-[var(--widget-card-visual-height)] w-[var(--widget-card-visual-width)] shrink-0 rounded-[var(--widget-card-visual-radius)] object-contain" />}
+                <span className="flex min-w-0 flex-col gap-[var(--widget-text-gap)]">
                   <Label>{c.label}</Label>
-                  <span className="flex flex-wrap items-center gap-2"><Sub>{c.number}</Sub>{(c.tag || isImmediate) && <Tag label={c.tag ?? 'Débit immédiat'} />}</span>
+                  <span className="flex flex-wrap items-center gap-[var(--widget-tag-gap)]"><Sub>{c.number}</Sub>{(c.tag || isImmediate) && <Tag label={c.tag ?? 'Débit immédiat'} />}</span>
                 </span>
                 {isImmediate
                   ? <AppIcon name="chevron-right" variant="compact" size={16} aria-hidden className="shrink-0 text-[var(--widget-chevron)]" />
@@ -105,8 +105,8 @@ export const LibappWidget = React.forwardRef<HTMLElement, LibappWidgetProps>(fun
 
         {service && (
           <Row onClick={service.onClick} cols="grid-cols-[auto_minmax(0,1fr)_auto]" wero={type === 'Wero'}>
-            <span aria-hidden className={`flex shrink-0 items-center justify-center text-[var(--widget-label-text)] ${type === 'Wero' ? 'h-[var(--widget-wero-visual-size)] w-[var(--widget-wero-visual-size)] rounded-[var(--widget-wero-radius)] bg-[var(--widget-wero-visual-bg)]' : 'h-[49px] w-[49px] rounded-[8px] bg-[var(--widget-visual-bg)]'}`}>{service.visual ?? (type === 'Wero' ? <AppIcon name="wero" size={48} /> : null)}</span>
-            <span className="flex min-w-0 flex-col gap-0.5"><Label>{service.label}</Label>{service.description && <Sub>{service.description}</Sub>}</span>
+            <span aria-hidden className={`flex shrink-0 items-center justify-center text-[var(--widget-label-text)] ${type === 'Wero' ? 'h-[var(--widget-wero-visual-size)] w-[var(--widget-wero-visual-size)] rounded-[var(--widget-wero-radius)] bg-[var(--widget-wero-visual-bg)]' : 'h-[var(--widget-visual-size)] w-[var(--widget-visual-size)] rounded-[var(--widget-visual-radius)] bg-[var(--widget-visual-bg)]'}`}>{service.visual ?? (type === 'Wero' ? <AppIcon name="wero" size={48} /> : null)}</span>
+            <span className="flex min-w-0 flex-col gap-[var(--widget-text-gap)]"><Label>{service.label}</Label>{service.description && <Sub>{service.description}</Sub>}</span>
             <AppIcon name="chevron-right" variant="compact" size={16} aria-hidden className={`shrink-0 ${type === 'Wero' ? 'text-[var(--widget-wero-chevron)]' : 'text-[var(--widget-chevron)]'}`} />
           </Row>
         )}
@@ -129,7 +129,7 @@ export const LibappWidget = React.forwardRef<HTMLElement, LibappWidgetProps>(fun
         )}
 
         {type === 'Cashback' && cashback && (
-          <div className="flex flex-col gap-3 p-[var(--widget-padding)]">
+          <div className="flex flex-col gap-[var(--widget-gap)] p-[var(--widget-padding)]">
             {cashback.logo}
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2"><Label>Cagnotte</Label><Amount value={cashback.amount} /></div>
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2"><Sub>Remboursements en attente</Sub><Sub>{cashback.pending}</Sub></div>

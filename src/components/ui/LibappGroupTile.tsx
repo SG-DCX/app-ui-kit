@@ -41,7 +41,7 @@ export const LibappGroupTile = React.forwardRef<HTMLUListElement, LibappGroupTil
       className={cn('w-full max-w-[var(--grouptile-width)] px-[var(--grouptile-padding)] rounded-[var(--grouptile-radius)] bg-[var(--grouptile-bg)] shadow-[var(--grouptile-shadow)]', className)}
     >
       {list.map((item, i) => (
-        <li key={`${item.title}-${i}`} className={i > 0 ? 'border-t border-[var(--grouptile-divider-color)]' : ''}>
+        <li key={`${item.title}-${i}`} className={i > 0 ? 'border-t-[length:var(--grouptile-divider-width)] border-[var(--grouptile-divider-color)]' : ''}>
           <button
             type="button"
             onClick={item.onClick}
@@ -53,9 +53,9 @@ export const LibappGroupTile = React.forwardRef<HTMLUListElement, LibappGroupTil
               </span>
             )}
             <span className="flex-1 min-w-0">
-              <span className="block font-[family-name:var(--font-heading)] font-bold text-[var(--grouptile-font-size)] text-[var(--grouptile-title-text)]">{item.title}</span>
+              <span className="block font-[family-name:var(--font-heading)] font-bold text-[length:var(--grouptile-font-size)] text-[var(--grouptile-title-text)]">{item.title}</span>
               {showText && item.subtitle && (
-                <span className="block font-[family-name:var(--font-body)] text-[var(--grouptile-font-size)] text-[var(--grouptile-subtitle-text)]">{item.subtitle}</span>
+                <span className="block font-[family-name:var(--font-body)] text-[length:var(--grouptile-font-size)] text-[var(--grouptile-subtitle-text)]">{item.subtitle}</span>
               )}
             </span>
             <AppIcon name="chevron-right" variant="compact" size={16} aria-hidden className="shrink-0 text-[var(--grouptile-chevron-color)]" />
