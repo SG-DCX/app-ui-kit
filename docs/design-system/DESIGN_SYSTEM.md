@@ -183,6 +183,7 @@ Pour une maquette, utiliser ces tokens entre les composants. Ne pas utiliser de 
 
 * **Cible tactile :** 24 × 24 px minimum partout (pictogrammes du header, croix de fermeture, info-bulles, liens) ; aucune autre taille minimale n'est exigée.
 * **Boutons :** `LibappButton` garde ses tailles fixes 248 × 48 ou 120 × 36 (22 et 10 caractères maximum, jamais tronqué) ; dans le kit, cette taille fixe prime sur la pleine largeur. La prop `disabled` est ignorée. Voir `Libapp_Button.md`.
+* **Boutons côte à côte :** interdits, sauf deux exceptions validées : les deux `LibappButtonAction` sous une carte bancaire (`LibappCBDetail`) et la rangée de `LibappQuickaccess`. La barre d'action fixe garde l'exception du skill.
 * **Erreurs de champ :** bulle partagée `libapp-field-error` (tokens `--field-error-*`), reliée au champ. Voir « Messages d’erreur des champs ».
 * **Toaster :** `LibappToaster`, statuts info, succès et erreur, placé au-dessus de la tab bar (`bottom: 92px`). Voir `Libapp_Toaster.md`.
 * **Icônes :** `AppIcon` pour les pictogrammes filaires, `TabbarIcon` pour la paire filaire / pleine de la tab bar. Voir `Icones_App.md`.

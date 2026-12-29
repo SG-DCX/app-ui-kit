@@ -17,6 +17,7 @@ Bouton compact blanc, avec pictogramme et libellé court, pour agir sur l'objet 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**
   * Les poser par deux, espacés de `8px` : ils se partagent la largeur à parts égales.
+  * Côte à côte : c'est une exception validée, comme `Libapp_Quickaccess`. Ailleurs, les boutons s'empilent.
   * Commencer le libellé par un verbe.
 * **À éviter :**
   * L'action principale d'un écran : utiliser `Libapp_Button`.
