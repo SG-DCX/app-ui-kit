@@ -45,37 +45,37 @@ export const LibappAppTour: React.FC<LibappAppTourProps> = ({
       {/* Carte centrale */}
       <div className="px-4 my-auto flex justify-center">
         <div
-          className={`relative w-full max-w-[358px] bg-[var(--apptour-card-bg)] rounded-[16px] p-6 flex flex-col items-center text-center gap-4 shadow-2xl ${className}`}
+          className={`relative w-full max-w-[var(--apptour-width)] bg-[var(--apptour-card-bg)] rounded-[var(--apptour-radius)] p-[var(--apptour-padding)] flex flex-col items-center text-center gap-[var(--apptour-gap)] shadow-2xl ${className}`}
         >
           <button
             type="button"
             onClick={onClose}
             aria-label="Fermer la visite guidée"
-            className="absolute top-3.5 right-3.5 w-8 h-8 flex items-center justify-center rounded-full bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
+            className="absolute top-[var(--apptour-close-offset)] right-[var(--apptour-close-offset)] size-[var(--apptour-close-size)] flex items-center justify-center rounded-full bg-transparent border-0 text-[var(--color-icon-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
           >
-            <X className="w-5 h-5" />
+            <X className="size-[var(--apptour-close-icon-size)]" />
           </button>
 
           <div className="mt-2 flex items-center justify-center text-[var(--color-icon-primary)]">
-            {illustration ?? <ImageIcon className="w-12 h-12 stroke-[1.5]" />}
+            {illustration ?? <ImageIcon className="size-[var(--apptour-illustration-size)] stroke-[1.5]" />}
           </div>
 
           <h2
             id="apptour-title"
             style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
-            className="text-[20px] font-bold text-[var(--apptour-title-text)] m-0"
+            className="text-[length:var(--apptour-title-font-size)] font-bold text-[var(--apptour-title-text)] m-0"
           >
             {title}
           </h2>
 
           <p
             style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-            className="text-[14px] leading-relaxed text-[var(--apptour-body-text)] m-0"
+            className="text-[length:var(--apptour-body-font-size)] leading-relaxed text-[var(--apptour-body-text)] m-0"
           >
             {description}
           </p>
 
-          <div className="flex flex-col items-center gap-3 w-full pt-2">
+          <div className="flex flex-col items-center gap-[var(--apptour-actions-gap)] w-full pt-[var(--apptour-actions-padding-top)]">
             <LibappButton variant="primary" size="lg" onClick={onPrimaryClick}>
               {primaryLabel}
             </LibappButton>

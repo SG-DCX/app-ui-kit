@@ -47,7 +47,7 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
       ref={ref}
       className={cn(`w-full max-w-[var(--tile-width)] ${heightClass} rounded-[var(--tile-radius)] flex transition-colors ${
         isDisabled
-          ? 'bg-transparent border border-dashed border-[var(--color-border-tertiary)] opacity-75'
+          ? 'bg-transparent border-[length:var(--tile-border-width)] border-dashed border-[var(--color-border-tertiary)] opacity-75'
           : 'bg-[var(--color-bg-surface)] shadow-[var(--tile-shadow)]'
       }`, className)}
     >
@@ -56,9 +56,9 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
         className: 'flex w-full flex-1 items-center justify-between gap-[var(--tile-gap)] rounded-[var(--tile-radius)] border-0 bg-transparent p-[var(--tile-padding)] text-left focus-visible:outline-2 focus-visible:outline-[var(--color-border-brand-default)]',
       }, <>
       {/* Leading slot */}
-      <div className="flex items-center gap-3 min-w-0">
+      <div className="flex items-center gap-[var(--tile-gap)] min-w-0">
         {isAvatar ? (
-          <div className="w-[64px] h-[64px] rounded-full bg-[var(--primitive-color-blue-900)] text-[var(--color-text-inverse)] flex items-center justify-center text-[20px] font-bold shrink-0">
+          <div className="size-[var(--tile-avatar-size)] rounded-full bg-[var(--tile-avatar-bg)] text-[var(--color-text-inverse)] flex items-center justify-center text-[20px] font-bold shrink-0">
             {avatarInitials}
           </div>
         ) : isSoBot ? (
@@ -69,7 +69,7 @@ export const LibappTile = React.forwardRef<HTMLDivElement, LibappTileProps>(func
           <div data-part="leading-visual" className="flex shrink-0 items-center justify-center">{leadingIcon}</div>
         ) : null}
 
-        <div className="min-w-0 flex flex-col gap-0.5">
+        <div className="min-w-0 flex flex-col gap-[var(--tile-text-gap)]">
           <span
             style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
             className="text-[var(--tile-font-size)] font-bold text-[var(--color-text-primary)]"

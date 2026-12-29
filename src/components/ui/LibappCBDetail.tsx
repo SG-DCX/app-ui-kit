@@ -23,20 +23,20 @@ export const LibappCBDetail: React.FC<LibappCBDetailProps> = ({
 }) => {
   const type = cardType ?? (network === 'Mastercard' ? 'Mastercard' : 'Visa');
   return (
-    <div className={`w-[308px] flex flex-col items-center gap-[16px] ${className}`}>
+    <div className={`w-[var(--cbdetail-width)] flex flex-col items-center gap-[var(--cbdetail-gap)] ${className}`}>
       {/* CB_base (286px x 176px) */}
-      <img src={getCardIllustration(type).url} alt={`Carte ${type}`} width={286} height={176} className="w-[286px] h-[176px] rounded-[12px] object-contain select-none" />
-      <div className="flex flex-col items-center gap-1 text-[14px] text-[var(--color-text-primary)] font-[family-name:var(--font-body)]">
+      <img src={getCardIllustration(type).url} alt={`Carte ${type}`} width={286} height={176} className="w-[var(--cbdetail-visual-width)] h-[var(--cbdetail-visual-height)] rounded-[var(--cbdetail-visual-radius)] object-contain select-none" />
+      <div className="flex flex-col items-center gap-[var(--cbdetail-text-gap)] text-[14px] text-[var(--color-text-primary)] font-[family-name:var(--font-body)]">
         <span>**** **** **** {lastFourDigits.slice(-4)}</span>
         <span>{holderName}</span>
       </div>
 
       {/* 2x Buttons CB_base (143px x 39px, gap 8px) */}
-      <div className="flex items-center justify-center gap-[8px] w-full">
+      <div className="flex items-center justify-center gap-[var(--cbdetail-actions-gap)] w-full">
         <button
           type="button"
           onClick={onChangeCard}
-          className="w-[143px] h-[39px] px-2 rounded-[8px] bg-[var(--cbdetail-action-bg)] shadow-sm border border-[var(--color-border-disabled)] flex items-center justify-center gap-1.5 text-[13px] font-semibold text-[var(--color-text-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
+          className="w-[var(--cbdetail-action-width)] h-[var(--cbdetail-action-height)] px-[var(--cbdetail-action-padding-x)] rounded-[var(--cbdetail-action-radius)] bg-[var(--cbdetail-action-bg)] shadow-sm border-[length:var(--cbdetail-action-border-width)] border-[var(--color-border-disabled)] flex items-center justify-center gap-[var(--cbdetail-action-gap)] text-[13px] font-semibold text-[var(--color-text-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
         >
           <AppIcon name="sync" className="w-[16px] h-[16px] shrink-0" />
           <span className="truncate">Changer ma carte</span>
@@ -45,7 +45,7 @@ export const LibappCBDetail: React.FC<LibappCBDetailProps> = ({
         <button
           type="button"
           onClick={onAddOption}
-          className="w-[143px] h-[39px] px-2 rounded-[8px] bg-[var(--cbdetail-action-bg)] shadow-sm border border-[var(--color-border-disabled)] flex items-center justify-center gap-1.5 text-[13px] font-semibold text-[var(--color-text-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
+          className="w-[var(--cbdetail-action-width)] h-[var(--cbdetail-action-height)] px-[var(--cbdetail-action-padding-x)] rounded-[var(--cbdetail-action-radius)] bg-[var(--cbdetail-action-bg)] shadow-sm border-[length:var(--cbdetail-action-border-width)] border-[var(--color-border-disabled)] flex items-center justify-center gap-[var(--cbdetail-action-gap)] text-[13px] font-semibold text-[var(--color-text-primary)] cursor-pointer hover:bg-[var(--color-bg-default)]"
         >
           <AppIcon name="plus" className="w-[16px] h-[16px] shrink-0" />
           <span className="truncate">Ajouter une option</span>

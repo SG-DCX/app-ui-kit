@@ -20,7 +20,7 @@ export const LibappTitle: React.FC<LibappTitleProps> = ({
 
   return (
     <div
-      className={`flex items-center justify-between gap-2 ${
+      className={`flex items-center justify-between gap-[var(--title-gap)] ${
         isH1 ? 'min-h-[28px]' : 'min-h-[24px]'
       } ${className}`}
     >
@@ -45,9 +45,9 @@ export const LibappTitle: React.FC<LibappTitleProps> = ({
           type="button"
           onClick={onDotsClick}
           aria-label={`Options pour ${title}`}
-          className="w-[24px] h-[24px] p-0 bg-transparent border-0 flex items-center justify-center text-[var(--color-icon-primary)] cursor-pointer rounded hover:bg-[var(--color-bg-default)]"
+          className="size-[var(--title-action-size)] p-0 bg-transparent border-0 flex items-center justify-center text-[var(--color-icon-primary)] cursor-pointer rounded hover:bg-[var(--color-bg-default)]"
         >
-          <AppIcon name="more-vertical" className="w-[16px] h-[16px]" />
+          <AppIcon name="more-vertical" className="size-[var(--title-icon-size)]" />
         </button>
       )}
     </div>

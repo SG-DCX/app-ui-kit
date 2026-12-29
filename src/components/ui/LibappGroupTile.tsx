@@ -41,7 +41,7 @@ export const LibappGroupTile = React.forwardRef<HTMLUListElement, LibappGroupTil
       className={cn('w-full max-w-[var(--grouptile-width)] px-[var(--grouptile-padding)] rounded-[var(--grouptile-radius)] bg-[var(--grouptile-bg)] shadow-[var(--grouptile-shadow)]', className)}
     >
       {list.map((item, i) => (
-        <li key={`${item.title}-${i}`} className={i > 0 ? 'border-t border-[var(--grouptile-divider-color)]' : ''}>
+        <li key={`${item.title}-${i}`} className={i > 0 ? 'border-t-[length:var(--grouptile-divider-width)] border-[var(--grouptile-divider-color)]' : ''}>
           <button
             type="button"
             onClick={item.onClick}

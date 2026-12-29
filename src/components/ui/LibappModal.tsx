@@ -60,7 +60,7 @@ export const LibappModal: React.FC<LibappModalProps> = ({
       />
 
       <div
-        className={`relative z-10 w-full max-w-[358px] bg-[var(--modal-bg-default)] rounded-[16px] shadow-xl p-6 flex flex-col gap-4 ${
+        className={`relative z-10 w-full max-w-[var(--modal-width)] bg-[var(--modal-bg-default)] rounded-[var(--modal-radius)] shadow-xl p-[var(--modal-padding)] flex flex-col gap-[var(--modal-gap)] ${
           isCentered ? 'items-center text-center' : 'items-start text-left'
         } ${className}`}
       >
@@ -69,9 +69,9 @@ export const LibappModal: React.FC<LibappModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fermer"
-            className="absolute top-3.5 right-3.5 flex items-center justify-center w-8 h-8 rounded-full bg-transparent border-0 text-[var(--modal-close-icon)] cursor-pointer hover:bg-[var(--color-bg-default)]"
+            className="absolute top-[var(--modal-close-offset)] right-[var(--modal-close-offset)] flex items-center justify-center size-[var(--modal-close-size)] rounded-full bg-transparent border-0 text-[var(--modal-close-icon)] cursor-pointer hover:bg-[var(--color-bg-default)]"
           >
-            <X className="w-5 h-5" strokeWidth={2} />
+            <X className="size-[var(--modal-close-icon-size)]" strokeWidth={2} />
           </button>
         )}
 
@@ -81,16 +81,16 @@ export const LibappModal: React.FC<LibappModalProps> = ({
           </div>
         )}
 
-        <div className="flex flex-col gap-2 w-full">
+        <div className="flex flex-col gap-[var(--modal-text-gap)] w-full">
           <h2
             id="libapp-modal-title"
-            className="text-[18px] font-bold leading-snug text-[var(--modal-title-text)] m-0"
+            className="text-[length:var(--modal-title-font-size)] font-bold leading-snug text-[var(--modal-title-text)] m-0"
           >
             {title}
           </h2>
 
           {description && (
-            <p className="text-[14px] leading-relaxed text-[var(--modal-body-text)] m-0">
+            <p className="text-[length:var(--modal-body-font-size)] leading-relaxed text-[var(--modal-body-text)] m-0">
               {description}
             </p>
           )}
@@ -99,7 +99,7 @@ export const LibappModal: React.FC<LibappModalProps> = ({
         {children && <div className="w-full">{children}</div>}
 
         {(primaryAction || secondaryAction) && (
-          <div className="flex flex-col items-center gap-2.5 w-full pt-2">
+          <div className="flex flex-col items-center gap-[var(--modal-actions-gap)] w-full pt-[var(--modal-actions-padding-top)]">
             {primaryAction && (
               <LibappButton variant="primary" size="lg" onClick={primaryAction.onClick}>{primaryAction.label}</LibappButton>
             )}

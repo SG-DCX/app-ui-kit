@@ -25,7 +25,7 @@ export const LibappProgressBar: React.FC<LibappProgressBarProps> = ({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-label={label}
-      className={`w-[288px] h-[56px] flex flex-col items-center justify-between select-none ${className}`}
+      className={`w-[var(--progressbar-width)] h-[var(--progressbar-height)] flex flex-col items-center justify-between select-none ${className}`}
     >
       {/* 1. % (TEXT) - Heading/H3 Montserrat Bold 14px */}
       {showPercentage ? (
@@ -40,7 +40,7 @@ export const LibappProgressBar: React.FC<LibappProgressBarProps> = ({
       )}
 
       {/* 2. progressbar (INSTANCE) - 288px x 4px */}
-      <div className="w-[288px] h-[4px] rounded-full bg-[var(--progressbar-track-bg)] overflow-hidden">
+      <div className="w-[var(--progressbar-width)] h-[var(--progressbar-bar-height)] rounded-full bg-[var(--progressbar-track-bg)] overflow-hidden">
         <div
           style={{ width: `${clampedValue}%` }}
           className="h-full bg-[var(--progressbar-fill-bg)] rounded-full transition-all duration-300 ease-out"

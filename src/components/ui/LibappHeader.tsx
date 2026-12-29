@@ -100,7 +100,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
                 <span
                   aria-hidden="true"
                   data-part="notification-badge"
-                  className="absolute left-1/2 top-1/2 flex h-[var(--header-badge-size)] min-w-[var(--header-badge-size)] -translate-y-[calc(100%-2px)] items-center justify-center rounded-full bg-[var(--header-badge-bg)] px-[3px] text-[length:var(--header-badge-font-size)] font-bold leading-none text-[var(--header-badge-text)]"
+                  className="absolute left-1/2 top-1/2 flex h-[var(--header-badge-size)] min-w-[var(--header-badge-size)] -translate-y-[calc(100%-2px)] items-center justify-center rounded-full bg-[var(--header-badge-bg)] px-[var(--header-badge-padding-x)] text-[length:var(--header-badge-font-size)] font-bold leading-none text-[var(--header-badge-text)]"
                 >
                   {notificationCount}
                 </span>
@@ -116,7 +116,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
       {...props}
       ref={ref}
       className={`sticky top-0 z-20 w-full max-w-[390px] bg-[var(--header-brand-bg)] text-[var(--header-brand-text-default)] ${
-        variant === 'overlap' ? 'pb-7' : ''
+        variant === 'overlap' ? 'pb-[var(--header-overlap-padding-bottom)]' : ''
       } ${className}`}
     >
       <LibappStatusBar tone="light" />
@@ -162,7 +162,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
           <LibappTabs
             color="white"
             aria-label="Rubriques"
-            className="mb-4"
+            className="mb-[var(--header-tabs-margin-bottom)]"
             tabs={tabs.map((t) => ({ id: t, label: t }))}
             activeTab={activeTab}
             onTabChange={(id) => onTabChange?.(id)}
@@ -171,7 +171,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
       )}
 
       {variant !== 'home-tabs' && (
-        <div className={`relative flex items-center justify-between px-[var(--header-icon-edge)] ${variant === 'logout-only' ? 'h-[var(--header-actions-height)]' : 'h-12'}`}>
+        <div className={`relative flex items-center justify-between px-[var(--header-icon-edge)] ${variant === 'logout-only' ? 'h-[var(--header-actions-height)]' : 'h-[var(--header-row-height)]'}`}>
           <div className="w-[var(--header-side-width)] flex items-center justify-start">
             {variant !== 'logout-only' && (
               <button
@@ -185,7 +185,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
             )}
           </div>
 
-          <h1 className="flex-1 text-center text-[16px] font-bold leading-tight truncate px-2 text-[var(--header-brand-text-default)]">
+          <h1 className="flex-1 text-center text-[16px] font-bold leading-tight truncate px-[var(--header-title-padding-x)] text-[var(--header-brand-text-default)]">
             {title}
           </h1>
 
@@ -226,7 +226,7 @@ export const LibappHeader = React.forwardRef<HTMLElement, LibappHeaderProps>(({
       )}
 
       {variant === 'overlap' && (
-        <div className="absolute left-1/2 -bottom-7 -translate-x-1/2 w-14 h-14 rounded-xl bg-[var(--header-brand-overlap-bg)] shadow-md flex items-center justify-center overflow-hidden p-1.5">
+        <div className="absolute left-1/2 bottom-[calc(-1*var(--header-overlap-padding-bottom))] -translate-x-1/2 size-[var(--header-overlap-size)] rounded-[var(--header-overlap-radius)] bg-[var(--header-brand-overlap-bg)] shadow-md flex items-center justify-center overflow-hidden p-[var(--header-overlap-padding)]">
           {illustration ?? (
             <div className="w-full h-full rounded-full bg-[var(--color-bg-brand-light)] flex items-center justify-center text-[var(--color-text-brand-default)] font-bold text-xs">
               SG
