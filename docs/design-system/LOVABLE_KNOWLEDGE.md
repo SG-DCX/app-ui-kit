@@ -142,7 +142,7 @@ Panneau modale coulissant depuis le bas de l'écran (*Bottom Sheet*), superposé
 3. **Indicateur de glissement (`Handle` — optionnel) :** Pilule horizontale centrée en haut du panneau.
 4. **En-tête du Drawer (`DrawerHeader`) :**
    * **Titre (`Title`) :** Libellé principal aligné à gauche (`--drawer-title-text`).
-   * **Bouton de fermeture (`CloseButton`) :** Icône croix `X` (`--drawer-close-icon`) alignée à droite.
+   * **Bouton de fermeture (`CloseButton`) :** Icône croix `X` (`--drawer-close-icon`) alignée à droite, le dessin à 16 px du bord : la zone tactile de 32 px dépasse de 8 px dans la marge.
 5. **Zone de contenu (`BodySlot`) :** Contenu libre défilable si nécessaire (liste d'items navigables avec chevrons `>`, texte informatif, options radio ou boutons d'action).
 6. **Zone de sécurité iOS (`SafeArea`) :** Marge inférieure réservée à la barre système mobile.
 
@@ -694,7 +694,7 @@ Fenêtre de dialogue modale centrée à l'écran, utilisée pour capter l'attent
 ## Anatomie
 1. **Voile d'arrière-plan (`Overlay`) :** Calque sombre plein écran (`--modal-overlay-bg`).
 2. **Conteneur de dialogue (`DialogBox`) :** Carte blanche (`--modal-bg-default`) centrée horizontalement et verticalement avec coins arrondis (`16px`).
-3. **Bouton de fermeture (`CloseButton` — optionnel) :** Icône croix `X` (`--modal-close-icon`) positionnée en haut à droite.
+3. **Bouton de fermeture (`CloseButton` — optionnel) :** Icône croix `X` (`--modal-close-icon`) positionnée en haut à droite, le dessin à 16 px des bords (zone tactile de 32 px à 8 px, `--modal-close-offset`).
 4. **Zone visuelle (`MediaSlot` — optionnelle) :** Illustration, pictogramme ou logo partenaire/service centré en haut de la modale (ex. logo `WERO`).
 5. **Bloc textuel (`Content`) :**
    * **Titre (`Title`) :** Libellé court et impactant (`--modal-title-text`), centré ou aligné à gauche selon la variante.

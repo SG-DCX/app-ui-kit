@@ -552,7 +552,7 @@
   --modal-body-font-size: var(--font-size-14);
   --modal-close-size: var(--size-control-32);
   --modal-close-icon-size: var(--size-icon-16);
-  --modal-close-offset: var(--spacing-16);
+  --modal-close-offset: var(--spacing-8);
 
   /* Libapp_Carousseldot */
   --carouseldot-bg-active: var(--color-bg-brand-default);

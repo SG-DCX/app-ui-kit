@@ -7254,7 +7254,7 @@
       },
       "close-offset": {
         "$type": "dimension",
-        "$value": "{semantic.spacing.16}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Distance entre la croix et les bords. Composant : LibappModal.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
