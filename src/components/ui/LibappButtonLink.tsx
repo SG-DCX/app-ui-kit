@@ -35,7 +35,7 @@ export const LibappButtonLink = React.forwardRef<HTMLButtonElement, LibappButton
       ref={ref}
       type="button"
       style={{ fontFamily: "var(--font-body)" }}
-      className={`inline-flex min-w-0 max-w-full flex-nowrap whitespace-nowrap items-center justify-center ${gap} min-h-[24px] p-0 bg-transparent border-0 text-[16px] font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-current rounded ${colorClass} ${className}`}
+      className={`inline-flex min-w-0 max-w-full flex-nowrap whitespace-nowrap items-center justify-center ${gap} min-h-[24px] p-0 bg-transparent border-0 text-[16px] font-semibold cursor-pointer focus-visible:outline-[length:var(--focus-ring-width)] focus-visible:outline-offset-[var(--offset-focus-text)] focus-visible:outline-current rounded-[var(--buttonlink-focus-radius)] ${colorClass} ${className}`}
       {...props}
     >
       {statusIcon === 'Left' && icon && (
