@@ -457,6 +457,20 @@
   --buttonicon-label-bg: var(--color-bg-surface);
   --buttonicon-label-shadow: var(--shadow-elevated);
 
+  /* Libapp_ButtonAction */
+  --buttonaction-bg: var(--color-bg-surface);
+  --buttonaction-text: var(--color-text-primary);
+  --buttonaction-border: var(--color-border-disabled);
+  --buttonaction-height: var(--size-control-36);
+  --buttonaction-padding-x: var(--spacing-8);
+  --buttonaction-gap: var(--spacing-4);
+  --buttonaction-radius: var(--radius-8);
+  --buttonaction-border-width: var(--border-width-1);
+  --buttonaction-icon-size: var(--size-icon-16);
+  --buttonaction-font-size: var(--font-size-14);
+  --buttonaction-line-height: var(--line-height-20);
+  --buttonaction-shadow: var(--shadow-elevated);
+
   /* Libapp_ButtonLink */
   --buttonlink-default-text: var(--color-text-secondary);
   --buttonlink-dark-text: var(--color-text-inverse);
@@ -736,7 +750,6 @@
   --apptour-close-offset: var(--spacing-8);
 
   /* Libapp_CB Detail */
-  --cbdetail-action-bg: var(--color-bg-surface);
   --cbdetail-width: var(--primitive-dimension-308);
   --cbdetail-gap: var(--spacing-16);
   --cbdetail-visual-width: var(--primitive-dimension-286);
@@ -744,12 +757,6 @@
   --cbdetail-visual-radius: var(--radius-12);
   --cbdetail-text-gap: var(--spacing-4);
   --cbdetail-actions-gap: var(--spacing-8);
-  --cbdetail-action-width: var(--primitive-dimension-143);
-  --cbdetail-action-height: var(--primitive-dimension-39);
-  --cbdetail-action-radius: var(--radius-8);
-  --cbdetail-action-padding-x: var(--spacing-8);
-  --cbdetail-action-gap: var(--spacing-4);
-  --cbdetail-action-border-width: var(--border-width-1);
 
   /* Platform controls: OS reference colors, not SG action colors. */
   --switch-ios-track-on: var(--primitive-color-system-ios-green);
@@ -920,6 +927,7 @@
   --optioncard-padding-x: var(--spacing-16);
   --optioncard-padding-y: var(--spacing-12);
   --optioncard-title-gap: var(--spacing-8);
+  --optioncard-text-gap: var(--spacing-4);
   --optioncard-divider-width: var(--border-width-1);
 
   /* Libapp_ProfileCard */

@@ -9,6 +9,7 @@ import { LibappAppTour } from "@/components/ui/LibappAppTour";
 import { LibappButton, type ButtonSize, type ButtonTone } from "@/components/ui/LibappButton";
 import { LibappButtonIcon } from "@/components/ui/LibappButtonIcon";
 import { LibappButtonLink } from "@/components/ui/LibappButtonLink";
+import { LibappButtonAction } from "@/components/ui/LibappButtonAction";
 import { LibappCBDetail } from "@/components/ui/LibappCBDetail";
 import { LibappCarousseldot } from "@/components/ui/LibappCarousseldot";
 import { LibappCheckbox } from "@/components/ui/LibappCheckbox";
@@ -59,7 +60,7 @@ export const Route = createFileRoute("/composants")({
 const noop = () => {};
 
 const GROUPS = [
-  { name: "Actions", items: ["Button", "ButtonIcon", "ButtonLink"] },
+  { name: "Actions", items: ["Button", "ButtonAction", "ButtonIcon", "ButtonLink"] },
   { name: "Saisie", items: ["Input", "Searchbar", "Checkbox", "Interrupteur système", "Secretcode"] },
   { name: "Navigation", items: ["Header", "Tabs", "Tabbar", "Carousseldot", "ProgressStep", "ProgressBar"] },
   { name: "Contenus", items: ["Title", "Tile", "GroupTile", "ProfileCard", "Widget", "CBDetail", "AmountTile", "OptionCard", "Quickaccess", "Jauge"] },
@@ -361,6 +362,10 @@ function ComposantsPage() {
           ))}
         </Section>
 
+        <Section name="ButtonAction">
+          <Case label="Deux actions de largeur égale"><div className="flex w-[308px] gap-2"><LibappButtonAction label="Changer ma carte" icon={<AppIcon name="sync" size={16} />} onClick={noop} /><LibappButtonAction label="Ajouter une option" icon={<AppIcon name="plus" size={16} />} onClick={noop} /></div></Case>
+        </Section>
+
         <Section name="ButtonIcon">
           <Case label="Primary / Secondary / Tertiary / avec focus">
             <div className="flex gap-3">
@@ -543,8 +548,8 @@ function ComposantsPage() {
         </Section>
 
         <Section name="OptionCard">
-          <Case label="Non souscrit"><LibappOptionCard title="Assurance moyens de paiement" status="Non souscrit" showInfo onInfoClick={noop} onAction={noop} /></Case>
-          <Case label="Actif"><LibappOptionCard title="Assurance moyens de paiement" status="Actif" onAction={noop} /></Case>
+          <Case label="Non souscrit, titre sur deux lignes"><LibappOptionCard imageSrc={reviveVisual.url} title="Assurance moyens de paiement et achats en ligne" status="Non souscrit" showInfo onInfoClick={noop} onAction={noop} /></Case>
+          <Case label="Actif"><LibappOptionCard imageSrc={reviveVisual.url} title="Assurance moyens de paiement" status="Actif" onAction={noop} /></Case>
         </Section>
 
         <Section name="Quickaccess">

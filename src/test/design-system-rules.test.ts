@@ -37,9 +37,10 @@ describe("Composants du kit et tokens", () => {
       expect(existsSync(path.join(root, `src/assets/fonts/source-sans-3-${weight}.ttf`))).toBe(true);
     }
   });
-  it("contient les 33 composants du kit, dont la carte profil, et leur aide de champ partagée", () => {
-    expect(kitFiles.filter((file) => !['LibappFieldInfo.tsx','LibappStatusBar.tsx','LibappHomeIndicator.tsx'].includes(file))).toHaveLength(33);
+  it("contient les 34 composants du kit, dont la carte profil et le bouton d'action, et leur aide de champ partagée", () => {
+    expect(kitFiles.filter((file) => !['LibappFieldInfo.tsx','LibappStatusBar.tsx','LibappHomeIndicator.tsx'].includes(file))).toHaveLength(34);
     expect(kitFiles).toContain('LibappProfileCard.tsx');
+    expect(kitFiles).toContain('LibappButtonAction.tsx');
     expect(kitFiles).toContain('LibappFieldInfo.tsx');
   });
   it.each(kitFiles)("%s n'utilise aucune couleur hexadécimale en dur", (file) => {

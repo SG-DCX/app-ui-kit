@@ -13,7 +13,7 @@ describe("Texte agrandi : hauteurs minimales", () => {
     ["LibappInput", ["--input-height", "--input-height-transfer"]],
     ["LibappSearchbar", ["--searchbar-height"]],
     ["LibappOptionCard", ["--optioncard-height"]],
-    ["LibappCBDetail", ["--cbdetail-action-height"]],
+    ["LibappButtonAction", ["--buttonaction-height"]],
     ["LibappProgressBar", ["--progressbar-height"]],
   ];
   for (const [file, tokens] of rows) {

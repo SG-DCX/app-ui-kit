@@ -5966,6 +5966,151 @@
         }
       }
     },
+    "buttonaction": {
+      "bg": {
+        "$type": "color",
+        "$value": "{semantic.color.bg.surface}",
+        "$description": "Fond. Composant : LibappButtonAction.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--buttonaction-bg",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "buttonaction/bg"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{semantic.color.text.primary}",
+        "$description": "Texte et pictogramme. Composant : LibappButtonAction.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--buttonaction-text",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "buttonaction/text"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{semantic.color.border.disabled}",
+        "$description": "Contour. Composant : LibappButtonAction.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--buttonaction-border",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "buttonaction/border"
+          }
+        }
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "{semantic.size.control.36}",
+        "$description": "Hauteur minimale. Composant : LibappButtonAction.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--buttonaction-height",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "buttonaction/height"
+          }
+        }
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{semantic.spacing.8}",
+        "$description": "Marge intérieure horizontale. Composant : LibappButtonAction.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--buttonaction-padding-x",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "buttonaction/padding-x"
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{semantic.spacing.4}",
+        "$description": "Espacement entre pictogramme et libellé. Composant : LibappButtonAction.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--buttonaction-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "buttonaction/gap"
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.8}",
+        "$description": "Arrondi. Composant : LibappButtonAction.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--buttonaction-radius",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "buttonaction/radius"
+          }
+        }
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{semantic.border-width.1}",
+        "$description": "Épaisseur du contour. Composant : LibappButtonAction.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--buttonaction-border-width",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "buttonaction/border-width"
+          }
+        }
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "{semantic.size.icon.16}",
+        "$description": "Taille du pictogramme. Composant : LibappButtonAction.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--buttonaction-icon-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "buttonaction/icon-size"
+          }
+        }
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.font-size.14}",
+        "$description": "Taille du libellé. Composant : LibappButtonAction.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--buttonaction-font-size",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "buttonaction/font-size"
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{semantic.line-height.20}",
+        "$description": "Interligne du libellé. Composant : LibappButtonAction.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--buttonaction-line-height",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "buttonaction/line-height"
+          }
+        }
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{semantic.shadow.elevated}",
+        "$description": "Ombre. Composant : LibappButtonAction.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--buttonaction-shadow",
+            "figmaEffectStyle": "Shadow/Elevated"
+          }
+        }
+      }
+    },
     "buttonlink": {
       "default-text": {
         "$type": "color",
@@ -9262,18 +9407,6 @@
       }
     },
     "cbdetail": {
-      "action-bg": {
-        "$type": "color",
-        "$value": "{semantic.color.bg.surface}",
-        "$description": "Fond : bouton d’action. Composant : LibappCBDetail.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--cbdetail-action-bg",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "cbdetail/action-bg"
-          }
-        }
-      },
       "width": {
         "$type": "dimension",
         "$value": "{primitive.dimension.308}",
@@ -9355,78 +9488,6 @@
             "css": "--cbdetail-actions-gap",
             "figmaCollection": "3. Composants",
             "figmaVariable": "cbdetail/actions-gap"
-          }
-        }
-      },
-      "action-width": {
-        "$type": "dimension",
-        "$value": "{primitive.dimension.143}",
-        "$description": "Largeur d’un bouton. Composant : LibappCBDetail.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--cbdetail-action-width",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "cbdetail/action-width"
-          }
-        }
-      },
-      "action-height": {
-        "$type": "dimension",
-        "$value": "{primitive.dimension.39}",
-        "$description": "Hauteur d’un bouton. Composant : LibappCBDetail.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--cbdetail-action-height",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "cbdetail/action-height"
-          }
-        }
-      },
-      "action-radius": {
-        "$type": "dimension",
-        "$value": "{semantic.radius.8}",
-        "$description": "Arrondi d’un bouton. Composant : LibappCBDetail.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--cbdetail-action-radius",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "cbdetail/action-radius"
-          }
-        }
-      },
-      "action-padding-x": {
-        "$type": "dimension",
-        "$value": "{semantic.spacing.8}",
-        "$description": "Marge latérale d’un bouton. Composant : LibappCBDetail.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--cbdetail-action-padding-x",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "cbdetail/action-padding-x"
-          }
-        }
-      },
-      "action-gap": {
-        "$type": "dimension",
-        "$value": "{semantic.spacing.4}",
-        "$description": "Espace entre pictogramme et libellé. Composant : LibappCBDetail.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--cbdetail-action-gap",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "cbdetail/action-gap"
-          }
-        }
-      },
-      "action-border-width": {
-        "$type": "dimension",
-        "$value": "{semantic.border-width.1}",
-        "$description": "Contour d’un bouton. Composant : LibappCBDetail.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--cbdetail-action-border-width",
-            "figmaCollection": "3. Composants",
-            "figmaVariable": "cbdetail/action-border-width"
           }
         }
       }
@@ -10891,6 +10952,18 @@
             "css": "--optioncard-divider-width",
             "figmaCollection": "3. Composants",
             "figmaVariable": "optioncard/divider-width"
+          }
+        }
+      },
+      "text-gap": {
+        "$type": "dimension",
+        "$value": "{semantic.spacing.4}",
+        "$description": "Espacement vertical entre les textes. Composant : LibappOptionCard.",
+        "$extensions": {
+          "com.github.sg-dcx.libapp": {
+            "css": "--optioncard-text-gap",
+            "figmaCollection": "3. Composants",
+            "figmaVariable": "optioncard/text-gap"
           }
         }
       }
