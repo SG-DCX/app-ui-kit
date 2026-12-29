@@ -22,7 +22,7 @@ Bloc visuel principal de l'écran `Cartes` affichant le visuel réaliste de la c
 * **Dimensions globales (`Libapp_CB Detail`) :** largeur `308px`, hauteur adaptative avec les informations sous l’illustration.
 * **Visuel carte (`CB_base`) :** `286px × 176px`
 * **Actions :** `36px` de haut au minimum, voir [Libapp_ButtonAction.md](./Libapp_ButtonAction.md).
-* **Typographie :** tous les textes à `14/20px` (Caption) : numéro et titulaire en Regular, actions en SemiBold.
+* **Typographie :** tous les textes à `14/22px` (Caption) : numéro et titulaire en Regular, actions en SemiBold.
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**

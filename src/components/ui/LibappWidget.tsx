@@ -51,10 +51,10 @@ const body: React.CSSProperties = { fontFamily: 'var(--font-body)' };
 const Divider = () => <div aria-hidden className="h-[var(--widget-border-width)] w-full bg-[var(--widget-divider)]" />;
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <span style={head} className="truncate text-[length:var(--font-size-14)] font-bold text-[var(--widget-label-text)]">{children}</span>
+  <span style={head} className="truncate text-[length:var(--font-size-14)] leading-[var(--line-height-22)] font-bold text-[var(--widget-label-text)]">{children}</span>
 );
 const Sub = ({ children }: { children: React.ReactNode }) => (
-  <span style={body} className="text-[length:var(--font-size-14)] text-[var(--widget-number-text)]">{children}</span>
+  <span style={body} className="text-[length:var(--font-size-14)] leading-[var(--line-height-22)] text-[var(--widget-number-text)]">{children}</span>
 );
 const Amount = ({ value, positive = true }: { value: string; positive?: boolean }) => (
   <span style={head} className={`shrink-0 whitespace-nowrap text-[length:var(--font-size-16)] font-semibold ${positive ? 'text-[var(--widget-amount-text)]' : 'text-[var(--widget-label-text)]'}`}>{value}</span>

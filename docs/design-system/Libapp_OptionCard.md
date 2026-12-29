@@ -9,9 +9,9 @@ Carte horizontale pleine largeur (`390px × 112px`) présentant une option ou fo
 ## Anatomie
 1. **Conteneur :** largeur `390px`, hauteur `112px` au minimum, fond blanc.
 2. **Photo (`imageSrc`) :** à gauche, `128px` de large, sur toute la hauteur de la carte et recadrée au centre. Décorative, donc ignorée par le lecteur d'écran. Ce n'est jamais un pictogramme ; sans photo, un fond gris neutre la remplace.
-3. **Titre (`title`) :** `Montserrat SemiBold 14/20px`, deux lignes au maximum.
+3. **Titre (`title`) :** `Montserrat SemiBold 14/22px`, deux lignes au maximum.
 4. **Information (`showInfo`, optionnelle) :** « i » de `16px` dans une zone tactile de `24px`.
-5. **Statut (`status`) :** `Source Sans Pro 14/20px`, gris pour « Non souscrit », vert pour « Actif ».
+5. **Statut (`status`) :** `Source Sans Pro 14/22px`, gris pour « Non souscrit », vert pour « Actif ».
 6. **Action :** « Non souscrit » affiche `Libapp_ButtonLink` « Découvrir » avec chevron à droite ; « Actif » affiche un chevron.
 
 ## Propriétés

@@ -369,7 +369,7 @@
   --tabbar-row-padding-top: var(--spacing-8);
   --tabbar-badge-size: var(--size-badge-12);
   --tabbar-label-font-size: var(--font-size-14);
-  --tabbar-label-line-height: var(--line-height-20);
+  --tabbar-label-line-height: var(--line-height-22);
   --tabbar-label-weight-default: var(--font-weight-regular);
   --tabbar-label-weight-active: var(--font-weight-semibold);
   --tabbar-bg-default: var(--color-bg-surface);
@@ -465,7 +465,7 @@
   --buttonaction-border-width: var(--border-width-1);
   --buttonaction-icon-size: var(--size-icon-16);
   --buttonaction-font-size: var(--font-size-14);
-  --buttonaction-line-height: var(--line-height-20);
+  --buttonaction-line-height: var(--line-height-22);
   --buttonaction-shadow: var(--shadow-elevated);
 
   /* Libapp_ButtonLink */
@@ -680,7 +680,7 @@
   --revivehome-radius: var(--radius-8);
   --revivehome-padding-y: var(--spacing-8);
   --revivehome-font-size: var(--font-size-14);
-  --revivehome-line-height: var(--line-height-20);
+  --revivehome-line-height: var(--line-height-22);
   --revivehome-title-line-height: var(--line-height-22);
   --revivehome-text-gap: var(--spacing-4);
   --revivehome-gap: var(--spacing-16);
@@ -795,7 +795,7 @@
   --messageinfo-close-size: var(--size-control-24);
   --messageinfo-close-artwork-size: var(--size-icon-16);
   --messageinfo-link-font-size: var(--font-size-14);
-  --messageinfo-link-line-height: var(--line-height-20);
+  --messageinfo-link-line-height: var(--line-height-22);
   --messageinfo-link-min-height: var(--size-control-24);
   --messageinfo-link-gap: var(--spacing-12);
   --messageinfo-close-icon: var(--color-icon-primary);
@@ -946,6 +946,7 @@
   color: var(--field-error-text);
   font-family: var(--font-body);
   font-size: var(--field-error-font-size);
+  line-height: var(--line-height-22);
   overflow-wrap: anywhere;
 }
 .libapp-field-error::before {
@@ -988,6 +989,7 @@
   color: var(--field-info-text);
   font-family: var(--font-body);
   font-size: var(--field-info-font-size);
+  line-height: var(--line-height-22);
   box-shadow: var(--shadow-elevated);
   overflow-wrap: anywhere;
 }

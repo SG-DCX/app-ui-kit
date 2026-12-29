@@ -59,7 +59,7 @@ export const LibappToaster = React.forwardRef<HTMLDivElement, LibappToasterProps
         <Icon className="size-[var(--toaster-icon-size)] shrink-0" />
         <span
           style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-          className="text-[length:var(--toaster-font-size)] font-[number:var(--font-weight-regular)] leading-[var(--line-height-20)]"
+          className="text-[length:var(--toaster-font-size)] font-[number:var(--font-weight-regular)] leading-[var(--line-height-22)]"
         >
           {message}
         </span>

@@ -27,7 +27,7 @@ export const LibappCBDetail: React.FC<LibappCBDetailProps> = ({
     <div className={`w-[var(--cbdetail-width)] flex flex-col items-center gap-[var(--cbdetail-gap)] ${className}`}>
       {/* CB_base (286px x 176px) */}
       <img src={getCardIllustration(type).url} alt={`Carte ${type}`} width={286} height={176} className="w-[var(--cbdetail-visual-width)] h-[var(--cbdetail-visual-height)] rounded-[var(--cbdetail-visual-radius)] object-contain select-none" />
-      <div className="flex flex-col items-center gap-[var(--cbdetail-text-gap)] text-[length:var(--font-size-14)] leading-[var(--line-height-20)] text-[var(--color-text-primary)] font-[family-name:var(--font-body)]">
+      <div className="flex flex-col items-center gap-[var(--cbdetail-text-gap)] text-[length:var(--font-size-14)] leading-[var(--line-height-22)] text-[var(--color-text-primary)] font-[family-name:var(--font-body)]">
         <span>
           <span aria-hidden="true">**** **** **** {lastFourDigits.slice(-4)}</span>
           <span className="sr-only">Carte se terminant par {lastFourDigits.slice(-4)}</span>

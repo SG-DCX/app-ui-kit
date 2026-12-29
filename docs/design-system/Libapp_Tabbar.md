@@ -26,7 +26,7 @@ Barre de navigation principale ancrée en bas de l'écran (`bottom: 0`) permetta
 * **Hauteur :** `56px` (zone utile) + `28px` à `34px` de Safe Area iOS (`~84px` total `[À confirmer selon export Figma précis]`).
 * **Grille interne :** 5 colonnes égales (`grid-cols-5`), espacement vertical icône-libellé de `4px`.
 * **Taille d'icône :** `24px × 24px`, tracés officiels de `NewTabBar-SGIA.pdf` via `TabbarIcon`, `viewBox="0 0 32 32"`. Filaires par défaut, pleines en noir avec accent rouge à la sélection. Menu sélectionné : trois traits noir / rouge / noir, conformément au document.
-* **Typographie du libellé :** Caption 14/20 (`--tabbar-label-*`), Regular inactif, SemiBold actif.
+* **Typographie du libellé :** Caption 14/22 (`--tabbar-label-*`), Regular inactif, SemiBold actif.
 * **Couleurs :**
   * Fond : `var(--tabbar-bg-default)` (`#FFFFFF`)
   * Bordure haute : `var(--tabbar-border-top)` (`#F4F5F6`)
@@ -54,4 +54,4 @@ Quand une conversation avec SG IA a été lancée puis refermée mais reste ouve
 
 ## Barres système et proportions (règle DCX)
 - La tab bar intègre toujours `LibappHomeIndicator` (zone 34 px, barre 134 × 5 px) : la ligne de flottaison en dépend.
-- Rangée d'onglets 56 px (10 px au-dessus des pictos), pastille 12 px en haut à droite du picto, pictogrammes 24 px, libellés 14 px / 20 px (`--tabbar-label-*`), Regular gris inactif, SemiBold foncé actif.
+- Rangée d'onglets 56 px (10 px au-dessus des pictos), pastille 12 px en haut à droite du picto, pictogrammes 24 px, libellés 14 px / 22 px (`--tabbar-label-*`), Regular gris inactif, SemiBold foncé actif.

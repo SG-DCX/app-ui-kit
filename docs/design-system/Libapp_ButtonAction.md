@@ -6,7 +6,7 @@ Bouton compact blanc, avec pictogramme et libellé court, pour agir sur l'objet 
 ## Anatomie
 1. **Conteneur :** fond blanc, contour gris 1 px, arrondi `8px`, ombre `--buttonaction-shadow`, `36px` de haut au minimum.
 2. **Pictogramme :** AppIcon officiel, `16px`, décoratif.
-3. **Libellé :** `Source Sans Pro SemiBold 14/20px`. Il passe à la ligne si le texte est agrandi.
+3. **Libellé :** `Source Sans Pro SemiBold 14/22px`. Il passe à la ligne si le texte est agrandi.
 
 ## Propriétés
 `label` (string), `icon` (AppIcon 16 px), `onClick` et attributs de bouton.

@@ -39,13 +39,13 @@ export const LibappAmountTile: React.FC<LibappAmountTileProps> = ({
       <div className="flex items-baseline justify-between gap-[var(--spacing-8)]">
         <h4
           style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
-          className="text-[length:var(--font-size-14)] font-semibold text-[var(--amounttile-title-text)] m-0"
+          className="text-[length:var(--font-size-14)] leading-[var(--line-height-22)] font-semibold text-[var(--amounttile-title-text)] m-0"
         >
           {title}
         </h4>
         <span
           style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
-          className="text-[length:var(--font-size-14)] font-semibold text-[var(--amounttile-title-text)] whitespace-nowrap"
+          className="text-[length:var(--font-size-14)] leading-[var(--line-height-22)] font-semibold text-[var(--amounttile-title-text)] whitespace-nowrap"
         >
           {amount}
         </span>
@@ -54,7 +54,7 @@ export const LibappAmountTile: React.FC<LibappAmountTileProps> = ({
       {/* Périodicité */}
       <p
         style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-        className="text-[length:var(--font-size-14)] text-[var(--amounttile-subtitle-text)] m-0 mt-[calc(var(--amounttile-text-gap)-var(--amounttile-gap))]"
+        className="text-[length:var(--font-size-14)] leading-[var(--line-height-22)] text-[var(--amounttile-subtitle-text)] m-0 mt-[calc(var(--amounttile-text-gap)-var(--amounttile-gap))]"
       >
         {subtitle}
       </p>
@@ -63,7 +63,7 @@ export const LibappAmountTile: React.FC<LibappAmountTileProps> = ({
       {type === 'details' && detailsList.length > 0 && (
         <div
           style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-          className="text-[length:var(--font-size-14)] text-[var(--amounttile-detail-text)] flex flex-col gap-[var(--amounttile-text-gap)]"
+          className="text-[length:var(--font-size-14)] leading-[var(--line-height-22)] text-[var(--amounttile-detail-text)] flex flex-col gap-[var(--amounttile-text-gap)]"
         >
           <span>{detailsIntro}</span>
           <ul className="m-0 pl-[var(--spacing-16)] list-disc space-y-[var(--spacing-4)]">

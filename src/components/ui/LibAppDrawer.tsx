@@ -140,7 +140,7 @@ export const LibAppDrawer: React.FC<LibAppDrawerProps> = ({
         </div>
 
         {/* 4 px de débord : l’anneau de focus du contenu n’est pas coupé par le défilement. */}
-        <div className="-mx-[var(--spacing-4)] px-[var(--spacing-4)] overflow-y-auto overscroll-contain text-[length:var(--drawer-body-font-size)] text-[var(--drawer-body-text)]">
+        <div className="-mx-[var(--spacing-4)] px-[var(--spacing-4)] overflow-y-auto overscroll-contain text-[length:var(--drawer-body-font-size)] leading-[var(--line-height-22)] text-[var(--drawer-body-text)]">
           {children}
         </div>
         <LibappHomeIndicator className="shrink-0" />

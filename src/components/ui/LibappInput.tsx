@@ -193,7 +193,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
           <span
             style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
             className={`ml-[var(--spacing-8)] shrink-0 text-[var(--color-text-tertiary)] ${
-              isTransfer ? 'text-[length:var(--font-size-32)]' : isPrice ? 'text-[length:var(--font-size-24)]' : 'text-[length:var(--font-size-14)]'
+              isTransfer ? 'text-[length:var(--font-size-32)]' : isPrice ? 'text-[length:var(--font-size-24)]' : 'text-[length:var(--font-size-14)] leading-[var(--line-height-22)]'
             }`}
           >
             {currency}
@@ -227,7 +227,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
           <button
             type="button"
             onClick={onSearchAction}
-            className="libapp-focus-inset libapp-focus-inverse ml-[var(--spacing-8)] inline-flex self-stretch items-center justify-center gap-[var(--spacing-8)] px-[var(--spacing-12)] py-0 rounded-r-[inherit] bg-[var(--color-bg-brand-default)] text-[var(--color-text-inverse)] text-[length:var(--font-size-14)] font-semibold border-0 cursor-pointer shrink-0"
+            className="libapp-focus-inset libapp-focus-inverse ml-[var(--spacing-8)] inline-flex self-stretch items-center justify-center gap-[var(--spacing-8)] px-[var(--spacing-12)] py-0 rounded-r-[inherit] bg-[var(--color-bg-brand-default)] text-[var(--color-text-inverse)] text-[length:var(--font-size-14)] leading-[var(--line-height-22)] font-semibold border-0 cursor-pointer shrink-0"
           >
             <AppIcon name="search" className="size-[var(--size-icon-16)]" />
             <span>Rechercher</span>
@@ -243,7 +243,7 @@ export const LibappInput = React.forwardRef<HTMLDivElement, LibappInputProps>(({
       )}
 
       {helperText && !isError && (
-        <p id={`${fieldId}-help`} className="text-[length:var(--font-size-14)] text-[var(--color-text-secondary)] m-0">{helperText}</p>
+        <p id={`${fieldId}-help`} className="text-[length:var(--font-size-14)] leading-[var(--line-height-22)] text-[var(--color-text-secondary)] m-0">{helperText}</p>
       )}
 
       {isError && errorMessage && (

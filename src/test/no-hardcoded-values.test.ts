@@ -14,3 +14,14 @@ describe("Aucune valeur en dur dans les composants", () => {
     expect(source).not.toMatch(/(?<![\w-])(?:p[xytblr]?|m[xytblr]?|gap)-[1-9]\d*(?![\w.[-])/);
   });
 });
+
+describe("Interligne des textes de 14 px", () => {
+  it("vaut toujours 22 px dans les composants du kit", () => {
+    const dir = "src/components/ui";
+    for (const file of readdirSync(dir).filter((f) => /^(Libapp|LibApp|Tag|Tooltips).*\.tsx$/.test(f))) {
+      for (const line of readFileSync(`${dir}/${file}`, "utf8").split("\n")) {
+        if (line.includes("text-[length:var(--font-size-14)]")) expect(`${file} ${line}`).toContain("leading-[var(--line-height-22)]");
+      }
+    }
+  });
+});

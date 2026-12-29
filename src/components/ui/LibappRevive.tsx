@@ -68,7 +68,7 @@ export const LibappRevive = React.forwardRef<HTMLElement, LibappReviveProps>(
         )}
         <div className="flex min-w-0 flex-1 flex-col items-start justify-center gap-[var(--spacing-4)] p-[var(--revive-padding)] pr-[calc(var(--revive-padding)+var(--revive-close-zone))]">
           {shown.tag && (
-            <span className="max-w-full rounded-[var(--radius-4)] bg-[var(--revive-tag-bg)] px-[var(--spacing-8)] font-[family-name:var(--revive-body-font)] text-[length:var(--font-size-14)] font-semibold leading-[var(--line-height-20)] text-[var(--revive-tag-text)]">
+            <span className="max-w-full rounded-[var(--radius-4)] bg-[var(--revive-tag-bg)] px-[var(--spacing-8)] font-[family-name:var(--revive-body-font)] text-[length:var(--font-size-14)] font-semibold leading-[var(--line-height-22)] text-[var(--revive-tag-text)]">
               {shown.tag}
             </span>
           )}

@@ -42,7 +42,7 @@ export const LibappOptionCard: React.FC<LibappOptionCardProps> = ({
           <div className="flex items-center gap-[var(--optioncard-title-gap)] min-w-0">
             <h4
               style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
-              className="m-0 line-clamp-2 text-[length:var(--font-size-14)] leading-[var(--line-height-20)] font-semibold text-[var(--color-text-primary)]"
+              className="m-0 line-clamp-2 text-[length:var(--font-size-14)] leading-[var(--line-height-22)] font-semibold text-[var(--color-text-primary)]"
             >
               {title}
             </h4>
@@ -61,7 +61,7 @@ export const LibappOptionCard: React.FC<LibappOptionCardProps> = ({
 
         <span
           style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-          className={`text-[length:var(--font-size-14)] leading-[var(--line-height-20)] font-[number:var(--font-weight-regular)] ${
+          className={`text-[length:var(--font-size-14)] leading-[var(--line-height-22)] font-[number:var(--font-weight-regular)] ${
             isActive
               ? 'text-[var(--color-text-status-success)] font-semibold'
               : 'text-[var(--color-text-secondary)]'

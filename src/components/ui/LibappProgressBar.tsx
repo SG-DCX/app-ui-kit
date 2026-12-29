@@ -31,12 +31,12 @@ export const LibappProgressBar: React.FC<LibappProgressBarProps> = ({
       {showPercentage ? (
         <span
           style={{ fontFamily: 'var(--font-heading, Montserrat, sans-serif)' }}
-          className="text-[length:var(--font-size-14)] font-bold leading-[var(--line-height-20)] text-[var(--progressbar-percentage-text)]"
+          className="text-[length:var(--font-size-14)] font-bold leading-[var(--line-height-22)] text-[var(--progressbar-percentage-text)]"
         >
           {clampedValue} %
         </span>
       ) : (
-        <span className="h-[var(--line-height-20)]" />
+        <span className="h-[var(--line-height-22)]" />
       )}
 
       {/* 2. progressbar (INSTANCE) - 288px x 4px */}
@@ -50,7 +50,7 @@ export const LibappProgressBar: React.FC<LibappProgressBarProps> = ({
       {/* 3. Titre (TEXT) - Caption/Regular Source Sans Pro Regular 14px */}
       <span
         style={{ fontFamily: 'var(--font-body, "Source Sans Pro", sans-serif)' }}
-        className="text-[length:var(--font-size-14)] font-[number:var(--font-weight-regular)] leading-[var(--line-height-20)] text-center text-[var(--progressbar-label-text)] max-w-full break-words"
+        className="text-[length:var(--font-size-14)] font-[number:var(--font-weight-regular)] leading-[var(--line-height-22)] text-center text-[var(--progressbar-label-text)] max-w-full break-words"
       >
         {label}
       </span>

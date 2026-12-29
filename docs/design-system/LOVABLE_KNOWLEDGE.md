@@ -360,7 +360,7 @@ Bouton compact blanc, avec pictogramme et libellé court, pour agir sur l'objet 
 ## Anatomie
 1. **Conteneur :** fond blanc, contour gris 1 px, arrondi `8px`, ombre `--buttonaction-shadow`, `36px` de haut au minimum.
 2. **Pictogramme :** AppIcon officiel, `16px`, décoratif.
-3. **Libellé :** `Source Sans Pro SemiBold 14/20px`. Il passe à la ligne si le texte est agrandi.
+3. **Libellé :** `Source Sans Pro SemiBold 14/22px`. Il passe à la ligne si le texte est agrandi.
 
 ## Propriétés
 `label` (string), `icon` (AppIcon 16 px), `onClick` et attributs de bouton.
@@ -509,7 +509,7 @@ Bloc visuel principal de l'écran `Cartes` affichant le visuel réaliste de la c
 * **Dimensions globales (`Libapp_CB Detail`) :** largeur `308px`, hauteur adaptative avec les informations sous l’illustration.
 * **Visuel carte (`CB_base`) :** `286px × 176px`
 * **Actions :** `36px` de haut au minimum, voir [Libapp_ButtonAction.md](./Libapp_ButtonAction.md).
-* **Typographie :** tous les textes à `14/20px` (Caption) : numéro et titulaire en Regular, actions en SemiBold.
+* **Typographie :** tous les textes à `14/22px` (Caption) : numéro et titulaire en Regular, actions en SemiBold.
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**
@@ -751,7 +751,7 @@ Encart d'information contextuelle. **Une seule version : Info.** Il n'existe ni 
 * Icône info officielle (`AppIcon name="info"`, 24 px, `--messageinfo-icon`), alignée en haut à gauche.
 * Titre facultatif Montserrat Bold 16/22 px (`--messageinfo-title-text`), dans la même colonne que le texte et les liens.
 * Texte Source Sans Pro Regular 16/22 px, couleur `--messageinfo-text` (texte secondaire).
-* Liens facultatifs `links` : libellé et callback `onClick`, affichés par ButtonLink en gris SemiBold souligné 14 pt (14 px dans l’aperçu mobile), interligne 20 px, dans une zone tactile d'au moins 24 px de haut, espacés de 12 px et inclus dans le fond bleu. Les trois liens du Menu tiennent chacun sur une ligne à 390 px. Sur écran plus étroit ou texte agrandi, les libellés peuvent se replier sans troncature.
+* Liens facultatifs `links` : libellé et callback `onClick`, affichés par ButtonLink en gris SemiBold souligné 14 pt (14 px dans l’aperçu mobile), interligne 22 px, dans une zone tactile d'au moins 24 px de haut, espacés de 12 px et inclus dans le fond bleu. Les trois liens du Menu tiennent chacun sur une ligne à 390 px. Sur écran plus étroit ou texte agrandi, les libellés peuvent se replier sans troncature.
 * Croix officielle `AppIcon name="close" size={16}`, centrée dans une cible de fermeture facultative 24 × 24 px en haut à droite (`--messageinfo-close-icon`), affichée seulement si `onDismiss` est fourni ; nom accessible « Fermer l'information » (`dismissLabel`).
 
 ## Tokens
@@ -853,9 +853,9 @@ Carte horizontale pleine largeur (`390px × 112px`) présentant une option ou fo
 ## Anatomie
 1. **Conteneur :** largeur `390px`, hauteur `112px` au minimum, fond blanc.
 2. **Photo (`imageSrc`) :** à gauche, `128px` de large, sur toute la hauteur de la carte et recadrée au centre. Décorative, donc ignorée par le lecteur d'écran. Ce n'est jamais un pictogramme ; sans photo, un fond gris neutre la remplace.
-3. **Titre (`title`) :** `Montserrat SemiBold 14/20px`, deux lignes au maximum.
+3. **Titre (`title`) :** `Montserrat SemiBold 14/22px`, deux lignes au maximum.
 4. **Information (`showInfo`, optionnelle) :** « i » de `16px` dans une zone tactile de `24px`.
-5. **Statut (`status`) :** `Source Sans Pro 14/20px`, gris pour « Non souscrit », vert pour « Actif ».
+5. **Statut (`status`) :** `Source Sans Pro 14/22px`, gris pour « Non souscrit », vert pour « Actif ».
 6. **Action :** « Non souscrit » affiche `Libapp_ButtonLink` « Découvrir » avec chevron à droite ; « Actif » affiche un chevron.
 
 ## Propriétés
@@ -1205,7 +1205,7 @@ Barre de navigation principale ancrée en bas de l'écran (`bottom: 0`) permetta
 * **Hauteur :** `56px` (zone utile) + `28px` à `34px` de Safe Area iOS (`~84px` total `[À confirmer selon export Figma précis]`).
 * **Grille interne :** 5 colonnes égales (`grid-cols-5`), espacement vertical icône-libellé de `4px`.
 * **Taille d'icône :** `24px × 24px` (épaisseur de trait `1.5px` à `2px`, style outline/filled actif).
-* **Typographie du libellé :** Caption 14/20 (`--tabbar-label-*`), Regular inactif, SemiBold actif.
+* **Typographie du libellé :** Caption 14/22 (`--tabbar-label-*`), Regular inactif, SemiBold actif.
 * **Couleurs :**
   * Fond : `var(--tabbar-bg-default)` (`#FFFFFF`)
   * Bordure haute : `var(--tabbar-border-top)` (`#F4F5F6`)
@@ -1551,6 +1551,7 @@ Pour une maquette, utiliser ces tokens entre les composants. Ne pas utiliser de 
 * **Cible tactile :** 24 × 24 px minimum partout (pictogrammes du header, croix de fermeture, info-bulles, liens) ; aucune autre taille minimale n'est exigée.
 * **Boutons :** `LibappButton` garde ses tailles fixes 248 × 48 ou 120 × 36 (22 et 10 caractères maximum, jamais tronqué) ; dans le kit, cette taille fixe prime sur la pleine largeur. La prop `disabled` est ignorée. Voir `Libapp_Button.md`.
 * **Boutons côte à côte :** interdits, sauf deux exceptions validées : les deux `LibappButtonAction` sous une carte bancaire (`LibappCBDetail`) et la rangée de `LibappQuickaccess`. La barre d'action fixe garde l'exception du skill.
+* **Interligne des textes de 14 px :** toujours 22 px (`--line-height-22`), comme les styles de la librairie Figma officielle (Heading/H3, H4 et Caption).
 * **Erreurs de champ :** bulle partagée `libapp-field-error` (tokens `--field-error-*`), reliée au champ. Voir « Messages d’erreur des champs ».
 * **Toaster :** `LibappToaster`, statuts info, succès et erreur, placé au-dessus de la tab bar (`bottom: 92px`). Voir `Libapp_Toaster.md`.
 * **Icônes :** `AppIcon` pour les pictogrammes filaires, `TabbarIcon` pour la paire filaire / pleine de la tab bar. Voir `Icones_App.md`.

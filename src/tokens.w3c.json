@@ -3666,9 +3666,9 @@
               "value": 0,
               "unit": "px"
             },
-            "lineHeight": 1.42857
+            "lineHeight": 1.57143
           },
-          "$description": "Libellé de tuile ou de compte. Interligne : 20 px.",
+          "$description": "Libellé de tuile ou de compte. Interligne : 22 px.",
           "$extensions": {
             "com.github.sg-dcx.libapp": {
               "figmaTextStyle": "Heading/H3"
@@ -3685,9 +3685,9 @@
               "value": 0,
               "unit": "px"
             },
-            "lineHeight": 1.42857
+            "lineHeight": 1.57143
           },
-          "$description": "Montant ou titre discret. Interligne : 20 px.",
+          "$description": "Montant ou titre discret. Interligne : 22 px.",
           "$extensions": {
             "com.github.sg-dcx.libapp": {
               "figmaTextStyle": "Heading/H4"
@@ -3746,9 +3746,9 @@
               "value": 0,
               "unit": "px"
             },
-            "lineHeight": 1.42857
+            "lineHeight": 1.57143
           },
-          "$description": "Légende mise en avant. Interligne : 20 px.",
+          "$description": "Légende mise en avant. Interligne : 22 px.",
           "$extensions": {
             "com.github.sg-dcx.libapp": {
               "figmaTextStyle": "Caption/SemiBold 14"
@@ -3765,9 +3765,9 @@
               "value": 0,
               "unit": "px"
             },
-            "lineHeight": 1.42857
+            "lineHeight": 1.57143
           },
-          "$description": "Légende, numéro de compte, description. Interligne : 20 px.",
+          "$description": "Légende, numéro de compte, description. Interligne : 22 px.",
           "$extensions": {
             "com.github.sg-dcx.libapp": {
               "figmaTextStyle": "Caption/Regular 14"
@@ -4893,7 +4893,7 @@
       },
       "label-line-height": {
         "$type": "dimension",
-        "$value": "{semantic.line-height.20}",
+        "$value": "{semantic.line-height.22}",
         "$description": "Hauteur : libellé, ligne. Composant : LibappTabbar.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -6044,7 +6044,7 @@
       },
       "line-height": {
         "$type": "dimension",
-        "$value": "{semantic.line-height.20}",
+        "$value": "{semantic.line-height.22}",
         "$description": "Interligne du libellé. Composant : LibappButtonAction.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -8755,7 +8755,7 @@
       },
       "line-height": {
         "$type": "dimension",
-        "$value": "{semantic.line-height.20}",
+        "$value": "{semantic.line-height.22}",
         "$description": "Hauteur : ligne. Composant : LibappReviveHome.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9876,7 +9876,7 @@
       },
       "link-line-height": {
         "$type": "dimension",
-        "$value": "{semantic.line-height.20}",
+        "$value": "{semantic.line-height.22}",
         "$description": "Hauteur : lien, ligne. Composant : LibappMessageInfo.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
