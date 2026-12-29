@@ -13,7 +13,7 @@ Les champs Input et Searchbar acceptent `infoText` pour une aide contextuelle op
 
 Utiliser les icônes officielles AppIcon et TabbarIcon. Les variantes filaires de navigation doivent rester optiquement homogènes ; les variantes sélectionnées conservent leurs silhouettes pleines et accents de marque. Ne pas simuler une sélection en remplissant la variante filaire.
 
-ReviveHome possède uniquement le modèle d’alerting : date et croix en haut, pictogramme dans un carré gris clair, compte gris et titre gras. Date et fermeture obligatoires, aucun autre variant. Les alertings partagent le carrousel avec les bannières LibappRevive (316 × 136 px, 5 tuiles maximum), sans pastilles. La hauteur de ReviveHome et LibappRevive est fixe à 136 px dans tous les usages ; ne pas l’augmenter selon le contenu. La bannière distincte Les offres du moment garde ses 76 px. Le modèle alerting reste signalé Prochain, sans modifier ses dimensions dans le carrousel. Préserver les gouttières de leur zone défilante pour ne pas couper les ombres.
+ReviveHome possède uniquement le modèle d’alerting : date et croix en haut, pictogramme dans un carré gris clair, compte gris et titre gras. Date et fermeture obligatoires, aucun autre variant. Les alertings partagent le carrousel avec les bannières LibappRevive (316 px de large, 136 px de haut au minimum, 5 tuiles maximum), sans pastilles. Conserver les hauteurs minimales tokenisées de ReviveHome et LibappRevive pour accueillir le texte agrandi. La bannière distincte Les offres du moment utilise 76 px au minimum, s’empile sous 340 px ; sa variante offer utilise 56 px au minimum dans les marges. La famille reste signalée Prochain. Préserver les gouttières de leur zone défilante pour ne pas couper les ombres.
 
 Pour une étape de visite guidée pointant un élément de l’écran, composer `TooltipsSpotlight` avec `targetRef`. Son voile #010035 à 60 % comporte une vraie découpe arrondie qui laisse uniquement la cible visible et cliquable ; les barres système sont blanches au-dessus du voile. Ne pas simuler cette découpe avec un fond opaque posé sur la cible.
 
@@ -49,4 +49,11 @@ Les entrées Contact ont la provenance extracted-from-supplied-svg ; les quatre 
 Input affiche une coche officielle verte cerclée et une confirmation accessible avec `state="Valid"`, en conservant le contour neutre. Le parent décide de la validité : ne pas appliquer la limite de huit chiffres de la Connexion à tous les champs.
 
 ## Onglets
-LibappTabs `color="neutral"` est la version en production (bord à bord, trait foncé). La version `black` à trait rouge est Prochain — bientôt développé : signaler ses usages. Le pictogramme Prélèvements est `AvenirIcon name="direct-debit"` (SVG Avenir web fourni, 32 px).
+LibappTabs possède deux variantes : `black`, version de référence sur fond clair avec trait actif rouge, et `white`, réservée au header rouge avec trait actif blanc. La variante `neutral` a été retirée du kit dans la version GitHub actuelle ; ne plus l’utiliser. Maximum quatre rubriques, police Source Sans Pro, marges et intervalle intégrés de 16 px. Le pictogramme Prélèvements est `AvenirIcon name="direct-debit"` (SVG Avenir web fourni, 32 px).
+
+## Focus et actions
+Utiliser les classes communes de tokens.css : libapp-focus pour les contrôles pleins, libapp-focus-text pour les liens et actions sans fond, libapp-focus-icon pour les pictogrammes seuls, libapp-focus-inset pour les éléments adjacents. Ajouter libapp-focus-inverse sur fond rouge ou foncé. Ne pas recréer un anneau local. Drawer, Modal et AppTour utilisent le focus partagé de use-dialog-focus.
+
+LibappButtonAction est le bouton compact associé à un objet, notamment sous la carte bancaire. Deux actions peuvent être côte à côte, comme les Quickaccess ; les autres boutons s’empilent. Utiliser les tokens buttonaction et AppIcon 16 px, jamais une copie de ce bouton dans une page.
+
+Le compteur de Tooltips compose désormais Tag neutral, annoncé « Étape 1 sur 3 » ; ne plus le décrire comme un dessin indépendant ni imposer une graisse différente pour le numéro courant. Sans ctaLabel explicite, l’action affiche « Suivant », puis « Terminer » à la dernière étape. Voir Tooltips.md.

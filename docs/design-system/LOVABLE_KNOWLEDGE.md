@@ -25,7 +25,7 @@
         * `libapp-focus-inset` : éléments collés les uns aux autres, anneau à l'intérieur (Tabs, Tabbar, lignes de Widget).
     * Panneaux et fenêtres (Drawer, Modal, AppTour) : le focus entre à l'ouverture, y reste, revient au bouton d'origine à la fermeture ; Échap ferme. Règle commune : `src/hooks/use-dialog-focus.ts`.
         * Exceptions : l'interrupteur système garde l'anneau bleu ; un champ de saisie signale le focus par son contour.
-    * Texte agrandi : un élément qui contient du texte a une hauteur **minimale** (`min-h`), jamais fixe. Le texte passe à la ligne plutôt que d'être coupé. Exceptions : `LibappButton` (taille fixe DCX) et la famille Revive (refonte en cours).
+    * Texte agrandi : un élément qui contient du texte a une hauteur **minimale** (`min-h`), jamais fixe. Le texte passe à la ligne plutôt que d'être coupé. Exception : `LibappButton` (taille fixe DCX). La famille Revive utilise aussi des hauteurs minimales, tout en restant Prochain (refonte en cours).
     * Les points de carrousel (`Libapp_Carousseldot`) doivent être de vrais `<button>` avec `aria-label` explicite et différenciation de taille/forme (pas uniquement de couleur).
 
 ---
@@ -112,7 +112,7 @@
 | **Modales & Onboarding** | `Libapp_Modal` | `LibappModal.tsx` | `Libapp_Modal.md` | Modale centrée (`max-w-[358px]`, rayon `16px`, overlay `rgba(0,0,0,0.4)`) |
 | **Modales & Onboarding** | `LibApp_Drawer` | `LibAppDrawer.tsx` | `LibApp_Drawer.md` | Panneau coulissant inférieur (*Bottom Sheet*, rayon supérieur `16px`, Safe Area iOS) |
 | **Modales & Onboarding** | `Libapp_AppTour` | `LibappAppTour.tsx` | `LibappAppTour.md` | Écran d'accueil tour guidé plein écran (`#010035` à 60%) avec carte centrée et 2 CTA |
-| **Modales & Onboarding** | `Tooltips` | `Tooltips.tsx` | `Tooltips.md` | Bulle d'aide fléchée (`265px` de large) avec compteur d'étapes (`1/2`) dessiné dans la bulle, croix `24×24px` et bouton `Suivant` |
+| **Modales & Onboarding** | `Tooltips` | `Tooltips.tsx` | `Tooltips.md` | Bulle d'aide fléchée (`265px` de large) avec compteur d'étapes (`1/2`) composé avec `Tag` `neutral`, croix `24×24px` et bouton `Suivant`, puis `Terminer` |
 
 ---
 
