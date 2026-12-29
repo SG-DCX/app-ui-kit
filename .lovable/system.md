@@ -1,7 +1,7 @@
 # SG DS App / LibApp
 La famille Revive entière (LibappRevive, LibappReviveHome et LibappReviveHomeOffers) est Prochain — bientôt développé, sans développement immédiat. Conserver cette classification dans le catalogue et signaler ses usages dans les maquettes sans changer les dimensions ni les visuels.
 
-Tooltips accepte arrowOffset (pourcentage le long du bord choisi par position, centré par défaut). TooltipsSpotlight l’aligne automatiquement vers la cible après placement dans le cadre ; ne pas compenser dans les pages par des surcharges CSS. Voir Tooltips.md.
+Tooltips accepte arrowOffset (pourcentage le long du bord choisi par position, centré par défaut). TooltipsSpotlight l’aligne automatiquement vers la cible après placement dans le cadre ; ne pas compenser dans les pages par des surcharges CSS. Le titre est SemiBold, la croix fait 16 px dans une zone tactile de 24 px et l’ombre suit aussi la pointe. Voir Tooltips.md.
 
 La carte d’identité du Menu est `LibappProfileCard`, réutilisable et exportée par le kit, sans mention Manquant. Elle intègre l’avatar officiel, le nom, le sous-titre et la dernière connexion. Voir `Libapp_ProfileCard.md` ; ne pas recréer cette composition dans les maquettes.
 
@@ -49,7 +49,7 @@ Les entrées Contact ont la provenance extracted-from-supplied-svg ; les quatre 
 Input affiche une coche officielle verte cerclée et une confirmation accessible avec `state="Valid"`, en conservant le contour neutre. Le parent décide de la validité : ne pas appliquer la limite de huit chiffres de la Connexion à tous les champs.
 
 ## Onglets
-LibappTabs possède deux variantes : `black`, version de référence sur fond clair avec trait actif rouge, et `white`, réservée au header rouge avec trait actif blanc. La variante `neutral` a été retirée du kit dans la version GitHub actuelle ; ne plus l’utiliser. Maximum quatre rubriques, police Source Sans Pro, marges et intervalle intégrés de 16 px. Le pictogramme Prélèvements est `AvenirIcon name="direct-debit"` (SVG Avenir web fourni, 32 px).
+LibappTabs possède deux variantes : `black`, version de référence sur fond clair avec trait actif rouge, et `white`, réservée au header rouge avec trait actif blanc. La variante `neutral` a été retirée du kit dans la version GitHub actuelle ; ne plus l’utiliser. Maximum quatre rubriques, police Source Sans Pro, marges et intervalle intégrés de 16 px, trait actif de 2 px sans arrondi. Le pictogramme Prélèvements est `AvenirIcon name="direct-debit"` (SVG Avenir web fourni, 32 px).
 
 ## Focus et actions
 Utiliser les classes communes de tokens.css : libapp-focus pour les contrôles pleins, libapp-focus-text pour les liens et actions sans fond, libapp-focus-icon pour les pictogrammes seuls, libapp-focus-inset pour les éléments adjacents. Ajouter libapp-focus-inverse sur fond rouge ou foncé. Ne pas recréer un anneau local. Drawer, Modal et AppTour utilisent le focus partagé de use-dialog-focus.

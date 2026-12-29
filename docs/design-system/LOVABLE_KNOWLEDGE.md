@@ -46,7 +46,7 @@
 3. **Actions rapides (`Libapp_Quickaccess`) :** `RIB`, `Relevés`, `Budget`, `Prélèv.`.
 4. **Historique des opérations (`Libapp_Tile`) :**
    * Opérations à venir / en cours : `type="CompteDetail À venir"` (bordure pointillée).
-   * Opérations comptabilisées : `type="CompteDetail"` (fond blanc `#FFFFFF`, sans pictogramme ni espace réservé à gauche, libellé en `Montserrat Bold 14px`, montant à droite).
+   * Opérations comptabilisées : `type="CompteDetail"` (fond blanc `#FFFFFF`, sans pictogramme ni espace réservé à gauche, libellé en `Montserrat SemiBold 14px`, montant à droite).
 5. **Navigation inférieure fixe (`Libapp_Tabbar`)**.
 
 ### C. Parcours Multi-Étapes / Tunnels (`Simulateur de financement`, `Ouverture de compte`)
@@ -69,7 +69,7 @@
 ### E. Pré-connexion (`Jauge`) & Overlays
 1. **Écran pré-connexion (`Jauge`) :** En-tête blanc `Libapp_Header` `variant="preconnection"` avec barre de statut noire et logo officiel SG « L’avenir c’est vous » (référence `div.pdf`), sans titre ni actions ; solde masqué/visible, jauge de seuil, bouton inversé `Libapp_Button` `variant="primary-alt"` (`"Accéder à mes comptes"`), liens `Libapp_ButtonLink` avec chevron à droite (`"Aides & urgences"`), tuile `Libapp_Tile` `type="SoBot"`, et ouverture des mentions légales dans un `LibApp_Drawer`.
 2. **Modales & Visites guidées :**
-   * `Libapp_Modal` : Fenêtre centrée (`max-w-[358px]`, rayon `16px`) pour confirmations et mises en avant de services (ex. `WERO`).
+   * `Libapp_Modal` : Fenêtre centrée (`max-w-[358px]`, rayon `8px`) pour confirmations et mises en avant de services (ex. `WERO`).
    * `LibApp_Drawer` : Panneau coulissant depuis le bas (*Bottom Sheet*) pour une action complémentaire (choix, réglage, liste de liens). Information seule : `Libapp_Modal`. Contenu long ou essentiel : page dédiée.
    * `Libapp_AppTour` & `Tooltips` : Parcours de découverte fonctionnelle (plein écran `#010035` à 60% ou bulle fléchée `265×180px` avec compteur `"1/2"` composant `Tag` neutral). `TooltipsSpotlight` ajoute à la bulle le voile #010035 à 60 %, une découpe réellement cliquable autour de la cible et les barres système blanches au-dessus du voile.
    * `Libapp_Toaster` : Notification flottante temporaire (`bottom-[92px]`, au-dessus de la `Libapp_Tabbar`).
@@ -109,7 +109,7 @@
 | **Feedback & Progression** | `Libapp_MessageInfo` | `LibappMessageInfo.tsx` | `Libapp_MessageInfo.md` | Encart d'information contextuelle, version Info unique (fond bleu clair, contour bleu, titre et liens facultatifs) |
 | **Feedback & Progression** | `Libapp_Toaster` | `LibappToaster.tsx` | `Libapp_Toaster.md` | Notification flottante temporaire (`358px`, `bottom: 92px`, bouton fermeture RGAA `24×24px`) |
 | **Feedback & Progression** | `Tag` (`WIP_Tag`) | `Tag.tsx` | `Tag.md` | Badge/étiquette compacte, 2 variantes seulement (`highlight` prune, `neutral` gris) |
-| **Modales & Onboarding** | `Libapp_Modal` | `LibappModal.tsx` | `Libapp_Modal.md` | Modale centrée (`max-w-[358px]`, rayon `16px`, overlay `rgba(0,0,0,0.4)`) |
+| **Modales & Onboarding** | `Libapp_Modal` | `LibappModal.tsx` | `Libapp_Modal.md` | Modale centrée (`max-w-[358px]`, rayon `8px`, voile bleu nuit à 60 %) |
 | **Modales & Onboarding** | `LibApp_Drawer` | `LibAppDrawer.tsx` | `LibApp_Drawer.md` | Panneau coulissant inférieur (*Bottom Sheet*, rayon supérieur `16px`, Safe Area iOS) |
 | **Modales & Onboarding** | `Libapp_AppTour` | `LibappAppTour.tsx` | `LibappAppTour.md` | Écran d'accueil tour guidé plein écran (`#010035` à 60%) avec carte centrée et 2 CTA |
 | **Modales & Onboarding** | `Tooltips` | `Tooltips.tsx` | `Tooltips.md` | Bulle d'aide fléchée (`265px` de large) avec compteur d'étapes (`1/2`) composé avec `Tag` `neutral`, croix `24×24px` et bouton `Suivant`, puis `Terminer` |
@@ -1268,6 +1268,7 @@ Le composant est constitué d'un conteneur horizontal regroupant des instances i
 * **Couleurs :**
   * `color="white"` : Texte `var(--tabs-white-text-default)` (`#FFFFFF`), Indicateur `var(--tabs-white-indicator-active)` (`#FFFFFF`)
   * `color="black"` : Texte `var(--tabs-black-text-default)` (`#000000`), Indicateur `var(--tabs-black-indicator-active)` (`#E9041E`)
+* **Indicateur actif :** trait de 2 px, sans arrondi, dans la largeur de chaque rubrique. La variante `neutral` n'existe plus.
 
 ## Règles d'usage (À faire / À éviter)
 * **À faire :**
@@ -1291,7 +1292,7 @@ Tuile de liste polyvalente de l'application mobile (`358px` de large), utilisée
 3. Une **entrée d'assistance / SoBot** (`SoBot`) avec le pictogramme officiel `AppIcon name="chat"` dans un visuel carré (`48px × 48px`), titre (`"Besoin d'aide ?"`), sous-titre (`"Posez-moi une question"`) et chevron droit (`16px × 16px`).
 
 ## Anatomie
-1. **Conteneur tuile (`TileContainer`, `358px` de large) :** Fond blanc (`#FFFFFF`), coins arrondis (`12px`), `padding: 16px`.
+1. **Conteneur tuile (`TileContainer`, `358px` de large) :** Fond blanc (`#FFFFFF`), coins arrondis (`8px`, `--tile-radius`), `padding: 16px`.
 2. **Slot gauche (`LeadingSlot`) :**
    * `CompteDetail` / `CompteDetail À venir` : aucun pictogramme ni espace réservé.
    * `Avatar` (pour `Type: Tile Avatar`) : `64px × 64px`
@@ -1412,17 +1413,17 @@ Notification temporaire flottante (*Toast / Snackbar*) affichée en superpositio
 
 ## Anatomie
 1. **Conteneur pilule (`TagContainer`) :** Fond plein, sans contour ni ombre.
-2. **`Text tag` (TEXT) :** Libellé en `Source Sans Pro` 16/22.
+2. **`Text tag` (TEXT) :** Libellé en `Source Sans Pro` 14/22.
 
 ## Propriétés & Variantes officielles
 * **`variant` :**
-  * `neutral` *(défaut)* : fond gris très clair, texte gris foncé, SemiBold. Ex. « Débit différé ».
+  * `neutral` *(défaut)* : fond gris très clair, texte gris foncé, Regular. Ex. « Débit différé ».
   * `highlight` : fond prune, texte blanc, Regular. Ex. « Découvrir ».
 * **`label` (string) :** Libellé affiché.
 
 ## Dimensions & Tokens appliqués
-* **Typographie :** `Source Sans Pro` 16 px / 22 px — `var(--tag-font-size)` / `var(--tag-line-height)`
-* **Rayon de bordure :** `var(--tag-radius)` (6 px)
+* **Typographie :** `Source Sans Pro` 14 px / 22 px — `var(--tag-font-size)` / `var(--tag-line-height)`
+* **Rayon de bordure :** `var(--tag-radius)` (4 px)
 * **Interne :** `var(--tag-padding-y)` × `var(--tag-padding-x)` (2 px × 8 px)
 * **Couleurs :**
   * `highlight` : `var(--tag-highlight-bg)` (`#9F2D62`) / `var(--tag-highlight-text)` (`#FFFFFF`)
@@ -1542,7 +1543,7 @@ Pour une maquette, utiliser ces tokens entre les composants. Ne pas utiliser de 
 * **Accueil :** cartes et notifications à `16px` sous le header, sans chevauchement.
 * **Notifications de l'accueil :** modèle unique d’alerting `Libapp_ReviveHome`, partagé avec les bannières `LibappRevive` dans le carrousel (316 px de large, 136 px de haut au minimum, 5 tuiles maximum), sans pastilles, fermeture individuelle ; retrait lorsque toutes les tuiles sont fermées.
 * **Bannières Revive (`Libapp_ReviveHomeOffers`) :** fond `#F1F1FA` (`--reviveoffers-bg`), sans filet ni coins arrondis, de bord à bord sur l'accueil (`banner`) ; la variante `offer` est une carte blanche dans les marges.
-* **Ombre des tuiles et bannières :** toutes les tuiles, cartes, bannières Revive et pastilles quick access portent l'ombre DCX `Elevated/Default` (`--shadow-elevated` = `0 2px 4px rgba(0,0,0,0.12)`).
+* **Ombre des tuiles et bannières :** les tuiles, cartes, bannières Revive et pastilles quick access portent l'ombre DCX `Elevated/Default` (`--shadow-elevated` = `0 2px 4px rgba(0,0,0,0.12)`). Exception officielle : `LibappTile` `CompteDetail À venir` utilise un contour pointillé, sans ombre ni opacité réduite.
 * **Raccourcis de l'accueil :** zone complète blanche de bord à bord (`--color-bg-surface`), reste de la page sur `--color-bg-default`. `Libapp_Quickaccess` conserve sa pastille `#F1F1FA` et son ombre relevée. Pictogrammes : `file-rib`, `file-euro`, `donut-chart`, `coins-trend`, `carbo-tree` pour l’arbre Carbo, `users` pour Banxup ; voir `Libapp_Quickaccess.md`.
 * **Listes groupées (menu, services) :** `Libapp_GroupTile`, jamais des `Libapp_Tile` empilées.
 * **Sections de l'accueil (comptes courants, épargne, crédit, services, cashback, paiement mobile) :** `Libapp_Widget` (fiche `Libapp_Widget.md`). Les comptes courants affichent la ligne du compte puis les cartes rattachées dans la même carte. Débit différé : montant à droite ; débit immédiat : tag « Débit immédiat » et chevron à droite à la place du montant (`cards[].variant="immediate"`).

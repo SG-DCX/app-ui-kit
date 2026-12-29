@@ -76,7 +76,7 @@ use the editor.
 - Fields compose LibappFieldInfo via `infoText`. Why: share accessible touch/keyboard help.
 
 - Keep TabbarIcon outlines optically consistent; preserve filled art and IDs. Why: balanced navigation.
-- Every tile (LibappTile, LibappGroupTile) has an 8px radius and drop shadow via `--tile-*` / `--grouptile-*` tokens, never a border. Why: DCX tile rule.
+- Tiles have an 8px radius and drop shadow via `--tile-*` / `--grouptile-*`; only `CompteDetail À venir` uses a dashed border without shadow. Why: DCX tile rule.
 - Component and version statuses (current / to-verify / next) live only in `src/lib/component-status.ts`; wrap screen usages of non-current entries in `StatusFrame` and tell the user. Why: designers must see which elements are unconfirmed or upcoming.
 - LibappMessageInfo has one Info version, optional title, typed links and onDismiss, styled via `--messageinfo-*`. Why: match the supplied reference without adding status variants.
 - Menu relocation information passes its title and links to MessageInfo, which composes ButtonLink inside its blue frame. Why: reuse the kit and keep all content together without a Missing wrapper.
