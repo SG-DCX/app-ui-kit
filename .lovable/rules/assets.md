@@ -15,6 +15,7 @@ The full machine-readable catalog lives in this library's `design-system.json` (
 - `@/design-system/{slug}/assets/logos/Libapp_Logo_SG.svg` (svg)
 - `@/design-system/{slug}/assets/logos/LogoWero_-_Maj_4_Juillet.svg` (svg)
 - `@/design-system/{slug}/assets/logos/header-preconnection.svg` (svg)
+- `@/design-system/{slug}/assets/logos/sg-signature.svg` (svg)
 
 ## Icons
 

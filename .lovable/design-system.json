@@ -2,7 +2,7 @@
   "meta": {
     "name": "App-UI-kit",
     "package": "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-baeb-31eebee1f8ff",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "framework": "react",
     "css_framework": "tailwind",
     "starter_template": "custom_design_system",
@@ -11,12 +11,12 @@
     ],
     "source_type": "local",
     "source_manifest": {
-      "#enrichment": "082b8cd5e3f025b9faabb20e1ed2e8956458dedf55bd9776005030ed218c8f6f",
+      "#enrichment": "bee056baa0dcd5881a2ee027226671041f751144231bd7498d6def141989448c",
       ".agents/skills/ctx-app-mobile/SKILL.md": "405985fbeccf88ba8e000c3fb665a09c",
       ".agents/skills/handoff-dev-mobile/SKILL.md": "c90d0bcb91815d35f4b937d43a76c02e",
       ".cursorrules": "e95bdb08e4be22d8d75679dd41fbb670",
       ".dsignore": "4f3d349b404f677def5f5f031c661a96",
-      ".github/copilot-instructions.md": "15397a96f6b6691c52d8b03bd9ce5a39",
+      ".github/copilot-instructions.md": "98a27e5ed3dde260c180f818e302e27b",
       ".gitignore": "6d9e901a692b46a83707c245fb03bc91",
       ".lovable/meta.yaml": "8794970d6049858cc148d2b86f7a2b22",
       ".lovable/north-star/north-star.md": "5c8014ffab53e46b33f4518ed9ad70a3",
@@ -72,11 +72,11 @@
       ".lovable/plan/écran-de-connexion-saisie-de-l-identifiant-2026-12-21.md": "b981e9076e30617e4f3335bb0ba93e80",
       ".lovable/project.json": "0da9fa3cb3fd7e5bd4e7ab4a8e280f50",
       ".lovable/sources.yaml": "be9aae363f366c73f932f3fbe7d8ea11",
-      ".lovable/system.md": "7d20e797dd87ef70d4f68ddffaeb178a",
+      ".lovable/system.md": "00cb7b1e2cd5c6ea6e14f4121ab01bb8",
       ".prettierignore": "7279a476f196a2da5f7edd18db568dc6",
       ".prettierrc": "185ef0234746ab738ac1ab6cec5e2bd9",
-      "AGENTS.md": "e903956f9b4faaf7b04811ee08b7e5f9",
-      "CLAUDE.md": "a00f065757071e5e5ba04c6a8d9c8fc1",
+      "AGENTS.md": "ffb678ee23a50212ffdd728c50215099",
+      "CLAUDE.md": "53b52b0f7b7a38af9b7d2a4978c80e42",
       "README.md": "d18de43d00aa003302b1a2282d825221",
       "bunfig.toml": "02c11aa7752f7340eb381baf51963668",
       "components.json": "30d3d035361ce807021f5c54620962e9",
@@ -84,45 +84,47 @@
       "docs/design-system/Connexion_Layout.md": "4138eba3467bf0195200b8ac29d1f920",
       "docs/design-system/Contact_Layout.md": "e81591cb55f88d8a2d21493243f2526d",
       "docs/design-system/Controles_Systeme.md": "db71ef5e5ef66ced243b4cd2bd3d766c",
-      "docs/design-system/DESIGN_SYSTEM.md": "35dd8e80e23668530bafaaf5e24c34dd",
-      "docs/design-system/HomePage_Layout.md": "d3885a43812cb57b977daf7cdd59da0b",
-      "docs/design-system/Icones_App.md": "a11c205fcc248a3fe5a264e01dca485c",
-      "docs/design-system/LOVABLE_KNOWLEDGE.md": "9452b01480d42c09f866ccf9fae707d3",
-      "docs/design-system/LibApp_Drawer.md": "1dc3cabb6c00cdcabf510f5c9bd3b199",
-      "docs/design-system/Libapp_AmountTile.md": "b208f149f4f07dfcdc1b0888440d6b2d",
-      "docs/design-system/Libapp_AppTour.md": "529d09149d24c50929836a2f9c5c2226",
-      "docs/design-system/Libapp_Button.md": "86e7bb2da76c7a1be6fb693cc67460bc",
-      "docs/design-system/Libapp_ButtonIcon.md": "73750fc5302df947dfbb1b945e6f235b",
-      "docs/design-system/Libapp_ButtonLink.md": "34aceef94d4ab4a4d593332571ce69fe",
-      "docs/design-system/Libapp_CBDetail.md": "70b7dfb10d2b5cb8dc92d9a21209664a",
-      "docs/design-system/Libapp_Carousseldot.md": "afb22a39f5e36a2a1d8468adf2764ea4",
-      "docs/design-system/Libapp_Checkbox.md": "d6b9e0c4836e92231295c85801da27fa",
-      "docs/design-system/Libapp_GroupTile.md": "bccab113fe28342977e49f0d5a407382",
-      "docs/design-system/Libapp_Header.md": "34e1d10eeae5b1ecbc6462dde1e87ed7",
+      "docs/design-system/DESIGN_SYSTEM.md": "5aeb636df9fc3efdb8ace5b0827825e8",
+      "docs/design-system/HomePage_Layout.md": "3fb1d35d5b69b80fad42b3415d1fd617",
+      "docs/design-system/Icones_App.md": "425b91baf55e505cd39f2a9f561b878a",
+      "docs/design-system/LOVABLE_KNOWLEDGE.md": "87f726e26d17fb15503655c3692027cc",
+      "docs/design-system/LibApp_Drawer.md": "84550e84c4ce8429a30a92dc6b03b403",
+      "docs/design-system/Libapp_AmountTile.md": "06e60d19a775bfb6338e2dcaa5d37bd5",
+      "docs/design-system/Libapp_AppTour.md": "1a6f8e0f23e0c69bdd6cf56bded3f4b2",
+      "docs/design-system/Libapp_Button.md": "a92fd73a22fe14b7faf1f07db365f90b",
+      "docs/design-system/Libapp_ButtonAction.md": "dbbc6d62cb556b00d3b8e9c036c15508",
+      "docs/design-system/Libapp_ButtonIcon.md": "56520663c9e7cd9dbd40cd1175dfef83",
+      "docs/design-system/Libapp_ButtonLink.md": "9a98b5b5dbb8d8086575dca5ecf99557",
+      "docs/design-system/Libapp_CBDetail.md": "897f2dcf784c98cde6ec305936dae2e8",
+      "docs/design-system/Libapp_Carousseldot.md": "77fd6ca55e73c87c0eadc6ad0e5b2c68",
+      "docs/design-system/Libapp_Checkbox.md": "915efc57be5e9a7e86eca3d7dc11a6c3",
+      "docs/design-system/Libapp_FieldInfo.md": "5e3da14b83ecbfa96dc0f38a0528f4a5",
+      "docs/design-system/Libapp_GroupTile.md": "7fe6e5f053a91959de3987ab424918f5",
+      "docs/design-system/Libapp_Header.md": "55263b5693ab60094e09e1e9894c62b6",
       "docs/design-system/Libapp_Input.md": "ef2810d80db3f9d3dda987b52ebebe17",
-      "docs/design-system/Libapp_Jauge.md": "aa7224442eb8f7a334f0c7280dde20d4",
-      "docs/design-system/Libapp_MessageInfo.md": "b1804ca8804b47a191681b71027b5bbf",
-      "docs/design-system/Libapp_Modal.md": "fca37374a015500a9708e2259131f4c6",
-      "docs/design-system/Libapp_OptionCard.md": "678cfc18dccfbdf917e435068fd28be6",
+      "docs/design-system/Libapp_Jauge.md": "e7aa335ab8e5f686d9dd6f016ff55040",
+      "docs/design-system/Libapp_MessageInfo.md": "d3d2e2a1dd67628149de2a4f64ac9cc0",
+      "docs/design-system/Libapp_Modal.md": "5dd05b38ee6594382c9714d6b6d7df32",
+      "docs/design-system/Libapp_OptionCard.md": "4a25123dd7bf1b9510197ba8cab5d468",
       "docs/design-system/Libapp_ProfileCard.md": "7278201f90feaf72be0be9b54b97dc19",
-      "docs/design-system/Libapp_ProgressBar.md": "f45a1b985c817ace32ff7515c5953ae8",
-      "docs/design-system/Libapp_ProgressStep.md": "1e291fefe9a9e673232f4b6d3553665c",
-      "docs/design-system/Libapp_Quickaccess.md": "c357a1be0161de76444e9c213e6102e5",
-      "docs/design-system/Libapp_Revive.md": "e88f0279e632f6b46f859acb10779077",
-      "docs/design-system/Libapp_ReviveHome.md": "9cd158f5de922c44df447377e65397b0",
-      "docs/design-system/Libapp_ReviveHomeOffers.md": "95ef98fd562ea262b251f108a65b0f0b",
+      "docs/design-system/Libapp_ProgressBar.md": "67549147c35d3f5e9f21a64d8845d2e3",
+      "docs/design-system/Libapp_ProgressStep.md": "1fdc3ae7dbb0a8fd46c43296b0a65c2c",
+      "docs/design-system/Libapp_Quickaccess.md": "deb5631cd3ae87f44f6bd10abdcb06a9",
+      "docs/design-system/Libapp_Revive.md": "25464f8ac78cd33167c87189bd07b53f",
+      "docs/design-system/Libapp_ReviveHome.md": "dc1eb9524065346f075fb948f054d9d6",
+      "docs/design-system/Libapp_ReviveHomeOffers.md": "a5241767365479fa64ba4e36cb27ced2",
       "docs/design-system/Libapp_Searchbar.md": "3f14f33aefd6c676e6a89b56f545d263",
       "docs/design-system/Libapp_Secretcode.md": "9f745e0b35753c07c26faa3a586759b3",
-      "docs/design-system/Libapp_Tabbar.md": "6a2f6f3bdab8dae8acc3b130c4cde46e",
-      "docs/design-system/Libapp_Tabs.md": "8aec7219aefafc0a84e340a6de9b9272",
-      "docs/design-system/Libapp_Tile.md": "e9258b494fcc1ed18c1dad18c9d4ae65",
+      "docs/design-system/Libapp_Tabbar.md": "7a5599c5bd373e10847c5451dc226e51",
+      "docs/design-system/Libapp_Tabs.md": "8a78df0e66eb1b9b9b0be28a9edf8fc8",
+      "docs/design-system/Libapp_Tile.md": "5c4c7c4bb400f82a66836e20c2d7cdb4",
       "docs/design-system/Libapp_Title.md": "c17e0d26768313b0c95e2a00e3d24238",
-      "docs/design-system/Libapp_Toaster.md": "048c2040953d043bd40c3afa241d4cf5",
-      "docs/design-system/Libapp_Widget.md": "6ce7668057a0d90754ad294a746da77c",
+      "docs/design-system/Libapp_Toaster.md": "e6878ef03da8a5988feefd556ebd71a2",
+      "docs/design-system/Libapp_Widget.md": "bc18e83560e927698d7142c77ea8dbe7",
       "docs/design-system/Menu_Layout.md": "9702598c5aaf922a6ad6956b938f697d",
       "docs/design-system/Profil_Layout.md": "c7d01e09bbae7aba5cbca4439c556e43",
-      "docs/design-system/Tag.md": "c08c340426bf7861c452215e1e14299a",
-      "docs/design-system/Tooltips.md": "63e4b01ab7af6ab9107b64ace0dd7a2b",
+      "docs/design-system/Tag.md": "f791ffada86e3f5264e68f71799752fd",
+      "docs/design-system/Tooltips.md": "2f52ba2c5a923b3072a7e12629e3b756",
       "docs/design-system/Virements_Layout.md": "4ba2b08c01ff27312e50607b9548a214",
       "eslint.config.js": "653b9933038bf5dcf6fcfd0889774f99",
       "lovable.toml": "9636c1bf32f9901bfba4eabb92981217",
@@ -159,15 +161,16 @@
       "src/assets/logos/LogoWero_-_Maj_4_Juillet.svg": "c4167eb83a6d8baaa4ede9250e0420c5",
       "src/assets/logos/header-preconnection-source.pdf": "1d21680d9cd313ab0468bd0bef730f4b",
       "src/assets/logos/header-preconnection.svg": "11d996a1406f14429e057b3a0e67bc36",
+      "src/assets/logos/sg-signature.svg": "1fda72916d4dff6c652cc0965c247a36",
       "src/assets/notice/maquette-accueil-kit.png.asset.json": "e5331f1ef9f9f1d67c2ff58e9c329dd5",
       "src/assets/notifications/card-notification.jpg.asset.json": "e49dc2de4e988097e04645eda8c5c74c",
       "src/assets/notifications/credit-notification.jpg.asset.json": "7dd3f33a7e9b79a1893cbd88ede920db",
       "src/assets/notifications/transfer-notification.jpg.asset.json": "df3123d8fefa80c500f7037a74609165",
       "src/assets/photography/revive-visuel-exemple.jpg.asset.json": "2da756cfa768099d7f59abdc29ae2c72",
       "src/components/icons/AGENTS.md": "75c06a7c5ece0c8d060afb411b970a23",
-      "src/components/icons/AppIcon.tsx": "730754ef78febb203788c23cc7864804",
+      "src/components/icons/AppIcon.tsx": "5b4b31cd4673cafd843ed4e37001b9c4",
       "src/components/icons/AvenirIcon.tsx": "6020d46d588a32ed953930f435ee241a",
-      "src/components/icons/TabbarIcon.tsx": "0a9e78447e2884b3086dbf710d02086c",
+      "src/components/icons/TabbarIcon.tsx": "8fce750046c39af6b4a0682161696a22",
       "src/components/icons/avenir-icons.ts": "fdd4583de16cb1c741a9df0812c0c4b2",
       "src/components/icons/avenir/32/contact-adviser.svg": "73aea9a1ee64e8404ea8ef14fb12de58",
       "src/components/icons/avenir/32/contact-assistant.svg": "e070b23eea1d910d4bcf113a1a0cf28e",
@@ -987,9 +990,13 @@
       "src/components/icons/source/wallet-add.svg": "1ad3ea9f00f2b616d1c93716fd8b141b",
       "src/components/icons/source/wallet.svg": "e72e259f98b755474d29e5a612178af7",
       "src/components/icons/source/wero.svg": "c4167eb83a6d8baaa4ede9250e0420c5",
+      "src/components/icons/supplied/16/chevron-left.svg": "8811140e94b8e87b8943b7e81073d7e6",
       "src/components/icons/supplied/16/chevron-right.svg": "106be951a7b2240a8b31929347e9749f",
+      "src/components/icons/supplied/24/clock.svg": "1636de9795bdfd219274e66845e29f94",
+      "src/components/icons/supplied/24/gift.svg": "694092b99eeccaab59256edf38441846",
       "src/components/icons/supplied/32/arrow-down.svg": "bf08363e82774e6ce4e43a455d9f5a1f",
       "src/components/icons/supplied/32/arrow-up.svg": "ca926e68ecd85c496e06850a79f3c4f3",
+      "src/components/icons/supplied/32/clock.svg": "9abbcc6f32abeedb51e6f5455dde1216",
       "src/components/icons/supplied/32/sg-ia.svg": "118c77cef8bc9b8c5352192f12ca2d43",
       "src/components/icons/svg/16/account-sync.svg": "0d864cec9ffddab2e4da49d831358fd0",
       "src/components/icons/svg/16/arrows-left-right.svg": "b55260bc3ca0609905f5ff9a750e1840",
@@ -1358,6 +1365,8 @@
       "src/components/icons/svg/64/wero.svg": "a441a547c84c284a9acf90532d5d8068",
       "src/components/icons/tabbar/cards-filled.svg": "4f0f171d30d9fbaa6e9c505578462176",
       "src/components/icons/tabbar/cards-outline.svg": "e87d1c13d256864b2f069e5a76b6e139",
+      "src/components/icons/tabbar/contact-filled.svg": "136c40a7725c34996b3c5d8e01f621cc",
+      "src/components/icons/tabbar/contact-outline.svg": "4db97555e41773bb25780b1774991275",
       "src/components/icons/tabbar/home-filled.svg": "ac846d6bed449bec37f6dc17c5a0d131",
       "src/components/icons/tabbar/home-outline.svg": "62d1a9823b24eafa59f666b6cbe5e3f4",
       "src/components/icons/tabbar/menu-filled.svg": "e32fbc2b4b06819c2eb21a35df03a3d7",
@@ -1376,42 +1385,43 @@
       "src/components/screens/native-navigation.ts": "0e7ad2da729c00e650016db0f071f136",
       "src/components/screens/switch-platform.ts": "dfbe9716ceef62da0e108cacadd5f0a8",
       "src/components/screens/use-wero-tour.ts": "4b1b334e6b76ba719809f13c9223c236",
-      "src/components/ui/LibAppDrawer.tsx": "16f5e4e08acd92b763379320970e59c5",
-      "src/components/ui/LibappAmountTile.tsx": "38c8612f2c2c8b76e28fdcf2d0bcd2ba",
-      "src/components/ui/LibappAppTour.tsx": "3caefa45357fd2f4db09192dc6964f56",
-      "src/components/ui/LibappButton.tsx": "414ae81ab4765396334502ee10606e1d",
-      "src/components/ui/LibappButtonIcon.tsx": "9a38646c28507f7bd82358b8b55331c1",
-      "src/components/ui/LibappButtonLink.tsx": "9e40fdfe74c876367658c37bc94ba811",
-      "src/components/ui/LibappCBDetail.tsx": "e6ee8ee615f44cc931e51626d187b2d7",
-      "src/components/ui/LibappCarousseldot.tsx": "e336b0f9fc0036298fe6db4b42828d16",
-      "src/components/ui/LibappCheckbox.tsx": "c7f3d5cedec4eaf8286538ea59c1db8a",
-      "src/components/ui/LibappFieldInfo.tsx": "27d5975a0cf5ab0046eb587ba8f17ca6",
-      "src/components/ui/LibappGroupTile.tsx": "5a8976b10a73386fe2aa9dbf80417c8a",
-      "src/components/ui/LibappHeader.tsx": "a380d7fed6b81b078825d426a487a330",
-      "src/components/ui/LibappHomeIndicator.tsx": "33fb4fef8e5243103955e40176cc099a",
-      "src/components/ui/LibappInput.tsx": "353d96de72d397150d05d400cf9597f0",
-      "src/components/ui/LibappJauge.tsx": "de2649afbb8677ce9d61d9a107baab50",
-      "src/components/ui/LibappMessageInfo.tsx": "9463ac8fe2f47a481fa69016a5fe3595",
-      "src/components/ui/LibappModal.tsx": "5f4241d2b76bc2839ae18d12f93c1af1",
-      "src/components/ui/LibappOptionCard.tsx": "6c28da5d3d73688ae2d38f2f95010f49",
-      "src/components/ui/LibappProfileCard.tsx": "07e3cf6eee0020f42371817db30ca16c",
-      "src/components/ui/LibappProgressBar.tsx": "4b7ebb16abe86ec3e10b104209a71444",
-      "src/components/ui/LibappProgressStep.tsx": "1e476e659ace4244d8aa5005de552e86",
-      "src/components/ui/LibappQuickaccess.tsx": "6012531f7c8e24aa7712823a54527ada",
-      "src/components/ui/LibappRevive.tsx": "d4da2a8cb8eade7420d8f92bbaf85254",
-      "src/components/ui/LibappReviveHome.tsx": "10a5741fe92d1f8433079b27a800cd3c",
-      "src/components/ui/LibappReviveHomeOffers.tsx": "32e21014cd6da08afed64bee8184a1cf",
-      "src/components/ui/LibappSearchbar.tsx": "e8ff95e42e3493ad8760c07322ff3593",
-      "src/components/ui/LibappSecretcode.tsx": "d5e17a6924903ae923435ebb43365c62",
-      "src/components/ui/LibappStatusBar.tsx": "405b967326b79f3a7585debe5df479cf",
-      "src/components/ui/LibappTabbar.tsx": "bcb51af20ce0c5a866e6b277f86fa864",
-      "src/components/ui/LibappTabs.tsx": "8a81352d4c0408beb620440452f04463",
-      "src/components/ui/LibappTile.tsx": "b46c68c38a2c6e6ba1a0152a4d351ff5",
-      "src/components/ui/LibappTitle.tsx": "46da31c995557c20d38bcfc8f49631bc",
-      "src/components/ui/LibappToaster.tsx": "2c660a0631d4a79e595e5975eb675ce2",
-      "src/components/ui/LibappWidget.tsx": "f11b61739e8b70937109f250f15cc47e",
-      "src/components/ui/Tag.tsx": "ee6ec0000e169b64b590d8c623282c7d",
-      "src/components/ui/Tooltips.tsx": "cac57bdbd573d56a9572114343823d7d",
+      "src/components/ui/LibAppDrawer.tsx": "9d74e30124286a4c13f47ce1bd323119",
+      "src/components/ui/LibappAmountTile.tsx": "997e9389e9baffd0c69c7dc629253725",
+      "src/components/ui/LibappAppTour.tsx": "b8ed4a84025a66b560eea0f98d577809",
+      "src/components/ui/LibappButton.tsx": "3da238516440bf1125ceee892b29ec03",
+      "src/components/ui/LibappButtonAction.tsx": "f983234d107d77fab64e9b7af08d712e",
+      "src/components/ui/LibappButtonIcon.tsx": "1ba82762d463df04f0477097569768f5",
+      "src/components/ui/LibappButtonLink.tsx": "288530bf7a7835a7afb32eac4e3f0b97",
+      "src/components/ui/LibappCBDetail.tsx": "6b410f9282ab39c2109d16abccba3c3c",
+      "src/components/ui/LibappCarousseldot.tsx": "5b0a03f96ca38bd39e6f39ceecb03d91",
+      "src/components/ui/LibappCheckbox.tsx": "c99f3e7ea560e4d83ed607ca981cbc00",
+      "src/components/ui/LibappFieldInfo.tsx": "2bcd198d02939d2a93a6804c1f2b6a2e",
+      "src/components/ui/LibappGroupTile.tsx": "67d3d449796780f49bae191e711bd495",
+      "src/components/ui/LibappHeader.tsx": "79732377920df2ef2fa75283883af6fe",
+      "src/components/ui/LibappHomeIndicator.tsx": "6d8e83a531aab643e52f8db1c2131f02",
+      "src/components/ui/LibappInput.tsx": "e639063612c3f62300e6062059705d1a",
+      "src/components/ui/LibappJauge.tsx": "dad45527f86666aafd702da8722206ac",
+      "src/components/ui/LibappMessageInfo.tsx": "af1dfa50301a7aadfb34cafb8e36d302",
+      "src/components/ui/LibappModal.tsx": "97180c6e8337d842b71b93b8c79b2b24",
+      "src/components/ui/LibappOptionCard.tsx": "d79ce4dcf4289267c5743c5a35b3bbfb",
+      "src/components/ui/LibappProfileCard.tsx": "d427aed308e4682bac222e78e2f1442b",
+      "src/components/ui/LibappProgressBar.tsx": "5d0a7bfa266624124fe60ec2224d8be5",
+      "src/components/ui/LibappProgressStep.tsx": "eb385cf8d5e2aee24647d01f366765fe",
+      "src/components/ui/LibappQuickaccess.tsx": "68d295d8664bf6f28b1754b4c8e42329",
+      "src/components/ui/LibappRevive.tsx": "ba3433f08f5db2f24101ac62fc3c2851",
+      "src/components/ui/LibappReviveHome.tsx": "a6d76d7c5ea3eabdbf344895a6d033b2",
+      "src/components/ui/LibappReviveHomeOffers.tsx": "f7988dcf9f7ddb0b57e21d922bbc8e4f",
+      "src/components/ui/LibappSearchbar.tsx": "0b7bdc99972ff5ff8619bf21a6a99f6c",
+      "src/components/ui/LibappSecretcode.tsx": "cbed9402b8635eb8a69c26dbf4581f69",
+      "src/components/ui/LibappStatusBar.tsx": "467d4bfafcc86b172bd2cb1230a78e78",
+      "src/components/ui/LibappTabbar.tsx": "a92e42ed29bf29b4ff2f90460a0fb678",
+      "src/components/ui/LibappTabs.tsx": "ad8cff7aa518a0c260ac70018bb0989f",
+      "src/components/ui/LibappTile.tsx": "2521937a9bb189c086d20f0015ae260d",
+      "src/components/ui/LibappTitle.tsx": "102e2a5172e95fc3fb89ce7b7968ec18",
+      "src/components/ui/LibappToaster.tsx": "2c532b0dd3182cfa6455237bcac74cab",
+      "src/components/ui/LibappWidget.tsx": "769529e3e9d39834a48c2c16de619462",
+      "src/components/ui/Tag.tsx": "936d7616d8f404d2a7f5001f175557ad",
+      "src/components/ui/Tooltips.tsx": "41e21464315e681783382ca27ea2d758",
       "src/components/ui/TooltipsSpotlight.tsx": "f2be7c28f11cd0432c913b53481f0429",
       "src/components/ui/accordion.tsx": "55f9dda62b4e3913c9b23e5015a86aef",
       "src/components/ui/alert-dialog.tsx": "96350e949e9b7b674545430a410ab89c",
@@ -1461,9 +1471,10 @@
       "src/components/ui/tooltip.tsx": "67d71db5a1ab935695d1def497f5b8a6",
       "src/generated/ai-gateway/models.d.cts": "74c6788583e20a667a0af5ce124ce56d",
       "src/generated/ai-gateway/models.d.ts": "74c6788583e20a667a0af5ce124ce56d",
+      "src/hooks/use-dialog-focus.ts": "58381493902198e19f463b006eff4f83",
       "src/hooks/use-mobile.tsx": "c0a0bdd4638c391a1dd06ac82074e60b",
-      "src/index.ts": "78f74a9c387389e8635417bfdafad0bb",
-      "src/lib/component-status.ts": "cc772548298cae2aa22bfa7f8d8411b0",
+      "src/index.ts": "9a62a6c0cce13e52583623f833998633",
+      "src/lib/component-status.ts": "6c35cfd69d6ac3ab11f192df1d4cf9fd",
       "src/lib/error-capture.ts": "f630d9686a9a989170f22eff4de7b30d",
       "src/lib/error-page.ts": "8da0ddd7569bac2676b9a5c8edff8a36",
       "src/lib/lovable-error-reporting.ts": "920280997099588d609de792663bcbf0",
@@ -1475,14 +1486,14 @@
       "src/router.tsx": "d448cb947dcf9afe7d0cf849cd6ad7f0",
       "src/routes/README.md": "b3a2f259b66fd1a11f54b6d5ac83bf57",
       "src/routes/__root.tsx": "6e2abf043bded9b8a0aaa7142f640681",
-      "src/routes/composants.tsx": "3611c18c4c644aac98c063d01fbc6ecf",
-      "src/routes/icones.tsx": "20146735e1b3ab61a0c09264eb98a20f",
+      "src/routes/composants.tsx": "b3a0006b7c1182c8ca7f057a69dd0533",
+      "src/routes/icones.tsx": "2dcaf8f7a178f97700713c72fce97712",
       "src/routes/index.tsx": "4107f49112efa4735d37dd7e9316c412",
       "src/routes/kit-ui-app.tsx": "baf8edda2f277e7b73c86682489af0a0",
-      "src/routes/maquettes/accueil.tsx": "e74f29cbfa8605e859cc14ac8a9124d3",
+      "src/routes/maquettes/accueil.tsx": "0e41e7b2ea9d2c1479d4645eb11ec001",
       "src/routes/maquettes/beneficiaire.tsx": "c923b2b8ab823991d8e29ece008a5091",
       "src/routes/maquettes/code-secret.tsx": "a24cbd5377f46b73d22994b2cc717ddf",
-      "src/routes/maquettes/compte.tsx": "ceaaf3dabe0241016320571edaf457cb",
+      "src/routes/maquettes/compte.tsx": "45722f7c14d01640a9ad98a63799c06e",
       "src/routes/maquettes/connexion-inspecteur.tsx": "a4e43f3c40219557b58c2a70b673376d",
       "src/routes/maquettes/connexion.tsx": "7ea1e501cbd0167b8b7a43fdaad1a4b1",
       "src/routes/maquettes/contact.tsx": "3ccac73c0e7aaa0e4cdcb3b228bc39e2",
@@ -1493,67 +1504,76 @@
       "src/routes/maquettes/proposition.tsx": "eaa26b2df601d0a61a68427d26e80c50",
       "src/routes/maquettes/simulateur-charges.tsx": "b79593a6985b22e7acc83c20a8e7828a",
       "src/routes/maquettes/simulateur-projet.tsx": "4ab4c866ba383f01c49e881545d25d5e",
-      "src/routes/maquettes/virements.tsx": "d26292f2032d24f59a6e656d3309d058",
+      "src/routes/maquettes/virements.tsx": "4ed5254a96f6aca3e806ffc1986d3022",
       "src/routes/notice.tsx": "743c63839e2e16fcd48dcd1c0b1030b4",
       "src/server.ts": "91c9b724fb9ad417dc7702ca0fb39157",
       "src/start.ts": "9030f90d3c25adb1524fe659ea1eb42b",
-      "src/styles.css": "dc5cc8a67a9c4ac5027a3a118ea9bea9",
+      "src/styles.css": "467cb3471abc9a21621c96e6dfb27341",
       "src/test/app-icon-sizes.test.ts": "fc1cf2d5c5e1ae3fef32b0e48a0082d3",
       "src/test/app-routing.test.tsx": "3b9c9b575ae64ff41c57faa6a787f563",
       "src/test/avenir-icons.test.ts": "afacabc0dacaa5a2225c76caec88b164",
       "src/test/button-arrow-gap.test.tsx": "eac9d5b93840575c4a7d518f06434e62",
-      "src/test/button-behavior.test.tsx": "090f80f92f690dbdb1934d941c0f5921",
-      "src/test/buttonicon-label.test.tsx": "0cd151b32629c66e5b1708c1f63ddf9f",
+      "src/test/button-behavior.test.tsx": "1e7a2bc1ef03d6c4a67250d94e76fce6",
+      "src/test/buttonicon-label.test.tsx": "74e713ff2742a7816b5ca1c0d7ee1b2e",
       "src/test/card-illustrations.test.ts": "dcf2e3dae4843e4d6b7939e22f2c576a",
       "src/test/cashback-button.test.tsx": "86c554f5d11967a7a10a92732424a038",
       "src/test/catalog-status-filter.test.tsx": "aeab784977fd2eda0aa8c42ea7120f23",
+      "src/test/close-position.test.tsx": "ef84e1aaefbe59d522f63427f0a88d4d",
       "src/test/connection-inspector.test.tsx": "18189a5288df337874189580065ea83c",
       "src/test/connection-screen.test.tsx": "3d2ad160bb319d997be67affe5a1de01",
       "src/test/contact-icons.test.tsx": "2c534ace74533c1577156fcf089c47f0",
       "src/test/contact-tour.test.tsx": "45ff575a16a6abb2cbc9455363c8edfa",
       "src/test/debit-tour.test.tsx": "77a02903154334cec56245f70286963d",
-      "src/test/design-system-rules.test.ts": "60f1492fe587bc966315dab7d13773fa",
+      "src/test/design-system-rules.test.ts": "a38e62711a176b2534b92779417a6707",
+      "src/test/dialogs-and-messages.test.tsx": "1e04c49a5bb25553ed7fb5039745a76e",
+      "src/test/enlarged-text.test.ts": "2bdc7b2cb2f445ffa28f21e2fc4ed470",
       "src/test/field-info.test.tsx": "f7e8814da6bf114afc1061a9aaa3ec2c",
-      "src/test/header-collapse.test.tsx": "824d2742b6c9448c65b1f542ac722f57",
-      "src/test/header-icon-zones.test.ts": "d0acbb7d925a0432fad93349612261b8",
+      "src/test/focus-ring.test.tsx": "837c62884110bde13e050dd1591d3329",
+      "src/test/header-collapse.test.tsx": "6ad64d19898bd745a757344048bf1847",
+      "src/test/header-icon-zones.test.ts": "922c1f45fcd65e71002f8017521f6f4c",
+      "src/test/header-variants.test.tsx": "9a604d2494e0eec8c589388de8ef4356",
       "src/test/home-notifications.test.tsx": "99e9fdce1fc2e3fd4b8e3107c393e7de",
       "src/test/icon-sheet.test.tsx": "a4291f9a444e36ce4c299ca0d0782719",
       "src/test/jauge-drawer.test.tsx": "f214278b7c881cd52695a0da0c543fbb",
       "src/test/maquette-universes.test.ts": "8e41370fd4e17cc0345e62b61dfcdb40",
       "src/test/menu-actions.test.tsx": "2b86744444765c8c298b30874d04eb59",
-      "src/test/messageinfo.test.tsx": "529068239e57ac28a096afd217fd97ad",
+      "src/test/messageinfo.test.tsx": "698bbd9d40f36549542ab4a9e6ccb024",
+      "src/test/no-hardcoded-values.test.ts": "3a40271c5d0d429de2643df3adfd1c92",
+      "src/test/option-card.test.tsx": "5fd7c032efba45515984345b83f7e7f1",
       "src/test/portal-navigation.test.ts": "32acdb6ab3f4ae7a9b1049a3d4317034",
       "src/test/preconnection-header.test.tsx": "84b4942bcbd0d75f27719ddc7e533823",
       "src/test/profile-card.test.tsx": "554866cd73aa5f50ebbb9c808487cb20",
-      "src/test/profile-components.test.tsx": "11d9c36de6a6a81572abc45e4a357b96",
-      "src/test/progressstep-mobile.test.tsx": "b36b2022b77ba175436ff0e6c21aad51",
-      "src/test/quickaccess-shadow.test.ts": "996429d3b827b347633fba2128982a1a",
-      "src/test/raam-kit.test.tsx": "db52932f78c6f1ac78b2323bb3972076",
+      "src/test/profile-components.test.tsx": "c6e81c0b9a9611f71bffb52ab6192218",
+      "src/test/progressstep-mobile.test.tsx": "e9987ac89f1738beb45db554ed707eef",
+      "src/test/quickaccess-shadow.test.ts": "a92ac09aa9763c8dc20d45802f908b4a",
+      "src/test/raam-kit.test.tsx": "fade6c3fd0f424e37f3e4615b4a19edd",
+      "src/test/revive-offers.test.tsx": "ac0db2541cb81e7001077255c4f71d16",
       "src/test/revive-rules.test.ts": "16b7d4a2758cb535a9321065918544a8",
       "src/test/revivehome-next.test.tsx": "67ec53119c11b15e8692b04da8decee4",
       "src/test/searchbar.test.tsx": "749276586bf8bf928485be36ea443158",
       "src/test/secretcode.test.tsx": "fa47b0e41dd5ba23b082d554a25d6d2c",
       "src/test/setup.ts": "ef5807c07db57482ab718e40246688a2",
-      "src/test/supplied-tile-chevron.test.tsx": "ffb5e8c858ce31c6bf5dce21867c8e3f",
+      "src/test/supplied-tile-chevron.test.tsx": "ed14451d5ea768427d64a979651ccc0c",
       "src/test/system-bars.test.tsx": "9c9503c73233f72e01520f91f9dbc922",
       "src/test/system-switch.test.tsx": "d52761d76a18afc50317161007d78179",
-      "src/test/tabbar-conversation.test.tsx": "b671ece8a7eb95469d8fedb5e3239aea",
-      "src/test/tabbar-icons.test.ts": "f0461284843c2ed2dc8caed6236fc626",
-      "src/test/tabs.test.tsx": "cabe840cf26ea650d0e733e5d9c55c0e",
-      "src/test/tag-native.test.tsx": "44a29d81bfcb7dc157b023e6af0b763c",
-      "src/test/tile-shadow.test.ts": "ff241a6338fcfb0f6406839009141f65",
-      "src/test/tokens-w3c.test.ts": "80216a617e73517971b587684098a592",
+      "src/test/tabbar-conversation.test.tsx": "b09a1808fcdd819b399469d1f2b2fbb1",
+      "src/test/tabbar-icons.test.ts": "2fbeac921d14ee5395a9ec3150e9fb04",
+      "src/test/tabs.test.tsx": "c9cc0783eadb838c52ad63fd993a56e4",
+      "src/test/tag-native.test.tsx": "24f50b65f034accad52b8dd7292db545",
+      "src/test/tile-shadow.test.ts": "c1db3c3311e357bf86b5e78d5089ef20",
+      "src/test/tile-upcoming.test.tsx": "fbe7de28e49cf9cb6be2f1bfaa0da844",
+      "src/test/tokens-w3c.test.ts": "694591dfd511600a89d9baf04d96502c",
       "src/test/tooltip-arrow.test.ts": "6a8334217146cd60fa10cb4ddb9f4d5a",
-      "src/test/tooltips-layout.test.tsx": "42968029cf3c7080752f529bdd0ab499",
+      "src/test/tooltips-layout.test.tsx": "1840b91490d2c3dab6189c10d9d898e5",
       "src/test/tooltips-spotlight.test.tsx": "fa04d4f0c6f1cbc0589f956f320e3869",
-      "src/test/unverified-components.test.ts": "45ea71fc973ba258e86a7972fb50d770",
+      "src/test/unverified-components.test.ts": "ccfeffb7816d49500bb6981d29d0158e",
       "src/test/wero-arrows.test.tsx": "7b22e70d18348681bae15b4a79feb5b5",
       "src/test/wero-tour.test.tsx": "895b7dc01af305ddb2f7b9d3d207cec2",
-      "src/test/wero-widget-actions.test.tsx": "f050a62f280aed88b442aa9700c4dcd5",
+      "src/test/wero-widget-actions.test.tsx": "ecbfd9a564d549ab3f8433827528e52d",
       "src/test/widget-card-variant.test.tsx": "efaa7aeaf79caf2c2749105e4989144f",
       "src/theme.css": "2f4a8295dbeb4180d8e961dbd54db3d0",
-      "src/tokens.css": "d67b5b9224b7792f57a3cfe945f6ff96",
-      "src/tokens.w3c.json": "32bf72303a1b7b44e6fd1508802907f6",
+      "src/tokens.css": "143f0dc4302a81f6a181e4d35da4cd52",
+      "src/tokens.w3c.json": "d8b4ef27b0c4139caf8830bc94a959db",
       "tsconfig.json": "3d34aff71739a382bec105bad1c6948f",
       "vite.config.ts": "180b60beec140d99f0bb7ed91fbaa4b4",
       "vitest.config.ts": "cdf9aff9538e6bc3eb92842264b030a9"
@@ -1728,11 +1748,6 @@
         "source": "src/tokens.css"
       },
       {
-        "name": "--primitive-color-burgundy-900",
-        "raw": "#9F2D62",
-        "source": "src/tokens.css"
-      },
-      {
         "name": "--primitive-color-yellow-800",
         "raw": "#FFF48D",
         "source": "src/tokens.css"
@@ -1770,6 +1785,41 @@
       {
         "name": "--primitive-color-system-ios-grey",
         "raw": "#E9E9EB",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--color-bg-subtle",
+        "raw": "#F4F5F6",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--color-bg-muted",
+        "raw": "#E0E0E0",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--color-bg-dark",
+        "raw": "#15262D",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--color-bg-highlight",
+        "raw": "#9F2D62",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--color-border-divider",
+        "raw": "#E0E0E0",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--color-overlay-default",
+        "raw": "rgba(0, 0, 0, 0.4)",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--color-overlay-tour",
+        "raw": "rgba(1, 0, 53, 0.6)",
         "source": "src/tokens.css"
       },
       {
@@ -2033,11 +2083,6 @@
         "source": "src/tokens.css"
       },
       {
-        "name": "--tabs-neutral-indicator-active",
-        "raw": "#000000",
-        "source": "src/tokens.css"
-      },
-      {
         "name": "--tabs-white-indicator-active",
         "raw": "#FFFFFF",
         "source": "src/tokens.css"
@@ -2108,6 +2153,16 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--buttonaction-bg",
+        "raw": "#FFFFFF",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--buttonaction-border",
+        "raw": "#F4F5F6",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--checkbox-bg-checked",
         "raw": "#E9041E",
         "source": "src/tokens.css"
@@ -2134,7 +2189,7 @@
       },
       {
         "name": "--field-info-bg",
-        "raw": "#FBFBFB",
+        "raw": "#FFFFFF",
         "source": "src/tokens.css"
       },
       {
@@ -2258,18 +2313,8 @@
         "source": "src/tokens.css"
       },
       {
-        "name": "--carouseldot-bg-inactive",
-        "raw": "rgba(0, 0, 0, 0.4)",
-        "source": "src/tokens.css"
-      },
-      {
         "name": "--carouseldot-border-inactive",
         "raw": "#545454",
-        "source": "src/tokens.css"
-      },
-      {
-        "name": "--carouseldot-focus-ring",
-        "raw": "#E9041E",
         "source": "src/tokens.css"
       },
       {
@@ -2368,6 +2413,11 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--tile-avatar-bg",
+        "raw": "#15262D",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--grouptile-divider-color",
         "raw": "#E0E0E0",
         "source": "src/tokens.css"
@@ -2385,11 +2435,6 @@
       {
         "name": "--grouptile-chevron-color",
         "raw": "#545454",
-        "source": "src/tokens.css"
-      },
-      {
-        "name": "--grouptile-focus-ring",
-        "raw": "#0072B9",
         "source": "src/tokens.css"
       },
       {
@@ -2428,11 +2473,6 @@
         "source": "src/tokens.css"
       },
       {
-        "name": "--widget-focus-ring",
-        "raw": "#E9041E",
-        "source": "src/tokens.css"
-      },
-      {
         "name": "--widget-wero-visual-bg",
         "raw": "#FFF48D",
         "source": "src/tokens.css"
@@ -2443,17 +2483,22 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--widget-card-visual-width",
+        "raw": "40px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--widget-card-visual-height",
+        "raw": "26px",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--apptour-overlay-bg",
         "raw": "rgba(1, 0, 53, 0.6)",
         "source": "src/tokens.css"
       },
       {
         "name": "--apptour-card-bg",
-        "raw": "#FFFFFF",
-        "source": "src/tokens.css"
-      },
-      {
-        "name": "--cbdetail-action-bg",
         "raw": "#FFFFFF",
         "source": "src/tokens.css"
       },
@@ -2508,11 +2553,6 @@
         "source": "src/tokens.css"
       },
       {
-        "name": "--reviveoffers-cta-bg",
-        "raw": "#E9041E",
-        "source": "src/tokens.css"
-      },
-      {
         "name": "--messageinfo-bg",
         "raw": "#E1F5FE",
         "source": "src/tokens.css"
@@ -2559,7 +2599,7 @@
       },
       {
         "name": "--tooltip-bg-default",
-        "raw": "#FBFBFB",
+        "raw": "#FFFFFF",
         "source": "src/tokens.css"
       },
       {
@@ -2596,12 +2636,107 @@
         "name": "--focus-ring-offset",
         "raw": "2px",
         "source": "src/tokens.css"
+      },
+      {
+        "name": "--focus-ring-color",
+        "raw": "#E9041E",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--focus-ring-color-inverse",
+        "raw": "#FFFFFF",
+        "source": "src/tokens.css"
       }
     ],
     "spacing": [
       {
+        "name": "--spacing-2",
+        "raw": "2px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--spacing-4",
+        "raw": "4px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--spacing-8",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--spacing-12",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--spacing-16",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--spacing-24",
+        "raw": "24px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--spacing-32",
+        "raw": "32px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--border-width-1",
+        "raw": "1px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--border-width-1-5",
+        "raw": "1.5px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--border-width-2",
+        "raw": "2px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--layout-margin",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--border-width-3",
+        "raw": "3px",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--header-icon-gap",
         "raw": "24px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--header-title-padding-x",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--header-tabs-margin-bottom",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--header-overlap-padding",
+        "raw": "4px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--header-overlap-padding-bottom",
+        "raw": "28px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--header-badge-padding-x",
+        "raw": "4px",
         "source": "src/tokens.css"
       },
       {
@@ -2615,12 +2750,32 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--statusbar-icon-gap",
+        "raw": "4px",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--tabbar-row-padding-top",
-        "raw": "10px",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--tabbar-item-gap",
+        "raw": "4px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--tabbar-border-width",
+        "raw": "1px",
         "source": "src/tokens.css"
       },
       {
         "name": "--tabs-gap",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--tabs-padding-x",
         "raw": "16px",
         "source": "src/tokens.css"
       },
@@ -2665,6 +2820,21 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--buttonaction-padding-x",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--buttonaction-gap",
+        "raw": "4px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--buttonaction-border-width",
+        "raw": "1px",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--field-error-padding",
         "raw": "16px",
         "source": "src/tokens.css"
@@ -2685,13 +2855,73 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--drawer-padding-x",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--drawer-padding-top",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--drawer-section-gap",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--drawer-header-gap",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--modal-padding",
+        "raw": "24px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--modal-gap",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--modal-text-gap",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--modal-actions-gap",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--modal-actions-padding-top",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--modal-title-inset",
+        "raw": "24px",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--carouseldot-ring-width",
         "raw": "2px",
         "source": "src/tokens.css"
       },
       {
         "name": "--carouseldot-gap",
-        "raw": "6px",
+        "raw": "4px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--progressbar-gap",
+        "raw": "4px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--progressstep-gap",
+        "raw": "8px",
         "source": "src/tokens.css"
       },
       {
@@ -2717,6 +2947,21 @@
       {
         "name": "--tag-padding-y",
         "raw": "2px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--amounttile-padding-y",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--amounttile-gap",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--amounttile-text-gap",
+        "raw": "4px",
         "source": "src/tokens.css"
       },
       {
@@ -2746,7 +2991,7 @@
       },
       {
         "name": "--revivehome-padding-right",
-        "raw": "28px",
+        "raw": "24px",
         "source": "src/tokens.css"
       },
       {
@@ -2762,6 +3007,16 @@
       {
         "name": "--revivehome-gap",
         "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--tile-text-gap",
+        "raw": "2px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--tile-border-width",
+        "raw": "1px",
         "source": "src/tokens.css"
       },
       {
@@ -2790,6 +3045,61 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--widget-text-gap",
+        "raw": "2px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--widget-tag-gap",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--widget-border-width",
+        "raw": "1px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--apptour-padding",
+        "raw": "24px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--apptour-gap",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--apptour-actions-gap",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--apptour-actions-padding-top",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--cbdetail-gap",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--cbdetail-text-gap",
+        "raw": "4px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--cbdetail-actions-gap",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--title-gap",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--messageinfo-padding",
         "raw": "16px",
         "source": "src/tokens.css"
@@ -2797,6 +3107,36 @@
       {
         "name": "--messageinfo-gap",
         "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--messageinfo-link-gap",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--messageinfo-border-width",
+        "raw": "1px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--toaster-padding-x",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--toaster-padding-y",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--toaster-gap",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--toaster-icon-gap",
+        "raw": "8px",
         "source": "src/tokens.css"
       },
       {
@@ -2846,7 +3186,7 @@
       },
       {
         "name": "--button-lg-padding-x",
-        "raw": "20px",
+        "raw": "16px",
         "source": "src/tokens.css"
       },
       {
@@ -2881,7 +3221,7 @@
       },
       {
         "name": "--input-padding-y-textarea",
-        "raw": "10px",
+        "raw": "12px",
         "source": "src/tokens.css"
       },
       {
@@ -2906,7 +3246,7 @@
       },
       {
         "name": "--searchbar-gap",
-        "raw": "6px",
+        "raw": "8px",
         "source": "src/tokens.css"
       },
       {
@@ -2936,7 +3276,7 @@
       },
       {
         "name": "--checkbox-message-gap",
-        "raw": "6px",
+        "raw": "8px",
         "source": "src/tokens.css"
       },
       {
@@ -2946,6 +3286,41 @@
       },
       {
         "name": "--secretcode-message-gap",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--optioncard-padding-x",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--optioncard-padding-y",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--optioncard-title-gap",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--optioncard-text-gap",
+        "raw": "4px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--profilecard-gap",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--profilecard-name-gap",
+        "raw": "4px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--profilecard-section-gap",
         "raw": "8px",
         "source": "src/tokens.css"
       }
@@ -2984,6 +3359,111 @@
       {
         "name": "--font-body",
         "raw": "'Source Sans Pro', 'Source Sans 3', sans-serif",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--font-size-11",
+        "raw": "11px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--font-size-12",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--font-size-13",
+        "raw": "13px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--font-size-14",
+        "raw": "14px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--font-size-16",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--font-size-18",
+        "raw": "18px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--font-size-20",
+        "raw": "20px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--font-size-24",
+        "raw": "24px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--font-size-32",
+        "raw": "32px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--line-height-12",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--line-height-16",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--line-height-20",
+        "raw": "20px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--line-height-22",
+        "raw": "22px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--line-height-24",
+        "raw": "24px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--line-height-28",
+        "raw": "28px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--line-height-32",
+        "raw": "32px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--line-height-40",
+        "raw": "40px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--font-weight-regular",
+        "raw": "400",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--font-weight-semibold",
+        "raw": "600",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--font-weight-bold",
+        "raw": "700",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--offset-focus-text",
+        "raw": "4px",
         "source": "src/tokens.css"
       },
       {
@@ -3078,12 +3558,12 @@
       },
       {
         "name": "--tabbar-label-font-size",
-        "raw": "13px",
+        "raw": "14px",
         "source": "src/tokens.css"
       },
       {
         "name": "--tabbar-label-line-height",
-        "raw": "16px",
+        "raw": "22px",
         "source": "src/tokens.css"
       },
       {
@@ -3093,11 +3573,6 @@
       },
       {
         "name": "--tabbar-item-text-active",
-        "raw": "#000000",
-        "source": "src/tokens.css"
-      },
-      {
-        "name": "--tabs-neutral-text-default",
         "raw": "#000000",
         "source": "src/tokens.css"
       },
@@ -3154,6 +3629,21 @@
       {
         "name": "--buttonicon-label-line-height",
         "raw": "20px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--buttonaction-text",
+        "raw": "#000000",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--buttonaction-font-size",
+        "raw": "14px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--buttonaction-line-height",
+        "raw": "22px",
         "source": "src/tokens.css"
       },
       {
@@ -3247,6 +3737,16 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--drawer-title-font-size",
+        "raw": "18px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--drawer-body-font-size",
+        "raw": "14px",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--modal-title-text",
         "raw": "#000000",
         "source": "src/tokens.css"
@@ -3254,6 +3754,16 @@
       {
         "name": "--modal-body-text",
         "raw": "#545454",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--modal-title-font-size",
+        "raw": "18px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--modal-body-font-size",
+        "raw": "14px",
         "source": "src/tokens.css"
       },
       {
@@ -3279,6 +3789,11 @@
       {
         "name": "--progressstep-title-text",
         "raw": "#000000",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--progressstep-title-font-size",
+        "raw": "18px",
         "source": "src/tokens.css"
       },
       {
@@ -3353,7 +3868,7 @@
       },
       {
         "name": "--revivehome-line-height",
-        "raw": "20px",
+        "raw": "22px",
         "source": "src/tokens.css"
       },
       {
@@ -3397,8 +3912,13 @@
         "source": "src/tokens.css"
       },
       {
-        "name": "--reviveoffers-cta-text",
-        "raw": "#FFFFFF",
+        "name": "--apptour-title-font-size",
+        "raw": "20px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--apptour-body-font-size",
+        "raw": "14px",
         "source": "src/tokens.css"
       },
       {
@@ -3438,12 +3958,22 @@
       },
       {
         "name": "--messageinfo-link-line-height",
-        "raw": "20px",
+        "raw": "22px",
         "source": "src/tokens.css"
       },
       {
         "name": "--toaster-text-inverse",
         "raw": "#FFFFFF",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--toaster-text-on-warning",
+        "raw": "#000000",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--toaster-font-size",
+        "raw": "14px",
         "source": "src/tokens.css"
       },
       {
@@ -3492,11 +4022,6 @@
         "source": "src/tokens.css"
       },
       {
-        "name": "--revive-cta-text",
-        "raw": "#E9041E",
-        "source": "src/tokens.css"
-      },
-      {
         "name": "--revive-tag-text",
         "raw": "#FFFFFF",
         "source": "src/tokens.css"
@@ -3510,12 +4035,52 @@
         "name": "--revive-body-font",
         "raw": "'Source Sans Pro', 'Source Sans 3', sans-serif",
         "source": "src/tokens.css"
+      },
+      {
+        "name": "--focus-ring-offset-text",
+        "raw": "4px",
+        "source": "src/tokens.css"
       }
     ],
     "radius": [
       {
+        "name": "--radius-4",
+        "raw": "4px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--radius-8",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--radius-12",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--radius-16",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--radius-pill",
+        "raw": "9999px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--header-overlap-radius",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--button-radius",
         "raw": "9999px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--buttonaction-radius",
+        "raw": "8px",
         "source": "src/tokens.css"
       },
       {
@@ -3545,7 +4110,7 @@
       },
       {
         "name": "--tag-radius",
-        "raw": "6px",
+        "raw": "4px",
         "source": "src/tokens.css"
       },
       {
@@ -3574,7 +4139,32 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--widget-visual-radius",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--widget-card-visual-radius",
+        "raw": "4px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--apptour-radius",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--cbdetail-visual-radius",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--messageinfo-radius",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--toaster-radius",
         "raw": "12px",
         "source": "src/tokens.css"
       },
@@ -3590,7 +4180,7 @@
       },
       {
         "name": "--revive-radius",
-        "raw": "12px",
+        "raw": "8px",
         "source": "src/tokens.css"
       },
       {
@@ -3600,7 +4190,7 @@
       },
       {
         "name": "--buttonlink-focus-radius",
-        "raw": "4px",
+        "raw": "9999px",
         "source": "src/tokens.css"
       },
       {
@@ -3656,8 +4246,18 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--buttonaction-shadow",
+        "raw": "0 2px 4px rgba(0, 0, 0, 0.12)",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--drawer-shadow",
         "raw": "2px -2px 13.8px -3px rgba(0, 0, 0, 0.20)",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--modal-shadow",
+        "raw": "0 2px 4px rgba(0, 0, 0, 0.12)",
         "source": "src/tokens.css"
       },
       {
@@ -3681,8 +4281,18 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--apptour-shadow",
+        "raw": "0 2px 4px rgba(0, 0, 0, 0.12)",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--switch-thumb-shadow",
         "raw": "0 1px 3px rgba(0, 0, 0, 0.24)",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--toaster-shadow",
+        "raw": "0 2px 4px rgba(0, 0, 0, 0.12)",
         "source": "src/tokens.css"
       },
       {
@@ -3720,6 +4330,11 @@
       {
         "name": "--primitive-dimension-24",
         "raw": "24px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-26",
+        "raw": "26px",
         "source": "src/tokens.css"
       },
       {
@@ -3775,6 +4390,11 @@
       {
         "name": "--primitive-dimension-88",
         "raw": "88px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-dimension-92",
+        "raw": "92px",
         "source": "src/tokens.css"
       },
       {
@@ -3888,6 +4508,11 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--primitive-dimension-2-5",
+        "raw": "2.5px",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--primitive-dimension-2-1",
         "raw": "2.1px",
         "source": "src/tokens.css"
@@ -3948,6 +4573,11 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--primitive-dimension-18",
+        "raw": "18px",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--primitive-dimension-19",
         "raw": "19px",
         "source": "src/tokens.css"
@@ -3980,11 +4610,6 @@
       {
         "name": "--primitive-dimension-36",
         "raw": "36px",
-        "source": "src/tokens.css"
-      },
-      {
-        "name": "--primitive-dimension-49",
-        "raw": "49px",
         "source": "src/tokens.css"
       },
       {
@@ -4038,6 +4663,11 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--primitive-dimension-128",
+        "raw": "128px",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--primitive-dimension-134",
         "raw": "134px",
         "source": "src/tokens.css"
@@ -4058,11 +4688,6 @@
         "source": "src/tokens.css"
       },
       {
-        "name": "--primitive-dimension-398",
-        "raw": "398px",
-        "source": "src/tokens.css"
-      },
-      {
         "name": "--primitive-duration-150",
         "raw": "150ms",
         "source": "src/tokens.css"
@@ -4080,6 +4705,221 @@
       {
         "name": "--primitive-easing-standard",
         "raw": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-opacity-40",
+        "raw": "0.4",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-opacity-60",
+        "raw": "0.6",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--primitive-opacity-90",
+        "raw": "0.9",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--size-icon-16",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--size-icon-24",
+        "raw": "24px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--size-icon-32",
+        "raw": "32px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--size-icon-48",
+        "raw": "48px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--size-icon-64",
+        "raw": "64px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--size-control-24",
+        "raw": "24px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--size-control-32",
+        "raw": "32px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--size-control-36",
+        "raw": "36px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--size-control-48",
+        "raw": "48px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--size-control-56",
+        "raw": "56px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--layout-screen-width",
+        "raw": "390px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--layout-content-width",
+        "raw": "358px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--min-height-44",
+        "raw": "44px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--min-height-48",
+        "raw": "48px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--min-height-54",
+        "raw": "54px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--min-height-56",
+        "raw": "56px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--min-height-76",
+        "raw": "76px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--min-height-80",
+        "raw": "80px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--min-height-96",
+        "raw": "96px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--min-height-136",
+        "raw": "136px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--size-visual-56",
+        "raw": "56px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--size-visual-64",
+        "raw": "64px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--size-badge-12",
+        "raw": "12px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--size-badge-16",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--size-badge-32",
+        "raw": "32px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--size-bar-4",
+        "raw": "4px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--size-bar-8",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--size-pointer-8",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--size-pointer-16",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--offset-focus",
+        "raw": "2px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--offset-overlap",
+        "raw": "28px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--offset-above-tabbar",
+        "raw": "92px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--layout-bubble-width",
+        "raw": "265px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--layout-banner-width",
+        "raw": "316px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--motion-duration-fast",
+        "raw": "150ms",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--motion-duration-standard",
+        "raw": "250ms",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--motion-duration-slow",
+        "raw": "900ms",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--motion-easing-standard",
+        "raw": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--opacity-hover",
+        "raw": "0.9",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--opacity-disabled",
+        "raw": "0.6",
         "source": "src/tokens.css"
       },
       {
@@ -4128,8 +4968,43 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--header-row-height",
+        "raw": "48px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--header-overlap-size",
+        "raw": "56px",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--statusbar-height",
         "raw": "54px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--statusbar-time-width",
+        "raw": "54px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--statusbar-icon-height",
+        "raw": "14px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--statusbar-signal-width",
+        "raw": "17px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--statusbar-wifi-width",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--statusbar-battery-width",
+        "raw": "26px",
         "source": "src/tokens.css"
       },
       {
@@ -4183,13 +5058,33 @@
         "source": "src/tokens.css"
       },
       {
-        "name": "--tabs-neutral-indicator-height",
-        "raw": "3px",
+        "name": "--tabbar-icon-size",
+        "raw": "24px",
         "source": "src/tokens.css"
       },
       {
-        "name": "--tabs-neutral-height",
-        "raw": "52px",
+        "name": "--tabbar-badge-offset-x",
+        "raw": "6px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--tabbar-badge-offset-y",
+        "raw": "1px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--tabbar-conversation-offset-x",
+        "raw": "14px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--tabs-height",
+        "raw": "42px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--tabs-indicator-height",
+        "raw": "3px",
         "source": "src/tokens.css"
       },
       {
@@ -4288,6 +5183,16 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--buttonaction-height",
+        "raw": "36px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--buttonaction-icon-size",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--field-error-tip-width",
         "raw": "16px",
         "source": "src/tokens.css"
@@ -4318,16 +5223,6 @@
         "source": "src/tokens.css"
       },
       {
-        "name": "--field-info-focus-width",
-        "raw": "2px",
-        "source": "src/tokens.css"
-      },
-      {
-        "name": "--field-info-focus-offset",
-        "raw": "2px",
-        "source": "src/tokens.css"
-      },
-      {
         "name": "--searchbar-action-size",
         "raw": "32px",
         "source": "src/tokens.css"
@@ -4343,8 +5238,63 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--drawer-width",
+        "raw": "390px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--drawer-handle-width",
+        "raw": "36px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--drawer-handle-height",
+        "raw": "4px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--drawer-close-size",
+        "raw": "32px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--drawer-close-icon-size",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--drawer-handle-opacity",
+        "raw": "0.4",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--modal-width",
+        "raw": "358px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--modal-close-size",
+        "raw": "32px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--modal-close-icon-size",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--modal-close-offset",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--carouseldot-touch-size",
         "raw": "32px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--carouseldot-touch-size-min",
+        "raw": "24px",
         "source": "src/tokens.css"
       },
       {
@@ -4363,8 +5313,28 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--progressbar-width",
+        "raw": "288px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--progressbar-height",
+        "raw": "56px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--progressbar-bar-height",
+        "raw": "4px",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--progressstep-badge-size",
         "raw": "32px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--progressstep-bar-height",
+        "raw": "8px",
         "source": "src/tokens.css"
       },
       {
@@ -4388,13 +5358,23 @@
         "source": "src/tokens.css"
       },
       {
+        "name": "--amounttile-width",
+        "raw": "358px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--amounttile-divider-width",
+        "raw": "1px",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--grouptile-width",
-        "raw": "350px",
+        "raw": "358px",
         "source": "src/tokens.css"
       },
       {
         "name": "--grouptile-visual-size",
-        "raw": "49px",
+        "raw": "48px",
         "source": "src/tokens.css"
       },
       {
@@ -4433,23 +5413,68 @@
         "source": "src/tokens.css"
       },
       {
-        "name": "--revivehome-close-size",
-        "raw": "24px",
-        "source": "src/tokens.css"
-      },
-      {
-        "name": "--revivehome-close-offset",
-        "raw": "16px",
-        "source": "src/tokens.css"
-      },
-      {
         "name": "--revivehome-visual-size",
         "raw": "48px",
         "source": "src/tokens.css"
       },
       {
+        "name": "--tile-avatar-size",
+        "raw": "64px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--grouptile-divider-width",
+        "raw": "1px",
+        "source": "src/tokens.css"
+      },
+      {
         "name": "--widget-wero-visual-size",
-        "raw": "49px",
+        "raw": "48px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--widget-visual-size",
+        "raw": "48px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--apptour-width",
+        "raw": "358px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--apptour-illustration-size",
+        "raw": "48px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--apptour-close-size",
+        "raw": "32px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--apptour-close-icon-size",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--apptour-close-offset",
+        "raw": "8px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--cbdetail-width",
+        "raw": "308px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--cbdetail-visual-width",
+        "raw": "286px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--cbdetail-visual-height",
+        "raw": "176px",
         "source": "src/tokens.css"
       },
       {
@@ -4458,8 +5483,13 @@
         "source": "src/tokens.css"
       },
       {
-        "name": "--reviveoffers-max-content",
-        "raw": "398px",
+        "name": "--title-icon-size",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--title-action-size",
+        "raw": "24px",
         "source": "src/tokens.css"
       },
       {
@@ -4475,6 +5505,41 @@
       {
         "name": "--messageinfo-close-artwork-size",
         "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--messageinfo-link-min-height",
+        "raw": "24px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--toaster-width",
+        "raw": "358px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--toaster-min-height",
+        "raw": "48px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--toaster-icon-size",
+        "raw": "24px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--toaster-close-size",
+        "raw": "24px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--toaster-close-icon-size",
+        "raw": "16px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--toaster-offset-bottom",
+        "raw": "92px",
         "source": "src/tokens.css"
       },
       {
@@ -4558,11 +5623,6 @@
         "source": "src/tokens.css"
       },
       {
-        "name": "--revive-close-cross",
-        "raw": "9.5px",
-        "source": "src/tokens.css"
-      },
-      {
         "name": "--buttonicon-size",
         "raw": "32px",
         "source": "src/tokens.css"
@@ -4589,7 +5649,7 @@
       },
       {
         "name": "--input-icon-size",
-        "raw": "20px",
+        "raw": "24px",
         "source": "src/tokens.css"
       },
       {
@@ -4598,7 +5658,27 @@
         "source": "src/tokens.css"
       },
       {
-        "name": "--checkbox-focus-offset",
+        "name": "--optioncard-width",
+        "raw": "390px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--optioncard-height",
+        "raw": "112px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--optioncard-visual-width",
+        "raw": "128px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--optioncard-divider-width",
+        "raw": "1px",
+        "source": "src/tokens.css"
+      },
+      {
+        "name": "--profilecard-divider-width",
         "raw": "1px",
         "source": "src/tokens.css"
       }
@@ -4718,6 +5798,11 @@
         {
           "name": "className",
           "type": "string"
+        },
+        {
+          "name": "trapFocus",
+          "type": "boolean",
+          "default": "true"
         }
       ]
     },
@@ -4725,6 +5810,23 @@
       "name": "LibappButton",
       "file": "src/components/ui/LibappButton",
       "import_path": ""
+    },
+    {
+      "name": "LibappButtonAction",
+      "file": "src/components/ui/LibappButtonAction",
+      "import_path": "",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "icon",
+          "type": "any",
+          "required": true
+        }
+      ]
     },
     {
       "name": "LibappButtonIcon",
@@ -5061,6 +6163,7 @@
             "logout-only",
             "back-only",
             "overlap",
+            "surface",
             "preconnection",
             "preconnection-actions"
           ],
@@ -5395,6 +6498,11 @@
         {
           "name": "className",
           "type": "string"
+        },
+        {
+          "name": "trapFocus",
+          "type": "boolean",
+          "default": "true"
         }
       ]
     },
@@ -5418,8 +6526,8 @@
           "required": true
         },
         {
-          "name": "illustration",
-          "type": "any"
+          "name": "imageSrc",
+          "type": "string"
         },
         {
           "name": "showInfo",
@@ -5570,15 +6678,6 @@
           "required": true
         },
         {
-          "name": "variantStyle",
-          "type": "enum",
-          "values": [
-            "Secondary",
-            "Tertiary"
-          ],
-          "default": "Secondary"
-        },
-        {
           "name": "onClick",
           "type": "function"
         },
@@ -5647,9 +6746,23 @@
       "import_path": "",
       "props": [
         {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "banner",
+            "offer"
+          ],
+          "default": "banner"
+        },
+        {
           "name": "title",
           "type": "string",
           "default": "Les offres du moment"
+        },
+        {
+          "name": "highlight",
+          "type": "string",
+          "default": "Les offres"
         },
         {
           "name": "subtitle",
@@ -5892,8 +7005,7 @@
           "type": "enum",
           "values": [
             "white",
-            "black",
-            "neutral"
+            "black"
           ],
           "default": "black"
         },
@@ -5925,7 +7037,7 @@
           "values": [
             "Simple",
             "CompteDetail",
-            "CompteDetail Disabled",
+            "CompteDetail À venir",
             "Tile Avatar",
             "SoBot"
           ],
@@ -6148,7 +7260,7 @@
         {
           "name": "className",
           "type": "string",
-          "default": "h-px w-full bg-[var(--widget-divider)]"
+          "default": "h-[var(--widget-border-width)] w-full bg-[var(--widget-divider)]"
         }
       ],
       "usage": "Regroupe un univers de l’accueil. Wero conserve sa carte blanche sans contour, son carré jaune et trois actions avec libellés. Le logo officiel Wero est intégré par défaut, avec service.visual prioritaire.",
@@ -6184,7 +7296,13 @@
         },
         {
           "name": "title",
-          "type": "string"
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "showTitle",
+          "type": "boolean",
+          "default": "true"
         },
         {
           "name": "showHandle",
@@ -6208,6 +7326,11 @@
         {
           "name": "collapsedContent",
           "type": "any"
+        },
+        {
+          "name": "trapFocus",
+          "type": "boolean",
+          "default": "true"
         }
       ],
       "usage": "Panneau bas pour une tâche ciblée ; collapsedContent fournit un aperçu persistant lorsqu’il est fermé. Les deux états utilisent l’ombre dédiée du drawer.",
@@ -6269,8 +7392,7 @@
         },
         {
           "name": "ctaLabel",
-          "type": "string",
-          "default": "Suivant"
+          "type": "string"
         },
         {
           "name": "position",
@@ -6451,7 +7573,8 @@
             "transfers",
             "cards",
             "sg-ia",
-            "menu"
+            "menu",
+            "contact"
           ],
           "required": true
         },
@@ -6685,6 +7808,11 @@
     },
     {
       "file": "src/assets/logos/header-preconnection.svg",
+      "kind": "logo",
+      "format": "svg"
+    },
+    {
+      "file": "src/assets/logos/sg-signature.svg",
       "kind": "logo",
       "format": "svg"
     },

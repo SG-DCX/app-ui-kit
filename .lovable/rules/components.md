@@ -100,11 +100,13 @@ Panneau bas pour une tâche ciblée ; collapsedContent fournit un aperçu persis
 | `open` | boolean | `—` |
 | `onClose` | function | `—` |
 | `title` | string | `—` |
+| `showTitle` | boolean | `true` |
 | `showHandle` | boolean | `true` |
 | `showCloseButton` | boolean | `true` |
 | `children` | any | `—` |
 | `className` | string | `—` |
 | `collapsedContent` | any | `—` |
+| `trapFocus` | boolean | `true` |
 
 **Examples:**
 
@@ -161,12 +163,26 @@ import { LibappAppTour } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-baeb-
 | `onSecondaryClick` | function | `—` |
 | `onClose` | function | `—` |
 | `className` | string | `—` |
+| `trapFocus` | boolean | `true` |
 
 ### LibappButton
 
 ```ts
 import { LibappButton } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-baeb-31eebee1f8ff"
 ```
+
+### LibappButtonAction
+
+```ts
+import { LibappButtonAction } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-baeb-31eebee1f8ff"
+```
+
+**Props:**
+
+| Prop | Type | Default |
+|---|---|---|
+| `label` | string | `—` |
+| `icon` | any | `—` |
 
 ### LibappButtonIcon
 
@@ -321,7 +337,7 @@ En-tête mobile du kit ; utiliser preconnection pour la jauge avant connexion, a
 
 | Prop | Type | Default |
 |---|---|---|
-| `variant` | home-tabs · search-actions · logout-only · back-only · overlap · preconnection · preconnection-actions | `search-actions` |
+| `variant` | home-tabs · search-actions · logout-only · back-only · overlap · surface · preconnection · preconnection-actions | `search-actions` |
 | `title` | string | `Titre` |
 | `tabs` | any | `—` |
 | `activeTab` | string | `Comptes` |
@@ -515,6 +531,7 @@ import { LibappModal } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-baeb-31
 | `secondaryAction` | any | `—` |
 | `children` | any | `—` |
 | `className` | string | `—` |
+| `trapFocus` | boolean | `true` |
 
 ### LibappOptionCard
 
@@ -528,7 +545,7 @@ import { LibappOptionCard } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-ba
 |---|---|---|
 | `title` | string | `—` |
 | `status` | Non souscrit · Actif | `—` |
-| `illustration` | any | `—` |
+| `imageSrc` | string | `—` |
 | `showInfo` | boolean | `false` |
 | `onInfoClick` | function | `—` |
 | `onAction` | function | `—` |
@@ -622,7 +639,6 @@ import { LibappQuickaccess } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-b
 |---|---|---|
 | `label` | string | `—` |
 | `icon` | any | `—` |
-| `variantStyle` | Secondary · Tertiary | `Secondary` |
 | `onClick` | function | `—` |
 | `className` | string | `—` |
 
@@ -714,7 +730,9 @@ import { LibappReviveHomeOffers } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-4
 
 | Prop | Type | Default |
 |---|---|---|
+| `variant` | banner · offer | `banner` |
 | `title` | string | `Les offres du moment` |
+| `highlight` | string | `Les offres` |
 | `subtitle` | string | `Découvrez vos avantages` |
 | `ctaLabel` | string | `J'en profite` |
 | `onAction` | function | `—` |
@@ -824,7 +842,7 @@ import { LibappTabs } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-baeb-31e
 
 | Prop | Type | Default |
 |---|---|---|
-| `color` | white · black · neutral | `black` |
+| `color` | white · black | `black` |
 | `tabs` | any | `—` |
 | `activeTab` | string | `—` |
 | `onTabChange` | function | `—` |
@@ -841,7 +859,7 @@ Tuile de compte ou d’opération sans pictogramme ni espace réservé à gauche
 
 | Prop | Type | Default |
 |---|---|---|
-| `type` | Simple · CompteDetail · CompteDetail Disabled · Tile Avatar · SoBot | `CompteDetail` |
+| `type` | Simple · CompteDetail · CompteDetail À venir · Tile Avatar · SoBot | `CompteDetail` |
 | `title` | string | `—` |
 | `subtitle` | string | `—` |
 | `amount` | string | `—` |
@@ -946,7 +964,7 @@ Regroupe un univers de l’accueil. Wero conserve sa carte blanche sans contour,
 | `service` | any | `—` |
 | `cashback` | function | `—` |
 | `actions` | any | `—` |
-| `className` | string | `h-px w-full bg-[var(--widget-divider)]` |
+| `className` | string | `h-[var(--widget-border-width)] w-full bg-[var(--widget-divider)]` |
 
 **Examples:**
 
@@ -975,7 +993,7 @@ import { TabbarIcon } from "@ws-1ee44be9fce4cbd23946/1dd7709a-ddeb-419d-baeb-31e
 
 | Prop | Type | Default |
 |---|---|---|
-| `name` | home · transfers · cards · sg-ia · menu | `—` |
+| `name` | home · transfers · cards · sg-ia · menu · contact | `—` |
 | `selected` | boolean | `—` |
 
 ### Tag
@@ -1007,7 +1025,7 @@ Bulle de visite guidée avec titre, description facultative, compteur et action 
 | `description` | string | `—` |
 | `step` | number | `1` |
 | `totalSteps` | number | `—` |
-| `ctaLabel` | string | `Suivant` |
+| `ctaLabel` | string | `—` |
 | `position` | Top · Bottom · Left · Right | `Bottom` |
 | `arrowOffset` | number | `50` |
 | `onNext` | function | `—` |

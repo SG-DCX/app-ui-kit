@@ -41,7 +41,6 @@ Apply with any color utility: `bg-<name>`, `text-<name>`, `border-<name>`, `ring
 | `primitive-color-purple-900` | `--primitive-color-purple-900` |
 | `primitive-color-purple-800` | `--primitive-color-purple-800` |
 | `primitive-color-plum-700` | `--primitive-color-plum-700` |
-| `primitive-color-burgundy-900` | `--primitive-color-burgundy-900` |
 | `primitive-color-yellow-800` | `--primitive-color-yellow-800` |
 | `primitive-color-black-alpha-0` | `--primitive-color-black-alpha-0` |
 | `primitive-color-system-android-grey-light` | `--primitive-color-system-android-grey-light` |
@@ -50,6 +49,13 @@ Apply with any color utility: `bg-<name>`, `text-<name>`, `border-<name>`, `ring
 | `primitive-color-system-android-teal` | `--primitive-color-system-android-teal` |
 | `primitive-color-system-ios-green` | `--primitive-color-system-ios-green` |
 | `primitive-color-system-ios-grey` | `--primitive-color-system-ios-grey` |
+| `bg-subtle` | `--color-bg-subtle` |
+| `bg-muted` | `--color-bg-muted` |
+| `bg-dark` | `--color-bg-dark` |
+| `bg-highlight` | `--color-bg-highlight` |
+| `border-divider` | `--color-border-divider` |
+| `overlay-default` | `--color-overlay-default` |
+| `overlay-tour` | `--color-overlay-tour` |
 | `bg-default` | `--color-bg-default` |
 | `bg-surface` | `--color-bg-surface` |
 | `bg-brand-default` | `--color-bg-brand-default` |
@@ -102,7 +108,6 @@ Apply with any color utility: `bg-<name>`, `text-<name>`, `border-<name>`, `ring
 | `tabbar-item-icon-default` | `--tabbar-item-icon-default` |
 | `tabbar-item-icon-active` | `--tabbar-item-icon-active` |
 | `tabbar-badge-bg` | `--tabbar-badge-bg` |
-| `tabs-neutral-indicator-active` | `--tabs-neutral-indicator-active` |
 | `tabs-white-indicator-active` | `--tabs-white-indicator-active` |
 | `tabs-black-indicator-active` | `--tabs-black-indicator-active` |
 | `button-primary-bg-default` | `--button-primary-bg-default` |
@@ -117,6 +122,8 @@ Apply with any color utility: `bg-<name>`, `text-<name>`, `border-<name>`, `ring
 | `buttonicon-tertiary-icon` | `--buttonicon-tertiary-icon` |
 | `buttonicon-bg-disabled` | `--buttonicon-bg-disabled` |
 | `buttonicon-label-bg` | `--buttonicon-label-bg` |
+| `buttonaction-bg` | `--buttonaction-bg` |
+| `buttonaction-border` | `--buttonaction-border` |
 | `checkbox-bg-checked` | `--checkbox-bg-checked` |
 | `checkbox-border-default` | `--checkbox-border-default` |
 | `checkbox-border-error` | `--checkbox-border-error` |
@@ -147,9 +154,7 @@ Apply with any color utility: `bg-<name>`, `text-<name>`, `border-<name>`, `ring
 | `modal-close-icon` | `--modal-close-icon` |
 | `modal-illustration-bg` | `--modal-illustration-bg` |
 | `carouseldot-bg-active` | `--carouseldot-bg-active` |
-| `carouseldot-bg-inactive` | `--carouseldot-bg-inactive` |
 | `carouseldot-border-inactive` | `--carouseldot-border-inactive` |
-| `carouseldot-focus-ring` | `--carouseldot-focus-ring` |
 | `progressbar-fill-bg` | `--progressbar-fill-bg` |
 | `progressbar-track-bg` | `--progressbar-track-bg` |
 | `progressstep-fill-active` | `--progressstep-fill-active` |
@@ -169,11 +174,11 @@ Apply with any color utility: `bg-<name>`, `text-<name>`, `border-<name>`, `ring
 | `grouptile-bg` | `--grouptile-bg` |
 | `tile-amount-positive` | `--tile-amount-positive` |
 | `revivehome-visual-bg` | `--revivehome-visual-bg` |
+| `tile-avatar-bg` | `--tile-avatar-bg` |
 | `grouptile-divider-color` | `--grouptile-divider-color` |
 | `grouptile-visual-bg` | `--grouptile-visual-bg` |
 | `grouptile-visual-icon` | `--grouptile-visual-icon` |
 | `grouptile-chevron-color` | `--grouptile-chevron-color` |
-| `grouptile-focus-ring` | `--grouptile-focus-ring` |
 | `widget-bg` | `--widget-bg` |
 | `widget-border` | `--widget-border` |
 | `widget-divider` | `--widget-divider` |
@@ -181,12 +186,12 @@ Apply with any color utility: `bg-<name>`, `text-<name>`, `border-<name>`, `ring
 | `widget-visual-bg` | `--widget-visual-bg` |
 | `widget-card-visual-from` | `--widget-card-visual-from` |
 | `widget-card-visual-to` | `--widget-card-visual-to` |
-| `widget-focus-ring` | `--widget-focus-ring` |
 | `widget-wero-visual-bg` | `--widget-wero-visual-bg` |
 | `widget-wero-chevron` | `--widget-wero-chevron` |
+| `widget-card-visual-width` | `--widget-card-visual-width` |
+| `widget-card-visual-height` | `--widget-card-visual-height` |
 | `apptour-overlay-bg` | `--apptour-overlay-bg` |
 | `apptour-card-bg` | `--apptour-card-bg` |
-| `cbdetail-action-bg` | `--cbdetail-action-bg` |
 | `switch-ios-track-on` | `--switch-ios-track-on` |
 | `switch-ios-track-off` | `--switch-ios-track-off` |
 | `switch-ios-thumb` | `--switch-ios-thumb` |
@@ -197,7 +202,6 @@ Apply with any color utility: `bg-<name>`, `text-<name>`, `border-<name>`, `ring
 | `switch-focus-ring` | `--switch-focus-ring` |
 | `reviveoffers-bg` | `--reviveoffers-bg` |
 | `reviveoffers-border` | `--reviveoffers-border` |
-| `reviveoffers-cta-bg` | `--reviveoffers-cta-bg` |
 | `messageinfo-bg` | `--messageinfo-bg` |
 | `messageinfo-border` | `--messageinfo-border` |
 | `messageinfo-icon` | `--messageinfo-icon` |
@@ -215,6 +219,8 @@ Apply with any color utility: `bg-<name>`, `text-<name>`, `border-<name>`, `ring
 | `revive-bg` | `--revive-bg` |
 | `revive-tag-bg` | `--revive-tag-bg` |
 | `focus-ring-offset` | `--focus-ring-offset` |
+| `focus-ring-color` | `--focus-ring-color` |
+| `focus-ring-color-inverse` | `--focus-ring-color-inverse` |
 
 ## Typography
 
@@ -229,6 +235,27 @@ Typography classes (`font-*` for families, `text-*` for sizes):
 | — | `--primitive-font-weight-700` |
 | `font-heading` | `--font-heading` |
 | `font-body` | `--font-body` |
+| `font-size-11` | `--font-size-11` |
+| `font-size-12` | `--font-size-12` |
+| `font-size-13` | `--font-size-13` |
+| `font-size-14` | `--font-size-14` |
+| `font-size-16` | `--font-size-16` |
+| `font-size-18` | `--font-size-18` |
+| `font-size-20` | `--font-size-20` |
+| `font-size-24` | `--font-size-24` |
+| `font-size-32` | `--font-size-32` |
+| — | `--line-height-12` |
+| — | `--line-height-16` |
+| — | `--line-height-20` |
+| — | `--line-height-22` |
+| — | `--line-height-24` |
+| — | `--line-height-28` |
+| — | `--line-height-32` |
+| — | `--line-height-40` |
+| `font-weight-regular` | `--font-weight-regular` |
+| `font-weight-semibold` | `--font-weight-semibold` |
+| `font-weight-bold` | `--font-weight-bold` |
+| — | `--offset-focus-text` |
 | — | `--color-text-primary` |
 | — | `--color-text-secondary` |
 | — | `--color-text-tertiary` |
@@ -251,7 +278,6 @@ Typography classes (`font-*` for families, `text-*` for sizes):
 | — | `--tabbar-label-line-height` |
 | — | `--tabbar-item-text-default` |
 | — | `--tabbar-item-text-active` |
-| — | `--tabs-neutral-text-default` |
 | — | `--tabs-white-text-default` |
 | — | `--tabs-black-text-default` |
 | — | `--button-primary-text-default` |
@@ -263,6 +289,9 @@ Typography classes (`font-*` for families, `text-*` for sizes):
 | — | `--buttonicon-label-text` |
 | — | `--buttonicon-label-font-size` |
 | — | `--buttonicon-label-line-height` |
+| — | `--buttonaction-text` |
+| — | `--buttonaction-font-size` |
+| — | `--buttonaction-line-height` |
 | — | `--buttonlink-default-text` |
 | — | `--buttonlink-dark-text` |
 | — | `--checkbox-label-text` |
@@ -281,13 +310,18 @@ Typography classes (`font-*` for families, `text-*` for sizes):
 | — | `--searchbar-text-placeholder` |
 | — | `--drawer-title-text` |
 | — | `--drawer-body-text` |
+| — | `--drawer-title-font-size` |
+| — | `--drawer-body-font-size` |
 | — | `--modal-title-text` |
 | — | `--modal-body-text` |
+| — | `--modal-title-font-size` |
+| — | `--modal-body-font-size` |
 | — | `--progressbar-percentage-text` |
 | — | `--progressbar-label-text` |
 | — | `--progressstep-badge-text` |
 | — | `--progressstep-counter-text` |
 | — | `--progressstep-title-text` |
+| — | `--progressstep-title-font-size` |
 | — | `--quickaccess-text-default` |
 | — | `--quickaccess-label-font-size` |
 | — | `--quickaccess-label-line-height` |
@@ -311,7 +345,8 @@ Typography classes (`font-*` for families, `text-*` for sizes):
 | — | `--widget-amount-text` |
 | — | `--apptour-title-text` |
 | — | `--apptour-body-text` |
-| — | `--reviveoffers-cta-text` |
+| — | `--apptour-title-font-size` |
+| — | `--apptour-body-font-size` |
 | — | `--title-text-default` |
 | — | `--messageinfo-text` |
 | — | `--messageinfo-title-text` |
@@ -321,6 +356,8 @@ Typography classes (`font-*` for families, `text-*` for sizes):
 | — | `--messageinfo-link-font-size` |
 | — | `--messageinfo-link-line-height` |
 | — | `--toaster-text-inverse` |
+| — | `--toaster-text-on-warning` |
+| — | `--toaster-font-size` |
 | — | `--tooltip-title-text` |
 | — | `--tooltip-body-text` |
 | — | `--tooltip-title-font-size` |
@@ -330,10 +367,10 @@ Typography classes (`font-*` for families, `text-*` for sizes):
 | — | `--revive-text` |
 | — | `--revive-subtitle-text` |
 | — | `--revive-highlight-text` |
-| — | `--revive-cta-text` |
 | — | `--revive-tag-text` |
 | — | `--revive-title-font` |
 | — | `--revive-body-font` |
+| — | `--focus-ring-offset-text` |
 
 ## Spacing
 
@@ -341,11 +378,32 @@ Apply with any spacing utility: `p-<name>`, `m-<name>`, `gap-<name>`, `space-<na
 
 | Name | CSS variable |
 |---|---|
+| `2` | `--spacing-2` |
+| `4` | `--spacing-4` |
+| `8` | `--spacing-8` |
+| `12` | `--spacing-12` |
+| `16` | `--spacing-16` |
+| `24` | `--spacing-24` |
+| `32` | `--spacing-32` |
+| — | `--border-width-1` |
+| — | `--border-width-1-5` |
+| — | `--border-width-2` |
+| — | `--layout-margin` |
+| — | `--border-width-3` |
 | — | `--header-icon-gap` |
+| — | `--header-title-padding-x` |
+| — | `--header-tabs-margin-bottom` |
+| — | `--header-overlap-padding` |
+| — | `--header-overlap-padding-bottom` |
+| — | `--header-badge-padding-x` |
 | — | `--statusbar-padding-x` |
 | — | `--statusbar-padding-top` |
+| — | `--statusbar-icon-gap` |
 | — | `--tabbar-row-padding-top` |
+| — | `--tabbar-item-gap` |
+| — | `--tabbar-border-width` |
 | — | `--tabs-gap` |
+| — | `--tabs-padding-x` |
 | — | `--icon-padding-16` |
 | — | `--icon-padding-24` |
 | — | `--icon-padding-32` |
@@ -354,17 +412,35 @@ Apply with any spacing utility: `p-<name>`, `m-<name>`, `gap-<name>`, `space-<na
 | — | `--button-icon-gap` |
 | — | `--button-arrow-gap` |
 | — | `--buttonicon-label-gap` |
+| — | `--buttonaction-padding-x` |
+| — | `--buttonaction-gap` |
+| — | `--buttonaction-border-width` |
 | — | `--field-error-padding` |
 | — | `--field-info-padding` |
 | — | `--searchbar-action-gap` |
 | — | `--searchbar-action-inset` |
+| — | `--drawer-padding-x` |
+| — | `--drawer-padding-top` |
+| — | `--drawer-section-gap` |
+| — | `--drawer-header-gap` |
+| — | `--modal-padding` |
+| — | `--modal-gap` |
+| — | `--modal-text-gap` |
+| — | `--modal-actions-gap` |
+| — | `--modal-actions-padding-top` |
+| — | `--modal-title-inset` |
 | — | `--carouseldot-ring-width` |
 | — | `--carouseldot-gap` |
+| — | `--progressbar-gap` |
+| — | `--progressstep-gap` |
 | — | `--quickaccess-label-gap` |
 | — | `--secretcode-gap` |
 | — | `--secretcode-dot-border-width` |
 | — | `--tag-padding-x` |
 | — | `--tag-padding-y` |
+| — | `--amounttile-padding-y` |
+| — | `--amounttile-gap` |
+| — | `--amounttile-text-gap` |
 | — | `--grouptile-padding` |
 | — | `--grouptile-gap` |
 | — | `--tile-padding` |
@@ -374,13 +450,32 @@ Apply with any spacing utility: `p-<name>`, `m-<name>`, `gap-<name>`, `space-<na
 | — | `--revivehome-padding-y` |
 | — | `--revivehome-text-gap` |
 | — | `--revivehome-gap` |
+| — | `--tile-text-gap` |
+| — | `--tile-border-width` |
 | — | `--widget-gap` |
 | — | `--widget-padding` |
 | — | `--widget-wero-service-gap` |
 | — | `--widget-wero-service-padding-y` |
 | — | `--widget-wero-actions-padding-top` |
+| — | `--widget-text-gap` |
+| — | `--widget-tag-gap` |
+| — | `--widget-border-width` |
+| — | `--apptour-padding` |
+| — | `--apptour-gap` |
+| — | `--apptour-actions-gap` |
+| — | `--apptour-actions-padding-top` |
+| — | `--cbdetail-gap` |
+| — | `--cbdetail-text-gap` |
+| — | `--cbdetail-actions-gap` |
+| — | `--title-gap` |
 | — | `--messageinfo-padding` |
 | — | `--messageinfo-gap` |
+| — | `--messageinfo-link-gap` |
+| — | `--messageinfo-border-width` |
+| — | `--toaster-padding-x` |
+| — | `--toaster-padding-y` |
+| — | `--toaster-gap` |
+| — | `--toaster-icon-gap` |
 | — | `--tooltip-padding` |
 | — | `--tooltip-header-gap` |
 | — | `--tooltip-text-gap` |
@@ -411,6 +506,13 @@ Apply with any spacing utility: `p-<name>`, `m-<name>`, `gap-<name>`, `space-<na
 | — | `--checkbox-message-gap` |
 | — | `--secretcode-delete-gap` |
 | — | `--secretcode-message-gap` |
+| — | `--optioncard-padding-x` |
+| — | `--optioncard-padding-y` |
+| — | `--optioncard-title-gap` |
+| — | `--optioncard-text-gap` |
+| — | `--profilecard-gap` |
+| — | `--profilecard-name-gap` |
+| — | `--profilecard-section-gap` |
 
 ## Border Radius
 
@@ -418,7 +520,14 @@ Border-radius classes:
 
 | Class | CSS variable |
 |---|---|
+| `rounded-4` | `--radius-4` |
+| `rounded-8` | `--radius-8` |
+| `rounded-12` | `--radius-12` |
+| `rounded-16` | `--radius-16` |
+| `rounded-pill` | `--radius-pill` |
+| — | `--header-overlap-radius` |
 | — | `--button-radius` |
+| — | `--buttonaction-radius` |
 | — | `--field-error-radius` |
 | — | `--field-info-radius` |
 | — | `--searchbar-radius` |
@@ -430,7 +539,12 @@ Border-radius classes:
 | — | `--revivehome-radius` |
 | — | `--widget-radius` |
 | — | `--widget-wero-radius` |
+| — | `--widget-visual-radius` |
+| — | `--widget-card-visual-radius` |
+| — | `--apptour-radius` |
+| — | `--cbdetail-visual-radius` |
 | — | `--messageinfo-radius` |
+| — | `--toaster-radius` |
 | — | `--tooltip-radius` |
 | — | `--tooltip-spotlight-radius` |
 | — | `--revive-radius` |
@@ -453,12 +567,16 @@ Box-shadow classes:
 | `shadow-drawer` | `--shadow-drawer` |
 | — | `--tabbar-shadow` |
 | — | `--buttonicon-label-shadow` |
+| — | `--buttonaction-shadow` |
 | — | `--drawer-shadow` |
+| — | `--modal-shadow` |
 | — | `--quickaccess-shadow` |
 | — | `--grouptile-shadow` |
 | — | `--revivehome-shadow` |
 | — | `--tile-shadow` |
+| — | `--apptour-shadow` |
 | — | `--switch-thumb-shadow` |
+| — | `--toaster-shadow` |
 | — | `--tooltip-shadow` |
 | — | `--revive-shadow` |
 
@@ -473,6 +591,7 @@ Reference via `var(--name)` in inline styles or CSS.
 | `--primitive-dimension-10` |
 | `--primitive-dimension-16` |
 | `--primitive-dimension-24` |
+| `--primitive-dimension-26` |
 | `--primitive-dimension-32` |
 | `--primitive-dimension-33` |
 | `--primitive-dimension-40` |
@@ -484,6 +603,7 @@ Reference via `var(--name)` in inline styles or CSS.
 | `--primitive-dimension-72` |
 | `--primitive-dimension-78` |
 | `--primitive-dimension-88` |
+| `--primitive-dimension-92` |
 | `--primitive-dimension-112` |
 | `--primitive-dimension-176` |
 | `--primitive-dimension-180` |
@@ -506,6 +626,7 @@ Reference via `var(--name)` in inline styles or CSS.
 | `--primitive-dimension-1-5` |
 | `--primitive-dimension-1-8` |
 | `--primitive-dimension-2` |
+| `--primitive-dimension-2-5` |
 | `--primitive-dimension-2-1` |
 | `--primitive-dimension-2-4` |
 | `--primitive-dimension-3` |
@@ -518,6 +639,7 @@ Reference via `var(--name)` in inline styles or CSS.
 | `--primitive-dimension-14` |
 | `--primitive-dimension-15` |
 | `--primitive-dimension-17` |
+| `--primitive-dimension-18` |
 | `--primitive-dimension-19` |
 | `--primitive-dimension-20` |
 | `--primitive-dimension-22` |
@@ -525,7 +647,6 @@ Reference via `var(--name)` in inline styles or CSS.
 | `--primitive-dimension-28` |
 | `--primitive-dimension-34` |
 | `--primitive-dimension-36` |
-| `--primitive-dimension-49` |
 | `--primitive-dimension-52` |
 | `--primitive-dimension-54` |
 | `--primitive-dimension-60` |
@@ -536,15 +657,58 @@ Reference via `var(--name)` in inline styles or CSS.
 | `--primitive-dimension-87` |
 | `--primitive-dimension-96` |
 | `--primitive-dimension-120` |
+| `--primitive-dimension-128` |
 | `--primitive-dimension-134` |
 | `--primitive-dimension-136` |
 | `--primitive-dimension-248` |
 | `--primitive-dimension-316` |
-| `--primitive-dimension-398` |
 | `--primitive-duration-150` |
 | `--primitive-duration-250` |
 | `--primitive-duration-900` |
 | `--primitive-easing-standard` |
+| `--primitive-opacity-40` |
+| `--primitive-opacity-60` |
+| `--primitive-opacity-90` |
+| `--size-icon-16` |
+| `--size-icon-24` |
+| `--size-icon-32` |
+| `--size-icon-48` |
+| `--size-icon-64` |
+| `--size-control-24` |
+| `--size-control-32` |
+| `--size-control-36` |
+| `--size-control-48` |
+| `--size-control-56` |
+| `--layout-screen-width` |
+| `--layout-content-width` |
+| `--min-height-44` |
+| `--min-height-48` |
+| `--min-height-54` |
+| `--min-height-56` |
+| `--min-height-76` |
+| `--min-height-80` |
+| `--min-height-96` |
+| `--min-height-136` |
+| `--size-visual-56` |
+| `--size-visual-64` |
+| `--size-badge-12` |
+| `--size-badge-16` |
+| `--size-badge-32` |
+| `--size-bar-4` |
+| `--size-bar-8` |
+| `--size-pointer-8` |
+| `--size-pointer-16` |
+| `--offset-focus` |
+| `--offset-overlap` |
+| `--offset-above-tabbar` |
+| `--layout-bubble-width` |
+| `--layout-banner-width` |
+| `--motion-duration-fast` |
+| `--motion-duration-standard` |
+| `--motion-duration-slow` |
+| `--motion-easing-standard` |
+| `--opacity-hover` |
+| `--opacity-disabled` |
 | `--header-width` |
 | `--header-icon-size` |
 | `--header-side-width` |
@@ -554,7 +718,14 @@ Reference via `var(--name)` in inline styles or CSS.
 | `--header-badge-size` |
 | `--header-collapse-duration` |
 | `--header-collapse-easing` |
+| `--header-row-height` |
+| `--header-overlap-size` |
 | `--statusbar-height` |
+| `--statusbar-time-width` |
+| `--statusbar-icon-height` |
+| `--statusbar-signal-width` |
+| `--statusbar-wifi-width` |
+| `--statusbar-battery-width` |
 | `--home-indicator-height` |
 | `--home-indicator-bottom` |
 | `--home-indicator-bar-width` |
@@ -565,8 +736,12 @@ Reference via `var(--name)` in inline styles or CSS.
 | `--tabbar-label-weight-active` |
 | `--tabbar-conversation-badge-width` |
 | `--tabbar-conversation-badge-height` |
-| `--tabs-neutral-indicator-height` |
-| `--tabs-neutral-height` |
+| `--tabbar-icon-size` |
+| `--tabbar-badge-offset-x` |
+| `--tabbar-badge-offset-y` |
+| `--tabbar-conversation-offset-x` |
+| `--tabs-height` |
+| `--tabs-indicator-height` |
 | `--icon-size-16` |
 | `--icon-stroke-16` |
 | `--icon-size-24` |
@@ -586,26 +761,43 @@ Reference via `var(--name)` in inline styles or CSS.
 | `--button-sm-width` |
 | `--buttonicon-label-size` |
 | `--buttonicon-label-icon-size` |
+| `--buttonaction-height` |
+| `--buttonaction-icon-size` |
 | `--field-error-tip-width` |
 | `--field-error-tip-height` |
 | `--field-error-tip-offset` |
 | `--field-info-size` |
 | `--field-info-icon-size` |
 | `--field-info-width` |
-| `--field-info-focus-width` |
-| `--field-info-focus-offset` |
 | `--searchbar-action-size` |
 | `--searchbar-clear-icon-size` |
 | `--searchbar-height` |
+| `--drawer-width` |
+| `--drawer-handle-width` |
+| `--drawer-handle-height` |
+| `--drawer-close-size` |
+| `--drawer-close-icon-size` |
+| `--drawer-handle-opacity` |
+| `--modal-width` |
+| `--modal-close-size` |
+| `--modal-close-icon-size` |
+| `--modal-close-offset` |
 | `--carouseldot-touch-size` |
+| `--carouseldot-touch-size-min` |
 | `--carouseldot-visual-size-default` |
 | `--carouseldot-visual-size-active` |
 | `--carouseldot-active-fill` |
+| `--progressbar-width` |
+| `--progressbar-height` |
+| `--progressbar-bar-height` |
 | `--progressstep-badge-size` |
+| `--progressstep-bar-height` |
 | `--quickaccess-size` |
 | `--quickaccess-icon-size` |
 | `--secretcode-dot-size` |
 | `--secretcode-star-size` |
+| `--amounttile-width` |
+| `--amounttile-divider-width` |
 | `--grouptile-width` |
 | `--grouptile-visual-size` |
 | `--tile-simple-height` |
@@ -615,15 +807,32 @@ Reference via `var(--name)` in inline styles or CSS.
 | `--tile-avatar-height` |
 | `--revivehome-width` |
 | `--revivehome-height` |
-| `--revivehome-close-size` |
-| `--revivehome-close-offset` |
 | `--revivehome-visual-size` |
+| `--tile-avatar-size` |
+| `--grouptile-divider-width` |
 | `--widget-wero-visual-size` |
+| `--widget-visual-size` |
+| `--apptour-width` |
+| `--apptour-illustration-size` |
+| `--apptour-close-size` |
+| `--apptour-close-icon-size` |
+| `--apptour-close-offset` |
+| `--cbdetail-width` |
+| `--cbdetail-visual-width` |
+| `--cbdetail-visual-height` |
 | `--reviveoffers-height` |
-| `--reviveoffers-max-content` |
+| `--title-icon-size` |
+| `--title-action-size` |
 | `--messageinfo-title-weight` |
 | `--messageinfo-close-size` |
 | `--messageinfo-close-artwork-size` |
+| `--messageinfo-link-min-height` |
+| `--toaster-width` |
+| `--toaster-min-height` |
+| `--toaster-icon-size` |
+| `--toaster-close-size` |
+| `--toaster-close-icon-size` |
+| `--toaster-offset-bottom` |
 | `--tooltip-width` |
 | `--tooltip-arrow-size` |
 | `--tooltip-close-size` |
@@ -640,7 +849,6 @@ Reference via `var(--name)` in inline styles or CSS.
 | `--revive-height` |
 | `--revive-visual-width` |
 | `--revive-close-zone` |
-| `--revive-close-cross` |
 | `--buttonicon-size` |
 | `--buttonlink-min-height` |
 | `--input-height` |
@@ -648,5 +856,9 @@ Reference via `var(--name)` in inline styles or CSS.
 | `--input-height-textarea` |
 | `--input-icon-size` |
 | `--checkbox-size` |
-| `--checkbox-focus-offset` |
+| `--optioncard-width` |
+| `--optioncard-height` |
+| `--optioncard-visual-width` |
+| `--optioncard-divider-width` |
+| `--profilecard-divider-width` |
 
