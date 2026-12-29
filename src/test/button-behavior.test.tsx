@@ -60,6 +60,12 @@ describe("boutons sans troncature", () => {
     expect(readFileSync("src/tokens.css", "utf8")).toContain("--buttonlink-focus-radius: var(--radius-pill);");
     expect(className).not.toMatch(/focus-visible:ring|outline-none/);
   });
+  it("n'écrit aucune dimension en dur dans les boutons", () => {
+    for (const f of ["LibappButton", "LibappButtonIcon", "LibappButtonLink"]) {
+      expect(readFileSync(`src/components/ui/${f}.tsx`, "utf8")).not.toMatch(/\[\d+(\.\d+)?px\]/);
+    }
+    expect(readFileSync("src/components/ui/LibappButton.tsx", "utf8")).toContain("px-[var(--button-lg-padding-x)]");
+  });
   it("affiche le pictogramme obligatoire du bouton tertiaire en blanc", () => {
     render(<LibappButton variant="tertiary" tone="inverse" icon={<svg data-testid="picto" />}>Terminer plus tard</LibappButton>);
     const b = screen.getByRole("button", { name: "Terminer plus tard" });

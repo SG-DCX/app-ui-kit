@@ -35,8 +35,8 @@ export const BUTTON_MAX_CHARS: Record<ButtonSize, number> = { lg: 22, sm: 10 };
 export type LibappButtonProps = FilledButtonProps | TertiaryButtonProps;
 
 const sizeClasses: Record<ButtonSize, string> = {
-  lg: 'h-[var(--button-lg-height)] px-[var(--button-lg-padding-x)] text-[16px]',
-  sm: 'h-[var(--button-sm-height)] px-[var(--button-sm-padding-x)] text-[16px]',
+  lg: 'h-[var(--button-lg-height)] px-[var(--button-lg-padding-x)] text-[length:var(--font-size-16)]',
+  sm: 'h-[var(--button-sm-height)] px-[var(--button-sm-padding-x)] text-[length:var(--font-size-16)]',
 };
 
 const variantClasses: Record<ButtonVariant, Record<ButtonTone, string>> = {
@@ -45,8 +45,8 @@ const variantClasses: Record<ButtonVariant, Record<ButtonTone, string>> = {
     inverse: 'bg-[var(--button-primary-inverse-bg)] text-[var(--button-primary-inverse-text)] border-0 hover:opacity-90',
   },
   secondary: {
-    default: 'bg-transparent border border-[var(--button-secondary-border-default)] text-[var(--button-secondary-text-default)]',
-    inverse: 'bg-transparent border border-[var(--button-secondary-inverse-border)] text-[var(--button-secondary-inverse-text)]',
+    default: 'bg-transparent border-[length:var(--button-border-width)] border-[var(--button-secondary-border-default)] text-[var(--button-secondary-text-default)]',
+    inverse: 'bg-transparent border-[length:var(--button-border-width)] border-[var(--button-secondary-inverse-border)] text-[var(--button-secondary-inverse-text)]',
   },
   tertiary: {
     default: 'bg-transparent border-0 text-[var(--button-tertiary-text-default)] hover:underline',
@@ -89,7 +89,7 @@ export const LibappButton = React.forwardRef<HTMLButtonElement, LibappButtonProp
   }
   const gap = iconType === 'arrow' ? 'gap-[var(--button-arrow-gap)]' : 'gap-[var(--button-icon-gap)]';
   const iconBox = iconType === 'arrow' ? 'w-[var(--button-arrow-size)] h-[var(--button-arrow-size)] justify-center' : '';
-  const sizing = isTertiary ? 'min-h-[24px] px-0 text-[16px]' : sizeClasses[size];
+  const sizing = isTertiary ? 'min-h-[var(--size-control-24)] px-0 text-[length:var(--font-size-16)]' : sizeClasses[size];
 
   return (
     <button

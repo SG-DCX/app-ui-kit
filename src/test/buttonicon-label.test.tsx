@@ -34,7 +34,7 @@ describe("Variante avec libellé du Libapp_ButtonIcon", () => {
     expect(circle?.className).toContain("w-[var(--buttonicon-label-size)]");
     expect(circle?.className).toContain("shadow-[var(--buttonicon-label-shadow)]");
     expect(circle?.className).toContain("border-0");
-    expect(circle?.className).toContain("rounded-[9999px]");
+    expect(circle?.className).toContain("rounded-[var(--buttonicon-radius)]");
     expect(button.className).toContain("var(--buttonicon-label-gap)");
     expect(button.className).toContain("flex-col");
   });
@@ -51,7 +51,7 @@ describe("Variante avec libellé du Libapp_ButtonIcon", () => {
 
     const button = screen.getByRole("button", { name: "Fermer" });
 
-    expect(button.className).toContain("w-[32px]");
+    expect(button.className).toContain("size-[var(--buttonicon-size)]");
     expect(button.textContent).toBe("");
   });
 });

@@ -27,7 +27,7 @@ export const LibappButtonLink = React.forwardRef<HTMLButtonElement, LibappButton
       ? 'text-[var(--buttonlink-dark-text)]'
       : 'text-[var(--buttonlink-default-text)]';
 
-  const box = iconType === 'arrow' ? 'w-[var(--button-arrow-size)] h-[var(--button-arrow-size)]' : 'w-[24px] h-[24px]';
+  const box = iconType === 'arrow' ? 'w-[var(--button-arrow-size)] h-[var(--button-arrow-size)]' : 'size-[var(--size-icon-24)]';
   const gap = iconType === 'arrow' ? 'gap-[var(--button-arrow-gap)]' : 'gap-[var(--button-icon-gap)]';
 
   return (
@@ -35,7 +35,7 @@ export const LibappButtonLink = React.forwardRef<HTMLButtonElement, LibappButton
       ref={ref}
       type="button"
       style={{ fontFamily: "var(--font-body)" }}
-      className={`inline-flex min-w-0 max-w-full flex-nowrap whitespace-nowrap items-center justify-center ${gap} min-h-[24px] p-0 bg-transparent border-0 text-[16px] font-semibold cursor-pointer focus-visible:outline-[length:var(--focus-ring-width)] focus-visible:outline-offset-[var(--offset-focus-text)] focus-visible:outline-current rounded-[var(--buttonlink-focus-radius)] ${colorClass} ${className}`}
+      className={`inline-flex min-w-0 max-w-full flex-nowrap whitespace-nowrap items-center justify-center ${gap} min-h-[var(--buttonlink-min-height)] p-0 bg-transparent border-0 text-[length:var(--font-size-16)] font-semibold cursor-pointer focus-visible:outline-[length:var(--focus-ring-width)] focus-visible:outline-offset-[var(--offset-focus-text)] focus-visible:outline-current rounded-[var(--buttonlink-focus-radius)] ${colorClass} ${className}`}
       {...props}
     >
       {statusIcon === 'Left' && icon && (

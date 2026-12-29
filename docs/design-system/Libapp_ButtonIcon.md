@@ -21,7 +21,7 @@ Bouton circulaire compact contenant uniquement une icône (`32px × 32px`), util
 
 ## Dimensions & Tokens appliqués
 * **Dimensions globales :** `32px × 32px` (rayon `9999px`)
-* **Padding interne :** `8px 8px 8px 8px`
+* **Marge intérieure :** `--buttonicon-padding` (8 px), taille `--buttonicon-size` (32 px)
 * **Taille de l'icône imbriquée :** `16px × 16px`
 * **Couleurs :**
   * `Primary` : `var(--buttonicon-primary-bg)` (`#E9041E`), icône `var(--buttonicon-primary-icon)` (`#FFFFFF`)

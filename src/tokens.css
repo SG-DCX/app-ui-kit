@@ -226,7 +226,6 @@
   --size-bar-8: var(--primitive-dimension-8);
   --size-pointer-8: var(--primitive-dimension-8);
   --size-pointer-16: var(--primitive-dimension-16);
-  --offset-focus-inner: var(--primitive-dimension-1);
   --offset-focus: var(--primitive-dimension-2);
   --offset-focus-text: var(--primitive-dimension-4);
   --offset-overlap: var(--primitive-dimension-28);
@@ -728,7 +727,7 @@
   --apptour-illustration-size: var(--size-icon-48);
   --apptour-close-size: var(--size-control-32);
   --apptour-close-icon-size: var(--size-icon-16);
-  --apptour-close-offset: var(--spacing-16);
+  --apptour-close-offset: var(--spacing-8);
 
   /* Libapp_CB Detail */
   --cbdetail-action-bg: var(--color-bg-surface);
@@ -901,7 +900,7 @@
   --checkbox-border-width: var(--border-width-1);
   --checkbox-border-width-error: var(--border-width-1-5);
   --checkbox-message-gap: var(--spacing-8);
-  --checkbox-focus-offset: var(--offset-focus-inner);
+  --checkbox-focus-offset: var(--offset-focus);
   --secretcode-delete-gap: var(--spacing-16);
   --secretcode-message-gap: var(--spacing-8);
   --secretcode-dot-radius: var(--radius-pill);

@@ -34,7 +34,7 @@ export const LibappButtonIcon: React.FC<LibappButtonIconProps> = ({
       case 'Primary':
         return 'bg-[var(--buttonicon-primary-bg)] text-[var(--buttonicon-primary-icon)] border-0 hover:opacity-90 cursor-pointer';
       case 'Secondary':
-        return 'bg-[var(--buttonicon-secondary-bg)] text-[var(--buttonicon-secondary-icon)] border border-[var(--buttonicon-secondary-border)] hover:bg-[var(--color-bg-default)] cursor-pointer';
+        return 'bg-[var(--buttonicon-secondary-bg)] text-[var(--buttonicon-secondary-icon)] border-[length:var(--buttonicon-border-width)] border-[var(--buttonicon-secondary-border)] hover:bg-[var(--color-bg-default)] cursor-pointer';
       case 'Tertiary':
         return 'bg-transparent text-[var(--buttonicon-tertiary-icon)] border-0 hover:bg-[var(--color-bg-default)] cursor-pointer';
     }
@@ -49,7 +49,7 @@ export const LibappButtonIcon: React.FC<LibappButtonIconProps> = ({
     showFocus ? 'outline-[length:var(--focus-ring-width)] outline-offset-[var(--offset-focus-text)] outline-[var(--color-border-brand-default)]' : ''
   }`;
 
-  const glyph = <span className="w-[16px] h-[16px] flex items-center justify-center">{icon}</span>;
+  const glyph = <span className="size-[var(--size-icon-16)] shrink-0 flex items-center justify-center">{icon}</span>;
 
   if (label) {
     // Variante « avec texte » : pastille 56 × 56 à ombre portée sans contour, picto 32 × 32, le libellé
@@ -62,7 +62,7 @@ export const LibappButtonIcon: React.FC<LibappButtonIconProps> = ({
       >
         <span
           aria-hidden
-          className={`inline-flex h-[var(--buttonicon-label-size)] w-[var(--buttonicon-label-size)] items-center justify-center rounded-[9999px] border-0 shadow-[var(--buttonicon-label-shadow)] transition-all ${
+          className={`inline-flex h-[var(--buttonicon-label-size)] w-[var(--buttonicon-label-size)] items-center justify-center rounded-[var(--buttonicon-radius)] border-0 shadow-[var(--buttonicon-label-shadow)] transition-all ${
             variantStyle === 'Primary'
               ? 'bg-[var(--buttonicon-primary-bg)] text-[var(--buttonicon-primary-icon)]'
               : 'bg-[var(--buttonicon-label-bg)] text-[var(--buttonicon-secondary-icon)]'
@@ -85,7 +85,7 @@ export const LibappButtonIcon: React.FC<LibappButtonIconProps> = ({
   return (
     <button
       type="button"
-      className={`inline-flex items-center justify-center w-[32px] h-[32px] p-[8px] rounded-[9999px] transition-all ${focusClasses} ${styleClasses} ${className}`}
+      className={`inline-flex items-center justify-center size-[var(--buttonicon-size)] p-[var(--buttonicon-padding)] rounded-[var(--buttonicon-radius)] transition-all ${focusClasses} ${styleClasses} ${className}`}
       {...props}
     >
       {glyph}

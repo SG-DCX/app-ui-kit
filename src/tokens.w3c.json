@@ -4135,18 +4135,6 @@
       }
     },
     "offset": {
-      "focus-inner": {
-        "$type": "dimension",
-        "$value": "{primitive.dimension.1}",
-        "$description": "Décalage. Entre un petit élément et son contour de focus.",
-        "$extensions": {
-          "com.github.sg-dcx.libapp": {
-            "css": "--offset-focus-inner",
-            "figmaCollection": "2. Sémantique",
-            "figmaVariable": "offset/focus-inner"
-          }
-        }
-      },
       "focus": {
         "$type": "dimension",
         "$value": "{primitive.dimension.2}",
@@ -6040,7 +6028,7 @@
       },
       "focus-offset": {
         "$type": "dimension",
-        "$value": "{semantic.offset.focus-inner}",
+        "$value": "{semantic.offset.focus}",
         "$description": "Décalage du focus.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
@@ -9198,7 +9186,7 @@
       },
       "close-offset": {
         "$type": "dimension",
-        "$value": "{semantic.spacing.16}",
+        "$value": "{semantic.spacing.8}",
         "$description": "Distance entre la croix et les bords. Composant : LibappAppTour.",
         "$extensions": {
           "com.github.sg-dcx.libapp": {
